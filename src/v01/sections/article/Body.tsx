@@ -8,7 +8,7 @@ import { ShareRow } from "./ShareRow";
 
 type Props = { post: ArticlePageContent["post"]; share: ArticlePageContent["share"] };
 
-/** The story: byline aside, paragraphs with a drop cap, the post's own links, then share. */
+/** The story: byline aside, paragraphs with a drop cap, a closing video when the post has one, the post's own links, then share. */
 export function Body({ post, share }: Props) {
   return (
     <Section id="story" pad="sm">
@@ -24,6 +24,22 @@ export function Body({ post, share }: Props) {
               </p>
             ))}
           </div>
+
+          {post.video && (
+            <figure className={s.video}>
+              <video
+                className={s.player}
+                controls
+                playsInline
+                preload="metadata"
+                poster={post.video.poster}
+                aria-label={post.video.caption}
+              >
+                <source src={post.video.src} type="video/mp4" />
+              </video>
+              <figcaption className={cx(p.mono, s.caption)}>{post.video.caption}</figcaption>
+            </figure>
+          )}
 
           {post.links.length > 0 && (
             <ul className={s.links}>

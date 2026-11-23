@@ -11,6 +11,8 @@ export type ArticlePageContent = PageChrome & {
     readTime: string;
     author?: string;
     paragraphs: string[];
+    /** A portrait video that closes the story. */
+    video?: { src: string; poster: string; caption: string };
     /** Link list and external link from the post, in that order. */
     links: ArticleLink[];
   };

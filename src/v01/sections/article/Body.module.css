@@ -53,6 +53,26 @@
   color: var(--surface-highlight);
 }
 
+.video {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.player {
+  display: block;
+  width: 100%;
+  max-width: 22.5rem;
+  aspect-ratio: 9 / 16;
+  border-radius: var(--radius-xs);
+  background: var(--bg-ink);
+  object-fit: cover;
+}
+
+.caption {
+  font-size: var(--text-mono-xs);
+}
+
 .links {
   display: flex;
   flex-direction: column;
@@ -101,6 +121,12 @@
 
   .aside {
     padding-top: 10px;
+  }
+
+  .video {
+    grid-template-columns: 22.5rem minmax(0, 1fr);
+    align-items: end;
+    gap: var(--space-5);
   }
 
   .aside:empty {

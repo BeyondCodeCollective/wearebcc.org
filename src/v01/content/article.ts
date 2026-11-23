@@ -6,6 +6,19 @@ import { routes, siteFooter, siteHeader } from "./site";
 const SITE_URL = "https://www.wearebcc.org";
 
 /**
+ * Videos that close a post, by slug. They live here and not on the post, so
+ * editing the post in the admin cannot drop the video.
+ * NOT IN DESIGN: the player and its caption.
+ */
+const VIDEOS: Record<string, NonNullable<ArticlePageContent["post"]["video"]>> = {
+  "beyond-the-music": {
+    src: "/videos/beyond-the-music-jerry-clark.mp4",
+    poster: "/images/news/beyond-the-music-jerry-clark.jpg",
+    caption: "Jerry Clark, Expert in Residence",
+  },
+};
+
+/**
  * Article, v0.1. One template, filled from a real post. Every fixed word and
  * link lives here. Copy is taken exactly from docs/design/v0-1/S-Article-lnqw.dc.html.
  *
@@ -50,6 +63,7 @@ export function buildArticle(post: NewsPost, others: NewsPost[]): ArticlePageCon
       readTime: `${minutes} min read`,
       author: post.author,
       paragraphs: newsParagraphs(post.body),
+      video: VIDEOS[post.slug],
       links,
     },
     share: {
