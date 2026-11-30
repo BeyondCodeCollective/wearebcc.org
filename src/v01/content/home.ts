@@ -72,7 +72,7 @@ export const home: HomeContent = {
   // the athletes' page, and working adults, families and people who want to code had no card (run 6, 2026-11-27).
   paths: {
     headline: "PICK THE PATH THAT SOUNDS LIKE YOU.",
-    lede: "Eight ways in. Each one opens the programs built for it.",
+    lede: "Four ways in. Each one opens the programs built for it.",
     cards: [
       {
         title: ["I want", "to build."],
@@ -80,28 +80,6 @@ export const home: HomeContent = {
         href: to.homePrograms,
         surface: "cobalt",
         image: { src: `${IMG}/cathy.jpg`, alt: "Cathy, smiling in a bright pink cardigan", position: "center 8%" },
-      },
-      {
-        title: ["I want AI", "skills for", "work."],
-        cta: "See Beyond Ready",
-        href: to.beyondReady,
-        surface: "peach",
-        image: {
-          src: `${IMG}/field-ready.jpg`,
-          alt: "Two women seated at a small table, looking at a laptop together",
-          position: "center 25%",
-        },
-      },
-      {
-        title: ["I want", "to learn", "to code."],
-        cta: "Watch Code Along",
-        href: to.codeAlong,
-        surface: "ink",
-        image: {
-          src: `${IMG}/ca-hero-still.jpg`,
-          alt: "Destiney Williams and Daniel Ray on the Code Along set",
-          position: "center 20%",
-        },
       },
       {
         title: ["I have", "questions."],
@@ -117,35 +95,17 @@ export const home: HomeContent = {
       {
         title: ["I learn", "best in", "person."],
         titleHighlight: true,
-        cta: "See the Centers",
+        cta: "See the centers",
         href: to.centers,
         surface: "forest",
         image: { src: `${IMG}/street-group.jpg`, alt: "Four people leaning in and reaching toward the camera on a city street", position: "center 35%" },
       },
       {
-        title: ["I’m", "bringing", "my family."],
-        cta: "Kids to grandparents",
-        href: to.centers,
-        surface: "navy",
-        image: { src: `${IMG}/centers-families.jpg`, alt: "A father and his young son looking at a laptop together", position: "center 30%" },
-      },
-      {
-        title: ["I’m an", "athlete."],
+        title: ["I’m in", "music or", "sports."],
         cta: "Explore Beyond the Game",
         href: to.beyondTheGame,
         surface: "crimson",
         image: { src: `${IMG}/kleon.jpg`, alt: "Kleon Penn in his purple basketball jersey", position: "center 4%" },
-      },
-      {
-        title: ["I make", "music."],
-        cta: "Explore Beyond the Music",
-        href: to.beyondTheMusic,
-        surface: "cobalt",
-        image: {
-          src: "/images/news/beyond-the-music.jpg",
-          alt: "Jerry Clark, Expert in Residence for Beyond the Music, smiling in a classroom",
-          position: "center 25%",
-        },
       },
     ],
   },

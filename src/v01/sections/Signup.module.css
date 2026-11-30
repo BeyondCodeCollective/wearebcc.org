@@ -156,7 +156,7 @@
 .error {
   margin-top: var(--space-3);
   color: var(--fg1);
-  font-weight: 700;
+  font-weight: var(--weight-medium);
 }
 
 .done {
