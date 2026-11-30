@@ -47,21 +47,31 @@
   min-width: 0;
 }
 
-.fields {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.25rem), 1fr));
-  gap: var(--space-4);
-  width: 100%;
+/* The sentence takes the full width under the headline, the way the Home sign-up sits. */
+.sentence {
+  /* Lemon has no accent of its own; the choice reads in cobalt, as it does on Home. */
+  --surface-highlight: var(--bcc-cobalt);
+  max-width: 72rem;
 }
 
-.field {
+.name {
+  width: 6.5em;
+}
+
+.org {
+  width: min(9em, calc(100% - 0.4em));
+}
+
+.email {
+  width: min(9em, calc(100% - 0.4em));
+}
+
+.more {
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-}
-
-.wide {
-  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 47.5rem;
 }
 
 .label {
@@ -70,35 +80,26 @@
   letter-spacing: 0.04em;
 }
 
-.control {
+.message {
   width: 100%;
-  height: var(--control-h-lg);
-  padding: 0 var(--space-4);
-  border: var(--rule) solid var(--surface-rule);
-  border-radius: var(--radius-xs);
+  min-height: 6rem;
+  padding: var(--space-2) 0;
+  border: 0;
+  border-bottom: var(--rule-heavy) solid var(--surface-rule);
+  border-radius: 0;
   background: transparent;
   color: var(--surface-fg);
   font-family: inherit;
-  font-size: var(--text-body);
-}
-
-.control::placeholder {
-  color: var(--surface-fg3);
-  opacity: 1;
-}
-
-.message {
-  height: 132px;
-  padding: 14px var(--space-4);
+  font-size: var(--text-body-lg);
+  line-height: var(--leading-body-lg);
   resize: vertical;
 }
 
 .formWrap {
   display: flex;
-  flex: 1 1 32.5rem;
+  flex: 1 1 100%;
   flex-direction: column;
   gap: var(--space-4);
-  max-width: 47.5rem;
   min-width: 0;
 }
 
@@ -141,6 +142,21 @@
 
 .sticker {
   display: none;
+}
+
+/* The form now runs full width, so on a wide screen the headline and the ways to reach us share one row above it. */
+@media (min-width: 900px) {
+  .copy {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 23.75rem);
+    grid-template-rows: auto auto;
+    align-items: end;
+    gap: 18px 4.5rem;
+  }
+
+  .headline {
+    grid-row: 1 / 3;
+  }
 }
 
 @media (min-width: 900px) {

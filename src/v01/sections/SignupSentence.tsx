@@ -17,7 +17,7 @@ type Props = { content: SignupSentenceContent; id?: string };
  * real select lies invisibly over it at body size. The native list opens at the
  * control's own font size, so a select set in the sentence type filled the screen.
  */
-function Choice({ id, name, options }: { id: string; name: string; options: string[] }) {
+export function Choice({ id, name, options }: { id: string; name: string; options: string[] }) {
   const [value, setValue] = useState(options[0] ?? "");
   return (
     <span className={s.choice}>
