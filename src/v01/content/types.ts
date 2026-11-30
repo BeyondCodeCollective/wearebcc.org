@@ -245,6 +245,30 @@ export type SignupContent = {
   sticker?: ImageRef;
 };
 
+/** Home sign-up, set as one fill-in sentence (the approved comp). */
+export type SignupSentenceContent = {
+  ariaLabel: string;
+  sentence: {
+    intro: string;
+    name: { label: string; placeholder: string };
+    want: string;
+    interest: { label: string; options: string[] };
+    place: string;
+    city: { label: string; placeholder: string };
+    cityEnd: string;
+    write: string;
+    language: { label: string; options: string[] };
+    at: string;
+    email: { label: string; placeholder: string };
+    end: string;
+  };
+  submit: string;
+  note: string;
+  subscribe: SubscribeConfig;
+  messages: FormMessages;
+  sticker?: ImageRef;
+};
+
 export type FooterContent = {
   logo: { src: string; alt: string; width: number; height: number };
   tagline: string;
@@ -273,6 +297,6 @@ export type HomeContent = {
   film: FilmContent;
   partners: PartnersStripContent;
   partnerCta: PartnerCtaContent;
-  signup: SignupContent;
+  signup: SignupSentenceContent;
   footer: FooterContent;
 };

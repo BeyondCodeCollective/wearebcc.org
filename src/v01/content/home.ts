@@ -377,15 +377,12 @@ export const home: HomeContent = {
 
   signup: {
     ariaLabel: "Sign up",
-    // NOT IN DESIGN: the design sets this form as one fill-in sentence. Visitors did not read it as a form,
-    // so it is now labelled boxes. The headline and lede reuse the hero helper line.
-    headline: "Get on the list.",
-    lede: "Tell us a little and we will point you to the right program.",
-    fields: {
-      name: { label: "First name", placeholder: "Your first name" },
-      email: { label: "Email", placeholder: "you@example.com" },
+    sentence: {
+      intro: "Hi, I’m",
+      name: { label: "Your first name", placeholder: "your first name" },
+      want: "and I want to",
       interest: {
-        label: "I want to",
+        label: "What you want to do",
         options: [
           "build with AI",
           "learn in person",
@@ -396,8 +393,14 @@ export const home: HomeContent = {
           "volunteer",
         ],
       },
-      city: { label: "City", placeholder: "Your city" },
-      language: { label: "Write to me in", options: ["English", "Español"] },
+      place: "in",
+      city: { label: "Your city", placeholder: "your city" },
+      cityEnd: ".",
+      write: "Write to me in",
+      language: { label: "Language", options: ["English", "Español"] },
+      at: "at",
+      email: { label: "Your email", placeholder: "you@example.com" },
+      end: ".",
     },
     submit: "Sign me up",
     note: "We never share your details. Unsubscribe any time.",
