@@ -14,7 +14,7 @@ import s from "./Contact.module.css";
 type Props = { content: PartnerPageContent["contact"] };
 
 /**
- * Contact form on lemon, set as one fill-in sentence like the Home sign-up. Send posts the inquiry to the sign-up endpoint, which
+ * Contact form on peach, set as one fill-in sentence like the Home sign-up. Send posts the inquiry to the sign-up endpoint, which
  * stores it, tells the team and adds the contact to Mailchimp.
  */
 export function Contact({ content }: Props) {
@@ -39,7 +39,7 @@ export function Contact({ content }: Props) {
   }
 
   return (
-    <Section id={content.id} surface="lemon" pad="lg" className={s.section}>
+    <Section id={content.id} surface="peach" pad="lg" className={s.section}>
       <Sticker sticker={content.sticker} className={s.sticker} />
       <div className={s.layout}>
         <div className={s.copy}>

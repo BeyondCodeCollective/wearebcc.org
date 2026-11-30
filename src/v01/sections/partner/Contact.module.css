@@ -49,8 +49,6 @@
 
 /* The sentence takes the full width under the headline, the way the Home sign-up sits. */
 .sentence {
-  /* Lemon has no accent of its own; the choice reads in cobalt, as it does on Home. */
-  --surface-highlight: var(--bcc-cobalt);
   max-width: 72rem;
 }
 
