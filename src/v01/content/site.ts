@@ -35,7 +35,7 @@ export const routes = {
   codeAlong: "/en/code-along", // S-CodeAlong
   // NOT IN DESIGN: three doors visitors asked for and could not find (run 6, 2026-11-27).
   volunteer: "/en/volunteer",
-  contact: "/en/contact",
+  contact: "/en/partners#contact", // the Hire & Partner form, as before 6677877
   beyondTheMusic: "/en/beyond-the-music",
   spanish: "/es",
 } as const;
