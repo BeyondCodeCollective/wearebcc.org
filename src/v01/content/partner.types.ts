@@ -46,8 +46,6 @@ export type PartnerPageContent = PageChrome & {
     address: string[];
     form: {
       ariaLabel: string;
-      /** The words between the fields: "Hi, I’m ___ from ___. I want to ___. Reach me at ___." */
-      sentence: { intro: string; from: string; fromEnd: string; want: string; wantEnd: string; reach: string; end: string };
       name: ContactField;
       organization: ContactField;
       email: ContactField;

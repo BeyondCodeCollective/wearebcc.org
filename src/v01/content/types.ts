@@ -230,6 +230,8 @@ export type SignupContent = {
   headline: string;
   lede: string;
   context?: SignupContext;
+  /** The words between the fields: "Hi, I’m ___ and I want to ___ in ___. Write to me in ___ at ___." */
+  words: { intro: string; want: string; place: string; cityEnd: string; write: string; at: string; end: string };
   fields: {
     name: { label: string; placeholder: string };
     email: { label: string; placeholder: string };

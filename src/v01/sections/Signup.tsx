@@ -2,13 +2,14 @@
 
 import { useId, useState, type SyntheticEvent } from "react";
 import Image from "next/image";
-import { CaretDown } from "@phosphor-icons/react";
 import type { SignupContent } from "../content/types";
 import { cx } from "../lib/cx";
 import { subscribe } from "../lib/subscribe";
 import p from "../ui/primitives.module.css";
 import { Section } from "../ui/Section";
 import { EventFacts } from "./events/EventFacts";
+import { Choice } from "./SignupSentence";
+import t from "./SignupSentence.module.css";
 import s from "./Signup.module.css";
 
 type Props = {
@@ -19,7 +20,7 @@ type Props = {
 };
 
 /**
- * Sign-up as a plain form: one labelled box per answer. When the person came
+ * Sign-up as one fill-in sentence, like the Home sign-up (Fonz, 2026-11-30). When the person came
  * from a named session or program, the form says which one before it asks anything.
  * Posts to the endpoint named in its content.
  */
@@ -27,6 +28,7 @@ export function Signup({ content, id, heading: Heading = "h2" }: Props) {
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const uid = useId();
   const f = content.fields;
+  const w = content.words;
   const field = (name: string) => `${uid}-${name}`;
   const context = content.context;
 
@@ -67,24 +69,50 @@ export function Signup({ content, id, heading: Heading = "h2" }: Props) {
         <div className={s.formWrap}>
           {state !== "done" && (
             <form aria-label={content.ariaLabel} onSubmit={onSubmit} className={s.form}>
-              <div className={s.fields}>
-                <div className={s.field}>
-                  <label htmlFor={field("name")} className={s.label}>
-                    {f.name.label}
-                  </label>
+              <p className={cx(p.display, t.sentence)}>
+                {w.intro}{" "}
+                <label htmlFor={field("name")} className={p.srOnly}>
+                  {f.name.label}
+                </label>
+                <input
+                  id={field("name")}
+                  name="firstName"
+                  type="text"
+                  autoComplete="given-name"
+                  placeholder={f.name.placeholder}
+                  className={cx(t.field, t.name)}
+                />{" "}
+                {w.want}{" "}
+                <label htmlFor={field("interest")} className={p.srOnly}>
+                  {f.interest.label}
+                </label>
+                <Choice id={field("interest")} name="interest" options={f.interest.options} />{" "}
+                {w.place}{" "}
+                <label htmlFor={field("city")} className={p.srOnly}>
+                  {f.city.label}
+                </label>
+                <span className={t.keep}>
                   <input
-                    id={field("name")}
-                    name="firstName"
+                    id={field("city")}
+                    name="city"
                     type="text"
-                    autoComplete="given-name"
-                    placeholder={f.name.placeholder}
-                    className={s.control}
+                    autoComplete="address-level2"
+                    placeholder={f.city.placeholder}
+                    className={cx(t.field, t.city)}
                   />
-                </div>
-                <div className={s.field}>
-                  <label htmlFor={field("email")} className={s.label}>
-                    {f.email.label}
-                  </label>
+                  {w.cityEnd}
+                </span>
+                <br />
+                {w.write}{" "}
+                <label htmlFor={field("language")} className={p.srOnly}>
+                  {f.language.label}
+                </label>
+                <Choice id={field("language")} name="language" options={f.language.options} />{" "}
+                {w.at}{" "}
+                <label htmlFor={field("email")} className={p.srOnly}>
+                  {f.email.label}
+                </label>
+                <span className={t.keep}>
                   <input
                     id={field("email")}
                     name="email"
@@ -92,49 +120,11 @@ export function Signup({ content, id, heading: Heading = "h2" }: Props) {
                     required
                     autoComplete="email"
                     placeholder={f.email.placeholder}
-                    className={s.control}
+                    className={cx(t.field, t.email)}
                   />
-                </div>
-                <div className={cx(s.field, s.wide)}>
-                  <label htmlFor={field("interest")} className={s.label}>
-                    {f.interest.label}
-                  </label>
-                  <span className={s.choice}>
-                    <select id={field("interest")} name="interest" className={cx(s.control, s.select)}>
-                      {f.interest.options.map((option) => (
-                        <option key={option}>{option}</option>
-                      ))}
-                    </select>
-                    <CaretDown weight="bold" aria-hidden="true" className={s.caret} />
-                  </span>
-                </div>
-                <div className={s.field}>
-                  <label htmlFor={field("city")} className={s.label}>
-                    {f.city.label}
-                  </label>
-                  <input
-                    id={field("city")}
-                    name="city"
-                    type="text"
-                    autoComplete="address-level2"
-                    placeholder={f.city.placeholder}
-                    className={s.control}
-                  />
-                </div>
-                <div className={s.field}>
-                  <label htmlFor={field("language")} className={s.label}>
-                    {f.language.label}
-                  </label>
-                  <span className={s.choice}>
-                    <select id={field("language")} name="language" className={cx(s.control, s.select)}>
-                      {f.language.options.map((option) => (
-                        <option key={option}>{option}</option>
-                      ))}
-                    </select>
-                    <CaretDown weight="bold" aria-hidden="true" className={s.caret} />
-                  </span>
-                </div>
-              </div>
+                  {w.end}
+                </span>
+              </p>
 
               <div className={s.trap} aria-hidden="true">
                 <input name="website" type="text" tabIndex={-1} autoComplete="off" />

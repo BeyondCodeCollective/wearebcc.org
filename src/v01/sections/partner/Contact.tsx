@@ -7,14 +7,12 @@ import { subscribe } from "../../lib/subscribe";
 import p from "../../ui/primitives.module.css";
 import { Section } from "../../ui/Section";
 import { Sticker } from "../../ui/Sticker";
-import { Choice } from "../SignupSentence";
-import t from "../SignupSentence.module.css";
 import s from "./Contact.module.css";
 
 type Props = { content: PartnerPageContent["contact"] };
 
 /**
- * Contact form on peach, set as one fill-in sentence like the Home sign-up. Send posts the inquiry to the sign-up endpoint, which
+ * Contact form on peach. Send posts the inquiry to the sign-up endpoint, which
  * stores it, tells the team and adds the contact to Mailchimp.
  */
 export function Contact({ content }: Props) {
@@ -75,46 +73,29 @@ export function Contact({ content }: Props) {
         <div className={s.formWrap}>
           {state !== "done" && (
         <form aria-label={form.ariaLabel} onSubmit={onSubmit} className={s.form}>
-          <p className={cx(p.display, t.sentence, s.sentence)}>
-            {form.sentence.intro}{" "}
-            <label htmlFor={form.name.id} className={p.srOnly}>
-              {form.name.label}
-            </label>
-            <input
-              id={form.name.id}
-              name={form.name.name}
-              type="text"
-              autoComplete="name"
-              placeholder={form.name.placeholder}
-              className={cx(t.field, s.name)}
-            />{" "}
-            {form.sentence.from}{" "}
-            <label htmlFor={form.organization.id} className={p.srOnly}>
-              {form.organization.label}
-            </label>
-            <span className={t.keep}>
+          <div className={s.fields}>
+            <div className={s.field}>
+              <label htmlFor={form.name.id} className={cx(p.mono, s.label)}>
+                {form.name.label}
+              </label>
+              <input id={form.name.id} name={form.name.name} type="text" autoComplete="name" className={s.control} />
+            </div>
+            <div className={s.field}>
+              <label htmlFor={form.organization.id} className={cx(p.mono, s.label)}>
+                {form.organization.label}
+              </label>
               <input
                 id={form.organization.id}
                 name={form.organization.name}
                 type="text"
                 autoComplete="organization"
-                placeholder={form.organization.placeholder}
-                className={cx(t.field, s.org)}
+                className={s.control}
               />
-              {form.sentence.fromEnd}
-            </span>
-            <br className={s.break} />
-            {form.sentence.want}{" "}
-            <label htmlFor={form.want.id} className={p.srOnly}>
-              {form.want.label}
-            </label>
-            <Choice id={form.want.id} name={form.want.name} options={form.want.options} />
-            {form.sentence.wantEnd}{" "}
-            {form.sentence.reach}{" "}
-            <label htmlFor={form.email.id} className={p.srOnly}>
-              {form.email.label}
-            </label>
-            <span className={t.keep}>
+            </div>
+            <div className={s.field}>
+              <label htmlFor={form.email.id} className={cx(p.mono, s.label)}>
+                {form.email.label}
+              </label>
               <input
                 id={form.email.id}
                 name={form.email.name}
@@ -122,16 +103,25 @@ export function Contact({ content }: Props) {
                 required
                 autoComplete="email"
                 placeholder={form.email.placeholder}
-                className={cx(t.field, s.email)}
+                className={s.control}
               />
-              {form.sentence.end}
-            </span>
-          </p>
-          <div className={s.more}>
-            <label htmlFor={form.message.id} className={cx(p.mono, s.label)}>
-              {form.message.label}
-            </label>
-            <textarea id={form.message.id} name={form.message.name} rows={3} className={s.message} />
+            </div>
+            <div className={s.field}>
+              <label htmlFor={form.want.id} className={cx(p.mono, s.label)}>
+                {form.want.label}
+              </label>
+              <select id={form.want.id} name={form.want.name} className={s.control}>
+                {form.want.options.map((option) => (
+                  <option key={option}>{option}</option>
+                ))}
+              </select>
+            </div>
+            <div className={cx(s.field, s.wide)}>
+              <label htmlFor={form.message.id} className={cx(p.mono, s.label)}>
+                {form.message.label}
+              </label>
+              <textarea id={form.message.id} name={form.message.name} rows={4} className={cx(s.control, s.message)} />
+            </div>
           </div>
           <div className={s.trap} aria-hidden="true">
             <input name="website" type="text" tabIndex={-1} autoComplete="off" />

@@ -25,15 +25,15 @@ export const signup: SignupPageContent = {
 
   form: {
     ariaLabel: "Sign up",
-    // NOT IN DESIGN: the design sets this form as one fill-in sentence. Visitors did not read it as a form,
-    // so it is now labelled boxes with a headline.
+    // The design's fill-in sentence, under a headline (Fonz, 2026-11-30).
     headline: "Sign up.",
     lede: "Tell us a little and we will point you to the right program.",
+    words: { intro: "Hi, I’m", want: "and I want to", place: "in", cityEnd: ".", write: "Write to me in", at: "at", end: "." },
     fields: {
-      name: { label: "First name", placeholder: "Your first name" },
-      email: { label: "Email", placeholder: "you@example.com" },
+      name: { label: "Your first name", placeholder: "your first name" },
+      email: { label: "Your email", placeholder: "you@example.com" },
       interest: {
-        label: "I want to",
+        label: "What you want to do",
         options: [
           "build with AI",
           "learn in person",
@@ -44,8 +44,8 @@ export const signup: SignupPageContent = {
           "volunteer",
         ],
       },
-      city: { label: "City", placeholder: "Your city" },
-      language: { label: "Write to me in", options: ["English", "Español"] },
+      city: { label: "Your city", placeholder: "your city" },
+      language: { label: "Language", options: ["English", "Español"] },
     },
     submit: "Sign me up",
     note: "We never share your details. Unsubscribe any time.",
