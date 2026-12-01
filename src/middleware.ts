@@ -33,6 +33,11 @@ export default function middleware(request: NextRequest) {
   if (bare === "/impact-report") {
     return NextResponse.rewrite(new URL("/impact-report.html", request.url));
   }
+  // The Beyond Code Collective overview deck, public at /beyond-code-overview.
+  // Kept out of search with a noindex tag in the file itself.
+  if (bare === "/beyond-code-overview") {
+    return NextResponse.rewrite(new URL("/beyond-code-overview.html", request.url));
+  }
   // The dated path the filename used to imply, for links already sent.
   if (bare === "/beyond-the-game_2026-08") {
     return NextResponse.redirect(new URL("/beyond-the-game-deck", request.url));
