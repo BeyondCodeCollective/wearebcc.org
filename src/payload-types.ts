@@ -178,6 +178,9 @@ export interface Page {
         | SessionListBlock
         | EventArchiveBlock
         | EmailSignupBlock
+        | BtmHeroBlock
+        | BtmWaysBlock
+        | BtmClosingBlock
       )[]
     | null;
   updatedAt: string;
@@ -872,6 +875,100 @@ export interface EmailSignupBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtmHeroBlock".
+ */
+export interface BtmHeroBlock {
+  breadcrumbAriaLabel: string;
+  home: {
+    label: string;
+    href: string;
+  };
+  /**
+   * The last breadcrumb item: this page.
+   */
+  current: string;
+  /**
+   * One row per line. The last line is set in the accent colour.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  lede: string;
+  actions?:
+    | {
+        label: string;
+        href: string;
+        variant: 'ink' | 'ghost';
+        id?: string | null;
+      }[]
+    | null;
+  image?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  imagePosition?: string | null;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'btmHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtmWaysBlock".
+ */
+export interface BtmWaysBlock {
+  /**
+   * One row per line.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  surface: 'paper' | 'paper-warm' | 'ink' | 'navy' | 'cobalt' | 'lemon' | 'forest' | 'crimson' | 'peach';
+  items: {
+    title: string;
+    body: string;
+    /**
+     * Leave empty for a row with no link.
+     */
+    link?: {
+      label?: string | null;
+      href?: string | null;
+    };
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'btmWays';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtmClosingBlock".
+ */
+export interface BtmClosingBlock {
+  headline: string;
+  cta: {
+    label: string;
+    href: string;
+  };
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'btmClosing';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "news".
  */
 export interface News {
@@ -1103,6 +1200,9 @@ export interface PagesSelect<T extends boolean = true> {
         sessionList?: T | SessionListBlockSelect<T>;
         eventArchive?: T | EventArchiveBlockSelect<T>;
         emailSignup?: T | EmailSignupBlockSelect<T>;
+        btmHero?: T | BtmHeroBlockSelect<T>;
+        btmWays?: T | BtmWaysBlockSelect<T>;
+        btmClosing?: T | BtmClosingBlockSelect<T>;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -1517,6 +1617,85 @@ export interface EmailSignupBlockSelect<T extends boolean = true> {
   label?: T;
   placeholder?: T;
   submit?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtmHeroBlock_select".
+ */
+export interface BtmHeroBlockSelect<T extends boolean = true> {
+  breadcrumbAriaLabel?: T;
+  home?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  current?: T;
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  lede?: T;
+  actions?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        variant?: T;
+        id?: T;
+      };
+  image?: T;
+  imagePosition?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtmWaysBlock_select".
+ */
+export interface BtmWaysBlockSelect<T extends boolean = true> {
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  surface?: T;
+  items?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        link?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtmClosingBlock_select".
+ */
+export interface BtmClosingBlockSelect<T extends boolean = true> {
+  headline?: T;
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
   anchor?: T;
   id?: T;
   blockName?: T;

@@ -4,6 +4,9 @@ import { cache } from "react";
 import { normalizeNews, type NewsPost } from "@/lib/news";
 import type {
   AudienceColumnsBlock,
+  BtmClosingBlock,
+  BtmHeroBlock,
+  BtmWaysBlock,
   CardGridBlock,
   EmailSignupBlock,
   EventArchiveBlock,
@@ -27,7 +30,7 @@ import type {
   StatementBlock,
 } from "@/payload-types";
 import { LOCALES, THIS_SITE, type Locale } from "@/payload/sites";
-import type { BlocksPageContent, SectionBlock } from "../content/blocks.types";
+import type { BlocksPageContent, BtmHeroContent, SectionBlock } from "../content/blocks.types";
 import { events as eventsPage } from "../content/events";
 import type {
   ArchiveContent,
@@ -39,6 +42,7 @@ import type {
   SessionEvent,
 } from "../content/events.types";
 import { home } from "../content/home";
+import type { Way, WaysContent } from "../content/donate.types";
 import { dayLabel } from "./time";
 import { siteFooter, siteHeader } from "../content/site";
 import type {
@@ -349,8 +353,16 @@ export function signupFromCms(block: SignupSentenceBlock, base: SignupSentenceCo
   };
 }
 
+/**
+ * Pages that sit under a primary nav item their own path does not match, by slug: the item they
+ * mark as current (src/v01/content/site.ts passes the same label as siteHeader's current).
+ */
+const NAV_PARENT: Record<string, string> = { "beyond-the-music": "Programs" };
+
 /** Where a page sits, for the parts of the header that depend on it. */
 type Place = {
+  /** The nav item this page sits under when its path is not the item's link. */
+  parent?: string;
   locale: Locale;
   /** The path after the locale: "" for Home, "/donate" for Donate. */
   path: string;
@@ -386,7 +398,7 @@ export function headerFromCms(header: Header, place: Place): HeaderContent | und
     nav: (header.nav ?? []).map((item) => ({
       label: item.label,
       href: item.href,
-      ...(item.href === here ? { current: true } : {}),
+      ...(item.href === here || item.label === place.parent ? { current: true } : {}),
       ...(item.children?.length
         ? { children: item.children.map((child) => ({ title: child.title, description: child.description, href: child.href })) }
         : {}),
@@ -422,6 +434,36 @@ export function footerFromCms(footer: Footer): FooterContent | undefined {
 }
 
 /** The usual section id for each block type, as Home has always used them. A block's anchor field overrides it. */
+/** Beyond the Music's opener. The breadcrumb's home link and the buttons are links, the photo comes from Media. */
+export function btmHeroFromCms(block: BtmHeroBlock): BtmHeroContent {
+  return {
+    hero: {
+      breadcrumb: { ariaLabel: block.breadcrumbAriaLabel, home: link(block.home), current: block.current },
+      headline: block.headline.map((row) => row.line),
+      lede: block.lede,
+    },
+    actions: block.actions?.length ? block.actions.map((row) => ({ ...link(row), variant: row.variant })) : undefined,
+    image: image(block.image, block.imagePosition),
+  };
+}
+
+/** A row with a link is a link row, one without is a plain text row. */
+export function btmWaysFromCms(block: BtmWaysBlock): WaysContent & { surface: Surface } {
+  return {
+    headline: block.headline.map((row) => row.line),
+    surface: block.surface,
+    items: block.items.map((row): Way =>
+      row.link?.href && row.link.label
+        ? { kind: "link", title: row.title, body: row.body, link: link({ label: row.link.label, href: row.link.href }) }
+        : { kind: "text", title: row.title, body: row.body },
+    ),
+  };
+}
+
+export function btmClosingFromCms(block: BtmClosingBlock): { headline: string; cta: LinkRef } {
+  return { headline: block.headline, cta: link(block.cta) };
+}
+
 const ANCHORS: Partial<Record<PageBlock["blockType"], string>> = {
   programList: "programs",
   cardGrid: "paths",
@@ -469,6 +511,12 @@ function toSection(block: PageBlock, events: Event[]): SectionBlock | undefined 
       return { type: "archive", key, id, content: archiveFromCms(block) };
     case "emailSignup":
       return { type: "neverMiss", key, id, content: neverMissFromCms(block, eventsPage.neverMiss) };
+    case "btmHero":
+      return { type: "btmHero", key, id, content: btmHeroFromCms(block) };
+    case "btmWays":
+      return { type: "btmWays", key, id, content: btmWaysFromCms(block) };
+    case "btmClosing":
+      return { type: "btmClosing", key, id, content: btmClosingFromCms(block) };
     default:
       return undefined;
   }
@@ -554,7 +602,7 @@ export async function loadPage(slug: string, locale: Locale): Promise<LoadedPage
       ),
     );
     const path = slug === "home" ? "" : `/${slug}`;
-    const place = { locale, path, locales };
+    const place = { locale, path, locales, parent: NAV_PARENT[slug] };
     return {
       title: page.title,
       description: opt(page.description),
