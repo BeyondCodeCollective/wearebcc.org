@@ -2,6 +2,13 @@ import type { CollectionConfig } from "payload";
 import { Hero } from "../blocks/Hero";
 import { AudienceColumns } from "../blocks/AudienceColumns";
 import { CardGrid } from "../blocks/CardGrid";
+import { CentersBring } from "../blocks/CentersBring";
+import { CentersHero } from "../blocks/CentersHero";
+import { CentersInside } from "../blocks/CentersInside";
+import { CentersJoin } from "../blocks/CentersJoin";
+import { CentersLocations } from "../blocks/CentersLocations";
+import { CentersQuote } from "../blocks/CentersQuote";
+import { CentersStats } from "../blocks/CentersStats";
 import { EmailSignup } from "../blocks/EmailSignup";
 import { EventArchive } from "../blocks/EventArchive";
 import { EventList } from "../blocks/EventList";
@@ -18,7 +25,8 @@ import { anchorField, localizeCopy, siteField, slugField } from "../fields";
 import { THIS_SITE, revalidate } from "../sites";
 
 const BLOCKS = [Hero, NextUp, ProgramList, CardGrid, EventList, Statement, ImpactStats, MediaSplit, LogoWall, AudienceColumns, SignupSentence,
-  EventsHero, SessionList, EventArchive, EmailSignup];
+  EventsHero, SessionList, EventArchive, EmailSignup,
+  CentersHero, CentersLocations, CentersInside, CentersStats, CentersQuote, CentersJoin, CentersBring];
 
 /**
  * A page is a slug and an ordered list of blocks, served at /en/<slug> and /es/<slug>

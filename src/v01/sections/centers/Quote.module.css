@@ -25,7 +25,7 @@
 }
 
 .quote {
-  font-size: var(--centers-quote);
+  font-size: clamp(2rem, 4.8vw, 4.5rem);
   line-height: 1;
   text-transform: none;
 }

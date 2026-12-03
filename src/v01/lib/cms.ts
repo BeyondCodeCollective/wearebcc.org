@@ -5,6 +5,13 @@ import { normalizeNews, type NewsPost } from "@/lib/news";
 import type {
   AudienceColumnsBlock,
   CardGridBlock,
+  CentersBringBlock,
+  CentersHeroBlock,
+  CentersInsideBlock,
+  CentersJoinBlock,
+  CentersLocationsBlock,
+  CentersQuoteBlock,
+  CentersStatsBlock,
   EmailSignupBlock,
   EventArchiveBlock,
   EventsHeroBlock,
@@ -28,6 +35,16 @@ import type {
 } from "@/payload-types";
 import { LOCALES, THIS_SITE, type Locale } from "@/payload/sites";
 import type { BlocksPageContent, SectionBlock } from "../content/blocks.types";
+import { centers } from "../content/centers";
+import type {
+  CentersBringContent,
+  CentersHeroContent,
+  CentersInsideContent,
+  CentersJoinContent,
+  CentersLocationsContent,
+  CentersQuoteContent,
+  CentersStatsContent,
+} from "../content/centers.types";
 import { events as eventsPage } from "../content/events";
 import type {
   ArchiveContent,
@@ -243,6 +260,86 @@ export function neverMissFromCms(block: EmailSignupBlock, base: NeverMissContent
     subscribe: base.subscribe,
     messages: base.messages,
   };
+}
+
+/** A sticker upload as the StickerRef the sections take, or the file content's own until one is uploaded. */
+function stickerOf(media: number | Media | null | undefined, base: StickerRef): StickerRef {
+  return media && typeof media === "object" && media.url && media.width && media.height
+    ? { src: media.url, width: media.width, height: media.height }
+    : base;
+}
+
+export function centersHeroFromCms(block: CentersHeroBlock, base: CentersHeroContent): CentersHeroContent {
+  return {
+    breadcrumb: block.breadcrumb.map((item) => ({ label: item.label, href: opt(item.href) })),
+    headline: block.headline.map((line) => ({ text: line.text, highlight: line.highlight || undefined })),
+    lede: block.lede,
+    primary: link(block.primary),
+    secondary: link(block.secondary),
+    host: block.host?.label && block.host.href ? link({ label: block.host.label, href: block.host.href }) : undefined,
+    sticker: stickerOf(block.sticker, base.sticker),
+  };
+}
+
+export function centersLocationsFromCms(block: CentersLocationsBlock): CentersLocationsContent {
+  return {
+    headline: block.headline,
+    cities: block.cities.map((city) => ({
+      name: city.name,
+      status: city.status,
+      statusLabel: city.statusLabel,
+      detail: city.detail,
+      link: link(city.link),
+    })),
+    elsewhere: block.elsewhere.map((part) => (part.href ? { label: part.label, href: part.href } : part.label)),
+  };
+}
+
+export function centersInsideFromCms(block: CentersInsideBlock): CentersInsideContent {
+  return {
+    headline: block.headline.map((row) => row.line),
+    promise: { title: block.promiseTitle, note: block.promiseNote },
+    stripsLabel: block.stripsLabel,
+    strips: block.strips.map((strip) => ({
+      title: strip.title,
+      text: strip.text,
+      image: image(strip.image, strip.imagePosition) ?? { src: "", alt: "" },
+      zoom: opt(strip.zoom),
+    })),
+  };
+}
+
+export function centersStatsFromCms(block: CentersStatsBlock): CentersStatsContent {
+  return { stats: block.stats.map((stat) => ({ value: stat.value, text: stat.text, surface: stat.surface })) };
+}
+
+export function centersQuoteFromCms(block: CentersQuoteBlock): CentersQuoteContent {
+  return {
+    image: image(block.image, block.imagePosition) ?? { src: "", alt: "" },
+    text: block.text,
+    attribution: block.attribution,
+  };
+}
+
+/** The form's endpoint and messages are code, so they come from the file content. */
+export function centersJoinFromCms(block: CentersJoinBlock, base: CentersJoinContent, id: string): CentersJoinContent {
+  const input = (field: { label: string; placeholder: string }) => ({ label: field.label, placeholder: field.placeholder });
+  return {
+    id,
+    sticker: stickerOf(block.sticker, base.sticker),
+    headline: block.headline.map((row) => row.line),
+    body: block.body,
+    email: input(block.email),
+    want: { label: block.want.label, options: block.want.options.map((row) => row.option) },
+    zip: input(block.zip),
+    submit: block.submit,
+    subscribe: base.subscribe,
+    messages: base.messages,
+  };
+}
+
+export function centersBringFromCms(block: CentersBringBlock): CentersBringContent {
+  return { headline: block.headline, cta: link(block.cta) };
 }
 
 /** The filter chips match on tags, so they come from the file content. The events come resolved, in order. */
@@ -469,6 +566,20 @@ function toSection(block: PageBlock, events: Event[]): SectionBlock | undefined 
       return { type: "archive", key, id, content: archiveFromCms(block) };
     case "emailSignup":
       return { type: "neverMiss", key, id, content: neverMissFromCms(block, eventsPage.neverMiss) };
+    case "centersHero":
+      return { type: "centersHero", key, id, content: centersHeroFromCms(block, centers.hero) };
+    case "centersLocations":
+      return { type: "centersLocations", key, id, content: centersLocationsFromCms(block) };
+    case "centersInside":
+      return { type: "centersInside", key, id, content: centersInsideFromCms(block) };
+    case "centersStats":
+      return { type: "centersStats", key, id, content: centersStatsFromCms(block) };
+    case "centersQuote":
+      return { type: "centersQuote", key, id, content: centersQuoteFromCms(block) };
+    case "centersJoin":
+      return { type: "centersJoin", key, id, content: centersJoinFromCms(block, centers.join, id ?? centers.join.id) };
+    case "centersBring":
+      return { type: "centersBring", key, id, content: centersBringFromCms(block) };
     default:
       return undefined;
   }

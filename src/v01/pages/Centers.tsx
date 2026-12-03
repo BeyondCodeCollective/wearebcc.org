@@ -7,14 +7,13 @@ import { Locations } from "../sections/centers/Locations";
 import { Quote } from "../sections/centers/Quote";
 import { Stats } from "../sections/centers/Stats";
 import { PageShell } from "../ui/PageShell";
-import s from "./Centers.module.css";
 
 type Props = { content: CentersPageContent };
 
 /** Centers, v0.1. Sections in the order of the design. All copy comes in as content. */
 export function CentersPage({ content }: Props) {
   return (
-    <PageShell header={content.header} footer={content.footer} className={s.page}>
+    <PageShell header={content.header} footer={content.footer}>
       <CentersHero content={content.hero} />
       <Locations content={content.locations} />
       <Inside content={content.inside} />
