@@ -45,3 +45,6 @@ next-env.d.ts
 # skill zip. See .claude/skills/building-decks/SKILL.md
 .claude/skills/building-decks/fonts/
 .claude/skills/building-decks/node_modules/
+
+# Payload uploads on local disk (production uses Vercel Blob)
+/media
