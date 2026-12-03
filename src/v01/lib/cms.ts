@@ -7,6 +7,10 @@ import type {
   AudienceColumnsBlock,
   BoardBlock,
   BuildWithUsBlock,
+  CompanyBlock,
+  PartnerContactBlock,
+  PartnerHeroBlock,
+  WhoForBlock,
   CouncilBlock,
   FounderBlock,
   ReportBlock,
@@ -50,6 +54,8 @@ import type {
   WhyHereContent,
 } from "../content/about.types";
 import { events as eventsPage } from "../content/events";
+import { partner as partnerPage } from "../content/partner";
+import type { PartnerPageContent } from "../content/partner.types";
 import type {
   ArchiveContent,
   EventListContent,
@@ -492,6 +498,69 @@ export function buildWithUsFromCms(block: BuildWithUsBlock): BuildWithUsContent 
   };
 }
 
+export function partnerHeroFromCms(block: PartnerHeroBlock): PartnerPageContent["hero"] {
+  const { breadcrumb } = block;
+  return {
+    breadcrumb: {
+      ariaLabel: breadcrumb.ariaLabel,
+      home: { label: breadcrumb.homeLabel, href: breadcrumb.homeHref },
+      current: breadcrumb.current,
+    },
+    headline: block.headline.map(lineOf),
+    lede: block.lede,
+  };
+}
+
+export function companyFromCms(block: CompanyBlock, base: PartnerPageContent["company"]): PartnerPageContent["company"] {
+  const logos = block.logos.flatMap((row, i): LogoRef[] => {
+    const media = row.logo;
+    if (typeof media === "number" || !media.url || !media.width || !media.height) return [];
+    return [{ src: media.url, alt: media.alt || base.logos[i]?.alt || "", width: media.width, height: media.height, maxHeight: row.maxHeight }];
+  });
+  return { headline: block.headline, promise: { title: block.promise.title, note: block.promise.note }, logos };
+}
+
+export function whoForFromCms(block: WhoForBlock, base: PartnerPageContent["who"]): PartnerPageContent["who"] {
+  return {
+    headline: block.headline,
+    groupLabel: block.groupLabel,
+    initial: block.initial,
+    audiences: block.audiences.map((row) => ({
+      key: row.key,
+      label: row.label,
+      head: row.head,
+      body: row.body,
+      cta: link(row.cta),
+      image: image(row.image, row.imagePosition) ?? base.audiences.find((audience) => audience.key === row.key)?.image,
+    })),
+  };
+}
+
+/** The endpoint and the field ids and names are code, so they come from the file content. */
+export function partnerContactFromCms(block: PartnerContactBlock, base: PartnerPageContent["contact"], id: string): PartnerPageContent["contact"] {
+  const { form } = block;
+  return {
+    id,
+    sticker: stickerOf(block.sticker, base.sticker),
+    headline: block.headline.map(lineOf),
+    intro: block.intro.flatMap((row): PartnerPageContent["contact"]["intro"] =>
+      row.label && row.href ? [{ label: row.label, href: row.href }] : row.text ? [row.text] : [],
+    ),
+    address: block.address.map(lineOf),
+    form: {
+      ...base.form,
+      ariaLabel: form.ariaLabel,
+      name: { ...base.form.name, label: form.nameLabel },
+      organization: { ...base.form.organization, label: form.organizationLabel },
+      email: { ...base.form.email, label: form.emailLabel, placeholder: opt(form.emailPlaceholder) },
+      want: { ...base.form.want, label: form.wantLabel, options: form.wantOptions.map((row) => row.option) },
+      message: { ...base.form.message, label: form.messageLabel },
+      submit: form.submit,
+      messages: { success: form.success, successBody: form.successBody, error: form.error },
+    },
+  };
+}
+
 /** Where a page sits, for the parts of the header that depend on it. */
 type Place = {
   locale: Locale;
@@ -633,6 +702,14 @@ function toSection(block: PageBlock, events: Event[]): SectionBlock | undefined 
       return { type: "report", key, id, content: reportFromCms(block, id ?? "report") };
     case "buildWithUs":
       return { type: "buildWithUs", key, id, content: buildWithUsFromCms(block) };
+    case "partnerHero":
+      return { type: "partnerHero", key, id, content: partnerHeroFromCms(block) };
+    case "company":
+      return { type: "company", key, id, content: companyFromCms(block, partnerPage.company) };
+    case "whoFor":
+      return { type: "whoFor", key, id, content: whoForFromCms(block, partnerPage.who) };
+    case "partnerContact":
+      return { type: "partnerContact", key, id, content: partnerContactFromCms(block, partnerPage.contact, id ?? "contact") };
     default:
       return undefined;
   }

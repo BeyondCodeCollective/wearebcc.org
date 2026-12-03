@@ -9,6 +9,10 @@ import { Board } from "../blocks/Board";
 import { Council } from "../blocks/Council";
 import { Report } from "../blocks/Report";
 import { BuildWithUs } from "../blocks/BuildWithUs";
+import { PartnerHero } from "../blocks/PartnerHero";
+import { Company } from "../blocks/Company";
+import { WhoFor } from "../blocks/WhoFor";
+import { PartnerContact } from "../blocks/PartnerContact";
 import { AudienceColumns } from "../blocks/AudienceColumns";
 import { CardGrid } from "../blocks/CardGrid";
 import { EmailSignup } from "../blocks/EmailSignup";
@@ -27,7 +31,8 @@ import { anchorField, localizeCopy, siteField, slugField } from "../fields";
 import { THIS_SITE, revalidate } from "../sites";
 
 const BLOCKS = [Hero, NextUp, ProgramList, CardGrid, EventList, Statement, ImpactStats, MediaSplit, LogoWall, AudienceColumns, SignupSentence,
-  EventsHero, SessionList, EventArchive, EmailSignup, AboutHero, Founder, WhatWeDo, WhyHere, Team, Board, Council, Report, BuildWithUs];
+  EventsHero, SessionList, EventArchive, EmailSignup, AboutHero, Founder, WhatWeDo, WhyHere, Team, Board, Council, Report, BuildWithUs,
+  PartnerHero, Company, WhoFor, PartnerContact];
 
 /**
  * A page is a slug and an ordered list of blocks, served at /en/<slug> and /es/<slug>

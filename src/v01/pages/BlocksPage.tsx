@@ -20,6 +20,10 @@ import { Impact } from "../sections/Impact";
 import { NextUp } from "../sections/NextUp";
 import { PartnerCta } from "../sections/PartnerCta";
 import { PartnersStrip } from "../sections/PartnersStrip";
+import { Company } from "../sections/partner/Company";
+import { Contact as PartnerContact } from "../sections/partner/Contact";
+import { PartnerHero } from "../sections/partner/PartnerHero";
+import { WhoFor } from "../sections/partner/WhoFor";
 import { Paths } from "../sections/Paths";
 import { Programs } from "../sections/Programs";
 import { SignupSentence } from "../sections/SignupSentence";
@@ -83,6 +87,14 @@ function Section({ block }: { block: SectionBlock }) {
       return <Report content={block.content} />;
     case "buildWithUs":
       return <BuildWithUs content={block.content} />;
+    case "partnerHero":
+      return <PartnerHero content={block.content} />;
+    case "company":
+      return <Company content={block.content} />;
+    case "whoFor":
+      return <WhoFor content={block.content} />;
+    case "partnerContact":
+      return <PartnerContact content={block.content} />;
   }
 }
 
