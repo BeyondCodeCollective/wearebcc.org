@@ -8,6 +8,7 @@ import { Story } from "../sections/beyondTheGame/Story";
 import { Team } from "../sections/beyondTheGame/Team";
 import { Faq } from "../sections/beyondShared/Faq";
 import { PageShell } from "../ui/PageShell";
+import s from "./BeyondTheGame.module.css";
 
 type Props = { content: BeyondTheGamePageContent };
 
@@ -17,7 +18,7 @@ const RENDERED_AT = Date.now();
 /** BeyondTheGame, v0.1. Sections in the order of the design. All copy comes in as content. */
 export function BeyondTheGamePage({ content }: Props) {
   return (
-    <PageShell header={content.header} footer={content.footer}>
+    <PageShell header={content.header} footer={content.footer} className={s.page}>
       <Hero content={content.hero} />
       <Glance content={content.glance} now={RENDERED_AT} />
       <StagePicker id="stage" content={content.stages} />

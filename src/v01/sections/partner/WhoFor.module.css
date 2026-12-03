@@ -1,5 +1,5 @@
 .headline {
-  font-size: clamp(4rem, 8vw, 7.5rem);
+  font-size: var(--partner-who);
   line-height: var(--leading-display);
 }
 
