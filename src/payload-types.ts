@@ -151,6 +151,10 @@ export interface Page {
    */
   description?: string | null;
   /**
+   * The path of the header menu item this page sits under, for example /about. That item is marked as the current page.
+   */
+  navCurrent?: string | null;
+  /**
    * Links this page adds to the end of the footer's last column.
    */
   footerLinks?:
@@ -178,6 +182,9 @@ export interface Page {
         | SessionListBlock
         | EventArchiveBlock
         | EmailSignupBlock
+        | VolunteerHeroBlock
+        | VolunteerWaysBlock
+        | VolunteerClosingBlock
       )[]
     | null;
   updatedAt: string;
@@ -872,6 +879,99 @@ export interface EmailSignupBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VolunteerHeroBlock".
+ */
+export interface VolunteerHeroBlock {
+  /**
+   * Read out by screen readers for the breadcrumb.
+   */
+  breadcrumbLabel: string;
+  homeLabel: string;
+  homeHref: string;
+  /**
+   * This page's name at the end of the breadcrumb.
+   */
+  current: string;
+  /**
+   * One row per line. The last line is set in the accent colour.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  lede: string;
+  actions?:
+    | {
+        label: string;
+        href: string;
+        external?: boolean | null;
+        variant: 'ink' | 'ghost';
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'volunteerHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VolunteerWaysBlock".
+ */
+export interface VolunteerWaysBlock {
+  /**
+   * One row per line.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  surface: 'paper' | 'paper-warm' | 'ink' | 'navy' | 'cobalt' | 'lemon' | 'forest' | 'crimson' | 'peach';
+  items: {
+    kind: 'text' | 'link';
+    title: string;
+    body: string;
+    /**
+     * Only rows of kind link show it.
+     */
+    link?: {
+      label?: string | null;
+      href?: string | null;
+      external?: boolean | null;
+    };
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'volunteerWays';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VolunteerClosingBlock".
+ */
+export interface VolunteerClosingBlock {
+  headline: string;
+  cta: {
+    label: string;
+    href: string;
+  };
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'volunteerClosing';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "news".
  */
 export interface News {
@@ -1077,6 +1177,7 @@ export interface PagesSelect<T extends boolean = true> {
   site?: T;
   slug?: T;
   description?: T;
+  navCurrent?: T;
   footerLinks?:
     | T
     | {
@@ -1103,6 +1204,9 @@ export interface PagesSelect<T extends boolean = true> {
         sessionList?: T | SessionListBlockSelect<T>;
         eventArchive?: T | EventArchiveBlockSelect<T>;
         emailSignup?: T | EmailSignupBlockSelect<T>;
+        volunteerHero?: T | VolunteerHeroBlockSelect<T>;
+        volunteerWays?: T | VolunteerWaysBlockSelect<T>;
+        volunteerClosing?: T | VolunteerClosingBlockSelect<T>;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -1517,6 +1621,82 @@ export interface EmailSignupBlockSelect<T extends boolean = true> {
   label?: T;
   placeholder?: T;
   submit?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VolunteerHeroBlock_select".
+ */
+export interface VolunteerHeroBlockSelect<T extends boolean = true> {
+  breadcrumbLabel?: T;
+  homeLabel?: T;
+  homeHref?: T;
+  current?: T;
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  lede?: T;
+  actions?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        external?: T;
+        variant?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VolunteerWaysBlock_select".
+ */
+export interface VolunteerWaysBlockSelect<T extends boolean = true> {
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  surface?: T;
+  items?:
+    | T
+    | {
+        kind?: T;
+        title?: T;
+        body?: T;
+        link?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              external?: T;
+            };
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VolunteerClosingBlock_select".
+ */
+export interface VolunteerClosingBlockSelect<T extends boolean = true> {
+  headline?: T;
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
   anchor?: T;
   id?: T;
   blockName?: T;

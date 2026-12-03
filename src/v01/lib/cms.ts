@@ -25,6 +25,9 @@ import type {
   SessionListBlock,
   SignupSentenceBlock,
   StatementBlock,
+  VolunteerClosingBlock,
+  VolunteerHeroBlock,
+  VolunteerWaysBlock,
 } from "@/payload-types";
 import { LOCALES, THIS_SITE, type Locale } from "@/payload/sites";
 import type { BlocksPageContent, SectionBlock } from "../content/blocks.types";
@@ -39,6 +42,8 @@ import type {
   SessionEvent,
 } from "../content/events.types";
 import { home } from "../content/home";
+import type { WaysContent } from "../content/donate.types";
+import type { SimplePageContent } from "../content/simple.types";
 import { dayLabel } from "./time";
 import { siteFooter, siteHeader } from "../content/site";
 import type {
@@ -349,6 +354,40 @@ export function signupFromCms(block: SignupSentenceBlock, base: SignupSentenceCo
   };
 }
 
+export function volunteerHeroFromCms(block: VolunteerHeroBlock): Pick<SimplePageContent, "hero" | "actions"> {
+  return {
+    hero: {
+      breadcrumb: { ariaLabel: block.breadcrumbLabel, home: { label: block.homeLabel, href: block.homeHref }, current: block.current },
+      headline: block.headline.map((row) => row.line),
+      lede: block.lede,
+    },
+    actions: block.actions?.length
+      ? block.actions.map((action) => ({ ...link(action), ...(action.external ? { external: true } : {}), variant: action.variant }))
+      : undefined,
+  };
+}
+
+export function volunteerWaysFromCms(block: VolunteerWaysBlock): WaysContent & { surface: Surface } {
+  return {
+    headline: block.headline.map((row) => row.line),
+    surface: block.surface as Surface,
+    items: block.items.map((item) =>
+      item.kind === "link" && item.link?.label && item.link.href
+        ? {
+            kind: "link" as const,
+            title: item.title,
+            body: item.body,
+            link: { ...link({ label: item.link.label, href: item.link.href }), ...(item.link.external ? { external: true } : {}) },
+          }
+        : { kind: "text" as const, title: item.title, body: item.body },
+    ),
+  };
+}
+
+export function volunteerClosingFromCms(block: VolunteerClosingBlock): SimplePageContent["closing"] {
+  return { headline: block.headline, cta: link(block.cta) };
+}
+
 /** Where a page sits, for the parts of the header that depend on it. */
 type Place = {
   locale: Locale;
@@ -356,6 +395,8 @@ type Place = {
   path: string;
   /** The languages this page exists in. */
   locales: Locale[];
+  /** A header item this page sits under, as a path after the locale, such as "/about". */
+  navCurrent?: string;
 };
 
 /** The language switch: this page in the other language when it has one, that language's Home otherwise. */
@@ -386,7 +427,7 @@ export function headerFromCms(header: Header, place: Place): HeaderContent | und
     nav: (header.nav ?? []).map((item) => ({
       label: item.label,
       href: item.href,
-      ...(item.href === here ? { current: true } : {}),
+      ...(item.href === here || (place.navCurrent && item.href === `/${place.locale}${place.navCurrent}`) ? { current: true } : {}),
       ...(item.children?.length
         ? { children: item.children.map((child) => ({ title: child.title, description: child.description, href: child.href })) }
         : {}),
@@ -469,6 +510,12 @@ function toSection(block: PageBlock, events: Event[]): SectionBlock | undefined 
       return { type: "archive", key, id, content: archiveFromCms(block) };
     case "emailSignup":
       return { type: "neverMiss", key, id, content: neverMissFromCms(block, eventsPage.neverMiss) };
+    case "volunteerHero":
+      return { type: "volunteerHero", key, id, content: volunteerHeroFromCms(block) };
+    case "volunteerWays":
+      return { type: "volunteerWays", key, id, content: volunteerWaysFromCms(block) };
+    case "volunteerClosing":
+      return { type: "volunteerClosing", key, id, content: volunteerClosingFromCms(block) };
     default:
       return undefined;
   }
@@ -554,7 +601,7 @@ export async function loadPage(slug: string, locale: Locale): Promise<LoadedPage
       ),
     );
     const path = slug === "home" ? "" : `/${slug}`;
-    const place = { locale, path, locales };
+    const place = { locale, path, locales, navCurrent: opt(page.navCurrent) };
     return {
       title: page.title,
       description: opt(page.description),

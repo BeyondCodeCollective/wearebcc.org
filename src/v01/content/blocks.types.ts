@@ -11,7 +11,10 @@ import type {
   PathsContent,
   ProgramsContent,
   SignupSentenceContent,
+  Surface,
 } from "./types";
+import type { WaysContent } from "./donate.types";
+import type { SimplePageContent } from "./simple.types";
 import type { ArchiveContent, EventListContent, EventsHeroContent, NeverMissContent, SessionEvent } from "./events.types";
 
 type Section<Type extends string, Content> = {
@@ -39,7 +42,10 @@ export type SectionBlock =
   | Section<"eventsHero", EventsHeroContent & { sessions: SessionEvent[] }>
   | Section<"sessionList", EventListContent & { sessions: SessionEvent[] }>
   | Section<"archive", ArchiveContent>
-  | Section<"neverMiss", NeverMissContent>;
+  | Section<"neverMiss", NeverMissContent>
+  | Section<"volunteerHero", Pick<SimplePageContent, "hero" | "actions">>
+  | Section<"volunteerWays", WaysContent & { surface: Surface }>
+  | Section<"volunteerClosing", SimplePageContent["closing"]>;
 
 /** A page made of blocks: the chrome and its sections in order. */
 export type BlocksPageContent = PageChrome & { blocks: SectionBlock[] };

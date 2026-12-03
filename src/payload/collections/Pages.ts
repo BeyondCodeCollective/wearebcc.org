@@ -14,11 +14,14 @@ import { ProgramList } from "../blocks/ProgramList";
 import { SessionList } from "../blocks/SessionList";
 import { SignupSentence } from "../blocks/SignupSentence";
 import { Statement } from "../blocks/Statement";
+import { VolunteerClosing } from "../blocks/VolunteerClosing";
+import { VolunteerHero } from "../blocks/VolunteerHero";
+import { VolunteerWays } from "../blocks/VolunteerWays";
 import { anchorField, localizeCopy, siteField, slugField } from "../fields";
 import { THIS_SITE, revalidate } from "../sites";
 
 const BLOCKS = [Hero, NextUp, ProgramList, CardGrid, EventList, Statement, ImpactStats, MediaSplit, LogoWall, AudienceColumns, SignupSentence,
-  EventsHero, SessionList, EventArchive, EmailSignup];
+  EventsHero, SessionList, EventArchive, EmailSignup, VolunteerHero, VolunteerWays, VolunteerClosing];
 
 /**
  * A page is a slug and an ordered list of blocks, served at /en/<slug> and /es/<slug>
@@ -47,6 +50,11 @@ export const Pages: CollectionConfig = {
     siteField("The site this page is published on. Its brand comes with it."),
     slugField("The path after /en/ or /es/. Home is home."),
     { name: "description", type: "textarea", admin: { description: "For search results and link previews." } },
+    {
+      name: "navCurrent",
+      type: "text",
+      admin: { description: "The path of the header menu item this page sits under, for example /about. That item is marked as the current page." },
+    },
     {
       name: "footerLinks",
       type: "array",

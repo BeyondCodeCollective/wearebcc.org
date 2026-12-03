@@ -5,6 +5,9 @@ import { Archive } from "../sections/events/Archive";
 import { EventList as SessionList } from "../sections/events/EventList";
 import { Hero as EventsHero } from "../sections/events/Hero";
 import { NeverMiss } from "../sections/events/NeverMiss";
+import { BringCenter } from "../sections/centers/BringCenter";
+import { Ways } from "../sections/donate/Ways";
+import { PartnerHero } from "../sections/partner/PartnerHero";
 import { Film } from "../sections/Film";
 import { Hero } from "../sections/Hero";
 import { Impact } from "../sections/Impact";
@@ -15,6 +18,7 @@ import { Paths } from "../sections/Paths";
 import { Programs } from "../sections/Programs";
 import { SignupSentence } from "../sections/SignupSentence";
 import { PageShell } from "../ui/PageShell";
+import simple from "./Simple.module.css";
 
 /**
  * When this module was loaded on the server: build time for a prerendered
@@ -56,13 +60,19 @@ function Section({ block }: { block: SectionBlock }) {
       return <Archive id={block.id} content={block.content} />;
     case "neverMiss":
       return <NeverMiss id={block.id} content={block.content} />;
+    case "volunteerHero":
+      return <PartnerHero content={block.content.hero} actions={block.content.actions} />;
+    case "volunteerWays":
+      return <Ways content={{ ...block.content, id: block.id }} surface={block.content.surface} />;
+    case "volunteerClosing":
+      return <BringCenter content={block.content} />;
   }
 }
 
 /** Any page built from CMS blocks: the site header, its sections in block order, the footer. */
 export function BlocksPage({ content }: { content: BlocksPageContent }) {
   return (
-    <PageShell header={content.header} footer={content.footer}>
+    <PageShell header={content.header} footer={content.footer} className={content.blocks.some((block) => block.type === "volunteerHero") ? simple.page : undefined}>
       {content.blocks.map((block) => (
         <Section key={block.key} block={block} />
       ))}

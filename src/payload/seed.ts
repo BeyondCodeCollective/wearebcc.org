@@ -510,5 +510,56 @@ const eventsWhere = { site: { equals: "bcc" }, slug: { equals: "events" } };
 const eventsExisting = await payload.find({ collection: "pages", where: eventsWhere, limit: 1 });
 if (eventsExisting.docs[0]) await payload.update({ collection: "pages", id: eventsExisting.docs[0].id, data: eventsPageData });
 else await payload.create({ collection: "pages", data: eventsPageData });
+// --- page: volunteer ---
+{
+  const { volunteer } = await import("../v01/content/volunteer");
+  const { hero, actions = [], sections, closing } = volunteer;
+  const layout = [
+    {
+      blockType: "volunteerHero" as const,
+      breadcrumbLabel: hero.breadcrumb.ariaLabel,
+      homeLabel: hero.breadcrumb.home.label,
+      homeHref: hero.breadcrumb.home.href,
+      current: hero.breadcrumb.current,
+      headline: hero.headline.map((line) => ({ line })),
+      lede: hero.lede,
+      actions: actions.map((action) => ({ label: action.label, href: action.href, external: Boolean(action.external), variant: action.variant })),
+    },
+    ...sections.map((section, index) => ({
+      blockType: "volunteerWays" as const,
+      anchor: section.id,
+      headline: section.headline.map((line) => ({ line })),
+      surface: (section as { surface?: string }).surface ?? (index % 2 === 0 ? "paper-warm" : "paper"),
+      items: section.items.flatMap((item) =>
+        item.kind === "details"
+          ? []
+          : [
+              {
+                kind: item.kind,
+                title: item.title,
+                body: item.body,
+                ...(item.kind === "link" ? { link: { label: item.link.label, href: item.link.href, external: Boolean(item.link.external) } } : {}),
+              },
+            ],
+      ),
+    })),
+    { blockType: "volunteerClosing" as const, headline: closing.headline, cta: { label: closing.cta.label, href: closing.cta.href } },
+  ];
+  const data = {
+    title: "Volunteer",
+    description: "Mentor, teach or support an event with Beyond Code Collective. Sign up, browse open roles and report your hours.",
+    site: "bcc" as const,
+    slug: "volunteer",
+    navCurrent: "/about",
+    layout,
+    _status: "published" as const,
+  };
+  const where = { site: { equals: "bcc" }, slug: { equals: "volunteer" } };
+  const existing = await payload.find({ collection: "pages", where, limit: 1 });
+  if (existing.docs[0]) await payload.update({ collection: "pages", id: existing.docs[0].id, data: data as never });
+  else await payload.create({ collection: "pages", data: data as never });
+  console.log(`Seeded the bcc volunteer page: ${layout.map((block) => block.blockType).join(", ")}`);
+}
+// --- end page: volunteer ---
 console.log(`Seeded ${pastIds.length} past events and the bcc events page: ${eventsLayout.map((block) => block.blockType).join(", ")}`);
 process.exit(0);
