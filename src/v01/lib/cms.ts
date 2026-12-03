@@ -40,7 +40,7 @@ export function impactFromCms(block: ImpactStatsBlock): ImpactContent {
  * and the whole page when the database is unset or down, come from src/v01/content/home.ts.
  */
 export async function getHomeContent(fallback: HomeContent): Promise<HomeContent> {
-  if (!process.env.DATABASE_URI) return fallback;
+  if (!process.env.DATABASE_URI && !process.env.PAYLOAD_DATABASE_URL) return fallback;
   try {
     const payload = await getPayload({ config });
     const { docs } = await payload.find({
