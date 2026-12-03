@@ -9,6 +9,7 @@ import * as migration_20261203_032800_about_page from './20261203_032800_about_p
 import * as migration_20261203_034205_partner_page from './20261203_034205_partner_page';
 import * as migration_20261203_045809_beyond_ready_page from './20261203_045809_beyond_ready_page';
 import * as migration_20261203_051129_centers_page from './20261203_051129_centers_page';
+import * as migration_20261203_052334_beyond_the_game_page from './20261203_052334_beyond_the_game_page';
 
 export const migrations = [
   {
@@ -64,6 +65,11 @@ export const migrations = [
   {
     up: migration_20261203_051129_centers_page.up,
     down: migration_20261203_051129_centers_page.down,
-    name: '20261203_051129_centers_page'
+    name: '20261203_051129_centers_page',
+  },
+  {
+    up: migration_20261203_052334_beyond_the_game_page.up,
+    down: migration_20261203_052334_beyond_the_game_page.down,
+    name: '20261203_052334_beyond_the_game_page'
   },
 ];

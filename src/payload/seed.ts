@@ -8,7 +8,8 @@
  * the About page (src/v01/content/about.ts) as the bcc site's about, and the Hire and partner
  * page (src/v01/content/partner.ts) as the bcc site's partners, and the Beyond Ready page
  * (src/v01/content/beyondReady.ts) as the bcc site's field-ready, and the Beyond Centers page
- * (src/v01/content/centers.ts) as the bcc site's beyond-code-centers.
+ * (src/v01/content/centers.ts) as the bcc site's beyond-code-centers, and the Beyond the Game
+ * page (src/v01/content/beyondTheGame.ts) as the bcc site's beyond-the-game.
  * Run: npx payload run src/payload/seed.ts. Safe to re-run: it updates in place.
  */
 import path from "path";
@@ -794,4 +795,77 @@ const centersExisting = await payload.find({ collection: "pages", where: centers
 if (centersExisting.docs[0]) await payload.update({ collection: "pages", id: centersExisting.docs[0].id, data: centersPageData });
 else await payload.create({ collection: "pages", data: centersPageData });
 console.log(`Seeded the bcc beyond-code-centers page: ${centersLayout.map((block) => block.blockType).join(", ")}`);
+// The Beyond the Game page: its sections in the order of src/v01/pages/BeyondTheGame, slug beyond-the-game.
+// Page-specific copy stays in blocks. The Programs collection only feeds Home's cards and the menu.
+const game = beyondTheGame;
+const gameLayout = [
+  {
+    blockType: "gameHero" as const,
+    breadcrumb: game.hero.breadcrumb.links.map((ref) => ({ link: link(ref) })),
+    current: game.hero.breadcrumb.current,
+    badge: game.hero.badge,
+    headline: { lines: lineRows(game.hero.headline.lines), accent: game.hero.headline.accent },
+    lede: game.hero.lede,
+    primary: link(game.hero.primary),
+    secondary: link(game.hero.secondary),
+    then: { caption: game.hero.then.caption, ...(await img("image", game.hero.then.image)) },
+    next: { caption: game.hero.next.caption, accent: game.hero.next.accent, ...(await img("image", game.hero.next.image)) },
+  },
+  {
+    blockType: "gameGlance" as const,
+    label: game.glance.label,
+    items: game.glance.items.map((item) => ({
+      label: item.label,
+      value: item.value,
+      note: item.note,
+      ...(item.when ? timed(item.when) : {}),
+    })),
+  },
+  {
+    blockType: "gameStages" as const,
+    anchor: "stage",
+    ...game.stages,
+    headline: lineRows(game.stages.headline),
+    cta: link(game.stages.cta),
+  },
+  {
+    blockType: "gamePath" as const,
+    anchor: "path",
+    ...game.path,
+    headline: lineRows(game.path.headline),
+    steps: game.path.steps.map((step) => ({ ...step, upcoming: Boolean(step.upcoming) })),
+  },
+  {
+    blockType: "gameStory" as const,
+    anchor: "proof",
+    groupLabel: game.story.groupLabel,
+    thenLabel: game.story.thenLabel,
+    nowLabel: game.story.nowLabel,
+    learners: await Promise.all(
+      game.story.learners.map(async ({ image, link: more, ...learner }) => ({ ...learner, link: link(more), ...(await img("image", image)), imageAlt: image.alt })),
+    ),
+  },
+  {
+    blockType: "gameTeam" as const,
+    anchor: "team",
+    headline: lineRows(game.team.headline),
+    intro: game.team.intro,
+    people: await Promise.all(game.team.people.map(async ({ image, ...person }) => ({ ...person, ...(await img("image", image)), imageAlt: image.alt }))),
+  },
+  { blockType: "beyondFaq" as const, anchor: "faq", ...game.faq },
+  {
+    blockType: "gameApply" as const,
+    anchor: "apply",
+    headline: lineRows(game.apply.headline),
+    body: game.apply.body,
+    aside: { title: game.apply.aside.title, meta: game.apply.aside.meta, cta: { ...link(game.apply.aside.cta), external: Boolean(game.apply.aside.cta.external) } },
+    sponsor: { strong: game.apply.sponsor.strong, rest: game.apply.sponsor.rest, link: link(game.apply.sponsor.link) },
+  },
+];
+const gamePageData = { title: "Beyond the Game", site: "bcc" as const, slug: "beyond-the-game", layout: gameLayout, _status: "published" as const };
+const gameWhere = { site: { equals: "bcc" }, slug: { equals: "beyond-the-game" } };
+const gameExisting = await payload.find({ collection: "pages", where: gameWhere, limit: 1 });
+if (gameExisting.docs[0]) await payload.update({ collection: "pages", id: gameExisting.docs[0].id, data: gamePageData });
+else await payload.create({ collection: "pages", data: gamePageData });
+console.log(`Seeded the bcc beyond-the-game page: ${gameLayout.map((block) => block.blockType).join(", ")}`);
 process.exit(0);

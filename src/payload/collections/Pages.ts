@@ -27,6 +27,13 @@ import { CentersStats } from "../blocks/CentersStats";
 import { CentersQuote } from "../blocks/CentersQuote";
 import { CentersJoin } from "../blocks/CentersJoin";
 import { CentersBring } from "../blocks/CentersBring";
+import { GameHero } from "../blocks/GameHero";
+import { GameGlance } from "../blocks/GameGlance";
+import { GameStages } from "../blocks/GameStages";
+import { GamePath } from "../blocks/GamePath";
+import { GameStory } from "../blocks/GameStory";
+import { GameTeam } from "../blocks/GameTeam";
+import { GameApply } from "../blocks/GameApply";
 import { AudienceColumns } from "../blocks/AudienceColumns";
 import { CardGrid } from "../blocks/CardGrid";
 import { EmailSignup } from "../blocks/EmailSignup";
@@ -47,7 +54,8 @@ import { THIS_SITE, revalidate } from "../sites";
 const BLOCKS = [Hero, NextUp, ProgramList, CardGrid, EventList, Statement, ImpactStats, MediaSplit, LogoWall, AudienceColumns, SignupSentence,
   EventsHero, SessionList, EventArchive, EmailSignup, AboutHero, Founder, WhatWeDo, WhyHere, Team, Board, Council, Report, BuildWithUs,
   PartnerHero, Company, WhoFor, PartnerContact, BeyondHero, RolePicker, BeyondSkills, BeyondWeek, BeyondWhy, BeyondFaq, BeyondJoin,
-  CentersHero, CentersLocations, CentersInside, CentersStats, CentersQuote, CentersJoin, CentersBring];
+  CentersHero, CentersLocations, CentersInside, CentersStats, CentersQuote, CentersJoin, CentersBring,
+  GameHero, GameGlance, GameStages, GamePath, GameStory, GameTeam, GameApply];
 
 /**
  * A page is a slug and an ordered list of blocks, served at /en/<slug> and /es/<slug>

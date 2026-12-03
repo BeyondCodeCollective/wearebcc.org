@@ -28,6 +28,13 @@ import { Week as BeyondWeek } from "../sections/beyondReady/Week";
 import { Why as BeyondWhy } from "../sections/beyondReady/Why";
 import { Faq as BeyondFaq } from "../sections/beyondShared/Faq";
 import { BringCenter as CentersBring } from "../sections/centers/BringCenter";
+import { Apply as GameApply } from "../sections/beyondTheGame/Apply";
+import { Glance as GameGlance } from "../sections/beyondTheGame/Glance";
+import { Hero as GameHero } from "../sections/beyondTheGame/Hero";
+import { Path as GamePath } from "../sections/beyondTheGame/Path";
+import { StagePicker as GameStages } from "../sections/beyondTheGame/StagePicker";
+import { Story as GameStory } from "../sections/beyondTheGame/Story";
+import { Team as GameTeam } from "../sections/beyondTheGame/Team";
 import { CentersHero } from "../sections/centers/CentersHero";
 import { Inside as CentersInside } from "../sections/centers/Inside";
 import { JoinForm as CentersJoin } from "../sections/centers/JoinForm";
@@ -137,6 +144,20 @@ function Section({ block }: { block: SectionBlock }) {
       return <CentersJoin content={block.content} />;
     case "centersBring":
       return <CentersBring content={block.content} />;
+    case "gameHero":
+      return <GameHero content={block.content} />;
+    case "gameGlance":
+      return <GameGlance content={block.content} now={RENDERED_AT} />;
+    case "gameStages":
+      return <GameStages id={block.id} content={block.content} />;
+    case "gamePath":
+      return <GamePath id={block.id} content={block.content} />;
+    case "gameStory":
+      return <GameStory id={block.id} content={block.content} />;
+    case "gameTeam":
+      return <GameTeam id={block.id} content={block.content} />;
+    case "gameApply":
+      return <GameApply id={block.id} content={block.content} />;
   }
 }
 
