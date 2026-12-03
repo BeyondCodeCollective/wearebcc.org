@@ -46,6 +46,7 @@ import { BtmClosing } from "../blocks/BtmClosing";
 import { BtmHero } from "../blocks/BtmHero";
 import { BtmWays } from "../blocks/BtmWays";
 import { EventsHero } from "../blocks/EventsHero";
+import { ImpactReportFrame } from "../blocks/ImpactReportFrame";
 import { ImpactStats } from "../blocks/ImpactStats";
 import { LogoWall } from "../blocks/LogoWall";
 import { MediaSplit } from "../blocks/MediaSplit";
@@ -66,6 +67,7 @@ const BLOCKS = [Hero, NextUp, ProgramList, CardGrid, EventList, Statement, Impac
   CodeAlongHero, CodeAlongStreaming, CodeAlongStat, CodeAlongEpisodes, CodeAlongAbout, CodeAlongHosts, CodeAlongTeach, CodeAlongBeFirst];
   DonateGive, DonateStatement, DonateFilm, DonateWays, DonateQuestions];
   BeyondReadyHero, BeyondReadyRoles, BeyondReadySkills, BeyondReadyWeek, BeyondReadyWhy, BeyondReadyFaq, BeyondReadyJoin];
+  EventsHero, SessionList, EventArchive, EmailSignup, ImpactReportFrame];
 
 /**
  * A page is a slug and an ordered list of blocks, served at /en/<slug> and /es/<slug>

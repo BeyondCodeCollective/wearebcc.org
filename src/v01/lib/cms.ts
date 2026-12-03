@@ -48,6 +48,7 @@ import type {
   DonateStatementBlock,
   DonateWaysBlock,
   Event,
+  ImpactReportFrameBlock,
   EventListBlock,
   Footer,
   Header,
@@ -1064,6 +1065,8 @@ function toSection(block: PageBlock, events: Event[]): SectionBlock | undefined 
       return { type: "sessionList", key, id, content: sessionListFromCms(block, eventsPage.list, events) };
     case "eventArchive":
       return { type: "archive", key, id, content: archiveFromCms(block) };
+    case "impactReportFrame":
+      return { type: "impactReportFrame", key, id, content: { src: block.src, title: block.title } };
     case "emailSignup":
       return { type: "neverMiss", key, id, content: neverMissFromCms(block, eventsPage.neverMiss) };
     case "aboutHero":

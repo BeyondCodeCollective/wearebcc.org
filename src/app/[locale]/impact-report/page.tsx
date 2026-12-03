@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/seo";
+import { BlocksPage } from "@/v01/pages/BlocksPage";
 import { ImpactReportPage } from "@/v01/pages/ImpactReport";
 import { impactReport } from "@/v01/content/impactReport";
+import { loadPage } from "@/v01/lib/cms";
 
 export const metadata: Metadata = {
   title: "Six Month Impact Report: Beyond Code Collective",
@@ -10,6 +12,15 @@ export const metadata: Metadata = {
   alternates: { canonical: `${SITE_URL}/impact-report` },
 };
 
-export default function Page() {
+type Props = { params: Promise<{ locale: string }> };
+
+export default async function Page({ params }: Props) {
+  const { locale } = await params;
+
+  // The CMS page with slug impact-report, in block order. With no database, or no version in
+  // this language, the page is src/v01/content/impactReport.ts, as it is for both languages today.
+  const page = await loadPage("impact-report", locale === "es" ? "es" : "en");
+  if (typeof page === "object") return <BlocksPage content={page} />;
+
   return <ImpactReportPage content={impactReport} />;
 }

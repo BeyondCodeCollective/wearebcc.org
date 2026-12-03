@@ -49,6 +49,7 @@ import { GiveHero } from "../sections/donate/GiveHero";
 import { Questions } from "../sections/donate/Questions";
 import { Statement as DonateStatement } from "../sections/donate/Statement";
 import { Ways } from "../sections/donate/Ways";
+import { ReportFrame } from "../sections/impactReport/ReportFrame";
 import { Film } from "../sections/Film";
 import { Hero } from "../sections/Hero";
 import { Impact } from "../sections/Impact";
@@ -213,6 +214,8 @@ function Section({ block }: { block: SectionBlock }) {
       return <Faq id={block.id} content={block.content} />;
     case "beyondReadyJoin":
       return <BeyondReadyJoin id={block.id} content={block.content} />;
+    case "impactReportFrame":
+      return <ReportFrame content={block.content} />;
   }
 }
 
