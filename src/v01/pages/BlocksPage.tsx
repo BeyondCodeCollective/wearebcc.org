@@ -5,6 +5,15 @@ import { Archive } from "../sections/events/Archive";
 import { EventList as SessionList } from "../sections/events/EventList";
 import { Hero as EventsHero } from "../sections/events/Hero";
 import { NeverMiss } from "../sections/events/NeverMiss";
+import { Apply as BtgApply } from "../sections/beyondTheGame/Apply";
+import { Glance as BtgGlance } from "../sections/beyondTheGame/Glance";
+import { Hero as BtgHero } from "../sections/beyondTheGame/Hero";
+import { Path as BtgPath } from "../sections/beyondTheGame/Path";
+import { StagePicker as BtgStages } from "../sections/beyondTheGame/StagePicker";
+import { Story as BtgStory } from "../sections/beyondTheGame/Story";
+import { Team as BtgTeam } from "../sections/beyondTheGame/Team";
+import { Faq as BtgFaq } from "../sections/beyondShared/Faq";
+import btg from "./BeyondTheGame.module.css";
 import { Film } from "../sections/Film";
 import { Hero } from "../sections/Hero";
 import { Impact } from "../sections/Impact";
@@ -56,13 +65,33 @@ function Section({ block }: { block: SectionBlock }) {
       return <Archive id={block.id} content={block.content} />;
     case "neverMiss":
       return <NeverMiss id={block.id} content={block.content} />;
+    case "btgHero":
+      return <BtgHero content={block.content} />;
+    case "btgGlance":
+      return <BtgGlance content={block.content} now={RENDERED_AT} />;
+    case "btgStages":
+      return <BtgStages id={block.id} content={block.content} />;
+    case "btgPath":
+      return <BtgPath id={block.id} content={block.content} />;
+    case "btgStory":
+      return <BtgStory id={block.id} content={block.content} />;
+    case "btgTeam":
+      return <BtgTeam id={block.id} content={block.content} />;
+    case "btgFaq":
+      return <BtgFaq id={block.id} content={block.content} />;
+    case "btgApply":
+      return <BtgApply id={block.id} content={block.content} />;
   }
 }
 
 /** Any page built from CMS blocks: the site header, its sections in block order, the footer. */
 export function BlocksPage({ content }: { content: BlocksPageContent }) {
   return (
-    <PageShell header={content.header} footer={content.footer}>
+    <PageShell
+      header={content.header}
+      footer={content.footer}
+      className={content.blocks.some((block) => block.type.startsWith("btg")) ? btg.page : undefined}
+    >
       {content.blocks.map((block) => (
         <Section key={block.key} block={block} />
       ))}

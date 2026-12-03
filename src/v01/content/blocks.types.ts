@@ -12,6 +12,16 @@ import type {
   ProgramsContent,
   SignupSentenceContent,
 } from "./types";
+import type {
+  BeyondTheGameApplyContent,
+  BeyondTheGameGlanceContent,
+  BeyondTheGameHeroContent,
+  BeyondTheGamePathContent,
+  BeyondTheGameStagesContent,
+  BeyondTheGameStoryContent,
+  BeyondTheGameTeamContent,
+} from "./beyondTheGame.types";
+import type { FaqContent } from "../sections/beyondShared/Faq";
 import type { ArchiveContent, EventListContent, EventsHeroContent, NeverMissContent, SessionEvent } from "./events.types";
 
 type Section<Type extends string, Content> = {
@@ -39,7 +49,15 @@ export type SectionBlock =
   | Section<"eventsHero", EventsHeroContent & { sessions: SessionEvent[] }>
   | Section<"sessionList", EventListContent & { sessions: SessionEvent[] }>
   | Section<"archive", ArchiveContent>
-  | Section<"neverMiss", NeverMissContent>;
+  | Section<"neverMiss", NeverMissContent>
+  | Section<"btgHero", BeyondTheGameHeroContent>
+  | Section<"btgGlance", BeyondTheGameGlanceContent>
+  | Section<"btgStages", BeyondTheGameStagesContent>
+  | Section<"btgPath", BeyondTheGamePathContent>
+  | Section<"btgStory", BeyondTheGameStoryContent>
+  | Section<"btgTeam", BeyondTheGameTeamContent>
+  | Section<"btgFaq", FaqContent>
+  | Section<"btgApply", BeyondTheGameApplyContent>;
 
 /** A page made of blocks: the chrome and its sections in order. */
 export type BlocksPageContent = PageChrome & { blocks: SectionBlock[] };

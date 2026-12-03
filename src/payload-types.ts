@@ -151,6 +151,10 @@ export interface Page {
    */
   description?: string | null;
   /**
+   * The English label of the header item to mark as the current section, for example Programs. Leave empty when the page is a nav link itself.
+   */
+  navCurrent?: string | null;
+  /**
    * Links this page adds to the end of the footer's last column.
    */
   footerLinks?:
@@ -178,6 +182,14 @@ export interface Page {
         | SessionListBlock
         | EventArchiveBlock
         | EmailSignupBlock
+        | BtgHeroBlock
+        | BtgGlanceBlock
+        | BtgStagesBlock
+        | BtgPathBlock
+        | BtgStoryBlock
+        | BtgTeamBlock
+        | BtgFaqBlock
+        | BtgApplyBlock
       )[]
     | null;
   updatedAt: string;
@@ -872,6 +884,301 @@ export interface EmailSignupBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtgHeroBlock".
+ */
+export interface BtgHeroBlock {
+  /**
+   * The links before the current page.
+   */
+  breadcrumb: {
+    label: string;
+    href: string;
+    id?: string | null;
+  }[];
+  /**
+   * The last breadcrumb item: this page.
+   */
+  current: string;
+  badge: string;
+  /**
+   * One row per line of the white part of the headline.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  /**
+   * The lemon part of the headline.
+   */
+  accent: string;
+  ledeStrong: string;
+  ledeRest: string;
+  primary: {
+    label: string;
+    href: string;
+  };
+  secondary: {
+    label: string;
+    href: string;
+  };
+  thenCaption: string;
+  thenImage?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  thenImagePosition?: string | null;
+  nextCaption: string;
+  nextAccent: string;
+  nextImage?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  nextImagePosition?: string | null;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'btgHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtgGlanceBlock".
+ */
+export interface BtgGlanceBlock {
+  label: string;
+  items: {
+    label: string;
+    value: string;
+    note?: string | null;
+    /**
+     * Leave empty for an item that always shows. Otherwise ISO 8601 with offset: the item hides once it starts.
+     */
+    startsAt?: string | null;
+    timeZone?: string | null;
+    /**
+     * Only the day is known: stays up until that day ends.
+     */
+    timeTbd?: boolean | null;
+    /**
+     * Overrides the hide time, ISO 8601.
+     */
+    hideAfter?: string | null;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'btgGlance';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtgStagesBlock".
+ */
+export interface BtgStagesBlock {
+  /**
+   * One row per line.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  intro: string;
+  /**
+   * Read out by screen readers for the stage buttons.
+   */
+  groupLabel: string;
+  startLabel: string;
+  cta: {
+    label: string;
+    href: string;
+  };
+  stages: {
+    label: string;
+    head: string;
+    body: string;
+    start: string;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'btgStages';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtgPathBlock".
+ */
+export interface BtgPathBlock {
+  /**
+   * One row per line.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  intro: string;
+  /**
+   * Spoken description of the wavy path diagram.
+   */
+  diagramLabel: string;
+  steps: {
+    kicker: string;
+    title: string;
+    body: string;
+    /**
+     * A step that has not opened yet shows dimmed.
+     */
+    upcoming?: boolean | null;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'btgPath';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtgStoryBlock".
+ */
+export interface BtgStoryBlock {
+  groupLabel: string;
+  thenLabel: string;
+  nowLabel: string;
+  learners: {
+    label: string;
+    then: string;
+    now: string;
+    image?: (number | null) | Media;
+    /**
+     * CSS object-position, for example center 40%.
+     */
+    imagePosition?: string | null;
+    quote?: string | null;
+    name: string;
+    text: string;
+    link: {
+      label: string;
+      href: string;
+    };
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'btgStory';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtgTeamBlock".
+ */
+export interface BtgTeamBlock {
+  /**
+   * One row per line.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  intro: string;
+  people: {
+    name: string;
+    role: string;
+    bio: string;
+    image?: (number | null) | Media;
+    /**
+     * CSS object-position, for example center 40%.
+     */
+    imagePosition?: string | null;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'btgTeam';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtgFaqBlock".
+ */
+export interface BtgFaqBlock {
+  headline: string;
+  items: {
+    question: string;
+    /**
+     * A question with no answer shows as a plain row that does not open.
+     */
+    answer?: string | null;
+    /**
+     * Opens with the page.
+     */
+    open?: boolean | null;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'btgFaq';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtgApplyBlock".
+ */
+export interface BtgApplyBlock {
+  /**
+   * One row per line.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  body: string;
+  aside: {
+    title: string;
+    meta: string;
+    cta: {
+      label: string;
+      href: string;
+    };
+    ctaExternal?: boolean | null;
+  };
+  sponsor: {
+    strong: string;
+    rest: string;
+    link: {
+      label: string;
+      href: string;
+    };
+  };
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'btgApply';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "news".
  */
 export interface News {
@@ -1077,6 +1384,7 @@ export interface PagesSelect<T extends boolean = true> {
   site?: T;
   slug?: T;
   description?: T;
+  navCurrent?: T;
   footerLinks?:
     | T
     | {
@@ -1103,6 +1411,14 @@ export interface PagesSelect<T extends boolean = true> {
         sessionList?: T | SessionListBlockSelect<T>;
         eventArchive?: T | EventArchiveBlockSelect<T>;
         emailSignup?: T | EmailSignupBlockSelect<T>;
+        btgHero?: T | BtgHeroBlockSelect<T>;
+        btgGlance?: T | BtgGlanceBlockSelect<T>;
+        btgStages?: T | BtgStagesBlockSelect<T>;
+        btgPath?: T | BtgPathBlockSelect<T>;
+        btgStory?: T | BtgStoryBlockSelect<T>;
+        btgTeam?: T | BtgTeamBlockSelect<T>;
+        btgFaq?: T | BtgFaqBlockSelect<T>;
+        btgApply?: T | BtgApplyBlockSelect<T>;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -1517,6 +1833,249 @@ export interface EmailSignupBlockSelect<T extends boolean = true> {
   label?: T;
   placeholder?: T;
   submit?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtgHeroBlock_select".
+ */
+export interface BtgHeroBlockSelect<T extends boolean = true> {
+  breadcrumb?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  current?: T;
+  badge?: T;
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  accent?: T;
+  ledeStrong?: T;
+  ledeRest?: T;
+  primary?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  secondary?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  thenCaption?: T;
+  thenImage?: T;
+  thenImagePosition?: T;
+  nextCaption?: T;
+  nextAccent?: T;
+  nextImage?: T;
+  nextImagePosition?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtgGlanceBlock_select".
+ */
+export interface BtgGlanceBlockSelect<T extends boolean = true> {
+  label?: T;
+  items?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        note?: T;
+        startsAt?: T;
+        timeZone?: T;
+        timeTbd?: T;
+        hideAfter?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtgStagesBlock_select".
+ */
+export interface BtgStagesBlockSelect<T extends boolean = true> {
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  intro?: T;
+  groupLabel?: T;
+  startLabel?: T;
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  stages?:
+    | T
+    | {
+        label?: T;
+        head?: T;
+        body?: T;
+        start?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtgPathBlock_select".
+ */
+export interface BtgPathBlockSelect<T extends boolean = true> {
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  intro?: T;
+  diagramLabel?: T;
+  steps?:
+    | T
+    | {
+        kicker?: T;
+        title?: T;
+        body?: T;
+        upcoming?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtgStoryBlock_select".
+ */
+export interface BtgStoryBlockSelect<T extends boolean = true> {
+  groupLabel?: T;
+  thenLabel?: T;
+  nowLabel?: T;
+  learners?:
+    | T
+    | {
+        label?: T;
+        then?: T;
+        now?: T;
+        image?: T;
+        imagePosition?: T;
+        quote?: T;
+        name?: T;
+        text?: T;
+        link?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtgTeamBlock_select".
+ */
+export interface BtgTeamBlockSelect<T extends boolean = true> {
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  intro?: T;
+  people?:
+    | T
+    | {
+        name?: T;
+        role?: T;
+        bio?: T;
+        image?: T;
+        imagePosition?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtgFaqBlock_select".
+ */
+export interface BtgFaqBlockSelect<T extends boolean = true> {
+  headline?: T;
+  items?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        open?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtgApplyBlock_select".
+ */
+export interface BtgApplyBlockSelect<T extends boolean = true> {
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  body?: T;
+  aside?:
+    | T
+    | {
+        title?: T;
+        meta?: T;
+        cta?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        ctaExternal?: T;
+      };
+  sponsor?:
+    | T
+    | {
+        strong?: T;
+        rest?: T;
+        link?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+      };
   anchor?: T;
   id?: T;
   blockName?: T;

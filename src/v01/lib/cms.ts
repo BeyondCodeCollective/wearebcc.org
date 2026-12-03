@@ -39,6 +39,16 @@ import type {
   SessionEvent,
 } from "../content/events.types";
 import { home } from "../content/home";
+import {
+  btgApplyFromCms,
+  btgFaqFromCms,
+  btgGlanceFromCms,
+  btgHeroFromCms,
+  btgPathFromCms,
+  btgStagesFromCms,
+  btgStoryFromCms,
+  btgTeamFromCms,
+} from "./cmsBeyondTheGame";
 import { dayLabel } from "./time";
 import { siteFooter, siteHeader } from "../content/site";
 import type {
@@ -356,6 +366,8 @@ type Place = {
   path: string;
   /** The languages this page exists in. */
   locales: Locale[];
+  /** The English label of the nav item this page sits under, when it is not a nav link itself. */
+  navCurrent?: string;
 };
 
 /** The language switch: this page in the other language when it has one, that language's Home otherwise. */
@@ -386,7 +398,7 @@ export function headerFromCms(header: Header, place: Place): HeaderContent | und
     nav: (header.nav ?? []).map((item) => ({
       label: item.label,
       href: item.href,
-      ...(item.href === here ? { current: true } : {}),
+      ...(item.href === here || (place.navCurrent && item.label === place.navCurrent) ? { current: true } : {}),
       ...(item.children?.length
         ? { children: item.children.map((child) => ({ title: child.title, description: child.description, href: child.href })) }
         : {}),
@@ -430,6 +442,12 @@ const ANCHORS: Partial<Record<PageBlock["blockType"], string>> = {
   impactStats: "impact",
   audienceColumns: "partner",
   signupSentence: "signup",
+  btgStages: "stage",
+  btgPath: "path",
+  btgStory: "proof",
+  btgTeam: "team",
+  btgFaq: "faq",
+  btgApply: "apply",
 };
 
 type PageBlock = NonNullable<Page["layout"]>[number];
@@ -469,6 +487,22 @@ function toSection(block: PageBlock, events: Event[]): SectionBlock | undefined 
       return { type: "archive", key, id, content: archiveFromCms(block) };
     case "emailSignup":
       return { type: "neverMiss", key, id, content: neverMissFromCms(block, eventsPage.neverMiss) };
+    case "btgHero":
+      return { type: "btgHero", key, id, content: btgHeroFromCms(block) };
+    case "btgGlance":
+      return { type: "btgGlance", key, id, content: btgGlanceFromCms(block) };
+    case "btgStages":
+      return { type: "btgStages", key, id, content: btgStagesFromCms(block) };
+    case "btgPath":
+      return { type: "btgPath", key, id, content: btgPathFromCms(block) };
+    case "btgStory":
+      return { type: "btgStory", key, id, content: btgStoryFromCms(block) };
+    case "btgTeam":
+      return { type: "btgTeam", key, id, content: btgTeamFromCms(block) };
+    case "btgFaq":
+      return { type: "btgFaq", key, id, content: btgFaqFromCms(block) };
+    case "btgApply":
+      return { type: "btgApply", key, id, content: btgApplyFromCms(block) };
     default:
       return undefined;
   }
@@ -554,7 +588,7 @@ export async function loadPage(slug: string, locale: Locale): Promise<LoadedPage
       ),
     );
     const path = slug === "home" ? "" : `/${slug}`;
-    const place = { locale, path, locales };
+    const place = { locale, path, locales, navCurrent: opt(page.navCurrent) };
     return {
       title: page.title,
       description: opt(page.description),

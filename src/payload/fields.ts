@@ -38,7 +38,7 @@ export const slugField = (description?: string): Field => ({
  * Text fields that hold code or data rather than copy (ids, times, crop positions,
  * file paths), so one value serves English and Spanish. Every other text field is copy.
  */
-const SHARED_TEXT = new Set(["slug", "eventId", "startsAt", "timeZone", "hideAfter", "anchor", "source", "src", "hidden", "pageHidden"]);
+const SHARED_TEXT = new Set(["slug", "eventId", "startsAt", "timeZone", "hideAfter", "anchor", "source", "src", "hidden", "pageHidden", "navCurrent"]);
 
 /**
  * Marks every copy field localized, so each page, block, global and collection item
