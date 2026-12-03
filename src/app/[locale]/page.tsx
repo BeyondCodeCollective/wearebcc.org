@@ -19,6 +19,7 @@ import { NewsletterProvider } from "@/components/newsletter-modal";
 import { PartnershipsProvider } from "@/components/partnerships-modal";
 import { Home as HomeV01 } from "@/v01/pages/Home";
 import { home as homeV01 } from "@/v01/content/home";
+import { getHomeContent } from "@/v01/lib/cms";
 
 export async function generateMetadata({
   params,
@@ -38,7 +39,7 @@ export default async function Home({
 
   // v0.1: English gets the new Home, built from src/v01. Spanish keeps the
   // current Home below, unchanged, until the new design has Spanish copy.
-  if (locale === "en") return <HomeV01 content={homeV01} />;
+  if (locale === "en") return <HomeV01 content={await getHomeContent(homeV01)} />;
 
   return (
     <QuizProvider>

@@ -96,7 +96,7 @@ export const config = {
   // icon/apple-icon are Next's extensionless metadata routes — the intl
   // redirect must not touch them or the favicon 404s on every page.
   matcher: [
-    "/((?!api|_next|_vercel|icon|apple-icon|.*\\..*).*)",
+    "/((?!api|cms|_next|_vercel|icon|apple-icon|.*\\..*).*)",
     "/decks/:path*",
     // Matched explicitly despite the extension, so the cookie check above runs
     // before the PDF is served.
