@@ -10,6 +10,7 @@ import { Testimonials } from "@/components/testimonials";
 
 import { Resources } from "@/components/resources";
 import { News } from "@/components/news";
+import { getMessages } from "next-intl/server";
 import { CTABridge } from "@/components/cta-bridge";
 import { HireTalent } from "@/components/hire-talent";
 import { GetInvolved } from "@/components/get-involved";
@@ -20,7 +21,7 @@ import { PartnershipsProvider } from "@/components/partnerships-modal";
 import { Home as HomeV01 } from "@/v01/pages/Home";
 import { home as homeV01 } from "@/v01/content/home";
 import { BlocksPage } from "@/v01/pages/BlocksPage";
-import { loadPage } from "@/v01/lib/cms";
+import { loadPage, newsPosts } from "@/v01/lib/cms";
 
 export async function generateMetadata({
   params,
@@ -45,6 +46,9 @@ export default async function Home({
   if (typeof page === "object") return <BlocksPage content={page} />;
   if (locale === "en") return <HomeV01 content={homeV01} />;
 
+  const messages = (await getMessages({ locale })) as { news?: { items?: unknown } };
+  const posts = await newsPosts("es", messages.news?.items);
+
   return (
     <QuizProvider>
       <NewsletterProvider>
@@ -58,7 +62,7 @@ export default async function Home({
           <Audience />
           <Initiatives />
           <Resources />
-          <News />
+          <News posts={posts} />
           <CTABridge />
           <HireTalent />
           <GetInvolved />

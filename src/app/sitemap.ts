@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import landing from "@/messages/en/landing.json";
+import { newsPosts } from "@/v01/lib/cms";
 
 const BASE = "https://www.wearebcc.org";
 const LOCALES = ["en", "es"] as const;
@@ -26,18 +27,10 @@ const PAGES = [
 // version of the first four, and Spanish /partners is still the gated preview.
 const ENGLISH_ONLY_PAGES = ["/events", "/about", "/sign-up", "/partners", "/volunteer", "/contact", "/beyond-the-music"];
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const newsItems = (landing.news?.items ?? []) as {
-    slug?: string;
-    date?: string;
-    draft?: boolean;
-  }[];
-  const paths = [
-    ...PAGES,
-    ...newsItems
-      .filter((p) => p.slug && !p.draft)
-      .map((p) => `/news/${p.slug}`),
-  ];
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  // The CMS's published posts, or the messages' when it has none. Drafts stay out.
+  const posts = await newsPosts("en", landing.news?.items);
+  const paths = [...PAGES, ...posts.map((p) => `/news/${p.slug}`)];
 
   const englishOnly = ENGLISH_ONLY_PAGES.map((path) => ({
     url: `${BASE}/en${path}`,

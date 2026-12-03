@@ -636,7 +636,7 @@ export function newsPostFromCms(doc: News): NewsPost {
 
 /**
  * This site's posts from the CMS, newest first, drafts included when asked (their latest
- * draft). Null when the CMS is offline or has no published post here yet, so the caller
+ * draft). Outside English, only posts with a title in that language. Null when the CMS is offline or has no published post here yet, so the caller
  * keeps the posts in the messages. Cached per request: the article's page and layout share it.
  */
 const loadNews = cache(async (locale: Locale, includeDrafts: boolean): Promise<NewsPost[] | null> => {
@@ -651,7 +651,23 @@ const loadNews = cache(async (locale: Locale, includeDrafts: boolean): Promise<N
         : null,
     ]);
     if (!published.docs.length) return null;
-    return normalizeNews([...published.docs, ...(drafts?.docs ?? [])].map(newsPostFromCms), { includeDrafts });
+    let docs = [...published.docs, ...(drafts?.docs ?? [])];
+    // A post is in a language other than English once its title is filled in there, as a page is.
+    if (locale !== "en") {
+      const titled = await payload.find({
+        collection: "news",
+        where: { site: { equals: THIS_SITE } },
+        locale,
+        fallbackLocale: false,
+        draft: includeDrafts,
+        depth: 0,
+        limit: 500,
+        select: { title: true },
+      });
+      const ids = new Set(titled.docs.filter((doc) => doc.title).map((doc) => doc.id));
+      docs = docs.filter((doc) => ids.has(doc.id));
+    }
+    return normalizeNews(docs.map(newsPostFromCms), { includeDrafts });
   } catch (error) {
     console.warn("Payload unavailable, news falls back to the messages", error);
     return null;

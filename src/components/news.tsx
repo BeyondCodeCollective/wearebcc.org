@@ -4,12 +4,13 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { normalizeNews } from "@/lib/news";
+import { normalizeNews, type NewsPost } from "@/lib/news";
 import { NewsCard } from "./news-card";
 
-export function News() {
+/** posts: the CMS's posts from the server (newsPosts in src/v01/lib/cms.ts); without them, the messages' news.items. */
+export function News({ posts: given }: { posts?: NewsPost[] } = {}) {
   const t = useTranslations("news");
-  const posts = normalizeNews(t.raw("items")).slice(0, 3);
+  const posts = (given ?? normalizeNews(t.raw("items"))).slice(0, 3);
 
   // Don't render an empty section if there are no updates yet.
   if (posts.length === 0) return null;
