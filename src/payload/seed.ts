@@ -1,7 +1,9 @@
 /**
  * Loads the site chrome (header and footer globals), Home's events (into the Events
  * collection, with the Events page's extras from src/v01/content/events.ts) and every
- * Home section from src/v01/content/home.ts into Payload as the bcc site's home. English only.
+ * Home section from src/v01/content/home.ts into Payload as the bcc site's home, plus the
+ * Programs collection (Home's program rows and the Programs menu) and the News collection
+ * (news.items in src/messages, Spanish layered on where es has the post). Programs are English only.
  * Run: npx payload run src/payload/seed.ts. Safe to re-run: it updates in place.
  */
 import path from "path";
@@ -9,8 +11,14 @@ import { getPayload } from "payload";
 import config from "../payload.config";
 import { events as eventsPage } from "../v01/content/events";
 import { home } from "../v01/content/home";
-import { siteFooter, siteHeader } from "../v01/content/site";
-import type { ImageRef, LinkRef } from "../v01/content/types";
+import { routes as siteRoutes, siteFooter, siteHeader } from "../v01/content/site";
+import { normalizeNews, newsInline, newsParagraphs, type NewsPost } from "../lib/news";
+import enLanding from "../messages/en/landing.json";
+import esLanding from "../messages/es/landing.json";
+import { beyondTheGame } from "../v01/content/beyondTheGame";
+import { beyondTheMusic } from "../v01/content/beyondTheMusic";
+import type { News } from "../payload-types";
+import type { ImageRef, LinkRef, ProgramTag } from "../v01/content/types";
 
 const payload = await getPayload({ config });
 const PUBLIC = path.resolve(process.cwd(), "public");
@@ -253,10 +261,157 @@ const layout = [
   },
 ];
 
+// Programs: every Home program row plus each program in the Programs menu, by slug.
+const slugify = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const menu = header.nav.find((item) => item.label === "Programs")?.children ?? [];
+const programRows: Array<{ title: string; description: string; tags: ProgramTag[]; cta: LinkRef; image?: ImageRef }> = [
+  ...programs.programs,
+  // In the menu but not on Home: the description is the program page's lede.
+  {
+    title: "Beyond the Game",
+    description: `${beyondTheGame.hero.lede.strong}${beyondTheGame.hero.lede.rest}`,
+    tags: [],
+    cta: { label: "Explore Beyond the Game", href: siteRoutes.beyondTheGame },
+  },
+  {
+    title: "Beyond the Music",
+    description: beyondTheMusic.hero.lede,
+    tags: [],
+    cta: { label: "Explore Beyond the Music", href: siteRoutes.beyondTheMusic },
+    image: beyondTheMusic.image,
+  },
+];
+for (const program of programRows) {
+  const slug = slugify(program.title);
+  const data = {
+    site: "bcc" as const,
+    slug,
+    title: program.title,
+    navDescription: menu.find((item) => item.title === program.title)?.description,
+    description: program.description,
+    tags: program.tags.map((tag) => ({ label: tag.label, hideAfter: tag.hideAfter })),
+    cta: link(program.cta),
+    ...(await img("image", program.image)),
+    _status: "published" as const,
+  };
+  const found = await payload.find({ collection: "programs", where: { site: { equals: "bcc" }, slug: { equals: slug } }, limit: 1 });
+  if (found.docs[0]) await payload.update({ collection: "programs", id: found.docs[0].id, data });
+  else await payload.create({ collection: "programs", data });
+}
+
+/**
+ * A post body as Lexical rich text: one paragraph per blank-line block (newsParagraphs),
+ * [label](url) as links (newsInline), and a single newline as a line break.
+ */
+function lexical(body: string): News["body"] {
+  const text = (value: string) => ({ type: "text", text: value, format: 0, detail: 0, mode: "normal", style: "", version: 1 });
+  const runs = (value: string) =>
+    value.split("\n").flatMap((line, i) => [...(i ? [{ type: "linebreak", version: 1 }] : []), ...(line ? [text(line)] : [])]);
+  const node = { direction: "ltr", format: "", indent: 0 };
+  return {
+    root: {
+      ...node,
+      type: "root",
+      version: 1,
+      children: newsParagraphs(body).map((paragraph) => ({
+        ...node,
+        type: "paragraph",
+        version: 1,
+        textFormat: 0,
+        textStyle: "",
+        children: newsInline(paragraph).flatMap((part) =>
+          typeof part === "string"
+            ? runs(part)
+            : [{ ...node, type: "link", version: 3, fields: { linkType: "custom", url: part.href, newTab: false }, children: [text(part.label)] }],
+        ),
+      })),
+    },
+  } as unknown as News["body"];
+}
+
+/** The legacy single link (linkUrl, linkLabel) and the links list, as the links array. */
+const postLinks = (post: NewsPost) => [
+  ...(post.linkUrl ? [{ label: post.linkLabel || post.linkUrl, href: post.linkUrl }] : []),
+  ...(post.links ?? []).map((row) => ({ label: row.label, description: row.description, href: row.url })),
+];
+
+// News: every post in the English messages, Spanish copy layered on where the es file has the post.
+const enPosts = normalizeNews(enLanding.news.items, { includeDrafts: true });
+const esPosts = new Map(normalizeNews(esLanding.news.items, { includeDrafts: true }).map((post) => [post.slug, post]));
+let spanish = 0;
+for (const post of enPosts) {
+  const draft = Boolean(post.draft);
+  const data = {
+    site: "bcc" as const,
+    slug: post.slug,
+    title: post.title,
+    date: post.date,
+    category: post.category,
+    excerpt: post.excerpt,
+    ...(await img("image", { src: post.image, alt: post.imageAlt, position: post.imagePosition })),
+    author: post.author,
+    body: lexical(post.body),
+    links: postLinks(post),
+    video: post.video
+      ? {
+          src: post.video.src,
+          poster: await media({ src: post.video.poster, alt: post.video.headline.join(" ") }),
+          headline: post.video.headline.map((line) => ({ line })),
+          body: post.video.body,
+          duration: post.video.duration,
+        }
+      : {},
+    _status: draft ? ("draft" as const) : ("published" as const),
+  };
+  const found = await payload.find({
+    collection: "news",
+    where: { site: { equals: "bcc" }, slug: { equals: post.slug } },
+    limit: 1,
+    draft: true,
+    locale: "en",
+  });
+  const doc: News = found.docs[0]
+    ? await payload.update({ collection: "news", id: found.docs[0].id, data, draft, locale: "en" })
+    : await payload.create({ collection: "news", data, draft, locale: "en" });
+
+  const es = esPosts.get(post.slug);
+  if (!es) continue;
+  // Arrays are shared rows with localized cells, so the Spanish pass reuses the English row ids.
+  const esLinks = postLinks(es);
+  await payload.update({
+    collection: "news",
+    id: doc.id,
+    locale: "es",
+    draft,
+    data: {
+      title: es.title,
+      category: es.category,
+      excerpt: es.excerpt,
+      author: es.author,
+      body: lexical(es.body),
+      ...(esLinks.length === (doc.links ?? []).length
+        ? { links: (doc.links ?? []).map((row, i) => ({ ...row, ...esLinks[i] })) }
+        : {}),
+      ...(es.video && doc.video
+        ? {
+            video: {
+              ...doc.video,
+              poster: typeof doc.video.poster === "object" ? doc.video.poster?.id : doc.video.poster,
+              headline: (doc.video.headline ?? []).map((row, i) => ({ ...row, line: es.video?.headline[i] ?? row.line })),
+              body: es.video.body,
+            },
+          }
+        : {}),
+      _status: draft ? ("draft" as const) : ("published" as const),
+    },
+  });
+  spanish++;
+}
+
 const where = { site: { equals: "bcc" }, slug: { equals: "home" } };
 const existing = await payload.find({ collection: "pages", where, limit: 1 });
 const data = { title: "Home", site: "bcc" as const, slug: "home", layout, _status: "published" as const };
 if (existing.docs[0]) await payload.update({ collection: "pages", id: existing.docs[0].id, data });
 else await payload.create({ collection: "pages", data });
-console.log(`Seeded the header, footer, ${eventIds.length} events and the bcc home: ${layout.map((block) => block.blockType).join(", ")}`);
+console.log(`Seeded ${programRows.length} programs, ${enPosts.length} posts (${spanish} with Spanish), the header, footer, ${eventIds.length} events and the bcc home: ${layout.map((block) => block.blockType).join(", ")}`);
 process.exit(0);
