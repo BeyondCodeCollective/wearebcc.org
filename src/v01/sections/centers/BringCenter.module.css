@@ -7,7 +7,7 @@
 }
 
 .headline {
-  font-size: var(--centers-bring);
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
   line-height: 0.92;
   letter-spacing: var(--tracking-display);
   text-wrap: balance;
