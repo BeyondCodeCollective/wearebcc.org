@@ -126,8 +126,26 @@ export interface UserAuthOperations {
 export interface Page {
   id: number;
   title: string;
+  /**
+   * The site this page is published on. Its brand comes with it.
+   */
+  site: 'bcc' | 'bgc';
   slug: string;
-  layout?: (HeroBlock | ImpactStatsBlock)[] | null;
+  layout?:
+    | (
+        | HeroBlock
+        | NextUpBlock
+        | ProgramListBlock
+        | CardGridBlock
+        | EventListBlock
+        | StatementBlock
+        | ImpactStatsBlock
+        | MediaSplitBlock
+        | LogoWallBlock
+        | AudienceColumnsBlock
+        | SignupSentenceBlock
+      )[]
+    | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -172,10 +190,17 @@ export interface HeroBlock {
 export interface Media {
   id: number;
   /**
+   * Whose photo or logo this is. Shared files can go on either site.
+   */
+  brand: 'bcc' | 'bgc' | 'shared';
+  /**
+   * The repo file a seeded upload came from.
+   */
+  source?: string | null;
+  /**
    * Leave empty only for a decorative image.
    */
   alt?: string | null;
-  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -187,6 +212,216 @@ export interface Media {
   height?: number | null;
   focalX?: number | null;
   focalY?: number | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "NextUpBlock".
+ */
+export interface NextUpBlock {
+  label: string;
+  text: string;
+  cta: {
+    label: string;
+    href: string;
+  };
+  /**
+   * ISO 8601 with offset, for example 2026-12-14T12:00:00-05:00. The item hides once it starts.
+   */
+  startsAt: string;
+  timeZone: string;
+  /**
+   * Only the day is known: stays up until that day ends.
+   */
+  timeTbd?: boolean | null;
+  /**
+   * Overrides the hide time, ISO 8601.
+   */
+  hideAfter?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'nextUp';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProgramListBlock".
+ */
+export interface ProgramListBlock {
+  headline: string;
+  promise: {
+    title: string;
+    note: string;
+    body: string;
+  };
+  programs: {
+    title: string;
+    description: string;
+    tags?:
+      | {
+          label: string;
+          /**
+           * ISO 8601. The tag drops off after this time.
+           */
+          hideAfter?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+    cta: {
+      label: string;
+      href: string;
+    };
+    image?: (number | null) | Media;
+    /**
+     * CSS object-position, for example center 40%.
+     */
+    imagePosition?: string | null;
+    id?: string | null;
+  }[];
+  more: {
+    label: string;
+    links?:
+      | {
+          label: string;
+          href: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'programList';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CardGridBlock".
+ */
+export interface CardGridBlock {
+  headline: string;
+  lede: string;
+  cards: {
+    /**
+     * One row per line of the poster headline.
+     */
+    title: {
+      line: string;
+      id?: string | null;
+    }[];
+    titleHighlight?: boolean | null;
+    cta: string;
+    href: string;
+    surface: 'paper' | 'paper-warm' | 'ink' | 'navy' | 'cobalt' | 'lemon' | 'forest' | 'crimson' | 'peach';
+    image?: (number | null) | Media;
+    /**
+     * CSS object-position, for example center 40%.
+     */
+    imagePosition?: string | null;
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'cardGrid';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "EventListBlock".
+ */
+export interface EventListBlock {
+  headline: string;
+  note: string;
+  filterLabel: string;
+  events?:
+    | {
+        /**
+         * Stable id, for example older-adult-ai-lab-2026-12-02.
+         */
+        eventId: string;
+        title: string;
+        description: string;
+        /**
+         * ISO 8601 with offset, for example 2026-12-14T12:00:00-05:00. The item hides once it starts.
+         */
+        startsAt: string;
+        timeZone: string;
+        /**
+         * Only the day is known: stays up until that day ends.
+         */
+        timeTbd?: boolean | null;
+        /**
+         * Overrides the hide time, ISO 8601.
+         */
+        hideAfter?: string | null;
+        tags?: ('virtual' | 'in-person' | 'linkedin-live' | 'open' | 'invite-only')[] | null;
+        meta?:
+          | {
+              text: string;
+              id?: string | null;
+            }[]
+          | null;
+        facts?:
+          | {
+              label: string;
+              value: string;
+              id?: string | null;
+            }[]
+          | null;
+        /**
+         * Replaces the weekday and date drawn from startsAt. Leave both empty to use the date.
+         */
+        dateLabel?: {
+          eyebrow?: string | null;
+          value?: string | null;
+        };
+        image?: (number | null) | Media;
+        /**
+         * CSS object-position, for example center 40%.
+         */
+        imagePosition?: string | null;
+        signup: {
+          label: string;
+          href: string;
+        };
+        /**
+         * Fill in to keep the event off the page, and say why.
+         */
+        hidden?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  empty: {
+    text: string;
+    reset: string;
+  };
+  calendar: {
+    label: string;
+    href: string;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'eventList';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StatementBlock".
+ */
+export interface StatementBlock {
+  headline: string;
+  /**
+   * The words of the headline set in the highlight colour.
+   */
+  headlineHighlight: string;
+  label?: string | null;
+  body: string;
+  link: {
+    label: string;
+    href: string;
+  };
+  image?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  imagePosition?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'statement';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -216,6 +451,126 @@ export interface ImpactStatsBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'impactStats';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "MediaSplitBlock".
+ */
+export interface MediaSplitBlock {
+  headline: string;
+  body: string;
+  label: string;
+  play: {
+    label: string;
+    href: string;
+  };
+  poster?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  posterPosition?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'mediaSplit';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LogoWallBlock".
+ */
+export interface LogoWallBlock {
+  label: string;
+  ariaLabel: string;
+  logos: {
+    /**
+     * The logo's alt text is the partner's name.
+     */
+    logo: number | Media;
+    /**
+     * Cap on rendered height in px, so logos of different shapes look even.
+     */
+    maxHeight: number;
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'logoWall';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AudienceColumnsBlock".
+ */
+export interface AudienceColumnsBlock {
+  headline: string;
+  columns: {
+    label: string;
+    title: string;
+    body: string;
+    cta: {
+      label: string;
+      href: string;
+    };
+    image?: (number | null) | Media;
+    /**
+     * CSS object-position, for example center 40%.
+     */
+    imagePosition?: string | null;
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'audienceColumns';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SignupSentenceBlock".
+ */
+export interface SignupSentenceBlock {
+  ariaLabel: string;
+  sentence: {
+    intro: string;
+    name: {
+      label: string;
+      placeholder: string;
+    };
+    want: string;
+    interest: {
+      label: string;
+      options: {
+        option: string;
+        id?: string | null;
+      }[];
+    };
+    place: string;
+    city: {
+      label: string;
+      placeholder: string;
+    };
+    cityEnd: string;
+    write: string;
+    language: {
+      label: string;
+      options: {
+        option: string;
+        id?: string | null;
+      }[];
+    };
+    at: string;
+    email: {
+      label: string;
+      placeholder: string;
+    };
+    end: string;
+  };
+  submit: string;
+  note: string;
+  sticker?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  stickerPosition?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'signupSentence';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -327,12 +682,22 @@ export interface PayloadMigration {
  */
 export interface PagesSelect<T extends boolean = true> {
   title?: T;
+  site?: T;
   slug?: T;
   layout?:
     | T
     | {
         hero?: T | HeroBlockSelect<T>;
+        nextUp?: T | NextUpBlockSelect<T>;
+        programList?: T | ProgramListBlockSelect<T>;
+        cardGrid?: T | CardGridBlockSelect<T>;
+        eventList?: T | EventListBlockSelect<T>;
+        statement?: T | StatementBlockSelect<T>;
         impactStats?: T | ImpactStatsBlockSelect<T>;
+        mediaSplit?: T | MediaSplitBlockSelect<T>;
+        logoWall?: T | LogoWallBlockSelect<T>;
+        audienceColumns?: T | AudienceColumnsBlockSelect<T>;
+        signupSentence?: T | SignupSentenceBlockSelect<T>;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -360,6 +725,187 @@ export interface HeroBlockSelect<T extends boolean = true> {
         helper?: T;
       };
   cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  image?: T;
+  imagePosition?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "NextUpBlock_select".
+ */
+export interface NextUpBlockSelect<T extends boolean = true> {
+  label?: T;
+  text?: T;
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  startsAt?: T;
+  timeZone?: T;
+  timeTbd?: T;
+  hideAfter?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProgramListBlock_select".
+ */
+export interface ProgramListBlockSelect<T extends boolean = true> {
+  headline?: T;
+  promise?:
+    | T
+    | {
+        title?: T;
+        note?: T;
+        body?: T;
+      };
+  programs?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        tags?:
+          | T
+          | {
+              label?: T;
+              hideAfter?: T;
+              id?: T;
+            };
+        cta?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        image?: T;
+        imagePosition?: T;
+        id?: T;
+      };
+  more?:
+    | T
+    | {
+        label?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              id?: T;
+            };
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CardGridBlock_select".
+ */
+export interface CardGridBlockSelect<T extends boolean = true> {
+  headline?: T;
+  lede?: T;
+  cards?:
+    | T
+    | {
+        title?:
+          | T
+          | {
+              line?: T;
+              id?: T;
+            };
+        titleHighlight?: T;
+        cta?: T;
+        href?: T;
+        surface?: T;
+        image?: T;
+        imagePosition?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "EventListBlock_select".
+ */
+export interface EventListBlockSelect<T extends boolean = true> {
+  headline?: T;
+  note?: T;
+  filterLabel?: T;
+  events?:
+    | T
+    | {
+        eventId?: T;
+        title?: T;
+        description?: T;
+        startsAt?: T;
+        timeZone?: T;
+        timeTbd?: T;
+        hideAfter?: T;
+        tags?: T;
+        meta?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        facts?:
+          | T
+          | {
+              label?: T;
+              value?: T;
+              id?: T;
+            };
+        dateLabel?:
+          | T
+          | {
+              eyebrow?: T;
+              value?: T;
+            };
+        image?: T;
+        imagePosition?: T;
+        signup?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        hidden?: T;
+        id?: T;
+      };
+  empty?:
+    | T
+    | {
+        text?: T;
+        reset?: T;
+      };
+  calendar?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StatementBlock_select".
+ */
+export interface StatementBlockSelect<T extends boolean = true> {
+  headline?: T;
+  headlineHighlight?: T;
+  label?: T;
+  body?: T;
+  link?:
     | T
     | {
         label?: T;
@@ -403,11 +949,137 @@ export interface ImpactStatsBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "MediaSplitBlock_select".
+ */
+export interface MediaSplitBlockSelect<T extends boolean = true> {
+  headline?: T;
+  body?: T;
+  label?: T;
+  play?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  poster?: T;
+  posterPosition?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LogoWallBlock_select".
+ */
+export interface LogoWallBlockSelect<T extends boolean = true> {
+  label?: T;
+  ariaLabel?: T;
+  logos?:
+    | T
+    | {
+        logo?: T;
+        maxHeight?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AudienceColumnsBlock_select".
+ */
+export interface AudienceColumnsBlockSelect<T extends boolean = true> {
+  headline?: T;
+  columns?:
+    | T
+    | {
+        label?: T;
+        title?: T;
+        body?: T;
+        cta?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        image?: T;
+        imagePosition?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SignupSentenceBlock_select".
+ */
+export interface SignupSentenceBlockSelect<T extends boolean = true> {
+  ariaLabel?: T;
+  sentence?:
+    | T
+    | {
+        intro?: T;
+        name?:
+          | T
+          | {
+              label?: T;
+              placeholder?: T;
+            };
+        want?: T;
+        interest?:
+          | T
+          | {
+              label?: T;
+              options?:
+                | T
+                | {
+                    option?: T;
+                    id?: T;
+                  };
+            };
+        place?: T;
+        city?:
+          | T
+          | {
+              label?: T;
+              placeholder?: T;
+            };
+        cityEnd?: T;
+        write?: T;
+        language?:
+          | T
+          | {
+              label?: T;
+              options?:
+                | T
+                | {
+                    option?: T;
+                    id?: T;
+                  };
+            };
+        at?: T;
+        email?:
+          | T
+          | {
+              label?: T;
+              placeholder?: T;
+            };
+        end?: T;
+      };
+  submit?: T;
+  note?: T;
+  sticker?: T;
+  stickerPosition?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "media_select".
  */
 export interface MediaSelect<T extends boolean = true> {
+  brand?: T;
+  source?: T;
   alt?: T;
-  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
