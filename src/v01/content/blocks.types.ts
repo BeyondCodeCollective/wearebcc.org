@@ -62,6 +62,7 @@ import type { DonatePageContent } from "./donate.types";
 } from "./beyondReady.types";
 import type { FaqContent } from "../sections/beyondShared/Faq";
 import type { ImpactReportContent } from "./impactReport";
+import type { PartnerPageContent } from "./partner.types";
 import type { ArchiveContent, EventListContent, EventsHeroContent, NeverMissContent, SessionEvent } from "./events.types";
 
 /** Beyond the Music's opener: the Simple page's hero, buttons and photo. */
@@ -145,6 +146,10 @@ export type SectionBlock =
   | Section<"beyondReadyFaq", FaqContent>
   | Section<"beyondReadyJoin", BeyondReadyJoinContent>;
   | Section<"impactReportFrame", ImpactReportContent["report"]>;
+  | Section<"partnerHero", PartnerPageContent["hero"]>
+  | Section<"partnerCompany", PartnerPageContent["company"]>
+  | Section<"partnerWho", PartnerPageContent["who"]>
+  | Section<"partnerContact", PartnerPageContent["contact"]>;
 
 /** A page made of blocks: the chrome and its sections in order. */
 export type BlocksPageContent = PageChrome & { blocks: SectionBlock[] };

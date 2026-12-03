@@ -813,6 +813,14 @@ process.exit(0);
     {
       blockType: "btmHero" as const,
       breadcrumbAriaLabel: hero.breadcrumb.ariaLabel,
+// --- page: partners ---
+{
+  const { partner } = await import("../v01/content/partner");
+  const { hero, company, who, contact } = partner;
+  const partnersLayout = [
+    {
+      blockType: "partnerHero" as const,
+      breadcrumbLabel: hero.breadcrumb.ariaLabel,
       home: link(hero.breadcrumb.home),
       current: hero.breadcrumb.current,
       headline: hero.headline.map((line) => ({ line })),
@@ -1087,4 +1095,51 @@ process.exit(0);
   console.log(`Seeded the bcc field-ready page: ${frLayout.map((block) => block.blockType).join(", ")}`);
 }
 // --- end page: field-ready ---
+    },
+    {
+      blockType: "partnerCompany" as const,
+      headline: company.headline,
+      promiseTitle: company.promise.title,
+      promiseNote: company.promise.note,
+      logos: await Promise.all(company.logos.map(async (logo) => ({ logo: (await media(logo)) as number, maxHeight: logo.maxHeight }))),
+    },
+    {
+      blockType: "partnerWho" as const,
+      headline: who.headline,
+      groupLabel: who.groupLabel,
+      initial: who.initial,
+      audiences: await Promise.all(
+        who.audiences.map(async (audience) => ({
+          key: audience.key,
+          label: audience.label,
+          head: audience.head,
+          body: audience.body,
+          cta: link(audience.cta),
+          ...(await img("image", audience.image)),
+        })),
+      ),
+    },
+    {
+      blockType: "partnerContact" as const,
+      headline: contact.headline.map((line) => ({ line })),
+      intro: contact.intro.map((part) => (typeof part === "string" ? { text: part } : { text: part.label, href: part.href })),
+      address: contact.address.map((line) => ({ line })),
+      formLabel: contact.form.ariaLabel,
+      nameLabel: contact.form.name.label,
+      organizationLabel: contact.form.organization.label,
+      emailLabel: contact.form.email.label,
+      emailPlaceholder: contact.form.email.placeholder ?? "",
+      want: options(contact.form.want),
+      messageLabel: contact.form.message.label,
+      submit: contact.form.submit,
+    },
+  ];
+  const partnersData = { title: "Hire and partner", site: "bcc" as const, slug: "partners", layout: partnersLayout, _status: "published" as const };
+  const partnersWhere = { site: { equals: "bcc" }, slug: { equals: "partners" } };
+  const partnersExisting = await payload.find({ collection: "pages", where: partnersWhere, limit: 1 });
+  if (partnersExisting.docs[0]) await payload.update({ collection: "pages", id: partnersExisting.docs[0].id, data: partnersData });
+  else await payload.create({ collection: "pages", data: partnersData });
+  console.log(`Seeded the bcc partners page: ${partnersLayout.map((block) => block.blockType).join(", ")}`);
+}
+// --- end page: partners ---
 process.exit(0);

@@ -51,6 +51,10 @@ import { ImpactStats } from "../blocks/ImpactStats";
 import { LogoWall } from "../blocks/LogoWall";
 import { MediaSplit } from "../blocks/MediaSplit";
 import { NextUp } from "../blocks/NextUp";
+import { PartnerCompany } from "../blocks/PartnerCompany";
+import { PartnerContact } from "../blocks/PartnerContact";
+import { PartnerHero } from "../blocks/PartnerHero";
+import { PartnerWho } from "../blocks/PartnerWho";
 import { ProgramList } from "../blocks/ProgramList";
 import { SessionList } from "../blocks/SessionList";
 import { SignupSentence } from "../blocks/SignupSentence";
@@ -68,6 +72,7 @@ const BLOCKS = [Hero, NextUp, ProgramList, CardGrid, EventList, Statement, Impac
   DonateGive, DonateStatement, DonateFilm, DonateWays, DonateQuestions];
   BeyondReadyHero, BeyondReadyRoles, BeyondReadySkills, BeyondReadyWeek, BeyondReadyWhy, BeyondReadyFaq, BeyondReadyJoin];
   EventsHero, SessionList, EventArchive, EmailSignup, ImpactReportFrame];
+  EventsHero, SessionList, EventArchive, EmailSignup, PartnerHero, PartnerCompany, PartnerWho, PartnerContact];
 
 /**
  * A page is a slug and an ordered list of blocks, served at /en/<slug> and /es/<slug>

@@ -13,6 +13,7 @@ import * as migration_20261203_031710_page_code_along from './20261203_031710_pa
 import * as migration_20261203_032302_page_donate from './20261203_032302_page_donate';
 import * as migration_20261203_033056_page_field_ready from './20261203_033056_page_field_ready';
 import * as migration_20261203_032107_page_impact_report from './20261203_032107_page_impact_report';
+import * as migration_20261203_032359_page_partners from './20261203_032359_page_partners';
 
 export const migrations = [
   {
@@ -75,5 +76,8 @@ export const migrations = [
     up: migration_20261203_032107_page_impact_report.up,
     down: migration_20261203_032107_page_impact_report.down,
     name: '20261203_032107_page_impact_report'
+    up: migration_20261203_032359_page_partners.up,
+    down: migration_20261203_032359_page_partners.down,
+    name: '20261203_032359_page_partners'
   },
 ];

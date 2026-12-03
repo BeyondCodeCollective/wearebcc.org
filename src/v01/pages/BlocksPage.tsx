@@ -54,6 +54,10 @@ import { Film } from "../sections/Film";
 import { Hero } from "../sections/Hero";
 import { Impact } from "../sections/Impact";
 import { NextUp } from "../sections/NextUp";
+import { Company as PartnerCompany } from "../sections/partner/Company";
+import { Contact as PartnerContact } from "../sections/partner/Contact";
+import { PartnerHero } from "../sections/partner/PartnerHero";
+import { WhoFor as PartnerWho } from "../sections/partner/WhoFor";
 import { PartnerCta } from "../sections/PartnerCta";
 import { PartnersStrip } from "../sections/PartnersStrip";
 import { Paths } from "../sections/Paths";
@@ -69,6 +73,7 @@ import { Faq } from "../sections/beyondShared/Faq";
 import { PageShell } from "../ui/PageShell";
 import donate from "./Donate.module.css";
 import br from "./BeyondReady.module.css";
+import partnerStyles from "./Partner.module.css";
 
 /**
  * When this module was loaded on the server: build time for a prerendered
@@ -216,6 +221,14 @@ function Section({ block }: { block: SectionBlock }) {
       return <BeyondReadyJoin id={block.id} content={block.content} />;
     case "impactReportFrame":
       return <ReportFrame content={block.content} />;
+    case "partnerHero":
+      return <PartnerHero content={block.content} />;
+    case "partnerCompany":
+      return <PartnerCompany content={block.content} />;
+    case "partnerWho":
+      return <PartnerWho content={block.content} />;
+    case "partnerContact":
+      return <PartnerContact content={block.content} />;
   }
 }
 
@@ -230,6 +243,8 @@ export function BlocksPage({ content }: { content: BlocksPageContent }) {
     <PageShell header={content.header} footer={content.footer} className={content.blocks.some((block) => block.type === "btmHero") ? simple.page : undefined}>
     <PageShell header={content.header} footer={content.footer} className={content.blocks.some((block) => block.type.startsWith("donate")) ? donate.page : undefined}>
     <PageShell header={content.header} footer={content.footer} className={content.blocks.some((block) => block.type.startsWith("beyondReady")) ? br.page : undefined}>
+      className={content.blocks.some((block) => block.type === "partnerHero") ? partnerStyles.page : undefined}
+    >
       {content.blocks.map((block) => (
         <Section key={block.key} block={block} />
       ))}
