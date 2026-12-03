@@ -8,6 +8,13 @@ import type {
   BoardBlock,
   BuildWithUsBlock,
   BeyondFaqBlock,
+  CentersBringBlock,
+  CentersHeroBlock,
+  CentersInsideBlock,
+  CentersJoinBlock,
+  CentersLocationsBlock,
+  CentersQuoteBlock,
+  CentersStatsBlock,
   BeyondHeroBlock,
   BeyondJoinBlock,
   BeyondSkillsBlock,
@@ -71,6 +78,16 @@ import type {
   BeyondReadyWhyContent,
 } from "../content/beyondReady.types";
 import type { FaqContent } from "../sections/beyondShared/Faq";
+import { centers as centersPage } from "../content/centers";
+import type {
+  CentersBringContent,
+  CentersHeroContent,
+  CentersInsideContent,
+  CentersJoinContent,
+  CentersLocationsContent,
+  CentersQuoteContent,
+  CentersStatsContent,
+} from "../content/centers.types";
 import { partner as partnerPage } from "../content/partner";
 import type { PartnerPageContent } from "../content/partner.types";
 import type {
@@ -653,6 +670,76 @@ export function beyondJoinFromCms(block: BeyondJoinBlock): BeyondReadyJoinConten
   };
 }
 
+export function centersHeroFromCms(block: CentersHeroBlock, base: CentersHeroContent): CentersHeroContent {
+  return {
+    sticker: stickerOf(block.sticker, base.sticker),
+    breadcrumb: block.breadcrumb.map((row) => ({ label: row.label, ...(row.href ? { href: row.href } : {}) })),
+    headline: block.headline.map((row) => ({ text: row.text, ...(row.highlight ? { highlight: true } : {}) })),
+    lede: block.lede,
+    primary: link(block.primary),
+    secondary: link(block.secondary),
+    host: block.host?.label && block.host.href ? link({ label: block.host.label, href: block.host.href }) : undefined,
+  };
+}
+
+export function centersLocationsFromCms(block: CentersLocationsBlock): CentersLocationsContent {
+  return {
+    headline: block.headline,
+    cities: block.cities.map((row) => ({
+      name: row.name,
+      status: row.status,
+      statusLabel: row.statusLabel,
+      detail: row.detail,
+      link: link(row.link),
+    })),
+    elsewhere: block.elsewhere.flatMap((row): CentersLocationsContent["elsewhere"] =>
+      row.label && row.href ? [{ label: row.label, href: row.href }] : row.text ? [row.text] : [],
+    ),
+  };
+}
+
+export function centersInsideFromCms(block: CentersInsideBlock, base: CentersInsideContent): CentersInsideContent {
+  return {
+    headline: block.headline.map(lineOf),
+    promise: { title: block.promise.title, note: block.promise.note },
+    stripsLabel: block.stripsLabel,
+    strips: block.strips.map((row, i) => ({
+      title: row.title,
+      text: row.text,
+      image: photo(row.image, row.imagePosition, base.strips[i]?.image ?? { src: "", alt: "" }),
+      ...(row.zoom ? { zoom: row.zoom } : {}),
+    })),
+  };
+}
+
+export function centersStatsFromCms(block: CentersStatsBlock): CentersStatsContent {
+  return { stats: block.stats.map((row) => ({ value: row.value, text: row.text, surface: row.surface })) };
+}
+
+export function centersQuoteFromCms(block: CentersQuoteBlock, base: CentersQuoteContent): CentersQuoteContent {
+  return { image: photo(block.image, block.imagePosition, base.image), text: block.text, attribution: block.attribution };
+}
+
+/** The endpoint is code, so it comes from the file content. */
+export function centersJoinFromCms(block: CentersJoinBlock, base: CentersJoinContent, id: string): CentersJoinContent {
+  return {
+    id,
+    sticker: stickerOf(block.sticker, base.sticker),
+    headline: block.headline.map(lineOf),
+    body: block.body,
+    email: { label: block.email.label, placeholder: block.email.placeholder },
+    want: { label: block.want.label, options: block.want.options.map((row) => row.option) },
+    zip: { label: block.zip.label, placeholder: block.zip.placeholder },
+    submit: block.submit,
+    subscribe: base.subscribe,
+    messages: { success: block.messages.success, successBody: block.messages.successBody, error: block.messages.error },
+  };
+}
+
+export function centersBringFromCms(block: CentersBringBlock): CentersBringContent {
+  return { headline: block.headline, cta: link(block.cta) };
+}
+
 /** Where a page sits, for the parts of the header that depend on it. */
 type Place = {
   locale: Locale;
@@ -818,6 +905,20 @@ function toSection(block: PageBlock, events: Event[]): SectionBlock | undefined 
       return { type: "beyondFaq", key, id, content: beyondFaqFromCms(block) };
     case "beyondJoin":
       return { type: "beyondJoin", key, id, content: beyondJoinFromCms(block) };
+    case "centersHero":
+      return { type: "centersHero", key, id, content: centersHeroFromCms(block, centersPage.hero) };
+    case "centersLocations":
+      return { type: "centersLocations", key, id, content: centersLocationsFromCms(block) };
+    case "centersInside":
+      return { type: "centersInside", key, id, content: centersInsideFromCms(block, centersPage.inside) };
+    case "centersStats":
+      return { type: "centersStats", key, id, content: centersStatsFromCms(block) };
+    case "centersQuote":
+      return { type: "centersQuote", key, id, content: centersQuoteFromCms(block, centersPage.quote) };
+    case "centersJoin":
+      return { type: "centersJoin", key, id, content: centersJoinFromCms(block, centersPage.join, id ?? "join") };
+    case "centersBring":
+      return { type: "centersBring", key, id, content: centersBringFromCms(block) };
     default:
       return undefined;
   }
@@ -865,7 +966,7 @@ async function eventsFor(payload: Payload, block: { events?: (number | Event)[] 
 }
 
 /** Pages that sit under a nav item without a nav link of their own, by slug. */
-const NAV_PARENT: Record<string, string> = { "field-ready": "Programs" };
+const NAV_PARENT: Record<string, string> = { "field-ready": "Programs", "beyond-code-centers": "Programs" };
 
 export type LoadedPage = BlocksPageContent & { title: string; description?: string; locales: Locale[] };
 

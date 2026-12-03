@@ -18,7 +18,7 @@
 }
 
 .city {
-  font-size: var(--centers-city);
+  font-size: clamp(3.5rem, 11vw, 11rem);
   line-height: 0.8;
   letter-spacing: var(--tracking-display);
 }

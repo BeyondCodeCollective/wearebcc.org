@@ -27,6 +27,13 @@ import { Skills as BeyondSkills } from "../sections/beyondReady/Skills";
 import { Week as BeyondWeek } from "../sections/beyondReady/Week";
 import { Why as BeyondWhy } from "../sections/beyondReady/Why";
 import { Faq as BeyondFaq } from "../sections/beyondShared/Faq";
+import { BringCenter as CentersBring } from "../sections/centers/BringCenter";
+import { CentersHero } from "../sections/centers/CentersHero";
+import { Inside as CentersInside } from "../sections/centers/Inside";
+import { JoinForm as CentersJoin } from "../sections/centers/JoinForm";
+import { Locations as CentersLocations } from "../sections/centers/Locations";
+import { Quote as CentersQuote } from "../sections/centers/Quote";
+import { Stats as CentersStats } from "../sections/centers/Stats";
 import { Company } from "../sections/partner/Company";
 import { Contact as PartnerContact } from "../sections/partner/Contact";
 import { PartnerHero } from "../sections/partner/PartnerHero";
@@ -116,6 +123,20 @@ function Section({ block }: { block: SectionBlock }) {
       return <BeyondFaq id={block.id} content={block.content} />;
     case "beyondJoin":
       return <BeyondJoin id={block.id} content={block.content} />;
+    case "centersHero":
+      return <CentersHero content={block.content} />;
+    case "centersLocations":
+      return <CentersLocations content={block.content} />;
+    case "centersInside":
+      return <CentersInside content={block.content} />;
+    case "centersStats":
+      return <CentersStats content={block.content} />;
+    case "centersQuote":
+      return <CentersQuote content={block.content} />;
+    case "centersJoin":
+      return <CentersJoin content={block.content} />;
+    case "centersBring":
+      return <CentersBring content={block.content} />;
   }
 }
 
