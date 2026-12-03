@@ -1,5 +1,14 @@
 import type { BlocksPageContent, SectionBlock } from "../content/blocks.types";
 import { About } from "../sections/About";
+import { Board } from "../sections/about/Board";
+import { BuildWithUs } from "../sections/about/BuildWithUs";
+import { Council } from "../sections/about/Council";
+import { Founder } from "../sections/about/Founder";
+import { Hero as AboutHero } from "../sections/about/Hero";
+import { Report } from "../sections/about/Report";
+import { Team } from "../sections/about/Team";
+import { WhatWeDo } from "../sections/about/WhatWeDo";
+import { WhyHere } from "../sections/about/WhyHere";
 import { Events } from "../sections/Events";
 import { Archive } from "../sections/events/Archive";
 import { EventList as SessionList } from "../sections/events/EventList";
@@ -23,7 +32,7 @@ import { PageShell } from "../ui/PageShell";
  */
 const RENDERED_AT = Date.now();
 
-/** One CMS block as its v0.1 section. Next up and the logo strip take no id. */
+/** One CMS block as its v0.1 section. Next up, the logo strip and the About sections take no id: Team, Board and Report carry theirs in their content. */
 function Section({ block }: { block: SectionBlock }) {
   switch (block.type) {
     case "hero":
@@ -56,6 +65,24 @@ function Section({ block }: { block: SectionBlock }) {
       return <Archive id={block.id} content={block.content} />;
     case "neverMiss":
       return <NeverMiss id={block.id} content={block.content} />;
+    case "aboutHero":
+      return <AboutHero content={block.content} />;
+    case "founder":
+      return <Founder content={block.content} />;
+    case "whatWeDo":
+      return <WhatWeDo content={block.content} />;
+    case "whyHere":
+      return <WhyHere content={block.content} />;
+    case "team":
+      return <Team content={block.content} />;
+    case "board":
+      return <Board content={block.content} />;
+    case "council":
+      return <Council content={block.content} />;
+    case "report":
+      return <Report content={block.content} />;
+    case "buildWithUs":
+      return <BuildWithUs content={block.content} />;
   }
 }
 

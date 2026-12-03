@@ -4,12 +4,14 @@
  * Home section from src/v01/content/home.ts into Payload as the bcc site's home, plus the
  * Programs collection (Home's program rows and the Programs menu) and the News collection
  * (news.items in src/messages, Spanish layered on where es has the post). Programs are English only.
- * Also the Events page (src/v01/content/events.ts) as the bcc site's events, with its past events.
+ * Also the Events page (src/v01/content/events.ts) as the bcc site's events, with its past events,
+ * and the About page (src/v01/content/about.ts) as the bcc site's about.
  * Run: npx payload run src/payload/seed.ts. Safe to re-run: it updates in place.
  */
 import path from "path";
 import { getPayload } from "payload";
 import config from "../payload.config";
+import { about as aboutPage } from "../v01/content/about";
 import { events as eventsPage, eventsFooterLinks } from "../v01/content/events";
 import { home } from "../v01/content/home";
 import { routes as siteRoutes, siteFooter, siteHeader } from "../v01/content/site";
@@ -511,4 +513,94 @@ const eventsExisting = await payload.find({ collection: "pages", where: eventsWh
 if (eventsExisting.docs[0]) await payload.update({ collection: "pages", id: eventsExisting.docs[0].id, data: eventsPageData });
 else await payload.create({ collection: "pages", data: eventsPageData });
 console.log(`Seeded ${pastIds.length} past events and the bcc events page: ${eventsLayout.map((block) => block.blockType).join(", ")}`);
+
+// The About page: its sections in the order of src/v01/pages/About, slug about.
+const { hero: aboutHero, founder, whatWeDo, whyHere, team, board, council, report, build } = aboutPage;
+const download = (ref: LinkRef) => ({ ...link(ref), external: Boolean(ref.external) });
+const downloadIf = (ref?: LinkRef) => (ref ? download(ref) : undefined);
+const optional = async (ref?: { src: string }) => (ref ? ((await media({ src: ref.src, alt: "" })) as number) : undefined);
+const aboutLayout = [
+  {
+    blockType: "aboutHero" as const,
+    breadcrumb: aboutHero.breadcrumb,
+    headline: aboutHero.headline.map((line) => ({ line })),
+    lede: aboutHero.lede,
+    mission: aboutHero.mission,
+    link: link(aboutHero.link),
+    photos: await Promise.all(aboutHero.photos.map((photo) => img("image", photo))),
+    sticker: (await media({ src: aboutHero.sticker.src, alt: "" })) as number,
+  },
+  {
+    blockType: "founder" as const,
+    ariaLabel: founder.ariaLabel,
+    label: founder.label,
+    aside: founder.aside,
+    ...(await img("image", founder.image)),
+    quote: founder.quote,
+    name: founder.name,
+    role: founder.role,
+  },
+  {
+    blockType: "whatWeDo" as const,
+    headline: whatWeDo.headline.map((line) => ({ line })),
+    lede: whatWeDo.lede,
+    cards: await Promise.all(
+      whatWeDo.cards.map(async (card) => ({
+        surface: card.surface,
+        ...(await img("image", card.image)),
+        title: card.title,
+        number: card.number,
+        body: card.body,
+        links: card.links.map(link),
+      })),
+    ),
+  },
+  {
+    blockType: "whyHere" as const,
+    label: whyHere.label,
+    statement: whyHere.statement,
+    columns: whyHere.columns,
+    ...(await img("image", whyHere.image)),
+    badge: whyHere.badge,
+    sticker: (await media({ src: whyHere.sticker.src, alt: "" })) as number,
+  },
+  {
+    blockType: "team" as const,
+    headline: team.headline,
+    listLabel: team.listLabel,
+    prevLabel: team.prevLabel,
+    nextLabel: team.nextLabel,
+    members: await Promise.all(
+      team.members.map(async (member) => ({
+        name: member.name,
+        role: member.role,
+        href: member.href,
+        linkLabel: member.linkLabel,
+        ...(await img("image", member.image)),
+        tone: member.tone,
+        tilt: member.tilt,
+      })),
+    ),
+  },
+  { blockType: "board" as const, headline: board.headline, members: board.members },
+  { blockType: "council" as const, headline: council.headline, lede: council.lede, members: council.members },
+  {
+    blockType: "report" as const,
+    coverTop: report.coverTop,
+    coverTitle: report.coverTitle.map((line) => ({ line })),
+    coverBottom: report.coverBottom,
+    headline: report.headline,
+    paragraphs: report.paragraphs.map((text) => ({ text })),
+    cta: download(report.cta),
+    also: downloadIf(report.also),
+    sticker: await optional(report.sticker),
+  },
+  { blockType: "buildWithUs" as const, headline: build.headline, actions: build.actions },
+];
+const aboutPageData = { title: "About", site: "bcc" as const, slug: "about", layout: aboutLayout, _status: "published" as const };
+const aboutWhere = { site: { equals: "bcc" }, slug: { equals: "about" } };
+const aboutExisting = await payload.find({ collection: "pages", where: aboutWhere, limit: 1 });
+if (aboutExisting.docs[0]) await payload.update({ collection: "pages", id: aboutExisting.docs[0].id, data: aboutPageData });
+else await payload.create({ collection: "pages", data: aboutPageData });
+console.log(`Seeded the bcc about page: ${aboutLayout.map((block) => block.blockType).join(", ")}`);
 process.exit(0);
