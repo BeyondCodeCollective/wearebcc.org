@@ -510,5 +510,21 @@ const eventsWhere = { site: { equals: "bcc" }, slug: { equals: "events" } };
 const eventsExisting = await payload.find({ collection: "pages", where: eventsWhere, limit: 1 });
 if (eventsExisting.docs[0]) await payload.update({ collection: "pages", id: eventsExisting.docs[0].id, data: eventsPageData });
 else await payload.create({ collection: "pages", data: eventsPageData });
+// --- page: impact-report ---
+{
+  const { impactReport } = await import("../v01/content/impactReport");
+  const data = {
+    title: "Impact report",
+    site: "bcc" as const,
+    slug: "impact-report",
+    layout: [{ blockType: "impactReportFrame" as const, src: impactReport.report.src, title: impactReport.report.title }],
+    _status: "published" as const,
+  };
+  const found = await payload.find({ collection: "pages", where: { site: { equals: "bcc" }, slug: { equals: "impact-report" } }, limit: 1 });
+  if (found.docs[0]) await payload.update({ collection: "pages", id: found.docs[0].id, data });
+  else await payload.create({ collection: "pages", data });
+  console.log("Seeded the bcc impact-report page: impactReportFrame");
+}
+// --- end page: impact-report ---
 console.log(`Seeded ${pastIds.length} past events and the bcc events page: ${eventsLayout.map((block) => block.blockType).join(", ")}`);
 process.exit(0);

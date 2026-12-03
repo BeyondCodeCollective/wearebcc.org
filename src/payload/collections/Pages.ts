@@ -6,6 +6,7 @@ import { EmailSignup } from "../blocks/EmailSignup";
 import { EventArchive } from "../blocks/EventArchive";
 import { EventList } from "../blocks/EventList";
 import { EventsHero } from "../blocks/EventsHero";
+import { ImpactReportFrame } from "../blocks/ImpactReportFrame";
 import { ImpactStats } from "../blocks/ImpactStats";
 import { LogoWall } from "../blocks/LogoWall";
 import { MediaSplit } from "../blocks/MediaSplit";
@@ -18,7 +19,7 @@ import { anchorField, localizeCopy, siteField, slugField } from "../fields";
 import { THIS_SITE, revalidate } from "../sites";
 
 const BLOCKS = [Hero, NextUp, ProgramList, CardGrid, EventList, Statement, ImpactStats, MediaSplit, LogoWall, AudienceColumns, SignupSentence,
-  EventsHero, SessionList, EventArchive, EmailSignup];
+  EventsHero, SessionList, EventArchive, EmailSignup, ImpactReportFrame];
 
 /**
  * A page is a slug and an ordered list of blocks, served at /en/<slug> and /es/<slug>

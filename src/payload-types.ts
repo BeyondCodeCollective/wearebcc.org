@@ -178,6 +178,7 @@ export interface Page {
         | SessionListBlock
         | EventArchiveBlock
         | EmailSignupBlock
+        | ImpactReportFrameBlock
       )[]
     | null;
   updatedAt: string;
@@ -872,6 +873,27 @@ export interface EmailSignupBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ImpactReportFrameBlock".
+ */
+export interface ImpactReportFrameBlock {
+  /**
+   * The report's address, a file in public/.
+   */
+  src: string;
+  /**
+   * Read out by screen readers for the report frame.
+   */
+  title: string;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'impactReportFrame';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "news".
  */
 export interface News {
@@ -1103,6 +1125,7 @@ export interface PagesSelect<T extends boolean = true> {
         sessionList?: T | SessionListBlockSelect<T>;
         eventArchive?: T | EventArchiveBlockSelect<T>;
         emailSignup?: T | EmailSignupBlockSelect<T>;
+        impactReportFrame?: T | ImpactReportFrameBlockSelect<T>;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -1517,6 +1540,17 @@ export interface EmailSignupBlockSelect<T extends boolean = true> {
   label?: T;
   placeholder?: T;
   submit?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ImpactReportFrameBlock_select".
+ */
+export interface ImpactReportFrameBlockSelect<T extends boolean = true> {
+  src?: T;
+  title?: T;
   anchor?: T;
   id?: T;
   blockName?: T;

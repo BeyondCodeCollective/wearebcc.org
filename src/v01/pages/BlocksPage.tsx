@@ -5,6 +5,7 @@ import { Archive } from "../sections/events/Archive";
 import { EventList as SessionList } from "../sections/events/EventList";
 import { Hero as EventsHero } from "../sections/events/Hero";
 import { NeverMiss } from "../sections/events/NeverMiss";
+import { ReportFrame } from "../sections/impactReport/ReportFrame";
 import { Film } from "../sections/Film";
 import { Hero } from "../sections/Hero";
 import { Impact } from "../sections/Impact";
@@ -56,6 +57,8 @@ function Section({ block }: { block: SectionBlock }) {
       return <Archive id={block.id} content={block.content} />;
     case "neverMiss":
       return <NeverMiss id={block.id} content={block.content} />;
+    case "impactReportFrame":
+      return <ReportFrame content={block.content} />;
   }
 }
 
