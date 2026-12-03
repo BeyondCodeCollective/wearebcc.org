@@ -9,6 +9,11 @@ import { AboutCouncil } from "../blocks/AboutCouncil";
 import { AboutReport } from "../blocks/AboutReport";
 import { AboutBuild } from "../blocks/AboutBuild";
 import { Hero } from "../blocks/Hero";
+import { DonateFilm } from "../blocks/DonateFilm";
+import { DonateGive } from "../blocks/DonateGive";
+import { DonateQuestions } from "../blocks/DonateQuestions";
+import { DonateStatement } from "../blocks/DonateStatement";
+import { DonateWays } from "../blocks/DonateWays";
 import { AudienceColumns } from "../blocks/AudienceColumns";
 import { CardGrid } from "../blocks/CardGrid";
 import { CentersBring } from "../blocks/CentersBring";
@@ -52,6 +57,7 @@ const BLOCKS = [Hero, NextUp, ProgramList, CardGrid, EventList, Statement, Impac
   EventsHero, SessionList, EventArchive, EmailSignup, ...BTG_BLOCKS];
   EventsHero, SessionList, EventArchive, EmailSignup, BtmHero, BtmWays, BtmClosing];
   CodeAlongHero, CodeAlongStreaming, CodeAlongStat, CodeAlongEpisodes, CodeAlongAbout, CodeAlongHosts, CodeAlongTeach, CodeAlongBeFirst];
+  DonateGive, DonateStatement, DonateFilm, DonateWays, DonateQuestions];
 
 /**
  * A page is a slug and an ordered list of blocks, served at /en/<slug> and /es/<slug>

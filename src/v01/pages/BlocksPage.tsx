@@ -44,6 +44,11 @@ import { Story as BtgStory } from "../sections/beyondTheGame/Story";
 import { Team as BtgTeam } from "../sections/beyondTheGame/Team";
 import { Faq as BtgFaq } from "../sections/beyondShared/Faq";
 import btg from "./BeyondTheGame.module.css";
+import { FilmLink } from "../sections/donate/FilmLink";
+import { GiveHero } from "../sections/donate/GiveHero";
+import { Questions } from "../sections/donate/Questions";
+import { Statement as DonateStatement } from "../sections/donate/Statement";
+import { Ways } from "../sections/donate/Ways";
 import { Film } from "../sections/Film";
 import { Hero } from "../sections/Hero";
 import { Impact } from "../sections/Impact";
@@ -54,6 +59,7 @@ import { Paths } from "../sections/Paths";
 import { Programs } from "../sections/Programs";
 import { SignupSentence } from "../sections/SignupSentence";
 import { PageShell } from "../ui/PageShell";
+import donate from "./Donate.module.css";
 
 /**
  * When this module was loaded on the server: build time for a prerendered
@@ -175,6 +181,16 @@ function Section({ block }: { block: SectionBlock }) {
       return <CodeAlongTeach content={block.content} />;
     case "codeAlongBeFirst":
       return <CodeAlongBeFirst content={block.content} />;
+    case "donateGive":
+      return <GiveHero content={block.content} />;
+    case "donateStatement":
+      return <DonateStatement content={block.content} />;
+    case "donateFilm":
+      return <FilmLink content={block.content} />;
+    case "donateWays":
+      return <Ways content={{ ...block.content, id: block.id }} />;
+    case "donateQuestions":
+      return <Questions content={block.content} />;
   }
 }
 
@@ -187,6 +203,7 @@ export function BlocksPage({ content }: { content: BlocksPageContent }) {
       className={content.blocks.some((block) => block.type.startsWith("btg")) ? btg.page : undefined}
     >
     <PageShell header={content.header} footer={content.footer} className={content.blocks.some((block) => block.type === "btmHero") ? simple.page : undefined}>
+    <PageShell header={content.header} footer={content.footer} className={content.blocks.some((block) => block.type.startsWith("donate")) ? donate.page : undefined}>
       {content.blocks.map((block) => (
         <Section key={block.key} block={block} />
       ))}

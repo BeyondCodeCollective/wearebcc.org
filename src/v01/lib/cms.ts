@@ -35,6 +35,11 @@ import type {
   EmailSignupBlock,
   EventArchiveBlock,
   EventsHeroBlock,
+  DonateFilmBlock,
+  DonateGiveBlock,
+  DonateQuestionsBlock,
+  DonateStatementBlock,
+  DonateWaysBlock,
   Event,
   EventListBlock,
   Footer,
@@ -91,6 +96,8 @@ import type {
   CentersStatsContent,
 } from "../content/centers.types";
 import type { BlocksPageContent, BtmHeroContent, SectionBlock } from "../content/blocks.types";
+import { donate } from "../content/donate";
+import type { DonatePageContent, Way, WayParagraph } from "../content/donate.types";
 import { events as eventsPage } from "../content/events";
 import type {
   ArchiveContent,
@@ -751,6 +758,60 @@ type Place = {
   navCurrent?: string;
 };
 
+/** The Donate opener. The Donorbox form, its campaign and the fallback address are code, from the file content. */
+export function donateGiveFromCms(block: DonateGiveBlock, base: DonatePageContent["give"]): DonatePageContent["give"] {
+  return {
+    breadcrumb: { ariaLabel: block.breadcrumbAriaLabel, home: link(block.breadcrumbHome), current: block.breadcrumbCurrent },
+    headline: [block.headlineFirst, block.headlineAccent],
+    tagline: block.tagline,
+    body: block.body.map((row) => row.line),
+    trust: block.trust,
+    otherWays: link(block.otherWays),
+    fallback: { ...base.fallback, label: block.fallbackLabel },
+    donorbox: { ...base.donorbox, ariaLabel: block.donorboxAriaLabel },
+  };
+}
+
+/** The Donate sentence. Its sticker is code. */
+export function donateStatementFromCms(block: DonateStatementBlock, base: DonatePageContent["statement"]): DonatePageContent["statement"] {
+  return {
+    sticker: base.sticker,
+    segments: block.segments.map((row) => ({ text: row.text, ...(row.tone ? { tone: row.tone } : {}) })),
+  };
+}
+
+export function donateFilmFromCms(block: DonateFilmBlock): DonatePageContent["video"] {
+  return {
+    href: block.href,
+    ariaLabel: block.ariaLabel,
+    image: image(block.image, block.imagePosition) ?? { src: "", alt: "" },
+    headline: block.headline.map((row) => row.line),
+    label: block.label,
+  };
+}
+
+function wayFromCms(row: NonNullable<DonateWaysBlock["items"]>[number]): Way {
+  if (row.kind === "link") return { kind: "link", title: row.title, body: row.body ?? "", link: { label: row.link?.label ?? "", href: row.link?.href ?? "" } };
+  if (row.kind === "text") return { kind: "text", title: row.title, body: row.body ?? "" };
+  return {
+    kind: "details",
+    title: row.title,
+    paragraphs: (row.paragraphs ?? []).map((paragraph): WayParagraph =>
+      paragraph.form === "lines"
+        ? { lines: (paragraph.lines ?? []).map((line) => line.line) }
+        : { text: (paragraph.parts ?? []).map((part) => (part.href ? { label: part.text, href: part.href } : part.text)) },
+    ),
+  };
+}
+
+export function donateWaysFromCms(block: DonateWaysBlock): DonatePageContent["ways"] {
+  return { headline: block.headline.map((row) => row.line), items: block.items.map(wayFromCms) };
+}
+
+export function donateQuestionsFromCms(block: DonateQuestionsBlock): DonatePageContent["questions"] {
+  return { headline: block.headline, items: block.items.map((row) => ({ question: row.question, answer: row.answer })) };
+}
+
 /** The language switch: this page in the other language when it has one, that language's Home otherwise. */
 function languages(place: Place): HeaderContent["languages"] {
   return LOCALES.map((locale) =>
@@ -863,6 +924,7 @@ const ANCHORS: Partial<Record<PageBlock["blockType"], string>> = {
   btgTeam: "team",
   btgFaq: "faq",
   btgApply: "apply",
+  donateWays: "ways",
 };
 
 type PageBlock = NonNullable<Page["layout"]>[number];
@@ -972,6 +1034,16 @@ function toSection(block: PageBlock, events: Event[]): SectionBlock | undefined 
       return { type: "codeAlongTeach", key, id, content: codeAlongTeachFromCms(block) };
     case "codeAlongBeFirst":
       return { type: "codeAlongBeFirst", key, id, content: codeAlongBeFirstFromCms(block, codeAlong.beFirst) };
+    case "donateGive":
+      return { type: "donateGive", key, id, content: donateGiveFromCms(block, donate.give) };
+    case "donateStatement":
+      return { type: "donateStatement", key, id, content: donateStatementFromCms(block, donate.statement) };
+    case "donateFilm":
+      return { type: "donateFilm", key, id, content: donateFilmFromCms(block) };
+    case "donateWays":
+      return { type: "donateWays", key, id, content: donateWaysFromCms(block) };
+    case "donateQuestions":
+      return { type: "donateQuestions", key, id, content: donateQuestionsFromCms(block) };
     default:
       return undefined;
   }

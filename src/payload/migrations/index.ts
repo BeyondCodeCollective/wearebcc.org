@@ -10,6 +10,7 @@ import * as migration_20261203_031734_page_centers from './20261203_031734_page_
 import * as migration_20261203_031745_page_beyond_the_game from './20261203_031745_page_beyond_the_game';
 import * as migration_20261203_031758_page_beyond_the_music from './20261203_031758_page_beyond_the_music';
 import * as migration_20261203_031710_page_code_along from './20261203_031710_page_code_along';
+import * as migration_20261203_032302_page_donate from './20261203_032302_page_donate';
 
 export const migrations = [
   {
@@ -63,5 +64,8 @@ export const migrations = [
     up: migration_20261203_031710_page_code_along.up,
     down: migration_20261203_031710_page_code_along.down,
     name: '20261203_031710_page_code_along'
+    up: migration_20261203_032302_page_donate.up,
+    down: migration_20261203_032302_page_donate.down,
+    name: '20261203_032302_page_donate'
   },
 ];

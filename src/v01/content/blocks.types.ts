@@ -52,6 +52,7 @@ import type { SimplePageContent } from "./simple.types";
   StatContent,
   TeachContent,
 } from "./codeAlong.types";
+import type { DonatePageContent } from "./donate.types";
 import type { ArchiveContent, EventListContent, EventsHeroContent, NeverMissContent, SessionEvent } from "./events.types";
 
 /** Beyond the Music's opener: the Simple page's hero, buttons and photo. */
@@ -122,6 +123,11 @@ export type SectionBlock =
   | Section<"codeAlongHosts", HostsContent>
   | Section<"codeAlongTeach", TeachContent>
   | Section<"codeAlongBeFirst", BeFirstContent>;
+  | Section<"donateGive", DonatePageContent["give"]>
+  | Section<"donateStatement", DonatePageContent["statement"]>
+  | Section<"donateFilm", DonatePageContent["video"]>
+  | Section<"donateWays", DonatePageContent["ways"]>
+  | Section<"donateQuestions", DonatePageContent["questions"]>;
 
 /** A page made of blocks: the chrome and its sections in order. */
 export type BlocksPageContent = PageChrome & { blocks: SectionBlock[] };
