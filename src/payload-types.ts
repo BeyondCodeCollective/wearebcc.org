@@ -151,6 +151,10 @@ export interface Page {
    */
   description?: string | null;
   /**
+   * The English label of the header item to mark as the current section, for example Programs. Leave empty when the page is a nav link itself.
+   */
+  navCurrent?: string | null;
+  /**
    * Links this page adds to the end of the footer's last column.
    */
   footerLinks?:
@@ -187,6 +191,56 @@ export interface Page {
         | CouncilBlock
         | ReportBlock
         | BuildWithUsBlock
+        | CentersHeroBlock
+        | CentersLocationsBlock
+        | CentersInsideBlock
+        | CentersStatsBlock
+        | CentersQuoteBlock
+        | CentersJoinBlock
+        | CentersBringBlock
+        | BtgHeroBlock
+        | BtgGlanceBlock
+        | BtgStagesBlock
+        | BtgPathBlock
+        | BtgStoryBlock
+        | BtgTeamBlock
+        | BtgFaqBlock
+        | BtgApplyBlock
+        | BtmHeroBlock
+        | BtmWaysBlock
+        | BtmClosingBlock
+        | CodeAlongHeroBlock
+        | CodeAlongStreamingBlock
+        | CodeAlongStatBlock
+        | CodeAlongEpisodesBlock
+        | CodeAlongAboutBlock
+        | CodeAlongHostsBlock
+        | CodeAlongTeachBlock
+        | CodeAlongBeFirstBlock
+        | DonateGiveBlock
+        | DonateStatementBlock
+        | DonateFilmBlock
+        | DonateWaysBlock
+        | DonateQuestionsBlock
+        | BeyondReadyHeroBlock
+        | BeyondReadyRolesBlock
+        | BeyondReadySkillsBlock
+        | BeyondReadyWeekBlock
+        | BeyondReadyWhyBlock
+        | BeyondReadyFaqBlock
+        | BeyondReadyJoinBlock
+        | ImpactReportFrameBlock
+        | PartnerHeroBlock
+        | PartnerCompanyBlock
+        | PartnerWhoBlock
+        | PartnerContactBlock
+        | SignupBreadcrumbBlock
+        | SignupFormBlock
+        | SignupStepsBlock
+        | SignupTilesBlock
+        | VolunteerHeroBlock
+        | VolunteerWaysBlock
+        | VolunteerClosingBlock
       )[]
     | null;
   updatedAt: string;
@@ -1168,6 +1222,1681 @@ export interface BuildWithUsBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CentersHeroBlock".
+ */
+export interface CentersHeroBlock {
+  /**
+   * Leave the last item's link empty: it is this page.
+   */
+  breadcrumb: {
+    label: string;
+    href?: string | null;
+    id?: string | null;
+  }[];
+  /**
+   * One row per line. Highlight paints a line in the brand highlight colour.
+   */
+  headline: {
+    text: string;
+    highlight?: boolean | null;
+    id?: string | null;
+  }[];
+  lede: string;
+  primary: {
+    label: string;
+    href: string;
+  };
+  secondary: {
+    label: string;
+    href: string;
+  };
+  /**
+   * A third, quieter link for groups that want to host. Leave empty to hide it.
+   */
+  host?: {
+    label?: string | null;
+    href?: string | null;
+  };
+  sticker?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  stickerPosition?: string | null;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'centersHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CentersLocationsBlock".
+ */
+export interface CentersLocationsBlock {
+  headline: string;
+  cities: {
+    name: string;
+    /**
+     * Open cities are set solid, coming ones in outline.
+     */
+    status: 'open' | 'soon';
+    statusLabel: string;
+    /**
+     * What is known about this city. Say plainly where a fact is still to come.
+     */
+    detail: string;
+    link: {
+      label: string;
+      href: string;
+    };
+    id?: string | null;
+  }[];
+  /**
+   * The line for people with no Center nearby, in reading order. A row with a link is a link; a row without is plain text. Keep the spaces between parts.
+   */
+  elsewhere: {
+    label: string;
+    href?: string | null;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'centersLocations';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CentersInsideBlock".
+ */
+export interface CentersInsideBlock {
+  /**
+   * One row per line.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  promiseTitle: string;
+  promiseNote: string;
+  /**
+   * Read out by screen readers for the strip.
+   */
+  stripsLabel: string;
+  strips: {
+    title: string;
+    text: string;
+    image?: (number | null) | Media;
+    /**
+     * CSS object-position, for example center 40%.
+     */
+    imagePosition?: string | null;
+    /**
+     * Extra zoom on the crop. Leave empty for none.
+     */
+    zoom?: number | null;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'centersInside';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CentersStatsBlock".
+ */
+export interface CentersStatsBlock {
+  stats: {
+    value: string;
+    text: string;
+    surface: 'cobalt' | 'lemon';
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'centersStats';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CentersQuoteBlock".
+ */
+export interface CentersQuoteBlock {
+  image?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  imagePosition?: string | null;
+  text: string;
+  attribution: string;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'centersQuote';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CentersJoinBlock".
+ */
+export interface CentersJoinBlock {
+  /**
+   * One row per line.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  body: string;
+  email: {
+    label: string;
+    placeholder: string;
+  };
+  want: {
+    label: string;
+    options: {
+      option: string;
+      id?: string | null;
+    }[];
+  };
+  zip: {
+    label: string;
+    placeholder: string;
+  };
+  submit: string;
+  sticker?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  stickerPosition?: string | null;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'centersJoin';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CentersBringBlock".
+ */
+export interface CentersBringBlock {
+  headline: string;
+  cta: {
+    label: string;
+    href: string;
+  };
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'centersBring';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtgHeroBlock".
+ */
+export interface BtgHeroBlock {
+  /**
+   * The links before the current page.
+   */
+  breadcrumb: {
+    label: string;
+    href: string;
+    id?: string | null;
+  }[];
+  /**
+   * The last breadcrumb item: this page.
+   */
+  current: string;
+  badge: string;
+  /**
+   * One row per line of the white part of the headline.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  /**
+   * The lemon part of the headline.
+   */
+  accent: string;
+  ledeStrong: string;
+  ledeRest: string;
+  primary: {
+    label: string;
+    href: string;
+  };
+  secondary: {
+    label: string;
+    href: string;
+  };
+  thenCaption: string;
+  thenImage?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  thenImagePosition?: string | null;
+  nextCaption: string;
+  nextAccent: string;
+  nextImage?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  nextImagePosition?: string | null;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'btgHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtgGlanceBlock".
+ */
+export interface BtgGlanceBlock {
+  label: string;
+  items: {
+    label: string;
+    value: string;
+    note?: string | null;
+    /**
+     * Leave empty for an item that always shows. Otherwise ISO 8601 with offset: the item hides once it starts.
+     */
+    startsAt?: string | null;
+    timeZone?: string | null;
+    /**
+     * Only the day is known: stays up until that day ends.
+     */
+    timeTbd?: boolean | null;
+    /**
+     * Overrides the hide time, ISO 8601.
+     */
+    hideAfter?: string | null;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'btgGlance';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtgStagesBlock".
+ */
+export interface BtgStagesBlock {
+  /**
+   * One row per line.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  intro: string;
+  /**
+   * Read out by screen readers for the stage buttons.
+   */
+  groupLabel: string;
+  startLabel: string;
+  cta: {
+    label: string;
+    href: string;
+  };
+  stages: {
+    label: string;
+    head: string;
+    body: string;
+    start: string;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'btgStages';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtgPathBlock".
+ */
+export interface BtgPathBlock {
+  /**
+   * One row per line.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  intro: string;
+  /**
+   * Spoken description of the wavy path diagram.
+   */
+  diagramLabel: string;
+  steps: {
+    kicker: string;
+    title: string;
+    body: string;
+    /**
+     * A step that has not opened yet shows dimmed.
+     */
+    upcoming?: boolean | null;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'btgPath';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtgStoryBlock".
+ */
+export interface BtgStoryBlock {
+  groupLabel: string;
+  thenLabel: string;
+  nowLabel: string;
+  learners: {
+    label: string;
+    then: string;
+    now: string;
+    image?: (number | null) | Media;
+    /**
+     * CSS object-position, for example center 40%.
+     */
+    imagePosition?: string | null;
+    quote?: string | null;
+    name: string;
+    text: string;
+    link: {
+      label: string;
+      href: string;
+    };
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'btgStory';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtgTeamBlock".
+ */
+export interface BtgTeamBlock {
+  /**
+   * One row per line.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  intro: string;
+  people: {
+    name: string;
+    role: string;
+    bio: string;
+    image?: (number | null) | Media;
+    /**
+     * CSS object-position, for example center 40%.
+     */
+    imagePosition?: string | null;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'btgTeam';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtgFaqBlock".
+ */
+export interface BtgFaqBlock {
+  headline: string;
+  items: {
+    question: string;
+    /**
+     * A question with no answer shows as a plain row that does not open.
+     */
+    answer?: string | null;
+    /**
+     * Opens with the page.
+     */
+    open?: boolean | null;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'btgFaq';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtgApplyBlock".
+ */
+export interface BtgApplyBlock {
+  /**
+   * One row per line.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  body: string;
+  aside: {
+    title: string;
+    meta: string;
+    cta: {
+      label: string;
+      href: string;
+    };
+    ctaExternal?: boolean | null;
+  };
+  sponsor: {
+    strong: string;
+    rest: string;
+    link: {
+      label: string;
+      href: string;
+    };
+  };
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'btgApply';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtmHeroBlock".
+ */
+export interface BtmHeroBlock {
+  breadcrumbAriaLabel: string;
+  home: {
+    label: string;
+    href: string;
+  };
+  /**
+   * The last breadcrumb item: this page.
+   */
+  current: string;
+  /**
+   * One row per line. The last line is set in the accent colour.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  lede: string;
+  actions?:
+    | {
+        label: string;
+        href: string;
+        variant: 'ink' | 'ghost';
+        id?: string | null;
+      }[]
+    | null;
+  image?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  imagePosition?: string | null;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'btmHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtmWaysBlock".
+ */
+export interface BtmWaysBlock {
+  /**
+   * One row per line.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  surface: 'paper' | 'paper-warm' | 'ink' | 'navy' | 'cobalt' | 'lemon' | 'forest' | 'crimson' | 'peach';
+  items: {
+    title: string;
+    body: string;
+    /**
+     * Leave empty for a row with no link.
+     */
+    link?: {
+      label?: string | null;
+      href?: string | null;
+    };
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'btmWays';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtmClosingBlock".
+ */
+export interface BtmClosingBlock {
+  headline: string;
+  cta: {
+    label: string;
+    href: string;
+  };
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'btmClosing';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CodeAlongHeroBlock".
+ */
+export interface CodeAlongHeroBlock {
+  breadcrumbLabel: string;
+  /**
+   * Leave the last item's link empty: it is this page.
+   */
+  breadcrumb: {
+    label: string;
+    href?: string | null;
+    id?: string | null;
+  }[];
+  badge: string;
+  logo?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  logoPosition?: string | null;
+  /**
+   * Rendered width in px.
+   */
+  logoSize: number;
+  /**
+   * The headline in runs. Tick Mark on the run that is highlighted.
+   */
+  headline: {
+    text: string;
+    mark?: boolean | null;
+    id?: string | null;
+  }[];
+  credit: string;
+  /**
+   * The phrase in the credit that is set loudest.
+   */
+  creditEmphasis: string;
+  /**
+   * One row per paragraph.
+   */
+  lede: {
+    paragraph: string;
+    id?: string | null;
+  }[];
+  primaryCta: {
+    label: string;
+    href: string;
+  };
+  secondaryCta: {
+    label: string;
+    href: string;
+  };
+  still?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  stillPosition?: string | null;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'codeAlongHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CodeAlongStreamingBlock".
+ */
+export interface CodeAlongStreamingBlock {
+  badge: string;
+  headline: string;
+  playLabel: string;
+  playHref: string;
+  image?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  imagePosition?: string | null;
+  cta: {
+    label: string;
+    href: string;
+  };
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'codeAlongStreaming';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CodeAlongStatBlock".
+ */
+export interface CodeAlongStatBlock {
+  badge: string;
+  value: string;
+  caption: string;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'codeAlongStat';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CodeAlongEpisodesBlock".
+ */
+export interface CodeAlongEpisodesBlock {
+  badge: string;
+  headline: string;
+  lede: string;
+  episodes: {
+    badge: string;
+    title: string;
+    href: string;
+    watch: string;
+    image?: (number | null) | Media;
+    /**
+     * CSS object-position, for example center 40%.
+     */
+    imagePosition?: string | null;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'codeAlongEpisodes';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CodeAlongAboutBlock".
+ */
+export interface CodeAlongAboutBlock {
+  badge: string;
+  /**
+   * The headline in runs. Tick Mark on the run that is highlighted.
+   */
+  headline: {
+    text: string;
+    mark?: boolean | null;
+    id?: string | null;
+  }[];
+  /**
+   * One row per paragraph.
+   */
+  body: {
+    paragraph: string;
+    id?: string | null;
+  }[];
+  cta: {
+    label: string;
+    href: string;
+  };
+  codeLabel: string;
+  /**
+   * One row per line of the sample. A blank line has no pieces.
+   */
+  code: {
+    /**
+     * The line in pieces, each styled as plain text, a comment, a keyword or a string.
+     */
+    tokens?:
+      | {
+          text: string;
+          kind?: ('comment' | 'keyword' | 'string') | null;
+          id?: string | null;
+        }[]
+      | null;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'codeAlongAbout';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CodeAlongHostsBlock".
+ */
+export interface CodeAlongHostsBlock {
+  badge: string;
+  headline: string;
+  lede: string;
+  hosts: {
+    name: string;
+    role: string;
+    image?: (number | null) | Media;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'codeAlongHosts';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CodeAlongTeachBlock".
+ */
+export interface CodeAlongTeachBlock {
+  badge: string;
+  /**
+   * The headline in runs. Tick Mark on the run that is highlighted.
+   */
+  headline: {
+    text: string;
+    mark?: boolean | null;
+    id?: string | null;
+  }[];
+  lede: string;
+  cta: {
+    label: string;
+    href: string;
+  };
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'codeAlongTeach';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CodeAlongBeFirstBlock".
+ */
+export interface CodeAlongBeFirstBlock {
+  badge: string;
+  headline: string;
+  lede: string;
+  label: string;
+  placeholder: string;
+  submit: string;
+  fine: string;
+  /**
+   * The phrase in the fine print that is set heavier.
+   */
+  fineEmphasis: string;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'codeAlongBeFirst';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DonateGiveBlock".
+ */
+export interface DonateGiveBlock {
+  breadcrumbAriaLabel: string;
+  breadcrumbHome: {
+    label: string;
+    href: string;
+  };
+  breadcrumbCurrent: string;
+  headlineFirst: string;
+  /**
+   * The second line, set in the accent colour.
+   */
+  headlineAccent: string;
+  tagline: string;
+  body: {
+    line: string;
+    id?: string | null;
+  }[];
+  trust: string;
+  otherWays: {
+    label: string;
+    href: string;
+  };
+  /**
+   * The link to Donorbox's own page. Its address is code.
+   */
+  fallbackLabel: string;
+  donorboxAriaLabel: string;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'donateGive';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DonateStatementBlock".
+ */
+export interface DonateStatementBlock {
+  /**
+   * The sentence in runs, in order. Give a run a tone to colour it.
+   */
+  segments: {
+    text: string;
+    tone?: ('cobalt' | 'forest') | null;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'donateStatement';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DonateFilmBlock".
+ */
+export interface DonateFilmBlock {
+  href: string;
+  ariaLabel: string;
+  image?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  imagePosition?: string | null;
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  label: string;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'donateFilm';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DonateWaysBlock".
+ */
+export interface DonateWaysBlock {
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  items: {
+    kind: 'link' | 'text' | 'details';
+    title: string;
+    /**
+     * For link and text rows.
+     */
+    body?: string | null;
+    /**
+     * For link rows.
+     */
+    link?: {
+      label?: string | null;
+      href?: string | null;
+    };
+    /**
+     * For details rows.
+     */
+    paragraphs?:
+      | {
+          form: 'text' | 'lines';
+          /**
+           * Running text, in runs. Give a run an address to make it a link.
+           */
+          parts?:
+            | {
+                text: string;
+                href?: string | null;
+                id?: string | null;
+              }[]
+            | null;
+          /**
+           * Fixed lines, one under another.
+           */
+          lines?:
+            | {
+                line: string;
+                id?: string | null;
+              }[]
+            | null;
+          id?: string | null;
+        }[]
+      | null;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'donateWays';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DonateQuestionsBlock".
+ */
+export interface DonateQuestionsBlock {
+  headline: string;
+  items: {
+    question: string;
+    answer: string;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'donateQuestions';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BeyondReadyHeroBlock".
+ */
+export interface BeyondReadyHeroBlock {
+  /**
+   * The links before the current page.
+   */
+  breadcrumb: {
+    label: string;
+    href: string;
+    id?: string | null;
+  }[];
+  breadcrumbCurrent: string;
+  brand: string;
+  cohort: string;
+  /**
+   * One word per line.
+   */
+  title: {
+    line: string;
+    id?: string | null;
+  }[];
+  facts: {
+    label: string;
+    value: string;
+    id?: string | null;
+  }[];
+  claimBefore: string;
+  claimHighlight: string;
+  lede: string;
+  primary: {
+    label: string;
+    href: string;
+  };
+  secondary: {
+    label: string;
+    href: string;
+  };
+  /**
+   * The line for employers, regions and schools.
+   */
+  groups: {
+    label: string;
+    href: string;
+  };
+  image?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  imagePosition?: string | null;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'beyondReadyHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BeyondReadyRolesBlock".
+ */
+export interface BeyondReadyRolesBlock {
+  /**
+   * One line per row.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  intro: string;
+  groupLabel: string;
+  problemLabel: string;
+  buildLabel: string;
+  roles: {
+    /**
+     * A key for this field, such as marketing.
+     */
+    slug: string;
+    label: string;
+    problem: string;
+    build: string;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'beyondReadyRoles';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BeyondReadySkillsBlock".
+ */
+export interface BeyondReadySkillsBlock {
+  /**
+   * One line per row.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  intro: string;
+  skills: {
+    name: string;
+    body: string;
+    id?: string | null;
+  }[];
+  centerLabel: string;
+  /**
+   * Read out by screen readers for the loop diagram.
+   */
+  loopLabel: string;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'beyondReadySkills';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BeyondReadyWeekBlock".
+ */
+export interface BeyondReadyWeekBlock {
+  /**
+   * One line per row.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  intro: string;
+  /**
+   * A day is a card (title, note, colour) or, with the off text filled in, a day off.
+   */
+  days: {
+    day: string;
+    off?: string | null;
+    title?: string | null;
+    note?: string | null;
+    tone?: ('cobalt' | 'paper' | 'ink' | 'lemon') | null;
+    id?: string | null;
+  }[];
+  closing: string;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'beyondReadyWeek';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BeyondReadyWhyBlock".
+ */
+export interface BeyondReadyWhyBlock {
+  headline: string;
+  claimBefore: string;
+  claimHighlight: string;
+  body: string;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'beyondReadyWhy';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BeyondReadyFaqBlock".
+ */
+export interface BeyondReadyFaqBlock {
+  headline: string;
+  items: {
+    question: string;
+    answer?: string | null;
+    /**
+     * Opens with the page.
+     */
+    open?: boolean | null;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'beyondReadyFaq';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BeyondReadyJoinBlock".
+ */
+export interface BeyondReadyJoinBlock {
+  headline: string;
+  /**
+   * One line per row.
+   */
+  body: {
+    line: string;
+    id?: string | null;
+  }[];
+  /**
+   * One line per row.
+   */
+  asideLines: {
+    line: string;
+    id?: string | null;
+  }[];
+  cta: {
+    label: string;
+    href: string;
+  };
+  bringHeadline: string;
+  bringItems: {
+    title: string;
+    body: string;
+    link: {
+      label: string;
+      href: string;
+    };
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'beyondReadyJoin';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ImpactReportFrameBlock".
+ */
+export interface ImpactReportFrameBlock {
+  /**
+   * The report's address, a file in public/.
+   */
+  src: string;
+  /**
+   * Read out by screen readers for the report frame.
+   */
+  title: string;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'impactReportFrame';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PartnerHeroBlock".
+ */
+export interface PartnerHeroBlock {
+  /**
+   * Read out by screen readers for the breadcrumb.
+   */
+  breadcrumbLabel: string;
+  /**
+   * The breadcrumb's first step.
+   */
+  home: {
+    label: string;
+    href: string;
+  };
+  /**
+   * This page's name, the last step.
+   */
+  current: string;
+  /**
+   * One row per line. The last line is set in the accent colour.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  lede: string;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'partnerHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PartnerCompanyBlock".
+ */
+export interface PartnerCompanyBlock {
+  headline: string;
+  promiseTitle: string;
+  promiseNote: string;
+  logos: {
+    /**
+     * The logo's alt text is the partner's name.
+     */
+    logo: number | Media;
+    /**
+     * Cap on rendered height in px, so logos of different shapes look even.
+     */
+    maxHeight: number;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'partnerCompany';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PartnerWhoBlock".
+ */
+export interface PartnerWhoBlock {
+  headline: string;
+  /**
+   * Read out by screen readers for the pills.
+   */
+  groupLabel: string;
+  /**
+   * The audience selected when the page loads.
+   */
+  initial: 'employer' | 'team' | 'board' | 'campus' | 'funder' | 'community' | 'volunteer';
+  audiences: {
+    key: 'employer' | 'team' | 'board' | 'campus' | 'funder' | 'community' | 'volunteer';
+    /**
+     * The pill's text.
+     */
+    label: string;
+    head: string;
+    body: string;
+    cta: {
+      label: string;
+      href: string;
+    };
+    image?: (number | null) | Media;
+    /**
+     * CSS object-position, for example center 40%.
+     */
+    imagePosition?: string | null;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'partnerWho';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PartnerContactBlock".
+ */
+export interface PartnerContactBlock {
+  /**
+   * One row per line.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  /**
+   * The sentence in pieces. A piece with a link becomes a link; the others are plain text.
+   */
+  intro: {
+    text: string;
+    href?: string | null;
+    id?: string | null;
+  }[];
+  /**
+   * One row per line.
+   */
+  address: {
+    line: string;
+    id?: string | null;
+  }[];
+  /**
+   * Read out by screen readers for the form.
+   */
+  formLabel: string;
+  nameLabel: string;
+  organizationLabel: string;
+  emailLabel: string;
+  emailPlaceholder: string;
+  want: {
+    label: string;
+    options: {
+      option: string;
+      id?: string | null;
+    }[];
+  };
+  messageLabel: string;
+  submit: string;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'partnerContact';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SignupBreadcrumbBlock".
+ */
+export interface SignupBreadcrumbBlock {
+  ariaLabel: string;
+  home: {
+    label: string;
+    href: string;
+  };
+  current: string;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'signupBreadcrumb';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SignupFormBlock".
+ */
+export interface SignupFormBlock {
+  ariaLabel: string;
+  headline: string;
+  lede: string;
+  words: {
+    intro: string;
+    want: string;
+    place: string;
+    cityEnd: string;
+    write: string;
+    at: string;
+    end: string;
+  };
+  fields: {
+    name: {
+      label: string;
+      placeholder: string;
+    };
+    email: {
+      label: string;
+      placeholder: string;
+    };
+    interest: {
+      label: string;
+      options: {
+        option: string;
+        id?: string | null;
+      }[];
+    };
+    city: {
+      label: string;
+      placeholder: string;
+    };
+    language: {
+      label: string;
+      options: {
+        option: string;
+        id?: string | null;
+      }[];
+    };
+  };
+  submit: string;
+  note: string;
+  sticker?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  stickerPosition?: string | null;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'signupForm';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SignupStepsBlock".
+ */
+export interface SignupStepsBlock {
+  headline: string;
+  steps: {
+    title: string;
+    body: string;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'signupSteps';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SignupTilesBlock".
+ */
+export interface SignupTilesBlock {
+  tiles: {
+    /**
+     * The headline, one row per line.
+     */
+    lines: {
+      line: string;
+      id?: string | null;
+    }[];
+    link: {
+      label: string;
+      href: string;
+    };
+    surface: 'cobalt' | 'forest';
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'signupTiles';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VolunteerHeroBlock".
+ */
+export interface VolunteerHeroBlock {
+  /**
+   * Read out by screen readers for the breadcrumb.
+   */
+  breadcrumbLabel: string;
+  homeLabel: string;
+  homeHref: string;
+  /**
+   * This page's name at the end of the breadcrumb.
+   */
+  current: string;
+  /**
+   * One row per line. The last line is set in the accent colour.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  lede: string;
+  actions?:
+    | {
+        label: string;
+        href: string;
+        external?: boolean | null;
+        variant: 'ink' | 'ghost';
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'volunteerHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VolunteerWaysBlock".
+ */
+export interface VolunteerWaysBlock {
+  /**
+   * One row per line.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  surface: 'paper' | 'paper-warm' | 'ink' | 'navy' | 'cobalt' | 'lemon' | 'forest' | 'crimson' | 'peach';
+  items: {
+    kind: 'text' | 'link';
+    title: string;
+    body: string;
+    /**
+     * Only rows of kind link show it.
+     */
+    link?: {
+      label?: string | null;
+      href?: string | null;
+      external?: boolean | null;
+    };
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'volunteerWays';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VolunteerClosingBlock".
+ */
+export interface VolunteerClosingBlock {
+  headline: string;
+  cta: {
+    label: string;
+    href: string;
+  };
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'volunteerClosing';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "news".
  */
 export interface News {
@@ -1373,6 +3102,7 @@ export interface PagesSelect<T extends boolean = true> {
   site?: T;
   slug?: T;
   description?: T;
+  navCurrent?: T;
   footerLinks?:
     | T
     | {
@@ -1408,6 +3138,56 @@ export interface PagesSelect<T extends boolean = true> {
         council?: T | CouncilBlockSelect<T>;
         report?: T | ReportBlockSelect<T>;
         buildWithUs?: T | BuildWithUsBlockSelect<T>;
+        centersHero?: T | CentersHeroBlockSelect<T>;
+        centersLocations?: T | CentersLocationsBlockSelect<T>;
+        centersInside?: T | CentersInsideBlockSelect<T>;
+        centersStats?: T | CentersStatsBlockSelect<T>;
+        centersQuote?: T | CentersQuoteBlockSelect<T>;
+        centersJoin?: T | CentersJoinBlockSelect<T>;
+        centersBring?: T | CentersBringBlockSelect<T>;
+        btgHero?: T | BtgHeroBlockSelect<T>;
+        btgGlance?: T | BtgGlanceBlockSelect<T>;
+        btgStages?: T | BtgStagesBlockSelect<T>;
+        btgPath?: T | BtgPathBlockSelect<T>;
+        btgStory?: T | BtgStoryBlockSelect<T>;
+        btgTeam?: T | BtgTeamBlockSelect<T>;
+        btgFaq?: T | BtgFaqBlockSelect<T>;
+        btgApply?: T | BtgApplyBlockSelect<T>;
+        btmHero?: T | BtmHeroBlockSelect<T>;
+        btmWays?: T | BtmWaysBlockSelect<T>;
+        btmClosing?: T | BtmClosingBlockSelect<T>;
+        codeAlongHero?: T | CodeAlongHeroBlockSelect<T>;
+        codeAlongStreaming?: T | CodeAlongStreamingBlockSelect<T>;
+        codeAlongStat?: T | CodeAlongStatBlockSelect<T>;
+        codeAlongEpisodes?: T | CodeAlongEpisodesBlockSelect<T>;
+        codeAlongAbout?: T | CodeAlongAboutBlockSelect<T>;
+        codeAlongHosts?: T | CodeAlongHostsBlockSelect<T>;
+        codeAlongTeach?: T | CodeAlongTeachBlockSelect<T>;
+        codeAlongBeFirst?: T | CodeAlongBeFirstBlockSelect<T>;
+        donateGive?: T | DonateGiveBlockSelect<T>;
+        donateStatement?: T | DonateStatementBlockSelect<T>;
+        donateFilm?: T | DonateFilmBlockSelect<T>;
+        donateWays?: T | DonateWaysBlockSelect<T>;
+        donateQuestions?: T | DonateQuestionsBlockSelect<T>;
+        beyondReadyHero?: T | BeyondReadyHeroBlockSelect<T>;
+        beyondReadyRoles?: T | BeyondReadyRolesBlockSelect<T>;
+        beyondReadySkills?: T | BeyondReadySkillsBlockSelect<T>;
+        beyondReadyWeek?: T | BeyondReadyWeekBlockSelect<T>;
+        beyondReadyWhy?: T | BeyondReadyWhyBlockSelect<T>;
+        beyondReadyFaq?: T | BeyondReadyFaqBlockSelect<T>;
+        beyondReadyJoin?: T | BeyondReadyJoinBlockSelect<T>;
+        impactReportFrame?: T | ImpactReportFrameBlockSelect<T>;
+        partnerHero?: T | PartnerHeroBlockSelect<T>;
+        partnerCompany?: T | PartnerCompanyBlockSelect<T>;
+        partnerWho?: T | PartnerWhoBlockSelect<T>;
+        partnerContact?: T | PartnerContactBlockSelect<T>;
+        signupBreadcrumb?: T | SignupBreadcrumbBlockSelect<T>;
+        signupForm?: T | SignupFormBlockSelect<T>;
+        signupSteps?: T | SignupStepsBlockSelect<T>;
+        signupTiles?: T | SignupTilesBlockSelect<T>;
+        volunteerHero?: T | VolunteerHeroBlockSelect<T>;
+        volunteerWays?: T | VolunteerWaysBlockSelect<T>;
+        volunteerClosing?: T | VolunteerClosingBlockSelect<T>;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -2066,6 +3846,1410 @@ export interface BuildWithUsBlockSelect<T extends boolean = true> {
         href?: T;
         variant?: T;
         id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CentersHeroBlock_select".
+ */
+export interface CentersHeroBlockSelect<T extends boolean = true> {
+  breadcrumb?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  headline?:
+    | T
+    | {
+        text?: T;
+        highlight?: T;
+        id?: T;
+      };
+  lede?: T;
+  primary?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  secondary?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  host?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  sticker?: T;
+  stickerPosition?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CentersLocationsBlock_select".
+ */
+export interface CentersLocationsBlockSelect<T extends boolean = true> {
+  headline?: T;
+  cities?:
+    | T
+    | {
+        name?: T;
+        status?: T;
+        statusLabel?: T;
+        detail?: T;
+        link?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        id?: T;
+      };
+  elsewhere?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CentersInsideBlock_select".
+ */
+export interface CentersInsideBlockSelect<T extends boolean = true> {
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  promiseTitle?: T;
+  promiseNote?: T;
+  stripsLabel?: T;
+  strips?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        image?: T;
+        imagePosition?: T;
+        zoom?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CentersStatsBlock_select".
+ */
+export interface CentersStatsBlockSelect<T extends boolean = true> {
+  stats?:
+    | T
+    | {
+        value?: T;
+        text?: T;
+        surface?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CentersQuoteBlock_select".
+ */
+export interface CentersQuoteBlockSelect<T extends boolean = true> {
+  image?: T;
+  imagePosition?: T;
+  text?: T;
+  attribution?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CentersJoinBlock_select".
+ */
+export interface CentersJoinBlockSelect<T extends boolean = true> {
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  body?: T;
+  email?:
+    | T
+    | {
+        label?: T;
+        placeholder?: T;
+      };
+  want?:
+    | T
+    | {
+        label?: T;
+        options?:
+          | T
+          | {
+              option?: T;
+              id?: T;
+            };
+      };
+  zip?:
+    | T
+    | {
+        label?: T;
+        placeholder?: T;
+      };
+  submit?: T;
+  sticker?: T;
+  stickerPosition?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CentersBringBlock_select".
+ */
+export interface CentersBringBlockSelect<T extends boolean = true> {
+  headline?: T;
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtgHeroBlock_select".
+ */
+export interface BtgHeroBlockSelect<T extends boolean = true> {
+  breadcrumb?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  current?: T;
+  badge?: T;
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  accent?: T;
+  ledeStrong?: T;
+  ledeRest?: T;
+  primary?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  secondary?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  thenCaption?: T;
+  thenImage?: T;
+  thenImagePosition?: T;
+  nextCaption?: T;
+  nextAccent?: T;
+  nextImage?: T;
+  nextImagePosition?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtgGlanceBlock_select".
+ */
+export interface BtgGlanceBlockSelect<T extends boolean = true> {
+  label?: T;
+  items?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        note?: T;
+        startsAt?: T;
+        timeZone?: T;
+        timeTbd?: T;
+        hideAfter?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtgStagesBlock_select".
+ */
+export interface BtgStagesBlockSelect<T extends boolean = true> {
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  intro?: T;
+  groupLabel?: T;
+  startLabel?: T;
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  stages?:
+    | T
+    | {
+        label?: T;
+        head?: T;
+        body?: T;
+        start?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtgPathBlock_select".
+ */
+export interface BtgPathBlockSelect<T extends boolean = true> {
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  intro?: T;
+  diagramLabel?: T;
+  steps?:
+    | T
+    | {
+        kicker?: T;
+        title?: T;
+        body?: T;
+        upcoming?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtgStoryBlock_select".
+ */
+export interface BtgStoryBlockSelect<T extends boolean = true> {
+  groupLabel?: T;
+  thenLabel?: T;
+  nowLabel?: T;
+  learners?:
+    | T
+    | {
+        label?: T;
+        then?: T;
+        now?: T;
+        image?: T;
+        imagePosition?: T;
+        quote?: T;
+        name?: T;
+        text?: T;
+        link?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtgTeamBlock_select".
+ */
+export interface BtgTeamBlockSelect<T extends boolean = true> {
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  intro?: T;
+  people?:
+    | T
+    | {
+        name?: T;
+        role?: T;
+        bio?: T;
+        image?: T;
+        imagePosition?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtgFaqBlock_select".
+ */
+export interface BtgFaqBlockSelect<T extends boolean = true> {
+  headline?: T;
+  items?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        open?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtgApplyBlock_select".
+ */
+export interface BtgApplyBlockSelect<T extends boolean = true> {
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  body?: T;
+  aside?:
+    | T
+    | {
+        title?: T;
+        meta?: T;
+        cta?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        ctaExternal?: T;
+      };
+  sponsor?:
+    | T
+    | {
+        strong?: T;
+        rest?: T;
+        link?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtmHeroBlock_select".
+ */
+export interface BtmHeroBlockSelect<T extends boolean = true> {
+  breadcrumbAriaLabel?: T;
+  home?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  current?: T;
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  lede?: T;
+  actions?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        variant?: T;
+        id?: T;
+      };
+  image?: T;
+  imagePosition?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtmWaysBlock_select".
+ */
+export interface BtmWaysBlockSelect<T extends boolean = true> {
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  surface?: T;
+  items?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        link?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BtmClosingBlock_select".
+ */
+export interface BtmClosingBlockSelect<T extends boolean = true> {
+  headline?: T;
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CodeAlongHeroBlock_select".
+ */
+export interface CodeAlongHeroBlockSelect<T extends boolean = true> {
+  breadcrumbLabel?: T;
+  breadcrumb?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  badge?: T;
+  logo?: T;
+  logoPosition?: T;
+  logoSize?: T;
+  headline?:
+    | T
+    | {
+        text?: T;
+        mark?: T;
+        id?: T;
+      };
+  credit?: T;
+  creditEmphasis?: T;
+  lede?:
+    | T
+    | {
+        paragraph?: T;
+        id?: T;
+      };
+  primaryCta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  secondaryCta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  still?: T;
+  stillPosition?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CodeAlongStreamingBlock_select".
+ */
+export interface CodeAlongStreamingBlockSelect<T extends boolean = true> {
+  badge?: T;
+  headline?: T;
+  playLabel?: T;
+  playHref?: T;
+  image?: T;
+  imagePosition?: T;
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CodeAlongStatBlock_select".
+ */
+export interface CodeAlongStatBlockSelect<T extends boolean = true> {
+  badge?: T;
+  value?: T;
+  caption?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CodeAlongEpisodesBlock_select".
+ */
+export interface CodeAlongEpisodesBlockSelect<T extends boolean = true> {
+  badge?: T;
+  headline?: T;
+  lede?: T;
+  episodes?:
+    | T
+    | {
+        badge?: T;
+        title?: T;
+        href?: T;
+        watch?: T;
+        image?: T;
+        imagePosition?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CodeAlongAboutBlock_select".
+ */
+export interface CodeAlongAboutBlockSelect<T extends boolean = true> {
+  badge?: T;
+  headline?:
+    | T
+    | {
+        text?: T;
+        mark?: T;
+        id?: T;
+      };
+  body?:
+    | T
+    | {
+        paragraph?: T;
+        id?: T;
+      };
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  codeLabel?: T;
+  code?:
+    | T
+    | {
+        tokens?:
+          | T
+          | {
+              text?: T;
+              kind?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CodeAlongHostsBlock_select".
+ */
+export interface CodeAlongHostsBlockSelect<T extends boolean = true> {
+  badge?: T;
+  headline?: T;
+  lede?: T;
+  hosts?:
+    | T
+    | {
+        name?: T;
+        role?: T;
+        image?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CodeAlongTeachBlock_select".
+ */
+export interface CodeAlongTeachBlockSelect<T extends boolean = true> {
+  badge?: T;
+  headline?:
+    | T
+    | {
+        text?: T;
+        mark?: T;
+        id?: T;
+      };
+  lede?: T;
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CodeAlongBeFirstBlock_select".
+ */
+export interface CodeAlongBeFirstBlockSelect<T extends boolean = true> {
+  badge?: T;
+  headline?: T;
+  lede?: T;
+  label?: T;
+  placeholder?: T;
+  submit?: T;
+  fine?: T;
+  fineEmphasis?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DonateGiveBlock_select".
+ */
+export interface DonateGiveBlockSelect<T extends boolean = true> {
+  breadcrumbAriaLabel?: T;
+  breadcrumbHome?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  breadcrumbCurrent?: T;
+  headlineFirst?: T;
+  headlineAccent?: T;
+  tagline?: T;
+  body?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  trust?: T;
+  otherWays?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  fallbackLabel?: T;
+  donorboxAriaLabel?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DonateStatementBlock_select".
+ */
+export interface DonateStatementBlockSelect<T extends boolean = true> {
+  segments?:
+    | T
+    | {
+        text?: T;
+        tone?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DonateFilmBlock_select".
+ */
+export interface DonateFilmBlockSelect<T extends boolean = true> {
+  href?: T;
+  ariaLabel?: T;
+  image?: T;
+  imagePosition?: T;
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  label?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DonateWaysBlock_select".
+ */
+export interface DonateWaysBlockSelect<T extends boolean = true> {
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  items?:
+    | T
+    | {
+        kind?: T;
+        title?: T;
+        body?: T;
+        link?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        paragraphs?:
+          | T
+          | {
+              form?: T;
+              parts?:
+                | T
+                | {
+                    text?: T;
+                    href?: T;
+                    id?: T;
+                  };
+              lines?:
+                | T
+                | {
+                    line?: T;
+                    id?: T;
+                  };
+              id?: T;
+            };
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DonateQuestionsBlock_select".
+ */
+export interface DonateQuestionsBlockSelect<T extends boolean = true> {
+  headline?: T;
+  items?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BeyondReadyHeroBlock_select".
+ */
+export interface BeyondReadyHeroBlockSelect<T extends boolean = true> {
+  breadcrumb?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  breadcrumbCurrent?: T;
+  brand?: T;
+  cohort?: T;
+  title?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  facts?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        id?: T;
+      };
+  claimBefore?: T;
+  claimHighlight?: T;
+  lede?: T;
+  primary?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  secondary?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  groups?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  image?: T;
+  imagePosition?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BeyondReadyRolesBlock_select".
+ */
+export interface BeyondReadyRolesBlockSelect<T extends boolean = true> {
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  intro?: T;
+  groupLabel?: T;
+  problemLabel?: T;
+  buildLabel?: T;
+  roles?:
+    | T
+    | {
+        slug?: T;
+        label?: T;
+        problem?: T;
+        build?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BeyondReadySkillsBlock_select".
+ */
+export interface BeyondReadySkillsBlockSelect<T extends boolean = true> {
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  intro?: T;
+  skills?:
+    | T
+    | {
+        name?: T;
+        body?: T;
+        id?: T;
+      };
+  centerLabel?: T;
+  loopLabel?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BeyondReadyWeekBlock_select".
+ */
+export interface BeyondReadyWeekBlockSelect<T extends boolean = true> {
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  intro?: T;
+  days?:
+    | T
+    | {
+        day?: T;
+        off?: T;
+        title?: T;
+        note?: T;
+        tone?: T;
+        id?: T;
+      };
+  closing?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BeyondReadyWhyBlock_select".
+ */
+export interface BeyondReadyWhyBlockSelect<T extends boolean = true> {
+  headline?: T;
+  claimBefore?: T;
+  claimHighlight?: T;
+  body?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BeyondReadyFaqBlock_select".
+ */
+export interface BeyondReadyFaqBlockSelect<T extends boolean = true> {
+  headline?: T;
+  items?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        open?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BeyondReadyJoinBlock_select".
+ */
+export interface BeyondReadyJoinBlockSelect<T extends boolean = true> {
+  headline?: T;
+  body?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  asideLines?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  bringHeadline?: T;
+  bringItems?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        link?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ImpactReportFrameBlock_select".
+ */
+export interface ImpactReportFrameBlockSelect<T extends boolean = true> {
+  src?: T;
+  title?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PartnerHeroBlock_select".
+ */
+export interface PartnerHeroBlockSelect<T extends boolean = true> {
+  breadcrumbLabel?: T;
+  home?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  current?: T;
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  lede?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PartnerCompanyBlock_select".
+ */
+export interface PartnerCompanyBlockSelect<T extends boolean = true> {
+  headline?: T;
+  promiseTitle?: T;
+  promiseNote?: T;
+  logos?:
+    | T
+    | {
+        logo?: T;
+        maxHeight?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PartnerWhoBlock_select".
+ */
+export interface PartnerWhoBlockSelect<T extends boolean = true> {
+  headline?: T;
+  groupLabel?: T;
+  initial?: T;
+  audiences?:
+    | T
+    | {
+        key?: T;
+        label?: T;
+        head?: T;
+        body?: T;
+        cta?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        image?: T;
+        imagePosition?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PartnerContactBlock_select".
+ */
+export interface PartnerContactBlockSelect<T extends boolean = true> {
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  intro?:
+    | T
+    | {
+        text?: T;
+        href?: T;
+        id?: T;
+      };
+  address?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  formLabel?: T;
+  nameLabel?: T;
+  organizationLabel?: T;
+  emailLabel?: T;
+  emailPlaceholder?: T;
+  want?:
+    | T
+    | {
+        label?: T;
+        options?:
+          | T
+          | {
+              option?: T;
+              id?: T;
+            };
+      };
+  messageLabel?: T;
+  submit?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SignupBreadcrumbBlock_select".
+ */
+export interface SignupBreadcrumbBlockSelect<T extends boolean = true> {
+  ariaLabel?: T;
+  home?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  current?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SignupFormBlock_select".
+ */
+export interface SignupFormBlockSelect<T extends boolean = true> {
+  ariaLabel?: T;
+  headline?: T;
+  lede?: T;
+  words?:
+    | T
+    | {
+        intro?: T;
+        want?: T;
+        place?: T;
+        cityEnd?: T;
+        write?: T;
+        at?: T;
+        end?: T;
+      };
+  fields?:
+    | T
+    | {
+        name?:
+          | T
+          | {
+              label?: T;
+              placeholder?: T;
+            };
+        email?:
+          | T
+          | {
+              label?: T;
+              placeholder?: T;
+            };
+        interest?:
+          | T
+          | {
+              label?: T;
+              options?:
+                | T
+                | {
+                    option?: T;
+                    id?: T;
+                  };
+            };
+        city?:
+          | T
+          | {
+              label?: T;
+              placeholder?: T;
+            };
+        language?:
+          | T
+          | {
+              label?: T;
+              options?:
+                | T
+                | {
+                    option?: T;
+                    id?: T;
+                  };
+            };
+      };
+  submit?: T;
+  note?: T;
+  sticker?: T;
+  stickerPosition?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SignupStepsBlock_select".
+ */
+export interface SignupStepsBlockSelect<T extends boolean = true> {
+  headline?: T;
+  steps?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SignupTilesBlock_select".
+ */
+export interface SignupTilesBlockSelect<T extends boolean = true> {
+  tiles?:
+    | T
+    | {
+        lines?:
+          | T
+          | {
+              line?: T;
+              id?: T;
+            };
+        link?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        surface?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VolunteerHeroBlock_select".
+ */
+export interface VolunteerHeroBlockSelect<T extends boolean = true> {
+  breadcrumbLabel?: T;
+  homeLabel?: T;
+  homeHref?: T;
+  current?: T;
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  lede?: T;
+  actions?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        external?: T;
+        variant?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VolunteerWaysBlock_select".
+ */
+export interface VolunteerWaysBlockSelect<T extends boolean = true> {
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  surface?: T;
+  items?:
+    | T
+    | {
+        kind?: T;
+        title?: T;
+        body?: T;
+        link?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              external?: T;
+            };
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VolunteerClosingBlock_select".
+ */
+export interface VolunteerClosingBlockSelect<T extends boolean = true> {
+  headline?: T;
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
       };
   anchor?: T;
   id?: T;
