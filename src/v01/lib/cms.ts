@@ -1,9 +1,12 @@
 import config from "@payload-config";
-import { getPayload } from "payload";
+import { getPayload, type Payload } from "payload";
 import type {
   AudienceColumnsBlock,
   CardGridBlock,
+  Event,
   EventListBlock,
+  Footer,
+  Header,
   HeroBlock,
   ImpactStatsBlock,
   LogoWallBlock,
@@ -15,13 +18,19 @@ import type {
   SignupSentenceBlock,
   StatementBlock,
 } from "@/payload-types";
+import { LOCALES, THIS_SITE, type Locale } from "@/payload/sites";
+import type { BlocksPageContent, SectionBlock } from "../content/blocks.types";
+import { home } from "../content/home";
+import { siteFooter, siteHeader } from "../content/site";
 import type {
   AboutContent,
   EventTag,
   EventsContent,
   FilmContent,
+  FooterContent,
+  HeaderContent,
   HeroContent,
-  HomeContent,
+  HomeEvent,
   ImageRef,
   ImpactContent,
   LinkRef,
@@ -112,29 +121,34 @@ export function pathsFromCms(block: CardGridBlock): PathsContent {
   };
 }
 
-/** The filter chips match on tags, so they come from the file content. */
-export function eventsFromCms(block: EventListBlock, base: EventsContent): EventsContent {
+/** One event as Home's list and the Events page take it. */
+export function eventFromCms(event: Event): HomeEvent {
+  return {
+    ...timed(event),
+    id: event.eventId,
+    title: event.title,
+    description: event.description,
+    tags: (event.tags ?? []) as EventTag[],
+    meta: (event.meta ?? []).map((row) => row.text),
+    facts: event.facts?.length ? event.facts.map((fact) => ({ label: fact.label, value: fact.value })) : undefined,
+    dateLabel:
+      event.dateLabel?.eyebrow && event.dateLabel.value
+        ? { eyebrow: event.dateLabel.eyebrow, value: event.dateLabel.value }
+        : undefined,
+    image: image(event.image, event.imagePosition),
+    signup: link(event.signup),
+    hidden: opt(event.hidden),
+  };
+}
+
+/** The filter chips match on tags, so they come from the file content. The events come resolved, in order. */
+export function eventsFromCms(block: EventListBlock, base: EventsContent, events: Event[]): EventsContent {
   return {
     headline: block.headline,
     note: block.note,
     filterLabel: block.filterLabel,
     filters: base.filters,
-    events: (block.events ?? []).map((event) => ({
-      ...timed(event),
-      id: event.eventId,
-      title: event.title,
-      description: event.description,
-      tags: (event.tags ?? []) as EventTag[],
-      meta: (event.meta ?? []).map((row) => row.text),
-      facts: event.facts?.length ? event.facts.map((fact) => ({ label: fact.label, value: fact.value })) : undefined,
-      dateLabel:
-        event.dateLabel?.eyebrow && event.dateLabel.value
-          ? { eyebrow: event.dateLabel.eyebrow, value: event.dateLabel.value }
-          : undefined,
-      image: image(event.image, event.imagePosition),
-      signup: link(event.signup),
-      hidden: opt(event.hidden),
-    })),
+    events: events.map(eventFromCms),
     empty: { text: block.empty.text, reset: block.empty.reset },
     calendar: link(block.calendar),
   };
@@ -219,53 +233,201 @@ export function signupFromCms(block: SignupSentenceBlock, base: SignupSentenceCo
   };
 }
 
-/** Each block's section of HomeContent. Header and footer are site chrome, not page blocks. */
-function applyBlock(content: HomeContent, block: NonNullable<Page["layout"]>[number], base: HomeContent): HomeContent {
+/** Where a page sits, for the parts of the header that depend on it. */
+type Place = {
+  locale: Locale;
+  /** The path after the locale: "" for Home, "/donate" for Donate. */
+  path: string;
+  /** The languages this page exists in. */
+  locales: Locale[];
+};
+
+/** The language switch: this page in the other language when it has one, that language's Home otherwise. */
+function languages(place: Place): HeaderContent["languages"] {
+  return LOCALES.map((locale) =>
+    locale === place.locale
+      ? { code: locale.toUpperCase(), lang: locale, href: "#top", current: true }
+      : {
+          code: locale.toUpperCase(),
+          lang: locale,
+          href: place.locales.includes(locale) ? `/${locale}${place.path}` : `/${locale}`,
+        },
+  );
+}
+
+/** The header global, with the current nav item and the logo and language links set for this page. */
+export function headerFromCms(header: Header, place: Place): HeaderContent | undefined {
+  const logo = header.logo;
+  if (!logo || typeof logo === "number" || !logo.url || !logo.width || !logo.height) return undefined;
+  const here = `/${place.locale}${place.path}`;
+  return {
+    strip: (header.strip ?? []).map((row) => row.text),
+    logo: { src: logo.url, width: logo.width, height: logo.height },
+    homeLabel: header.homeLabel,
+    homeHref: place.path ? `/${place.locale}` : "#top",
+    navLabel: header.navLabel,
+    menuLabel: header.menuLabel,
+    nav: (header.nav ?? []).map((item) => ({
+      label: item.label,
+      href: item.href,
+      ...(item.href === here ? { current: true } : {}),
+      ...(item.children?.length
+        ? { children: item.children.map((child) => ({ title: child.title, description: child.description, href: child.href })) }
+        : {}),
+    })),
+    languages: languages(place),
+    cta: link(header.cta),
+    donate: { ...link(header.donate), current: header.donate.href === here },
+    campaign: header.campaign,
+    languagesLabel: header.languagesLabel,
+    quickLinks: header.quickLinks?.length ? header.quickLinks.map(link) : undefined,
+  };
+}
+
+export function footerFromCms(footer: Footer): FooterContent | undefined {
+  const logo = footer.logo;
+  if (!logo || typeof logo === "number" || !logo.url || !logo.width || !logo.height) return undefined;
+  return {
+    logo: { src: logo.url, alt: logo.alt ?? "", width: logo.width, height: logo.height },
+    tagline: footer.tagline,
+    navLabel: footer.navLabel,
+    columns: (footer.columns ?? []).map((column) => ({
+      title: column.title,
+      links: (column.links ?? []).map((row) => ({ ...link(row), ...(row.external ? { external: true } : {}) })),
+    })),
+    contact: {
+      title: footer.contact.title,
+      phone: link(footer.contact.phone),
+      email: link(footer.contact.email),
+      address: (footer.contact.address ?? []).map((row) => row.line),
+    },
+    legal: (footer.legal ?? []).map((row) => row.line),
+  };
+}
+
+/** The usual section id for each block type, as Home has always used them. A block's anchor field overrides it. */
+const ANCHORS: Partial<Record<PageBlock["blockType"], string>> = {
+  programList: "programs",
+  cardGrid: "paths",
+  eventList: "events",
+  statement: "about",
+  impactStats: "impact",
+  audienceColumns: "partner",
+  signupSentence: "signup",
+};
+
+type PageBlock = NonNullable<Page["layout"]>[number];
+
+/** Payload's block as the section it renders. Parts that are code (form endpoints, filter chips) come from Home's file content. */
+function toSection(block: PageBlock, events: Event[]): SectionBlock | undefined {
+  const key = block.id ?? block.blockType;
+  const id = opt(block.anchor) ?? ANCHORS[block.blockType];
   switch (block.blockType) {
     case "hero":
-      return { ...content, hero: heroFromCms(block, base.hero) };
+      return { type: "hero", key, id, content: heroFromCms(block, home.hero) };
     case "nextUp":
-      return { ...content, nextUp: nextUpFromCms(block) };
+      return { type: "nextUp", key, id, content: nextUpFromCms(block) };
     case "programList":
-      return { ...content, programs: programsFromCms(block) };
+      return { type: "programs", key, id, content: programsFromCms(block) };
     case "cardGrid":
-      return { ...content, paths: pathsFromCms(block) };
+      return { type: "paths", key, id, content: pathsFromCms(block) };
     case "eventList":
-      return { ...content, events: eventsFromCms(block, base.events) };
+      return { type: "events", key, id, content: eventsFromCms(block, home.events, events) };
     case "statement":
-      return { ...content, about: aboutFromCms(block) };
+      return { type: "about", key, id, content: aboutFromCms(block) };
     case "impactStats":
-      return { ...content, impact: impactFromCms(block) };
+      return { type: "impact", key, id, content: impactFromCms(block) };
     case "mediaSplit":
-      return { ...content, film: filmFromCms(block) };
+      return { type: "film", key, id, content: filmFromCms(block) };
     case "logoWall":
-      return { ...content, partners: partnersFromCms(block) };
+      return { type: "partners", key, id, content: partnersFromCms(block) };
     case "audienceColumns":
-      return { ...content, partnerCta: partnerCtaFromCms(block) };
+      return { type: "partnerCta", key, id, content: partnerCtaFromCms(block) };
     case "signupSentence":
-      return { ...content, signup: signupFromCms(block, base.signup) };
+      return { type: "signup", key, id, content: signupFromCms(block, home.signup) };
     default:
-      return content;
+      return undefined;
   }
 }
 
+const published = (doc: { _status?: string | null }) => doc._status !== "draft";
+
+/** The CMS, or null when this build has no database. */
+async function cms(): Promise<Payload | null> {
+  if (!process.env.DATABASE_URI && !process.env.PAYLOAD_DATABASE_URL) return null;
+  return getPayload({ config });
+}
+
 /**
- * Home with every block Payload holds swapped in. Header and footer,
- * and the whole page when the database is unset or down, come from src/v01/content/home.ts.
+ * The events an event list shows: the ones it picked, in its order, or every
+ * published event on this site, soonest first. Past events hide themselves in the section.
  */
-export async function getHomeContent(fallback: HomeContent): Promise<HomeContent> {
-  if (!process.env.DATABASE_URI && !process.env.PAYLOAD_DATABASE_URL) return fallback;
+async function eventsFor(payload: Payload, block: EventListBlock, locale: Locale): Promise<Event[]> {
+  const picked = (block.events ?? []).filter((event): event is Event => typeof event === "object" && published(event));
+  if (block.events?.length) return picked;
+  const { docs } = await payload.find({
+    collection: "events",
+    where: { site: { equals: THIS_SITE }, _status: { equals: "published" } },
+    sort: "startsAt",
+    locale,
+    fallbackLocale: "en",
+    depth: 1,
+    limit: 100,
+  });
+  return docs;
+}
+
+export type LoadedPage = BlocksPageContent & { title: string; description?: string; locales: Locale[] };
+
+/**
+ * A published page of this site by slug, its blocks in order, with the header and footer globals.
+ * "missing" when there is no such page or it has no copy in this language yet (a page is in Spanish
+ * once its Spanish title is filled in). "offline" when the database is unset or down, so the caller
+ * can fall back to the file content.
+ */
+export async function loadPage(slug: string, locale: Locale): Promise<LoadedPage | "missing" | "offline"> {
+  let payload: Payload | null;
   try {
-    const payload = await getPayload({ config });
-    const { docs } = await payload.find({
-      collection: "pages",
-      where: { site: { equals: "bcc" }, slug: { equals: "home" } },
-      depth: 1,
-      limit: 1,
-    });
-    return (docs[0]?.layout ?? []).reduce((content, block) => applyBlock(content, block, fallback), fallback);
+    payload = await cms();
   } catch (error) {
-    console.warn("Payload unavailable, Home falls back to src/v01/content/home.ts", error);
-    return fallback;
+    console.warn("Payload unavailable, falling back to the file content", error);
+    return "offline";
+  }
+  if (!payload) return "offline";
+  try {
+    const where = { site: { equals: THIS_SITE }, slug: { equals: slug }, _status: { equals: "published" } };
+    const titles = await payload.find({ collection: "pages", where, locale: "all", depth: 0, limit: 1, select: { title: true } });
+    const title = titles.docs[0]?.title as unknown as Partial<Record<Locale, string | null>> | undefined;
+    if (!title) return "missing";
+    const locales = LOCALES.filter((code) => title[code]);
+    if (!locales.includes(locale)) return "missing";
+
+    const [{ docs }, header, footer] = await Promise.all([
+      payload.find({ collection: "pages", where, locale, fallbackLocale: "en", depth: 2, limit: 1 }),
+      payload.findGlobal({ slug: "header", locale, fallbackLocale: "en", depth: 1 }),
+      payload.findGlobal({ slug: "footer", locale, fallbackLocale: "en", depth: 1 }),
+    ]);
+    const page = docs[0];
+    if (!page) return "missing";
+
+    const blocks = await Promise.all(
+      (page.layout ?? []).map(async (block) =>
+        toSection(block, block.blockType === "eventList" ? await eventsFor(payload, block, locale) : []),
+      ),
+    );
+    const path = slug === "home" ? "" : `/${slug}`;
+    const place = { locale, path, locales };
+    return {
+      title: page.title,
+      description: opt(page.description),
+      locales,
+      // Until the globals are filled in, the chrome comes from src/v01/content/site.ts.
+      header: headerFromCms(header, place) ?? { ...siteHeader({ homeHref: path ? undefined : "#top" }), languages: languages(place) },
+      footer: footerFromCms(footer) ?? siteFooter(),
+      blocks: blocks.filter((block): block is SectionBlock => Boolean(block)),
+    };
+  } catch (error) {
+    console.warn(`Payload unavailable, /${locale}/${slug} falls back to the file content`, error);
+    return "offline";
   }
 }
