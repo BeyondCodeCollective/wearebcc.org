@@ -1,3 +1,9 @@
+/* Fluid display sizes only this section uses. */
+.root {
+  --ca-stat: clamp(7.5rem, 20vw, 18.75rem);
+  --ca-stat-caption: clamp(1.875rem, 3.4vw, 3rem);
+}
+
 .stack {
   display: flex;
   flex-direction: column;

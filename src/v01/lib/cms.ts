@@ -5,6 +5,14 @@ import { normalizeNews, type NewsPost } from "@/lib/news";
 import type {
   AudienceColumnsBlock,
   CardGridBlock,
+  CodeAlongAboutBlock,
+  CodeAlongBeFirstBlock,
+  CodeAlongEpisodesBlock,
+  CodeAlongHeroBlock,
+  CodeAlongHostsBlock,
+  CodeAlongStatBlock,
+  CodeAlongStreamingBlock,
+  CodeAlongTeachBlock,
   EmailSignupBlock,
   EventArchiveBlock,
   EventsHeroBlock,
@@ -27,6 +35,18 @@ import type {
   StatementBlock,
 } from "@/payload-types";
 import { LOCALES, THIS_SITE, type Locale } from "@/payload/sites";
+import { codeAlong } from "../content/codeAlong";
+import type {
+  AboutShowContent,
+  BeFirstContent,
+  CodeAlongHeroContent,
+  EpisodesContent,
+  HostsContent,
+  MarkedText,
+  NowStreamingContent,
+  StatContent,
+  TeachContent,
+} from "../content/codeAlong.types";
 import type { BlocksPageContent, SectionBlock } from "../content/blocks.types";
 import { events as eventsPage } from "../content/events";
 import type {
@@ -349,6 +369,109 @@ export function signupFromCms(block: SignupSentenceBlock, base: SignupSentenceCo
   };
 }
 
+/** A link row; one to another site opens in a new tab, as the file content sets them. */
+const ctaLink = (value: { label: string; href: string }): LinkRef => ({
+  ...link(value),
+  ...(/^https?:/.test(value.href) ? { external: true } : {}),
+});
+
+const marked = (rows: { text: string; mark?: boolean | null }[]): MarkedText =>
+  rows.map((row) => ({ text: row.text, ...(row.mark ? { mark: true } : {}) }));
+
+export function codeAlongHeroFromCms(block: CodeAlongHeroBlock, base: CodeAlongHeroContent): CodeAlongHeroContent {
+  const logo = image(block.logo);
+  return {
+    breadcrumbLabel: block.breadcrumbLabel,
+    breadcrumb: block.breadcrumb.map((item) => ({ label: item.label, href: opt(item.href) })),
+    badge: block.badge,
+    logo: { src: logo?.src ?? base.logo.src, alt: logo?.alt ?? base.logo.alt, size: block.logoSize },
+    headline: marked(block.headline),
+    credit: block.credit,
+    creditEmphasis: block.creditEmphasis,
+    lede: block.lede.map((row) => row.paragraph),
+    primaryCta: ctaLink(block.primaryCta),
+    secondaryCta: ctaLink(block.secondaryCta),
+    still: image(block.still, block.stillPosition) ?? base.still,
+  };
+}
+
+export function codeAlongStreamingFromCms(block: CodeAlongStreamingBlock, base: NowStreamingContent): NowStreamingContent {
+  return {
+    badge: block.badge,
+    headline: block.headline,
+    playLabel: block.playLabel,
+    playHref: block.playHref,
+    image: image(block.image, block.imagePosition) ?? base.image,
+    cta: ctaLink(block.cta),
+  };
+}
+
+export function codeAlongStatFromCms(block: CodeAlongStatBlock): StatContent {
+  return { badge: block.badge, value: block.value, caption: block.caption };
+}
+
+export function codeAlongEpisodesFromCms(block: CodeAlongEpisodesBlock, base: EpisodesContent): EpisodesContent {
+  return {
+    badge: block.badge,
+    headline: block.headline,
+    lede: block.lede,
+    episodes: block.episodes.map((row, index) => ({
+      id: `ep-${index + 1}`,
+      badge: row.badge,
+      title: row.title,
+      href: row.href,
+      watch: row.watch,
+      image: image(row.image, row.imagePosition) ?? base.episodes[index]?.image ?? base.episodes[0].image,
+    })),
+  };
+}
+
+export function codeAlongAboutFromCms(block: CodeAlongAboutBlock): AboutShowContent {
+  return {
+    badge: block.badge,
+    headline: marked(block.headline),
+    body: block.body.map((row) => row.paragraph),
+    cta: ctaLink(block.cta),
+    codeLabel: block.codeLabel,
+    code: block.code.map((line) =>
+      (line.tokens ?? []).map((token) => ({ text: token.text, ...(token.kind ? { kind: token.kind } : {}) })),
+    ),
+  };
+}
+
+export function codeAlongHostsFromCms(block: CodeAlongHostsBlock, base: HostsContent): HostsContent {
+  return {
+    badge: block.badge,
+    headline: block.headline,
+    lede: block.lede,
+    hosts: block.hosts.map((row, index) => ({
+      name: row.name,
+      role: row.role,
+      image: image(row.image) ?? base.hosts[index]?.image ?? base.hosts[0].image,
+    })),
+  };
+}
+
+export function codeAlongTeachFromCms(block: CodeAlongTeachBlock): TeachContent {
+  return { badge: block.badge, headline: marked(block.headline), lede: block.lede, cta: ctaLink(block.cta) };
+}
+
+/** The form's endpoint and messages are code, so they come from the file content. */
+export function codeAlongBeFirstFromCms(block: CodeAlongBeFirstBlock, base: BeFirstContent): BeFirstContent {
+  return {
+    badge: block.badge,
+    headline: block.headline,
+    lede: block.lede,
+    label: block.label,
+    placeholder: block.placeholder,
+    submit: block.submit,
+    fine: block.fine,
+    fineEmphasis: block.fineEmphasis,
+    subscribe: base.subscribe,
+    messages: base.messages,
+  };
+}
+
 /** Where a page sits, for the parts of the header that depend on it. */
 type Place = {
   locale: Locale;
@@ -469,6 +592,22 @@ function toSection(block: PageBlock, events: Event[]): SectionBlock | undefined 
       return { type: "archive", key, id, content: archiveFromCms(block) };
     case "emailSignup":
       return { type: "neverMiss", key, id, content: neverMissFromCms(block, eventsPage.neverMiss) };
+    case "codeAlongHero":
+      return { type: "codeAlongHero", key, id, content: codeAlongHeroFromCms(block, codeAlong.hero) };
+    case "codeAlongStreaming":
+      return { type: "codeAlongStreaming", key, id, content: codeAlongStreamingFromCms(block, codeAlong.streaming) };
+    case "codeAlongStat":
+      return { type: "codeAlongStat", key, id, content: codeAlongStatFromCms(block) };
+    case "codeAlongEpisodes":
+      return { type: "codeAlongEpisodes", key, id, content: codeAlongEpisodesFromCms(block, codeAlong.episodes) };
+    case "codeAlongAbout":
+      return { type: "codeAlongAbout", key, id, content: codeAlongAboutFromCms(block) };
+    case "codeAlongHosts":
+      return { type: "codeAlongHosts", key, id, content: codeAlongHostsFromCms(block, codeAlong.hosts) };
+    case "codeAlongTeach":
+      return { type: "codeAlongTeach", key, id, content: codeAlongTeachFromCms(block) };
+    case "codeAlongBeFirst":
+      return { type: "codeAlongBeFirst", key, id, content: codeAlongBeFirstFromCms(block, codeAlong.beFirst) };
     default:
       return undefined;
   }

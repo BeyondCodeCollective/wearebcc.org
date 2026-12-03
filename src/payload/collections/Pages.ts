@@ -2,6 +2,14 @@ import type { CollectionConfig } from "payload";
 import { Hero } from "../blocks/Hero";
 import { AudienceColumns } from "../blocks/AudienceColumns";
 import { CardGrid } from "../blocks/CardGrid";
+import { CodeAlongAbout } from "../blocks/CodeAlongAbout";
+import { CodeAlongBeFirst } from "../blocks/CodeAlongBeFirst";
+import { CodeAlongEpisodes } from "../blocks/CodeAlongEpisodes";
+import { CodeAlongHero } from "../blocks/CodeAlongHero";
+import { CodeAlongHosts } from "../blocks/CodeAlongHosts";
+import { CodeAlongStat } from "../blocks/CodeAlongStat";
+import { CodeAlongStreaming } from "../blocks/CodeAlongStreaming";
+import { CodeAlongTeach } from "../blocks/CodeAlongTeach";
 import { EmailSignup } from "../blocks/EmailSignup";
 import { EventArchive } from "../blocks/EventArchive";
 import { EventList } from "../blocks/EventList";
@@ -18,7 +26,8 @@ import { anchorField, localizeCopy, siteField, slugField } from "../fields";
 import { THIS_SITE, revalidate } from "../sites";
 
 const BLOCKS = [Hero, NextUp, ProgramList, CardGrid, EventList, Statement, ImpactStats, MediaSplit, LogoWall, AudienceColumns, SignupSentence,
-  EventsHero, SessionList, EventArchive, EmailSignup];
+  EventsHero, SessionList, EventArchive, EmailSignup,
+  CodeAlongHero, CodeAlongStreaming, CodeAlongStat, CodeAlongEpisodes, CodeAlongAbout, CodeAlongHosts, CodeAlongTeach, CodeAlongBeFirst];
 
 /**
  * A page is a slug and an ordered list of blocks, served at /en/<slug> and /es/<slug>

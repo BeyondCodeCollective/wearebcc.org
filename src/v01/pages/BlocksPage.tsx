@@ -1,5 +1,13 @@
 import type { BlocksPageContent, SectionBlock } from "../content/blocks.types";
 import { About } from "../sections/About";
+import { AboutShow as CodeAlongAbout } from "../sections/codeAlong/AboutShow";
+import { BeFirst as CodeAlongBeFirst } from "../sections/codeAlong/BeFirst";
+import { Episodes as CodeAlongEpisodes } from "../sections/codeAlong/Episodes";
+import { Hero as CodeAlongHero } from "../sections/codeAlong/Hero";
+import { Hosts as CodeAlongHosts } from "../sections/codeAlong/Hosts";
+import { NowStreaming as CodeAlongStreaming } from "../sections/codeAlong/NowStreaming";
+import { Stat as CodeAlongStat } from "../sections/codeAlong/Stat";
+import { Teach as CodeAlongTeach } from "../sections/codeAlong/Teach";
 import { Events } from "../sections/Events";
 import { Archive } from "../sections/events/Archive";
 import { EventList as SessionList } from "../sections/events/EventList";
@@ -56,6 +64,23 @@ function Section({ block }: { block: SectionBlock }) {
       return <Archive id={block.id} content={block.content} />;
     case "neverMiss":
       return <NeverMiss id={block.id} content={block.content} />;
+    // The Code Along sections set their own ids (top, episodes, signup), which its links rely on.
+    case "codeAlongHero":
+      return <CodeAlongHero content={block.content} />;
+    case "codeAlongStreaming":
+      return <CodeAlongStreaming content={block.content} />;
+    case "codeAlongStat":
+      return <CodeAlongStat content={block.content} />;
+    case "codeAlongEpisodes":
+      return <CodeAlongEpisodes content={block.content} />;
+    case "codeAlongAbout":
+      return <CodeAlongAbout content={block.content} />;
+    case "codeAlongHosts":
+      return <CodeAlongHosts content={block.content} />;
+    case "codeAlongTeach":
+      return <CodeAlongTeach content={block.content} />;
+    case "codeAlongBeFirst":
+      return <CodeAlongBeFirst content={block.content} />;
   }
 }
 

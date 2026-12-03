@@ -178,6 +178,14 @@ export interface Page {
         | SessionListBlock
         | EventArchiveBlock
         | EmailSignupBlock
+        | CodeAlongHeroBlock
+        | CodeAlongStreamingBlock
+        | CodeAlongStatBlock
+        | CodeAlongEpisodesBlock
+        | CodeAlongAboutBlock
+        | CodeAlongHostsBlock
+        | CodeAlongTeachBlock
+        | CodeAlongBeFirstBlock
       )[]
     | null;
   updatedAt: string;
@@ -872,6 +880,264 @@ export interface EmailSignupBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CodeAlongHeroBlock".
+ */
+export interface CodeAlongHeroBlock {
+  breadcrumbLabel: string;
+  /**
+   * Leave the last item's link empty: it is this page.
+   */
+  breadcrumb: {
+    label: string;
+    href?: string | null;
+    id?: string | null;
+  }[];
+  badge: string;
+  logo?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  logoPosition?: string | null;
+  /**
+   * Rendered width in px.
+   */
+  logoSize: number;
+  /**
+   * The headline in runs. Tick Mark on the run that is highlighted.
+   */
+  headline: {
+    text: string;
+    mark?: boolean | null;
+    id?: string | null;
+  }[];
+  credit: string;
+  /**
+   * The phrase in the credit that is set loudest.
+   */
+  creditEmphasis: string;
+  /**
+   * One row per paragraph.
+   */
+  lede: {
+    paragraph: string;
+    id?: string | null;
+  }[];
+  primaryCta: {
+    label: string;
+    href: string;
+  };
+  secondaryCta: {
+    label: string;
+    href: string;
+  };
+  still?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  stillPosition?: string | null;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'codeAlongHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CodeAlongStreamingBlock".
+ */
+export interface CodeAlongStreamingBlock {
+  badge: string;
+  headline: string;
+  playLabel: string;
+  playHref: string;
+  image?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  imagePosition?: string | null;
+  cta: {
+    label: string;
+    href: string;
+  };
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'codeAlongStreaming';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CodeAlongStatBlock".
+ */
+export interface CodeAlongStatBlock {
+  badge: string;
+  value: string;
+  caption: string;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'codeAlongStat';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CodeAlongEpisodesBlock".
+ */
+export interface CodeAlongEpisodesBlock {
+  badge: string;
+  headline: string;
+  lede: string;
+  episodes: {
+    badge: string;
+    title: string;
+    href: string;
+    watch: string;
+    image?: (number | null) | Media;
+    /**
+     * CSS object-position, for example center 40%.
+     */
+    imagePosition?: string | null;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'codeAlongEpisodes';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CodeAlongAboutBlock".
+ */
+export interface CodeAlongAboutBlock {
+  badge: string;
+  /**
+   * The headline in runs. Tick Mark on the run that is highlighted.
+   */
+  headline: {
+    text: string;
+    mark?: boolean | null;
+    id?: string | null;
+  }[];
+  /**
+   * One row per paragraph.
+   */
+  body: {
+    paragraph: string;
+    id?: string | null;
+  }[];
+  cta: {
+    label: string;
+    href: string;
+  };
+  codeLabel: string;
+  /**
+   * One row per line of the sample. A blank line has no pieces.
+   */
+  code: {
+    /**
+     * The line in pieces, each styled as plain text, a comment, a keyword or a string.
+     */
+    tokens?:
+      | {
+          text: string;
+          kind?: ('comment' | 'keyword' | 'string') | null;
+          id?: string | null;
+        }[]
+      | null;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'codeAlongAbout';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CodeAlongHostsBlock".
+ */
+export interface CodeAlongHostsBlock {
+  badge: string;
+  headline: string;
+  lede: string;
+  hosts: {
+    name: string;
+    role: string;
+    image?: (number | null) | Media;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'codeAlongHosts';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CodeAlongTeachBlock".
+ */
+export interface CodeAlongTeachBlock {
+  badge: string;
+  /**
+   * The headline in runs. Tick Mark on the run that is highlighted.
+   */
+  headline: {
+    text: string;
+    mark?: boolean | null;
+    id?: string | null;
+  }[];
+  lede: string;
+  cta: {
+    label: string;
+    href: string;
+  };
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'codeAlongTeach';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CodeAlongBeFirstBlock".
+ */
+export interface CodeAlongBeFirstBlock {
+  badge: string;
+  headline: string;
+  lede: string;
+  label: string;
+  placeholder: string;
+  submit: string;
+  fine: string;
+  /**
+   * The phrase in the fine print that is set heavier.
+   */
+  fineEmphasis: string;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'codeAlongBeFirst';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "news".
  */
 export interface News {
@@ -1103,6 +1369,14 @@ export interface PagesSelect<T extends boolean = true> {
         sessionList?: T | SessionListBlockSelect<T>;
         eventArchive?: T | EventArchiveBlockSelect<T>;
         emailSignup?: T | EmailSignupBlockSelect<T>;
+        codeAlongHero?: T | CodeAlongHeroBlockSelect<T>;
+        codeAlongStreaming?: T | CodeAlongStreamingBlockSelect<T>;
+        codeAlongStat?: T | CodeAlongStatBlockSelect<T>;
+        codeAlongEpisodes?: T | CodeAlongEpisodesBlockSelect<T>;
+        codeAlongAbout?: T | CodeAlongAboutBlockSelect<T>;
+        codeAlongHosts?: T | CodeAlongHostsBlockSelect<T>;
+        codeAlongTeach?: T | CodeAlongTeachBlockSelect<T>;
+        codeAlongBeFirst?: T | CodeAlongBeFirstBlockSelect<T>;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -1517,6 +1791,215 @@ export interface EmailSignupBlockSelect<T extends boolean = true> {
   label?: T;
   placeholder?: T;
   submit?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CodeAlongHeroBlock_select".
+ */
+export interface CodeAlongHeroBlockSelect<T extends boolean = true> {
+  breadcrumbLabel?: T;
+  breadcrumb?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  badge?: T;
+  logo?: T;
+  logoPosition?: T;
+  logoSize?: T;
+  headline?:
+    | T
+    | {
+        text?: T;
+        mark?: T;
+        id?: T;
+      };
+  credit?: T;
+  creditEmphasis?: T;
+  lede?:
+    | T
+    | {
+        paragraph?: T;
+        id?: T;
+      };
+  primaryCta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  secondaryCta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  still?: T;
+  stillPosition?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CodeAlongStreamingBlock_select".
+ */
+export interface CodeAlongStreamingBlockSelect<T extends boolean = true> {
+  badge?: T;
+  headline?: T;
+  playLabel?: T;
+  playHref?: T;
+  image?: T;
+  imagePosition?: T;
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CodeAlongStatBlock_select".
+ */
+export interface CodeAlongStatBlockSelect<T extends boolean = true> {
+  badge?: T;
+  value?: T;
+  caption?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CodeAlongEpisodesBlock_select".
+ */
+export interface CodeAlongEpisodesBlockSelect<T extends boolean = true> {
+  badge?: T;
+  headline?: T;
+  lede?: T;
+  episodes?:
+    | T
+    | {
+        badge?: T;
+        title?: T;
+        href?: T;
+        watch?: T;
+        image?: T;
+        imagePosition?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CodeAlongAboutBlock_select".
+ */
+export interface CodeAlongAboutBlockSelect<T extends boolean = true> {
+  badge?: T;
+  headline?:
+    | T
+    | {
+        text?: T;
+        mark?: T;
+        id?: T;
+      };
+  body?:
+    | T
+    | {
+        paragraph?: T;
+        id?: T;
+      };
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  codeLabel?: T;
+  code?:
+    | T
+    | {
+        tokens?:
+          | T
+          | {
+              text?: T;
+              kind?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CodeAlongHostsBlock_select".
+ */
+export interface CodeAlongHostsBlockSelect<T extends boolean = true> {
+  badge?: T;
+  headline?: T;
+  lede?: T;
+  hosts?:
+    | T
+    | {
+        name?: T;
+        role?: T;
+        image?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CodeAlongTeachBlock_select".
+ */
+export interface CodeAlongTeachBlockSelect<T extends boolean = true> {
+  badge?: T;
+  headline?:
+    | T
+    | {
+        text?: T;
+        mark?: T;
+        id?: T;
+      };
+  lede?: T;
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CodeAlongBeFirstBlock_select".
+ */
+export interface CodeAlongBeFirstBlockSelect<T extends boolean = true> {
+  badge?: T;
+  headline?: T;
+  lede?: T;
+  label?: T;
+  placeholder?: T;
+  submit?: T;
+  fine?: T;
+  fineEmphasis?: T;
   anchor?: T;
   id?: T;
   blockName?: T;
