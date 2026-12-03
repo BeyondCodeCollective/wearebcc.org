@@ -510,6 +510,85 @@ const eventsWhere = { site: { equals: "bcc" }, slug: { equals: "events" } };
 const eventsExisting = await payload.find({ collection: "pages", where: eventsWhere, limit: 1 });
 if (eventsExisting.docs[0]) await payload.update({ collection: "pages", id: eventsExisting.docs[0].id, data: eventsPageData });
 else await payload.create({ collection: "pages", data: eventsPageData });
+// --- page: beyond-code-centers ---
+{
+  const { centers } = await import("../v01/content/centers");
+  const layout = [
+    {
+      blockType: "centersHero" as const,
+      breadcrumb: centers.hero.breadcrumb.map((item) => ({ label: item.label, href: item.href })),
+      headline: centers.hero.headline.map((line) => ({ text: line.text, highlight: Boolean(line.highlight) })),
+      lede: centers.hero.lede,
+      primary: link(centers.hero.primary),
+      secondary: link(centers.hero.secondary),
+      host: centers.hero.host ? link(centers.hero.host) : undefined,
+      ...(await img("sticker", { src: centers.hero.sticker.src, alt: "" })),
+    },
+    {
+      blockType: "centersLocations" as const,
+      headline: centers.locations.headline,
+      cities: centers.locations.cities.map((city) => ({
+        name: city.name,
+        status: city.status,
+        statusLabel: city.statusLabel,
+        detail: city.detail,
+        link: link(city.link),
+      })),
+      elsewhere: centers.locations.elsewhere.map((part) => (typeof part === "string" ? { label: part } : link(part))),
+    },
+    {
+      blockType: "centersInside" as const,
+      headline: centers.inside.headline.map((line) => ({ line })),
+      promiseTitle: centers.inside.promise.title,
+      promiseNote: centers.inside.promise.note,
+      stripsLabel: centers.inside.stripsLabel,
+      strips: await Promise.all(
+        centers.inside.strips.map(async (strip) => ({
+          title: strip.title,
+          text: strip.text,
+          zoom: strip.zoom,
+          ...(await img("image", strip.image)),
+        })),
+      ),
+    },
+    {
+      blockType: "centersStats" as const,
+      stats: centers.stats.stats.map((stat) => ({ value: stat.value, text: stat.text, surface: stat.surface })),
+    },
+    {
+      blockType: "centersQuote" as const,
+      text: centers.quote.text,
+      attribution: centers.quote.attribution,
+      ...(await img("image", centers.quote.image)),
+    },
+    {
+      blockType: "centersJoin" as const,
+      anchor: centers.join.id,
+      headline: centers.join.headline.map((line) => ({ line })),
+      body: centers.join.body,
+      email: centers.join.email,
+      want: options(centers.join.want),
+      zip: centers.join.zip,
+      submit: centers.join.submit,
+      ...(await img("sticker", { src: centers.join.sticker.src, alt: "" })),
+    },
+    { blockType: "centersBring" as const, headline: centers.bring.headline, cta: link(centers.bring.cta) },
+  ];
+  const data = {
+    title: "Beyond Code Centers",
+    site: "bcc" as const,
+    slug: "beyond-code-centers",
+    footerLinks: [],
+    layout,
+    _status: "published" as const,
+  };
+  const where = { site: { equals: "bcc" }, slug: { equals: "beyond-code-centers" } };
+  const found = await payload.find({ collection: "pages", where, limit: 1 });
+  if (found.docs[0]) await payload.update({ collection: "pages", id: found.docs[0].id, data });
+  else await payload.create({ collection: "pages", data });
+  console.log(`Seeded the bcc beyond-code-centers page: ${layout.map((block) => block.blockType).join(", ")}`);
+}
+// --- end page: beyond-code-centers ---
 console.log(`Seeded ${pastIds.length} past events and the bcc events page: ${eventsLayout.map((block) => block.blockType).join(", ")}`);
 // --- page: about ---
 {

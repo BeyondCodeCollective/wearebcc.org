@@ -23,6 +23,14 @@ import type {
   WhatWeDoContent,
   WhyHereContent,
 } from "./about.types";
+  CentersBringContent,
+  CentersHeroContent,
+  CentersInsideContent,
+  CentersJoinContent,
+  CentersLocationsContent,
+  CentersQuoteContent,
+  CentersStatsContent,
+} from "./centers.types";
 import type { ArchiveContent, EventListContent, EventsHeroContent, NeverMissContent, SessionEvent } from "./events.types";
 
 type Section<Type extends string, Content> = {
@@ -60,6 +68,13 @@ export type SectionBlock =
   | Section<"aboutCouncil", CouncilContent>
   | Section<"aboutReport", ReportContent>
   | Section<"aboutBuild", BuildWithUsContent>;
+  | Section<"centersHero", CentersHeroContent>
+  | Section<"centersLocations", CentersLocationsContent>
+  | Section<"centersInside", CentersInsideContent>
+  | Section<"centersStats", CentersStatsContent>
+  | Section<"centersQuote", CentersQuoteContent>
+  | Section<"centersJoin", CentersJoinContent>
+  | Section<"centersBring", CentersBringContent>;
 
 /** A page made of blocks: the chrome and its sections in order. */
 export type BlocksPageContent = PageChrome & { blocks: SectionBlock[] };

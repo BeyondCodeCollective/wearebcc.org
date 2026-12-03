@@ -1,5 +1,12 @@
 import type { BlocksPageContent, SectionBlock } from "../content/blocks.types";
 import { About } from "../sections/About";
+import { BringCenter } from "../sections/centers/BringCenter";
+import { CentersHero } from "../sections/centers/CentersHero";
+import { Inside as CentersInside } from "../sections/centers/Inside";
+import { JoinForm as CentersJoin } from "../sections/centers/JoinForm";
+import { Locations as CentersLocations } from "../sections/centers/Locations";
+import { Quote as CentersQuote } from "../sections/centers/Quote";
+import { Stats as CentersStats } from "../sections/centers/Stats";
 import { Events } from "../sections/Events";
 import { Archive } from "../sections/events/Archive";
 import { EventList as SessionList } from "../sections/events/EventList";
@@ -83,6 +90,20 @@ function Section({ block }: { block: SectionBlock }) {
       return <AboutReport content={block.content} />;
     case "aboutBuild":
       return <AboutBuild content={block.content} />;
+    case "centersHero":
+      return <CentersHero content={block.content} />;
+    case "centersLocations":
+      return <CentersLocations content={block.content} />;
+    case "centersInside":
+      return <CentersInside content={block.content} />;
+    case "centersStats":
+      return <CentersStats content={block.content} />;
+    case "centersQuote":
+      return <CentersQuote content={block.content} />;
+    case "centersJoin":
+      return <CentersJoin content={block.content} />;
+    case "centersBring":
+      return <BringCenter content={block.content} />;
   }
 }
 
