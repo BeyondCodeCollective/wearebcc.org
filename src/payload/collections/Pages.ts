@@ -21,6 +21,7 @@ import { CentersStats } from "../blocks/CentersStats";
 import { EmailSignup } from "../blocks/EmailSignup";
 import { EventArchive } from "../blocks/EventArchive";
 import { EventList } from "../blocks/EventList";
+import { BTG_BLOCKS } from "../blocks/BeyondTheGame";
 import { EventsHero } from "../blocks/EventsHero";
 import { ImpactStats } from "../blocks/ImpactStats";
 import { LogoWall } from "../blocks/LogoWall";
@@ -37,6 +38,7 @@ const BLOCKS = [Hero, NextUp, ProgramList, CardGrid, EventList, Statement, Impac
   EventsHero, SessionList, EventArchive, EmailSignup,
   AboutHero, AboutFounder, AboutWhatWeDo, AboutWhyHere, AboutTeam, AboutBoard, AboutCouncil, AboutReport, AboutBuild];
   CentersHero, CentersLocations, CentersInside, CentersStats, CentersQuote, CentersJoin, CentersBring];
+  EventsHero, SessionList, EventArchive, EmailSignup, ...BTG_BLOCKS];
 
 /**
  * A page is a slug and an ordered list of blocks, served at /en/<slug> and /es/<slug>
@@ -65,6 +67,11 @@ export const Pages: CollectionConfig = {
     siteField("The site this page is published on. Its brand comes with it."),
     slugField("The path after /en/ or /es/. Home is home."),
     { name: "description", type: "textarea", admin: { description: "For search results and link previews." } },
+    {
+      name: "navCurrent",
+      type: "text",
+      admin: { description: "The English label of the header item to mark as the current section, for example Programs. Leave empty when the page is a nav link itself." },
+    },
     {
       name: "footerLinks",
       type: "array",

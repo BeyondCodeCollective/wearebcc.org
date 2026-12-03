@@ -680,4 +680,111 @@ console.log(`Seeded ${pastIds.length} past events and the bcc events page: ${eve
   console.log(`Seeded the bcc about page: ${aboutLayout.map((block) => block.blockType).join(", ")}`);
 }
 // --- end page: about ---
+// --- page: beyond-the-game ---
+{
+  const { hero, glance, stages, path, story, team, faq, apply } = beyondTheGame;
+  const lines = (rows: string[]) => rows.map((line) => ({ line }));
+  const btgLayout = [
+    {
+      blockType: "btgHero" as const,
+      breadcrumb: hero.breadcrumb.links.map(link),
+      current: hero.breadcrumb.current,
+      badge: hero.badge,
+      headline: lines(hero.headline.lines),
+      accent: hero.headline.accent,
+      ledeStrong: hero.lede.strong,
+      ledeRest: hero.lede.rest,
+      primary: link(hero.primary),
+      secondary: link(hero.secondary),
+      thenCaption: hero.then.caption,
+      ...(await img("thenImage", hero.then.image)),
+      nextCaption: hero.next.caption,
+      nextAccent: hero.next.accent,
+      ...(await img("nextImage", hero.next.image)),
+    },
+    {
+      blockType: "btgGlance" as const,
+      label: glance.label,
+      items: glance.items.map((item) => ({
+        label: item.label,
+        value: item.value,
+        note: item.note,
+        ...(item.when ? timed(item.when) : {}),
+      })),
+    },
+    {
+      blockType: "btgStages" as const,
+      headline: lines(stages.headline),
+      intro: stages.intro,
+      groupLabel: stages.groupLabel,
+      startLabel: stages.startLabel,
+      cta: link(stages.cta),
+      stages: stages.stages.map((stage) => ({ label: stage.label, head: stage.head, body: stage.body, start: stage.start })),
+    },
+    {
+      blockType: "btgPath" as const,
+      headline: lines(path.headline),
+      intro: path.intro,
+      diagramLabel: path.diagramLabel,
+      steps: path.steps.map((step) => ({ kicker: step.kicker, title: step.title, body: step.body, upcoming: Boolean(step.upcoming) })),
+    },
+    {
+      blockType: "btgStory" as const,
+      groupLabel: story.groupLabel,
+      thenLabel: story.thenLabel,
+      nowLabel: story.nowLabel,
+      learners: await Promise.all(
+        story.learners.map(async (learner) => ({
+          label: learner.label,
+          then: learner.then,
+          now: learner.now,
+          ...(await img("image", learner.image)),
+          quote: learner.quote,
+          name: learner.name,
+          text: learner.text,
+          link: link(learner.link),
+        })),
+      ),
+    },
+    {
+      blockType: "btgTeam" as const,
+      headline: lines(team.headline),
+      intro: team.intro,
+      people: await Promise.all(
+        team.people.map(async (person) => ({ name: person.name, role: person.role, bio: person.bio, ...(await img("image", person.image)) })),
+      ),
+    },
+    {
+      blockType: "btgFaq" as const,
+      headline: faq.headline,
+      items: faq.items.map((item) => ({ question: item.question, answer: item.answer, open: Boolean(item.open) })),
+    },
+    {
+      blockType: "btgApply" as const,
+      headline: lines(apply.headline),
+      body: apply.body,
+      aside: {
+        title: apply.aside.title,
+        meta: apply.aside.meta,
+        cta: link(apply.aside.cta),
+        ctaExternal: Boolean(apply.aside.cta.external),
+      },
+      sponsor: { strong: apply.sponsor.strong, rest: apply.sponsor.rest, link: link(apply.sponsor.link) },
+    },
+  ];
+  const btgData = {
+    title: "Beyond the Game",
+    site: "bcc" as const,
+    slug: "beyond-the-game",
+    navCurrent: "Programs",
+    layout: btgLayout,
+    _status: "published" as const,
+  };
+  const btgWhere = { site: { equals: "bcc" }, slug: { equals: "beyond-the-game" } };
+  const btgExisting = await payload.find({ collection: "pages", where: btgWhere, limit: 1 });
+  if (btgExisting.docs[0]) await payload.update({ collection: "pages", id: btgExisting.docs[0].id, data: btgData });
+  else await payload.create({ collection: "pages", data: btgData });
+  console.log(`Seeded the bcc beyond-the-game page: ${btgLayout.map((block) => block.blockType).join(", ")}`);
+}
+// --- end page: beyond-the-game ---
 process.exit(0);
