@@ -1,4 +1,11 @@
 import type { CollectionConfig } from "payload";
+import { BeyondReadyHero } from "../blocks/BeyondReadyHero";
+import { BeyondReadyRoles } from "../blocks/BeyondReadyRoles";
+import { BeyondReadySkills } from "../blocks/BeyondReadySkills";
+import { BeyondReadyWeek } from "../blocks/BeyondReadyWeek";
+import { BeyondReadyWhy } from "../blocks/BeyondReadyWhy";
+import { BeyondReadyFaq } from "../blocks/BeyondReadyFaq";
+import { BeyondReadyJoin } from "../blocks/BeyondReadyJoin";
 import { Hero } from "../blocks/Hero";
 import { AudienceColumns } from "../blocks/AudienceColumns";
 import { CardGrid } from "../blocks/CardGrid";
@@ -18,7 +25,8 @@ import { anchorField, localizeCopy, siteField, slugField } from "../fields";
 import { THIS_SITE, revalidate } from "../sites";
 
 const BLOCKS = [Hero, NextUp, ProgramList, CardGrid, EventList, Statement, ImpactStats, MediaSplit, LogoWall, AudienceColumns, SignupSentence,
-  EventsHero, SessionList, EventArchive, EmailSignup];
+  EventsHero, SessionList, EventArchive, EmailSignup,
+  BeyondReadyHero, BeyondReadyRoles, BeyondReadySkills, BeyondReadyWeek, BeyondReadyWhy, BeyondReadyFaq, BeyondReadyJoin];
 
 /**
  * A page is a slug and an ordered list of blocks, served at /en/<slug> and /es/<slug>

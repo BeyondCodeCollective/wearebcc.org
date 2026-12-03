@@ -14,7 +14,15 @@ import { PartnersStrip } from "../sections/PartnersStrip";
 import { Paths } from "../sections/Paths";
 import { Programs } from "../sections/Programs";
 import { SignupSentence } from "../sections/SignupSentence";
+import { Hero as BeyondReadyHero } from "../sections/beyondReady/Hero";
+import { Join as BeyondReadyJoin } from "../sections/beyondReady/Join";
+import { RolePicker } from "../sections/beyondReady/RolePicker";
+import { Skills as BeyondReadySkills } from "../sections/beyondReady/Skills";
+import { Week as BeyondReadyWeek } from "../sections/beyondReady/Week";
+import { Why as BeyondReadyWhy } from "../sections/beyondReady/Why";
+import { Faq } from "../sections/beyondShared/Faq";
 import { PageShell } from "../ui/PageShell";
+import br from "./BeyondReady.module.css";
 
 /**
  * When this module was loaded on the server: build time for a prerendered
@@ -56,13 +64,27 @@ function Section({ block }: { block: SectionBlock }) {
       return <Archive id={block.id} content={block.content} />;
     case "neverMiss":
       return <NeverMiss id={block.id} content={block.content} />;
+    case "beyondReadyHero":
+      return <BeyondReadyHero id={block.id} content={block.content} />;
+    case "beyondReadyRoles":
+      return <RolePicker id={block.id} content={block.content} />;
+    case "beyondReadySkills":
+      return <BeyondReadySkills id={block.id} content={block.content} />;
+    case "beyondReadyWeek":
+      return <BeyondReadyWeek id={block.id} content={block.content} />;
+    case "beyondReadyWhy":
+      return <BeyondReadyWhy id={block.id} content={block.content} />;
+    case "beyondReadyFaq":
+      return <Faq id={block.id} content={block.content} />;
+    case "beyondReadyJoin":
+      return <BeyondReadyJoin id={block.id} content={block.content} />;
   }
 }
 
 /** Any page built from CMS blocks: the site header, its sections in block order, the footer. */
 export function BlocksPage({ content }: { content: BlocksPageContent }) {
   return (
-    <PageShell header={content.header} footer={content.footer}>
+    <PageShell header={content.header} footer={content.footer} className={content.blocks.some((block) => block.type.startsWith("beyondReady")) ? br.page : undefined}>
       {content.blocks.map((block) => (
         <Section key={block.key} block={block} />
       ))}

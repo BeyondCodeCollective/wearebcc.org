@@ -178,6 +178,13 @@ export interface Page {
         | SessionListBlock
         | EventArchiveBlock
         | EmailSignupBlock
+        | BeyondReadyHeroBlock
+        | BeyondReadyRolesBlock
+        | BeyondReadySkillsBlock
+        | BeyondReadyWeekBlock
+        | BeyondReadyWhyBlock
+        | BeyondReadyFaqBlock
+        | BeyondReadyJoinBlock
       )[]
     | null;
   updatedAt: string;
@@ -872,6 +879,245 @@ export interface EmailSignupBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BeyondReadyHeroBlock".
+ */
+export interface BeyondReadyHeroBlock {
+  /**
+   * The links before the current page.
+   */
+  breadcrumb: {
+    label: string;
+    href: string;
+    id?: string | null;
+  }[];
+  breadcrumbCurrent: string;
+  brand: string;
+  cohort: string;
+  /**
+   * One word per line.
+   */
+  title: {
+    line: string;
+    id?: string | null;
+  }[];
+  facts: {
+    label: string;
+    value: string;
+    id?: string | null;
+  }[];
+  claimBefore: string;
+  claimHighlight: string;
+  lede: string;
+  primary: {
+    label: string;
+    href: string;
+  };
+  secondary: {
+    label: string;
+    href: string;
+  };
+  /**
+   * The line for employers, regions and schools.
+   */
+  groups: {
+    label: string;
+    href: string;
+  };
+  image?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  imagePosition?: string | null;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'beyondReadyHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BeyondReadyRolesBlock".
+ */
+export interface BeyondReadyRolesBlock {
+  /**
+   * One line per row.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  intro: string;
+  groupLabel: string;
+  problemLabel: string;
+  buildLabel: string;
+  roles: {
+    /**
+     * A key for this field, such as marketing.
+     */
+    slug: string;
+    label: string;
+    problem: string;
+    build: string;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'beyondReadyRoles';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BeyondReadySkillsBlock".
+ */
+export interface BeyondReadySkillsBlock {
+  /**
+   * One line per row.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  intro: string;
+  skills: {
+    name: string;
+    body: string;
+    id?: string | null;
+  }[];
+  centerLabel: string;
+  /**
+   * Read out by screen readers for the loop diagram.
+   */
+  loopLabel: string;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'beyondReadySkills';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BeyondReadyWeekBlock".
+ */
+export interface BeyondReadyWeekBlock {
+  /**
+   * One line per row.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  intro: string;
+  /**
+   * A day is a card (title, note, colour) or, with the off text filled in, a day off.
+   */
+  days: {
+    day: string;
+    off?: string | null;
+    title?: string | null;
+    note?: string | null;
+    tone?: ('cobalt' | 'paper' | 'ink' | 'lemon') | null;
+    id?: string | null;
+  }[];
+  closing: string;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'beyondReadyWeek';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BeyondReadyWhyBlock".
+ */
+export interface BeyondReadyWhyBlock {
+  headline: string;
+  claimBefore: string;
+  claimHighlight: string;
+  body: string;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'beyondReadyWhy';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BeyondReadyFaqBlock".
+ */
+export interface BeyondReadyFaqBlock {
+  headline: string;
+  items: {
+    question: string;
+    answer?: string | null;
+    /**
+     * Opens with the page.
+     */
+    open?: boolean | null;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'beyondReadyFaq';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BeyondReadyJoinBlock".
+ */
+export interface BeyondReadyJoinBlock {
+  headline: string;
+  /**
+   * One line per row.
+   */
+  body: {
+    line: string;
+    id?: string | null;
+  }[];
+  /**
+   * One line per row.
+   */
+  asideLines: {
+    line: string;
+    id?: string | null;
+  }[];
+  cta: {
+    label: string;
+    href: string;
+  };
+  bringHeadline: string;
+  bringItems: {
+    title: string;
+    body: string;
+    link: {
+      label: string;
+      href: string;
+    };
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'beyondReadyJoin';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "news".
  */
 export interface News {
@@ -1103,6 +1349,13 @@ export interface PagesSelect<T extends boolean = true> {
         sessionList?: T | SessionListBlockSelect<T>;
         eventArchive?: T | EventArchiveBlockSelect<T>;
         emailSignup?: T | EmailSignupBlockSelect<T>;
+        beyondReadyHero?: T | BeyondReadyHeroBlockSelect<T>;
+        beyondReadyRoles?: T | BeyondReadyRolesBlockSelect<T>;
+        beyondReadySkills?: T | BeyondReadySkillsBlockSelect<T>;
+        beyondReadyWeek?: T | BeyondReadyWeekBlockSelect<T>;
+        beyondReadyWhy?: T | BeyondReadyWhyBlockSelect<T>;
+        beyondReadyFaq?: T | BeyondReadyFaqBlockSelect<T>;
+        beyondReadyJoin?: T | BeyondReadyJoinBlockSelect<T>;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -1517,6 +1770,214 @@ export interface EmailSignupBlockSelect<T extends boolean = true> {
   label?: T;
   placeholder?: T;
   submit?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BeyondReadyHeroBlock_select".
+ */
+export interface BeyondReadyHeroBlockSelect<T extends boolean = true> {
+  breadcrumb?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  breadcrumbCurrent?: T;
+  brand?: T;
+  cohort?: T;
+  title?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  facts?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        id?: T;
+      };
+  claimBefore?: T;
+  claimHighlight?: T;
+  lede?: T;
+  primary?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  secondary?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  groups?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  image?: T;
+  imagePosition?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BeyondReadyRolesBlock_select".
+ */
+export interface BeyondReadyRolesBlockSelect<T extends boolean = true> {
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  intro?: T;
+  groupLabel?: T;
+  problemLabel?: T;
+  buildLabel?: T;
+  roles?:
+    | T
+    | {
+        slug?: T;
+        label?: T;
+        problem?: T;
+        build?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BeyondReadySkillsBlock_select".
+ */
+export interface BeyondReadySkillsBlockSelect<T extends boolean = true> {
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  intro?: T;
+  skills?:
+    | T
+    | {
+        name?: T;
+        body?: T;
+        id?: T;
+      };
+  centerLabel?: T;
+  loopLabel?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BeyondReadyWeekBlock_select".
+ */
+export interface BeyondReadyWeekBlockSelect<T extends boolean = true> {
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  intro?: T;
+  days?:
+    | T
+    | {
+        day?: T;
+        off?: T;
+        title?: T;
+        note?: T;
+        tone?: T;
+        id?: T;
+      };
+  closing?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BeyondReadyWhyBlock_select".
+ */
+export interface BeyondReadyWhyBlockSelect<T extends boolean = true> {
+  headline?: T;
+  claimBefore?: T;
+  claimHighlight?: T;
+  body?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BeyondReadyFaqBlock_select".
+ */
+export interface BeyondReadyFaqBlockSelect<T extends boolean = true> {
+  headline?: T;
+  items?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        open?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BeyondReadyJoinBlock_select".
+ */
+export interface BeyondReadyJoinBlockSelect<T extends boolean = true> {
+  headline?: T;
+  body?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  asideLines?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  bringHeadline?: T;
+  bringItems?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        link?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        id?: T;
+      };
   anchor?: T;
   id?: T;
   blockName?: T;

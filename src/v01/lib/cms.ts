@@ -4,6 +4,13 @@ import { cache } from "react";
 import { normalizeNews, type NewsPost } from "@/lib/news";
 import type {
   AudienceColumnsBlock,
+  BeyondReadyFaqBlock,
+  BeyondReadyHeroBlock,
+  BeyondReadyJoinBlock,
+  BeyondReadyRolesBlock,
+  BeyondReadySkillsBlock,
+  BeyondReadyWeekBlock,
+  BeyondReadyWhyBlock,
   CardGridBlock,
   EmailSignupBlock,
   EventArchiveBlock,
@@ -38,6 +45,15 @@ import type {
   PastEvent,
   SessionEvent,
 } from "../content/events.types";
+import type {
+  BeyondReadyHeroContent,
+  BeyondReadyJoinContent,
+  BeyondReadyRolesContent,
+  BeyondReadySkillsContent,
+  BeyondReadyWeekContent,
+  BeyondReadyWhyContent,
+} from "../content/beyondReady.types";
+import type { FaqContent } from "../sections/beyondShared/Faq";
 import { home } from "../content/home";
 import { dayLabel } from "./time";
 import { siteFooter, siteHeader } from "../content/site";
@@ -349,6 +365,87 @@ export function signupFromCms(block: SignupSentenceBlock, base: SignupSentenceCo
   };
 }
 
+const lineOf = (rows: { line: string }[]) => rows.map((row) => row.line);
+
+export function beyondReadyHeroFromCms(block: BeyondReadyHeroBlock): BeyondReadyHeroContent {
+  return {
+    breadcrumb: { links: block.breadcrumb.map(link), current: block.breadcrumbCurrent },
+    cover: {
+      brand: block.brand,
+      cohort: block.cohort,
+      title: lineOf(block.title),
+      facts: block.facts.map((fact) => ({ label: fact.label, value: fact.value })),
+    },
+    claim: { before: block.claimBefore, highlight: block.claimHighlight },
+    lede: block.lede,
+    primary: link(block.primary),
+    secondary: link(block.secondary),
+    groups: link(block.groups),
+    image: image(block.image, block.imagePosition) ?? { src: "", alt: "" },
+  };
+}
+
+export function beyondReadyRolesFromCms(block: BeyondReadyRolesBlock): BeyondReadyRolesContent {
+  return {
+    headline: lineOf(block.headline),
+    intro: block.intro,
+    groupLabel: block.groupLabel,
+    problemLabel: block.problemLabel,
+    buildLabel: block.buildLabel,
+    roles: block.roles.map((role) => ({ key: role.slug, label: role.label, problem: role.problem, build: role.build })),
+  };
+}
+
+export function beyondReadySkillsFromCms(block: BeyondReadySkillsBlock): BeyondReadySkillsContent {
+  return {
+    headline: lineOf(block.headline),
+    intro: block.intro,
+    skills: block.skills.map((skill) => ({ name: skill.name, body: skill.body })),
+    centerLabel: block.centerLabel,
+    loopLabel: block.loopLabel,
+  };
+}
+
+export function beyondReadyWeekFromCms(block: BeyondReadyWeekBlock): BeyondReadyWeekContent {
+  return {
+    headline: lineOf(block.headline),
+    intro: block.intro,
+    days: block.days.map((day) =>
+      day.off
+        ? { day: day.day, off: day.off }
+        : { day: day.day, card: { title: day.title ?? "", note: day.note ?? "", tone: day.tone ?? "paper" } },
+    ),
+    closing: block.closing,
+  };
+}
+
+export function beyondReadyWhyFromCms(block: BeyondReadyWhyBlock): BeyondReadyWhyContent {
+  return { headline: block.headline, claim: { before: block.claimBefore, highlight: block.claimHighlight }, body: block.body };
+}
+
+export function beyondReadyFaqFromCms(block: BeyondReadyFaqBlock): FaqContent {
+  return {
+    headline: block.headline,
+    items: block.items.map((item) => ({
+      question: item.question,
+      answer: opt(item.answer),
+      open: item.open || undefined,
+    })),
+  };
+}
+
+export function beyondReadyJoinFromCms(block: BeyondReadyJoinBlock): BeyondReadyJoinContent {
+  return {
+    headline: block.headline,
+    body: lineOf(block.body),
+    aside: { lines: lineOf(block.asideLines), cta: link(block.cta) },
+    bring: {
+      headline: block.bringHeadline,
+      items: block.bringItems.map((item) => ({ title: item.title, body: item.body, link: link(item.link) })),
+    },
+  };
+}
+
 /** Where a page sits, for the parts of the header that depend on it. */
 type Place = {
   locale: Locale;
@@ -386,7 +483,8 @@ export function headerFromCms(header: Header, place: Place): HeaderContent | und
     nav: (header.nav ?? []).map((item) => ({
       label: item.label,
       href: item.href,
-      ...(item.href === here ? { current: true } : {}),
+      // A page in a menu marks the menu's item as current, as siteHeader({ current }) does.
+      ...(item.href === here || item.children?.some((child) => child.href === here) ? { current: true } : {}),
       ...(item.children?.length
         ? { children: item.children.map((child) => ({ title: child.title, description: child.description, href: child.href })) }
         : {}),
@@ -430,6 +528,12 @@ const ANCHORS: Partial<Record<PageBlock["blockType"], string>> = {
   impactStats: "impact",
   audienceColumns: "partner",
   signupSentence: "signup",
+  beyondReadyRoles: "roles",
+  beyondReadySkills: "outcomes",
+  beyondReadyWeek: "how",
+  beyondReadyWhy: "why",
+  beyondReadyFaq: "faq",
+  beyondReadyJoin: "join",
 };
 
 type PageBlock = NonNullable<Page["layout"]>[number];
@@ -469,6 +573,20 @@ function toSection(block: PageBlock, events: Event[]): SectionBlock | undefined 
       return { type: "archive", key, id, content: archiveFromCms(block) };
     case "emailSignup":
       return { type: "neverMiss", key, id, content: neverMissFromCms(block, eventsPage.neverMiss) };
+    case "beyondReadyHero":
+      return { type: "beyondReadyHero", key, id, content: beyondReadyHeroFromCms(block) };
+    case "beyondReadyRoles":
+      return { type: "beyondReadyRoles", key, id, content: beyondReadyRolesFromCms(block) };
+    case "beyondReadySkills":
+      return { type: "beyondReadySkills", key, id, content: beyondReadySkillsFromCms(block) };
+    case "beyondReadyWeek":
+      return { type: "beyondReadyWeek", key, id, content: beyondReadyWeekFromCms(block) };
+    case "beyondReadyWhy":
+      return { type: "beyondReadyWhy", key, id, content: beyondReadyWhyFromCms(block) };
+    case "beyondReadyFaq":
+      return { type: "beyondReadyFaq", key, id, content: beyondReadyFaqFromCms(block) };
+    case "beyondReadyJoin":
+      return { type: "beyondReadyJoin", key, id, content: beyondReadyJoinFromCms(block) };
     default:
       return undefined;
   }
