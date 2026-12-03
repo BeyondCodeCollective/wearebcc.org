@@ -17,10 +17,16 @@ export const ProgramList: Block = {
       ],
     },
     {
+      name: "picks",
+      type: "relationship",
+      relationTo: "programs",
+      hasMany: true,
+      admin: { description: "The programs shown, in this order. Leave empty to show the rows below." },
+    },
+    {
       name: "programs",
       type: "array",
-      required: true,
-      minRows: 1,
+      admin: { description: "Used only when no programs are picked above." },
       fields: [
         { name: "title", type: "text", required: true },
         { name: "description", type: "textarea", required: true },

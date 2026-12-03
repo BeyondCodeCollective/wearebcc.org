@@ -4,6 +4,7 @@ import * as migration_20261203_002128_home_blocks_sites from './20261203_002128_
 import * as migration_20261203_004933_localized_globals_collections from './20261203_004933_localized_globals_collections';
 import * as migration_20261203_011338_events_page from './20261203_011338_events_page';
 import * as migration_20261203_012052_news_image_alt from './20261203_012052_news_image_alt';
+import * as migration_20261203_031126_program_list_picks from './20261203_031126_program_list_picks';
 
 export const migrations = [
   {
@@ -34,6 +35,11 @@ export const migrations = [
   {
     up: migration_20261203_012052_news_image_alt.up,
     down: migration_20261203_012052_news_image_alt.down,
-    name: '20261203_012052_news_image_alt'
+    name: '20261203_012052_news_image_alt',
+  },
+  {
+    up: migration_20261203_031126_program_list_picks.up,
+    down: migration_20261203_031126_program_list_picks.down,
+    name: '20261203_031126_program_list_picks'
   },
 ];

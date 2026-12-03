@@ -323,6 +323,7 @@ const programRows: Array<{ title: string; description: string; tags: ProgramTag[
     image: beyondTheMusic.image,
   },
 ];
+const programIds = new Map<string, number>();
 for (const program of programRows) {
   const slug = slugify(program.title);
   const data = {
@@ -337,9 +338,15 @@ for (const program of programRows) {
     _status: "published" as const,
   };
   const found = await payload.find({ collection: "programs", where: { site: { equals: "bcc" }, slug: { equals: slug } }, limit: 1 });
-  if (found.docs[0]) await payload.update({ collection: "programs", id: found.docs[0].id, data });
-  else await payload.create({ collection: "programs", data });
+  const doc = found.docs[0]
+    ? await payload.update({ collection: "programs", id: found.docs[0].id, data })
+    : await payload.create({ collection: "programs", data });
+  programIds.set(slug, doc.id);
 }
+
+// Home's program cards pick the collection's programs, in Home's order; its rows stay as the fallback.
+const programList = layout.find((block) => block.blockType === "programList");
+if (programList) Object.assign(programList, { picks: programs.programs.map((program) => programIds.get(slugify(program.title))) });
 
 /**
  * A post body as Lexical rich text: one paragraph per blank-line block (newsParagraphs),
