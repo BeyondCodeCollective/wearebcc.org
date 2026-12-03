@@ -997,4 +997,78 @@ process.exit(0);
   console.log(`Seeded the bcc donate page: ${donateLayout.map((block) => block.blockType).join(", ")}`);
 }
 // --- end page: donate ---
+// --- page: field-ready ---
+{
+  const { beyondReady: br } = await import("../v01/content/beyondReady");
+  const wk = br.week;
+  const frLayout = [
+    {
+      blockType: "beyondReadyHero" as const,
+      breadcrumb: br.hero.breadcrumb.links.map(link),
+      breadcrumbCurrent: br.hero.breadcrumb.current,
+      brand: br.hero.cover.brand,
+      cohort: br.hero.cover.cohort,
+      title: br.hero.cover.title.map((line) => ({ line })),
+      facts: br.hero.cover.facts,
+      claimBefore: br.hero.claim.before,
+      claimHighlight: br.hero.claim.highlight,
+      lede: br.hero.lede,
+      primary: link(br.hero.primary),
+      secondary: link(br.hero.secondary),
+      groups: link(br.hero.groups),
+      ...(await img("image", br.hero.image)),
+    },
+    {
+      blockType: "beyondReadyRoles" as const,
+      headline: br.roles.headline.map((line) => ({ line })),
+      intro: br.roles.intro,
+      groupLabel: br.roles.groupLabel,
+      problemLabel: br.roles.problemLabel,
+      buildLabel: br.roles.buildLabel,
+      roles: br.roles.roles.map((role) => ({ slug: role.key, label: role.label, problem: role.problem, build: role.build })),
+    },
+    {
+      blockType: "beyondReadySkills" as const,
+      headline: br.skills.headline.map((line) => ({ line })),
+      intro: br.skills.intro,
+      skills: br.skills.skills,
+      centerLabel: br.skills.centerLabel,
+      loopLabel: br.skills.loopLabel,
+    },
+    {
+      blockType: "beyondReadyWeek" as const,
+      headline: wk.headline.map((line) => ({ line })),
+      intro: wk.intro,
+      days: wk.days.map((day) => ({ day: day.day, off: day.off, title: day.card?.title, note: day.card?.note, tone: day.card?.tone })),
+      closing: wk.closing,
+    },
+    {
+      blockType: "beyondReadyWhy" as const,
+      headline: br.why.headline,
+      claimBefore: br.why.claim.before,
+      claimHighlight: br.why.claim.highlight,
+      body: br.why.body,
+    },
+    {
+      blockType: "beyondReadyFaq" as const,
+      headline: br.faq.headline,
+      items: br.faq.items.map((item) => ({ question: item.question, answer: item.answer, open: Boolean(item.open) })),
+    },
+    {
+      blockType: "beyondReadyJoin" as const,
+      headline: br.join.headline,
+      body: br.join.body.map((line) => ({ line })),
+      asideLines: br.join.aside.lines.map((line) => ({ line })),
+      cta: link(br.join.aside.cta),
+      bringHeadline: br.join.bring.headline,
+      bringItems: br.join.bring.items.map((item) => ({ title: item.title, body: item.body, link: link(item.link) })),
+    },
+  ];
+  const frData = { title: "Field Ready", site: "bcc" as const, slug: "field-ready", layout: frLayout, _status: "published" as const };
+  const frFound = await payload.find({ collection: "pages", where: { site: { equals: "bcc" }, slug: { equals: "field-ready" } }, limit: 1 });
+  if (frFound.docs[0]) await payload.update({ collection: "pages", id: frFound.docs[0].id, data: frData });
+  else await payload.create({ collection: "pages", data: frData });
+  console.log(`Seeded the bcc field-ready page: ${frLayout.map((block) => block.blockType).join(", ")}`);
+}
+// --- end page: field-ready ---
 process.exit(0);

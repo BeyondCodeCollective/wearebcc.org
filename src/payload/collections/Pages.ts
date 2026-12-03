@@ -8,6 +8,13 @@ import { AboutBoard } from "../blocks/AboutBoard";
 import { AboutCouncil } from "../blocks/AboutCouncil";
 import { AboutReport } from "../blocks/AboutReport";
 import { AboutBuild } from "../blocks/AboutBuild";
+import { BeyondReadyHero } from "../blocks/BeyondReadyHero";
+import { BeyondReadyRoles } from "../blocks/BeyondReadyRoles";
+import { BeyondReadySkills } from "../blocks/BeyondReadySkills";
+import { BeyondReadyWeek } from "../blocks/BeyondReadyWeek";
+import { BeyondReadyWhy } from "../blocks/BeyondReadyWhy";
+import { BeyondReadyFaq } from "../blocks/BeyondReadyFaq";
+import { BeyondReadyJoin } from "../blocks/BeyondReadyJoin";
 import { Hero } from "../blocks/Hero";
 import { DonateFilm } from "../blocks/DonateFilm";
 import { DonateGive } from "../blocks/DonateGive";
@@ -58,6 +65,7 @@ const BLOCKS = [Hero, NextUp, ProgramList, CardGrid, EventList, Statement, Impac
   EventsHero, SessionList, EventArchive, EmailSignup, BtmHero, BtmWays, BtmClosing];
   CodeAlongHero, CodeAlongStreaming, CodeAlongStat, CodeAlongEpisodes, CodeAlongAbout, CodeAlongHosts, CodeAlongTeach, CodeAlongBeFirst];
   DonateGive, DonateStatement, DonateFilm, DonateWays, DonateQuestions];
+  BeyondReadyHero, BeyondReadyRoles, BeyondReadySkills, BeyondReadyWeek, BeyondReadyWhy, BeyondReadyFaq, BeyondReadyJoin];
 
 /**
  * A page is a slug and an ordered list of blocks, served at /en/<slug> and /es/<slug>
