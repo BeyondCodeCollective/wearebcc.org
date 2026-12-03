@@ -17,8 +17,9 @@ import { Header } from "./payload/globals/Header";
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // Vercel previews get the CMS's own Neon database and Blob store under a PAYLOAD_ prefix,
-// so they never touch the quiz database or the site's shared Blob store.
-export const databaseUrl = process.env.DATABASE_URI || process.env.PAYLOAD_DATABASE_URL || "";
+// so they never touch the quiz database or the site's shared Blob store. PAYLOAD_DATABASE_URL wins
+// over DATABASE_URI so a seed run with preview env vars is not redirected by a local .env.local.
+export const databaseUrl = process.env.PAYLOAD_DATABASE_URL || process.env.DATABASE_URI || "";
 // Connecting a Blob store with the PAYLOAD prefix names its token PAYLOAD_READ_WRITE_TOKEN.
 const blobToken = process.env.PAYLOAD_READ_WRITE_TOKEN;
 

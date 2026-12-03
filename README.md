@@ -68,6 +68,23 @@ Open [http://localhost:3000](http://localhost:3000) to view the site.
 | `RESEND_AUDIENCE_ID` | Resend audience for quiz and newsletter contacts |
 | `RESEND_FROM_EMAIL` | From address for results emails |
 
+### Seeding the CMS on a preview
+
+Each Vercel preview has its own Neon database and Blob store for Payload (`PAYLOAD_DATABASE_URL`, `PAYLOAD_READ_WRITE_TOKEN`). Migrations run on every preview build through `scripts/build.sh`, so seed only after the branch has deployed. The seed upserts the header, footer, events and Home and never deletes anything, but it writes to a shared database, so check with the team first.
+
+```bash
+# Pull the preview env vars for your branch into a temp file (outside the repo)
+vercel env pull /tmp/preview.env --environment=preview --git-branch=<branch> --yes
+
+# Check migrations, then seed
+set -a; . /tmp/preview.env; set +a; unset PAYLOAD_SECRET
+npx payload migrate:status
+npx payload run src/payload/seed.ts
+rm /tmp/preview.env
+```
+
+`PAYLOAD_SECRET` is a sensitive variable that Vercel won't pull, so the seed uses the one in `.env.local`. To confirm the seed worked, check that the preview's `/en` HTML contains `/api/cms/media/file` URLs.
+
 ## Project Documentation
 
 For a comprehensive guide to the brand system, voice rules, quiz logic, course mappings, safety measures, and infrastructure — see **[BCC.md](./BCC.md)**.
