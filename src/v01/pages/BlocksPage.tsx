@@ -20,31 +20,6 @@ import { Impact } from "../sections/Impact";
 import { NextUp } from "../sections/NextUp";
 import { PartnerCta } from "../sections/PartnerCta";
 import { PartnersStrip } from "../sections/PartnersStrip";
-import { Hero as BeyondHero } from "../sections/beyondReady/Hero";
-import { Join as BeyondJoin } from "../sections/beyondReady/Join";
-import { RolePicker } from "../sections/beyondReady/RolePicker";
-import { Skills as BeyondSkills } from "../sections/beyondReady/Skills";
-import { Week as BeyondWeek } from "../sections/beyondReady/Week";
-import { Why as BeyondWhy } from "../sections/beyondReady/Why";
-import { Faq as BeyondFaq } from "../sections/beyondShared/Faq";
-import { BringCenter as CentersBring } from "../sections/centers/BringCenter";
-import { Apply as GameApply } from "../sections/beyondTheGame/Apply";
-import { Glance as GameGlance } from "../sections/beyondTheGame/Glance";
-import { Hero as GameHero } from "../sections/beyondTheGame/Hero";
-import { Path as GamePath } from "../sections/beyondTheGame/Path";
-import { StagePicker as GameStages } from "../sections/beyondTheGame/StagePicker";
-import { Story as GameStory } from "../sections/beyondTheGame/Story";
-import { Team as GameTeam } from "../sections/beyondTheGame/Team";
-import { CentersHero } from "../sections/centers/CentersHero";
-import { Inside as CentersInside } from "../sections/centers/Inside";
-import { JoinForm as CentersJoin } from "../sections/centers/JoinForm";
-import { Locations as CentersLocations } from "../sections/centers/Locations";
-import { Quote as CentersQuote } from "../sections/centers/Quote";
-import { Stats as CentersStats } from "../sections/centers/Stats";
-import { Company } from "../sections/partner/Company";
-import { Contact as PartnerContact } from "../sections/partner/Contact";
-import { PartnerHero } from "../sections/partner/PartnerHero";
-import { WhoFor } from "../sections/partner/WhoFor";
 import { Paths } from "../sections/Paths";
 import { Programs } from "../sections/Programs";
 import { SignupSentence } from "../sections/SignupSentence";
@@ -108,56 +83,6 @@ function Section({ block }: { block: SectionBlock }) {
       return <Report content={block.content} />;
     case "buildWithUs":
       return <BuildWithUs content={block.content} />;
-    case "partnerHero":
-      return <PartnerHero content={block.content} />;
-    case "company":
-      return <Company content={block.content} />;
-    case "whoFor":
-      return <WhoFor content={block.content} />;
-    case "partnerContact":
-      return <PartnerContact content={block.content} />;
-    case "beyondHero":
-      return <BeyondHero id={block.id} content={block.content} />;
-    case "rolePicker":
-      return <RolePicker id={block.id} content={block.content} />;
-    case "beyondSkills":
-      return <BeyondSkills id={block.id} content={block.content} />;
-    case "beyondWeek":
-      return <BeyondWeek id={block.id} content={block.content} />;
-    case "beyondWhy":
-      return <BeyondWhy id={block.id} content={block.content} />;
-    case "beyondFaq":
-      return <BeyondFaq id={block.id} content={block.content} />;
-    case "beyondJoin":
-      return <BeyondJoin id={block.id} content={block.content} />;
-    case "centersHero":
-      return <CentersHero content={block.content} />;
-    case "centersLocations":
-      return <CentersLocations content={block.content} />;
-    case "centersInside":
-      return <CentersInside content={block.content} />;
-    case "centersStats":
-      return <CentersStats content={block.content} />;
-    case "centersQuote":
-      return <CentersQuote content={block.content} />;
-    case "centersJoin":
-      return <CentersJoin content={block.content} />;
-    case "centersBring":
-      return <CentersBring content={block.content} />;
-    case "gameHero":
-      return <GameHero content={block.content} />;
-    case "gameGlance":
-      return <GameGlance content={block.content} now={RENDERED_AT} />;
-    case "gameStages":
-      return <GameStages id={block.id} content={block.content} />;
-    case "gamePath":
-      return <GamePath id={block.id} content={block.content} />;
-    case "gameStory":
-      return <GameStory id={block.id} content={block.content} />;
-    case "gameTeam":
-      return <GameTeam id={block.id} content={block.content} />;
-    case "gameApply":
-      return <GameApply id={block.id} content={block.content} />;
   }
 }
 

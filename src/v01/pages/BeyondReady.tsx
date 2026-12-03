@@ -7,13 +7,14 @@ import { Week } from "../sections/beyondReady/Week";
 import { Why } from "../sections/beyondReady/Why";
 import { Faq } from "../sections/beyondShared/Faq";
 import { PageShell } from "../ui/PageShell";
+import s from "./BeyondReady.module.css";
 
 type Props = { content: BeyondReadyPageContent };
 
 /** BeyondReady, v0.1. Sections in the order of the design. All copy comes in as content. */
 export function BeyondReadyPage({ content }: Props) {
   return (
-    <PageShell header={content.header} footer={content.footer}>
+    <PageShell header={content.header} footer={content.footer} className={s.page}>
       <Hero content={content.hero} />
       <RolePicker id="roles" content={content.roles} />
       <Skills id="outcomes" content={content.skills} />

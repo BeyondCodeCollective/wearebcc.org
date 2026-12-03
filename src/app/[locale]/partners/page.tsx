@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/seo";
 import LegacyPage from "./legacy-page";
-import { BlocksPage } from "@/v01/pages/BlocksPage";
-import { loadPage } from "@/v01/lib/cms";
 import { PartnerPage } from "@/v01/pages/Partner";
 import { partner } from "@/v01/content/partner";
 
@@ -29,11 +27,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Page({ params }: Props) {
   const { locale } = await params;
 
-  // v0.1: the CMS page with slug partners, in block order. With no database, English falls
-  // back to src/v01/content/partner.ts. Spanish keeps the current page in legacy-page.tsx,
-  // unchanged, until the new design has Spanish copy.
-  const page = await loadPage("partners", locale === "es" ? "es" : "en");
-  if (typeof page === "object") return <BlocksPage content={page} />;
+  // v0.1: English gets the new page, built from src/v01. Spanish keeps the
+  // current page in legacy-page.tsx, unchanged, until the new design has Spanish copy.
   if (locale === "en") return <PartnerPage content={partner} />;
 
   return <LegacyPage />;

@@ -45,7 +45,7 @@
 
 .title {
   margin: 0;
-  font-size: var(--br-title, clamp(6rem, 10vw, 9.375rem));
+  font-size: var(--br-title);
   line-height: 0.8;
   letter-spacing: -0.03em;
 }
@@ -87,7 +87,7 @@
 
 .claim {
   margin: 0;
-  font-size: var(--br-lead, clamp(2.5rem, 5.6vw, 5.5rem));
+  font-size: var(--br-lead);
   line-height: var(--leading-display);
 }
 

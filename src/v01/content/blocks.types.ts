@@ -23,34 +23,6 @@ import type {
   WhatWeDoContent,
   WhyHereContent,
 } from "./about.types";
-import type {
-  BeyondReadyHeroContent,
-  BeyondReadyJoinContent,
-  BeyondReadyRolesContent,
-  BeyondReadySkillsContent,
-  BeyondReadyWeekContent,
-  BeyondReadyWhyContent,
-} from "./beyondReady.types";
-import type {
-  BeyondTheGameApplyContent,
-  BeyondTheGameGlanceContent,
-  BeyondTheGameHeroContent,
-  BeyondTheGamePathContent,
-  BeyondTheGameStagesContent,
-  BeyondTheGameStoryContent,
-  BeyondTheGameTeamContent,
-} from "./beyondTheGame.types";
-import type {
-  CentersBringContent,
-  CentersHeroContent,
-  CentersInsideContent,
-  CentersJoinContent,
-  CentersLocationsContent,
-  CentersQuoteContent,
-  CentersStatsContent,
-} from "./centers.types";
-import type { FaqContent } from "../sections/beyondShared/Faq";
-import type { PartnerPageContent } from "./partner.types";
 import type { ArchiveContent, EventListContent, EventsHeroContent, NeverMissContent, SessionEvent } from "./events.types";
 
 type Section<Type extends string, Content> = {
@@ -87,32 +59,7 @@ export type SectionBlock =
   | Section<"board", BoardContent>
   | Section<"council", CouncilContent>
   | Section<"report", ReportContent>
-  | Section<"buildWithUs", BuildWithUsContent>
-  | Section<"partnerHero", PartnerPageContent["hero"]>
-  | Section<"company", PartnerPageContent["company"]>
-  | Section<"whoFor", PartnerPageContent["who"]>
-  | Section<"partnerContact", PartnerPageContent["contact"]>
-  | Section<"beyondHero", BeyondReadyHeroContent>
-  | Section<"rolePicker", BeyondReadyRolesContent>
-  | Section<"beyondSkills", BeyondReadySkillsContent>
-  | Section<"beyondWeek", BeyondReadyWeekContent>
-  | Section<"beyondWhy", BeyondReadyWhyContent>
-  | Section<"beyondFaq", FaqContent>
-  | Section<"beyondJoin", BeyondReadyJoinContent>
-  | Section<"centersHero", CentersHeroContent>
-  | Section<"centersLocations", CentersLocationsContent>
-  | Section<"centersInside", CentersInsideContent>
-  | Section<"centersStats", CentersStatsContent>
-  | Section<"centersQuote", CentersQuoteContent>
-  | Section<"centersJoin", CentersJoinContent>
-  | Section<"centersBring", CentersBringContent>
-  | Section<"gameHero", BeyondTheGameHeroContent>
-  | Section<"gameGlance", BeyondTheGameGlanceContent>
-  | Section<"gameStages", BeyondTheGameStagesContent>
-  | Section<"gamePath", BeyondTheGamePathContent>
-  | Section<"gameStory", BeyondTheGameStoryContent>
-  | Section<"gameTeam", BeyondTheGameTeamContent>
-  | Section<"gameApply", BeyondTheGameApplyContent>;
+  | Section<"buildWithUs", BuildWithUsContent>;
 
 /** A page made of blocks: the chrome and its sections in order. */
 export type BlocksPageContent = PageChrome & { blocks: SectionBlock[] };

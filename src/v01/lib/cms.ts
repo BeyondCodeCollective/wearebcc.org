@@ -7,31 +7,6 @@ import type {
   AudienceColumnsBlock,
   BoardBlock,
   BuildWithUsBlock,
-  BeyondFaqBlock,
-  CentersBringBlock,
-  GameApplyBlock,
-  GameGlanceBlock,
-  GameHeroBlock,
-  GamePathBlock,
-  GameStagesBlock,
-  GameStoryBlock,
-  GameTeamBlock,
-  CentersHeroBlock,
-  CentersInsideBlock,
-  CentersJoinBlock,
-  CentersLocationsBlock,
-  CentersQuoteBlock,
-  CentersStatsBlock,
-  BeyondHeroBlock,
-  BeyondJoinBlock,
-  BeyondSkillsBlock,
-  BeyondWeekBlock,
-  BeyondWhyBlock,
-  CompanyBlock,
-  RolePickerBlock,
-  PartnerContactBlock,
-  PartnerHeroBlock,
-  WhoForBlock,
   CouncilBlock,
   FounderBlock,
   ReportBlock,
@@ -75,39 +50,6 @@ import type {
   WhyHereContent,
 } from "../content/about.types";
 import { events as eventsPage } from "../content/events";
-import { beyondReady as beyondPage } from "../content/beyondReady";
-import type {
-  BeyondReadyHeroContent,
-  BeyondReadyJoinContent,
-  BeyondReadyRolesContent,
-  BeyondReadySkillsContent,
-  BeyondReadyWeekContent,
-  BeyondReadyWhyContent,
-} from "../content/beyondReady.types";
-import type { FaqContent } from "../sections/beyondShared/Faq";
-import { centers as centersPage } from "../content/centers";
-import { beyondTheGame as gamePage } from "../content/beyondTheGame";
-import type {
-  BeyondTheGameApplyContent,
-  BeyondTheGameGlanceContent,
-  BeyondTheGameHeroContent,
-  BeyondTheGamePathContent,
-  BeyondTheGameStagesContent,
-  BeyondTheGameStoryContent,
-  BeyondTheGameTeamContent,
-  GlanceItem,
-} from "../content/beyondTheGame.types";
-import type {
-  CentersBringContent,
-  CentersHeroContent,
-  CentersInsideContent,
-  CentersJoinContent,
-  CentersLocationsContent,
-  CentersQuoteContent,
-  CentersStatsContent,
-} from "../content/centers.types";
-import { partner as partnerPage } from "../content/partner";
-import type { PartnerPageContent } from "../content/partner.types";
 import type {
   ArchiveContent,
   EventListContent,
@@ -550,308 +492,6 @@ export function buildWithUsFromCms(block: BuildWithUsBlock): BuildWithUsContent 
   };
 }
 
-export function partnerHeroFromCms(block: PartnerHeroBlock): PartnerPageContent["hero"] {
-  const { breadcrumb } = block;
-  return {
-    breadcrumb: {
-      ariaLabel: breadcrumb.ariaLabel,
-      home: { label: breadcrumb.homeLabel, href: breadcrumb.homeHref },
-      current: breadcrumb.current,
-    },
-    headline: block.headline.map(lineOf),
-    lede: block.lede,
-  };
-}
-
-export function companyFromCms(block: CompanyBlock, base: PartnerPageContent["company"]): PartnerPageContent["company"] {
-  const logos = block.logos.flatMap((row, i): LogoRef[] => {
-    const media = row.logo;
-    if (typeof media === "number" || !media.url || !media.width || !media.height) return [];
-    return [{ src: media.url, alt: media.alt || base.logos[i]?.alt || "", width: media.width, height: media.height, maxHeight: row.maxHeight }];
-  });
-  return { headline: block.headline, promise: { title: block.promise.title, note: block.promise.note }, logos };
-}
-
-export function whoForFromCms(block: WhoForBlock, base: PartnerPageContent["who"]): PartnerPageContent["who"] {
-  return {
-    headline: block.headline,
-    groupLabel: block.groupLabel,
-    initial: block.initial,
-    audiences: block.audiences.map((row) => ({
-      key: row.key,
-      label: row.label,
-      head: row.head,
-      body: row.body,
-      cta: link(row.cta),
-      image: image(row.image, row.imagePosition) ?? base.audiences.find((audience) => audience.key === row.key)?.image,
-    })),
-  };
-}
-
-/** The endpoint and the field ids and names are code, so they come from the file content. */
-export function partnerContactFromCms(block: PartnerContactBlock, base: PartnerPageContent["contact"], id: string): PartnerPageContent["contact"] {
-  const { form } = block;
-  return {
-    id,
-    sticker: stickerOf(block.sticker, base.sticker),
-    headline: block.headline.map(lineOf),
-    intro: block.intro.flatMap((row): PartnerPageContent["contact"]["intro"] =>
-      row.label && row.href ? [{ label: row.label, href: row.href }] : row.text ? [row.text] : [],
-    ),
-    address: block.address.map(lineOf),
-    form: {
-      ...base.form,
-      ariaLabel: form.ariaLabel,
-      name: { ...base.form.name, label: form.nameLabel },
-      organization: { ...base.form.organization, label: form.organizationLabel },
-      email: { ...base.form.email, label: form.emailLabel, placeholder: opt(form.emailPlaceholder) },
-      want: { ...base.form.want, label: form.wantLabel, options: form.wantOptions.map((row) => row.option) },
-      message: { ...base.form.message, label: form.messageLabel },
-      submit: form.submit,
-      messages: { success: form.success, successBody: form.successBody, error: form.error },
-    },
-  };
-}
-
-export function beyondHeroFromCms(block: BeyondHeroBlock, base: BeyondReadyHeroContent): BeyondReadyHeroContent {
-  return {
-    breadcrumb: { links: block.breadcrumb.map((row) => link(row.link)), current: block.current },
-    cover: {
-      brand: block.cover.brand,
-      cohort: block.cover.cohort,
-      title: block.cover.title.map(lineOf),
-      facts: block.cover.facts.map((row) => ({ label: row.label, value: row.value })),
-    },
-    claim: { before: block.claim.before, highlight: block.claim.highlight },
-    lede: block.lede,
-    primary: link(block.primary),
-    secondary: link(block.secondary),
-    groups: link(block.groups),
-    image: photo(block.image, block.imagePosition, base.image),
-  };
-}
-
-export function rolePickerFromCms(block: RolePickerBlock): BeyondReadyRolesContent {
-  return {
-    headline: block.headline.map(lineOf),
-    intro: block.intro,
-    groupLabel: block.groupLabel,
-    problemLabel: block.problemLabel,
-    buildLabel: block.buildLabel,
-    roles: block.roles.map((row) => ({ key: row.key, label: row.label, problem: row.problem, build: row.build })),
-  };
-}
-
-export function beyondSkillsFromCms(block: BeyondSkillsBlock): BeyondReadySkillsContent {
-  return {
-    headline: block.headline.map(lineOf),
-    intro: block.intro,
-    skills: block.skills.map((row) => ({ name: row.name, body: row.body })),
-    centerLabel: block.centerLabel,
-    loopLabel: block.loopLabel,
-  };
-}
-
-export function beyondWeekFromCms(block: BeyondWeekBlock): BeyondReadyWeekContent {
-  return {
-    headline: block.headline.map(lineOf),
-    intro: block.intro,
-    days: block.days.map((row) =>
-      row.cardTitle
-        ? { day: row.day, card: { title: row.cardTitle, note: row.cardNote ?? "", tone: row.tone ?? "paper" } }
-        : { day: row.day, off: opt(row.off) },
-    ),
-    closing: block.closing,
-  };
-}
-
-export function beyondWhyFromCms(block: BeyondWhyBlock): BeyondReadyWhyContent {
-  return { headline: block.headline, claim: { before: block.claim.before, highlight: block.claim.highlight }, body: block.body };
-}
-
-export function beyondFaqFromCms(block: BeyondFaqBlock): FaqContent {
-  return {
-    headline: block.headline,
-    items: block.items.map((row) => ({ question: row.question, answer: opt(row.answer), ...(row.open ? { open: true } : {}) })),
-  };
-}
-
-export function beyondJoinFromCms(block: BeyondJoinBlock): BeyondReadyJoinContent {
-  return {
-    headline: block.headline,
-    body: block.body.map(lineOf),
-    aside: { lines: block.aside.lines.map(lineOf), cta: link(block.aside.cta) },
-    bring: {
-      headline: block.bring.headline,
-      items: block.bring.items.map((row) => ({ title: row.title, body: row.body, link: link(row.link) })),
-    },
-  };
-}
-
-export function centersHeroFromCms(block: CentersHeroBlock, base: CentersHeroContent): CentersHeroContent {
-  return {
-    sticker: stickerOf(block.sticker, base.sticker),
-    breadcrumb: block.breadcrumb.map((row) => ({ label: row.label, ...(row.href ? { href: row.href } : {}) })),
-    headline: block.headline.map((row) => ({ text: row.text, ...(row.highlight ? { highlight: true } : {}) })),
-    lede: block.lede,
-    primary: link(block.primary),
-    secondary: link(block.secondary),
-    host: block.host?.label && block.host.href ? link({ label: block.host.label, href: block.host.href }) : undefined,
-  };
-}
-
-export function centersLocationsFromCms(block: CentersLocationsBlock): CentersLocationsContent {
-  return {
-    headline: block.headline,
-    cities: block.cities.map((row) => ({
-      name: row.name,
-      status: row.status,
-      statusLabel: row.statusLabel,
-      detail: row.detail,
-      link: link(row.link),
-    })),
-    elsewhere: block.elsewhere.flatMap((row): CentersLocationsContent["elsewhere"] =>
-      row.label && row.href ? [{ label: row.label, href: row.href }] : row.text ? [row.text] : [],
-    ),
-  };
-}
-
-export function centersInsideFromCms(block: CentersInsideBlock, base: CentersInsideContent): CentersInsideContent {
-  return {
-    headline: block.headline.map(lineOf),
-    promise: { title: block.promise.title, note: block.promise.note },
-    stripsLabel: block.stripsLabel,
-    strips: block.strips.map((row, i) => ({
-      title: row.title,
-      text: row.text,
-      image: photo(row.image, row.imagePosition, base.strips[i]?.image ?? { src: "", alt: "" }),
-      ...(row.zoom ? { zoom: row.zoom } : {}),
-    })),
-  };
-}
-
-export function centersStatsFromCms(block: CentersStatsBlock): CentersStatsContent {
-  return { stats: block.stats.map((row) => ({ value: row.value, text: row.text, surface: row.surface })) };
-}
-
-export function centersQuoteFromCms(block: CentersQuoteBlock, base: CentersQuoteContent): CentersQuoteContent {
-  return { image: photo(block.image, block.imagePosition, base.image), text: block.text, attribution: block.attribution };
-}
-
-/** The endpoint is code, so it comes from the file content. */
-export function centersJoinFromCms(block: CentersJoinBlock, base: CentersJoinContent, id: string): CentersJoinContent {
-  return {
-    id,
-    sticker: stickerOf(block.sticker, base.sticker),
-    headline: block.headline.map(lineOf),
-    body: block.body,
-    email: { label: block.email.label, placeholder: block.email.placeholder },
-    want: { label: block.want.label, options: block.want.options.map((row) => row.option) },
-    zip: { label: block.zip.label, placeholder: block.zip.placeholder },
-    submit: block.submit,
-    subscribe: base.subscribe,
-    messages: { success: block.messages.success, successBody: block.messages.successBody, error: block.messages.error },
-  };
-}
-
-export function centersBringFromCms(block: CentersBringBlock): CentersBringContent {
-  return { headline: block.headline, cta: link(block.cta) };
-}
-
-/** A photo with the alt text set where it is used, when that differs from the photo's own. */
-const withAlt = (ref: ImageRef, alt: string | null | undefined): ImageRef => (alt ? { ...ref, alt } : ref);
-
-export function gameHeroFromCms(block: GameHeroBlock): BeyondTheGameHeroContent {
-  const thenImage = image(block.then.image, block.then.imagePosition);
-  const nextImage = image(block.next.image, block.next.imagePosition);
-  return {
-    breadcrumb: { links: block.breadcrumb.map((row) => link(row.link)), current: block.current },
-    badge: block.badge,
-    headline: { lines: block.headline.lines.map(lineOf), accent: block.headline.accent },
-    lede: { strong: block.lede.strong, rest: block.lede.rest },
-    primary: link(block.primary),
-    secondary: link(block.secondary),
-    then: { caption: block.then.caption, ...(thenImage ? { image: thenImage } : {}) },
-    next: { caption: block.next.caption, accent: block.next.accent, ...(nextImage ? { image: nextImage } : {}) },
-  };
-}
-
-export function gameGlanceFromCms(block: GameGlanceBlock): BeyondTheGameGlanceContent {
-  return {
-    label: block.label,
-    items: block.items.map((row): GlanceItem => ({
-      label: row.label,
-      value: row.value,
-      ...(row.note ? { note: row.note } : {}),
-      ...(row.startsAt
-        ? { when: timed({ startsAt: row.startsAt, timeZone: row.timeZone || "America/New_York", timeTbd: row.timeTbd, hideAfter: row.hideAfter }) }
-        : {}),
-    })),
-  };
-}
-
-export function gameStagesFromCms(block: GameStagesBlock): BeyondTheGameStagesContent {
-  return {
-    headline: block.headline.map(lineOf),
-    intro: block.intro,
-    groupLabel: block.groupLabel,
-    startLabel: block.startLabel,
-    cta: link(block.cta),
-    stages: block.stages.map((row) => ({ key: row.key, label: row.label, head: row.head, body: row.body, start: row.start })),
-  };
-}
-
-export function gamePathFromCms(block: GamePathBlock): BeyondTheGamePathContent {
-  return {
-    headline: block.headline.map(lineOf),
-    intro: block.intro,
-    diagramLabel: block.diagramLabel,
-    steps: block.steps.map((row) => ({ kicker: row.kicker, title: row.title, body: row.body, ...(row.upcoming ? { upcoming: true } : {}) })),
-  };
-}
-
-export function gameStoryFromCms(block: GameStoryBlock, base: BeyondTheGameStoryContent): BeyondTheGameStoryContent {
-  return {
-    groupLabel: block.groupLabel,
-    thenLabel: block.thenLabel,
-    nowLabel: block.nowLabel,
-    learners: block.learners.map((row, i) => ({
-      key: row.key,
-      label: row.label,
-      then: row.then,
-      now: row.now,
-      image: withAlt(photo(row.image, row.imagePosition, base.learners.find((learner) => learner.key === row.key)?.image ?? base.learners[i]?.image ?? { src: "", alt: "" }), row.imageAlt),
-      ...(row.quote ? { quote: row.quote } : {}),
-      name: row.name,
-      text: row.text,
-      link: link(row.link),
-    })),
-  };
-}
-
-export function gameTeamFromCms(block: GameTeamBlock, base: BeyondTheGameTeamContent): BeyondTheGameTeamContent {
-  return {
-    headline: block.headline.map(lineOf),
-    intro: block.intro,
-    people: block.people.map((row, i) => ({
-      name: row.name,
-      role: row.role,
-      bio: row.bio,
-      image: withAlt(photo(row.image, row.imagePosition, base.people.find((person) => person.name === row.name)?.image ?? base.people[i]?.image ?? { src: "", alt: "" }), row.imageAlt),
-    })),
-  };
-}
-
-export function gameApplyFromCms(block: GameApplyBlock): BeyondTheGameApplyContent {
-  const { aside, sponsor } = block;
-  return {
-    headline: block.headline.map(lineOf),
-    body: block.body,
-    aside: { title: aside.title, meta: aside.meta, cta: { ...link(aside.cta), ...(aside.cta.external ? { external: true } : {}) } },
-    sponsor: { strong: sponsor.strong, rest: sponsor.rest, link: link(sponsor.link) },
-  };
-}
-
 /** Where a page sits, for the parts of the header that depend on it. */
 type Place = {
   locale: Locale;
@@ -859,8 +499,6 @@ type Place = {
   path: string;
   /** The languages this page exists in. */
   locales: Locale[];
-  /** The nav item this page sits under when its own path is not in the nav, for example a program page under Programs. */
-  navLabel?: string;
 };
 
 /** The language switch: this page in the other language when it has one, that language's Home otherwise. */
@@ -891,7 +529,7 @@ export function headerFromCms(header: Header, place: Place): HeaderContent | und
     nav: (header.nav ?? []).map((item) => ({
       label: item.label,
       href: item.href,
-      ...(item.href === here || item.label === place.navLabel ? { current: true } : {}),
+      ...(item.href === here ? { current: true } : {}),
       ...(item.children?.length
         ? { children: item.children.map((child) => ({ title: child.title, description: child.description, href: child.href })) }
         : {}),
@@ -995,56 +633,6 @@ function toSection(block: PageBlock, events: Event[]): SectionBlock | undefined 
       return { type: "report", key, id, content: reportFromCms(block, id ?? "report") };
     case "buildWithUs":
       return { type: "buildWithUs", key, id, content: buildWithUsFromCms(block) };
-    case "partnerHero":
-      return { type: "partnerHero", key, id, content: partnerHeroFromCms(block) };
-    case "company":
-      return { type: "company", key, id, content: companyFromCms(block, partnerPage.company) };
-    case "whoFor":
-      return { type: "whoFor", key, id, content: whoForFromCms(block, partnerPage.who) };
-    case "partnerContact":
-      return { type: "partnerContact", key, id, content: partnerContactFromCms(block, partnerPage.contact, id ?? "contact") };
-    case "beyondHero":
-      return { type: "beyondHero", key, id, content: beyondHeroFromCms(block, beyondPage.hero) };
-    case "rolePicker":
-      return { type: "rolePicker", key, id, content: rolePickerFromCms(block) };
-    case "beyondSkills":
-      return { type: "beyondSkills", key, id, content: beyondSkillsFromCms(block) };
-    case "beyondWeek":
-      return { type: "beyondWeek", key, id, content: beyondWeekFromCms(block) };
-    case "beyondWhy":
-      return { type: "beyondWhy", key, id, content: beyondWhyFromCms(block) };
-    case "beyondFaq":
-      return { type: "beyondFaq", key, id, content: beyondFaqFromCms(block) };
-    case "beyondJoin":
-      return { type: "beyondJoin", key, id, content: beyondJoinFromCms(block) };
-    case "centersHero":
-      return { type: "centersHero", key, id, content: centersHeroFromCms(block, centersPage.hero) };
-    case "centersLocations":
-      return { type: "centersLocations", key, id, content: centersLocationsFromCms(block) };
-    case "centersInside":
-      return { type: "centersInside", key, id, content: centersInsideFromCms(block, centersPage.inside) };
-    case "centersStats":
-      return { type: "centersStats", key, id, content: centersStatsFromCms(block) };
-    case "centersQuote":
-      return { type: "centersQuote", key, id, content: centersQuoteFromCms(block, centersPage.quote) };
-    case "centersJoin":
-      return { type: "centersJoin", key, id, content: centersJoinFromCms(block, centersPage.join, id ?? "join") };
-    case "centersBring":
-      return { type: "centersBring", key, id, content: centersBringFromCms(block) };
-    case "gameHero":
-      return { type: "gameHero", key, id, content: gameHeroFromCms(block) };
-    case "gameGlance":
-      return { type: "gameGlance", key, id, content: gameGlanceFromCms(block) };
-    case "gameStages":
-      return { type: "gameStages", key, id, content: gameStagesFromCms(block) };
-    case "gamePath":
-      return { type: "gamePath", key, id, content: gamePathFromCms(block) };
-    case "gameStory":
-      return { type: "gameStory", key, id, content: gameStoryFromCms(block, gamePage.story) };
-    case "gameTeam":
-      return { type: "gameTeam", key, id, content: gameTeamFromCms(block, gamePage.team) };
-    case "gameApply":
-      return { type: "gameApply", key, id, content: gameApplyFromCms(block) };
     default:
       return undefined;
   }
@@ -1091,12 +679,6 @@ async function eventsFor(payload: Payload, block: { events?: (number | Event)[] 
   return docs;
 }
 
-/** Pages that sit under a nav item without a nav link of their own, by slug. */
-/** Pages whose other language is still a legacy page at the same path, so the language switch links there and not to that language's Home. */
-const LEGACY_LOCALES: Record<string, Locale[]> = { "field-ready": ["es"], "beyond-code-centers": ["es"], "beyond-the-game": ["es"] };
-
-const NAV_PARENT: Record<string, string> = { "field-ready": "Programs", "beyond-code-centers": "Programs", "beyond-the-game": "Programs" };
-
 export type LoadedPage = BlocksPageContent & { title: string; description?: string; locales: Locale[] };
 
 /**
@@ -1136,7 +718,7 @@ export async function loadPage(slug: string, locale: Locale): Promise<LoadedPage
       ),
     );
     const path = slug === "home" ? "" : `/${slug}`;
-    const place = { locale, path, locales: [...new Set([...locales, ...(LEGACY_LOCALES[slug] ?? [])])], navLabel: NAV_PARENT[slug] };
+    const place = { locale, path, locales };
     return {
       title: page.title,
       description: opt(page.description),

@@ -9,7 +9,7 @@ const IMG = "/images/v01";
  * Copy is taken exactly from docs/design/v0-1/S-Centers-e17q.dc.html.
  */
 export const centers: CentersPageContent = {
-  header: siteHeader({ current: "Programs", spanishHref: "/es/beyond-code-centers" }),
+  header: siteHeader({ spanishHref: "/es/beyond-code-centers" }),
   footer: siteFooter(),
   hero: {
     sticker: stickers.globe,
