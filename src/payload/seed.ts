@@ -11,6 +11,7 @@ import path from "path";
 import { getPayload } from "payload";
 import config from "../payload.config";
 import { events as eventsPage, eventsFooterLinks } from "../v01/content/events";
+import { codeAlong as codeAlongContent } from "../v01/content/codeAlong";
 import { home } from "../v01/content/home";
 import { routes as siteRoutes, siteFooter, siteHeader } from "../v01/content/site";
 import { normalizeNews, newsInline, newsParagraphs, type NewsPost } from "../lib/news";
@@ -823,4 +824,103 @@ process.exit(0);
   console.log(`Seeded the bcc beyond-the-music page: ${btmLayout.map((block) => block.blockType).join(", ")}`);
 }
 // --- end page: beyond-the-music ---
+process.exit(0);
+
+// --- page: code-along ---
+{
+  const ca = codeAlongContent;
+  const marked = (rows: { text: string; mark?: boolean }[]) => rows.map((row) => ({ text: row.text, mark: Boolean(row.mark) }));
+  const paragraphs = (rows: string[]) => rows.map((paragraph) => ({ paragraph }));
+  const codeAlongLayout = [
+    {
+      blockType: "codeAlongHero" as const,
+      breadcrumbLabel: ca.hero.breadcrumbLabel,
+      breadcrumb: ca.hero.breadcrumb.map((item) => ({ label: item.label, href: item.href })),
+      badge: ca.hero.badge,
+      ...(await img("logo", ca.hero.logo)),
+      logoSize: ca.hero.logo.size,
+      headline: marked(ca.hero.headline),
+      credit: ca.hero.credit,
+      creditEmphasis: ca.hero.creditEmphasis,
+      lede: paragraphs(ca.hero.lede),
+      primaryCta: link(ca.hero.primaryCta),
+      secondaryCta: link(ca.hero.secondaryCta),
+      ...(await img("still", ca.hero.still)),
+    },
+    {
+      blockType: "codeAlongStreaming" as const,
+      badge: ca.streaming.badge,
+      headline: ca.streaming.headline,
+      playLabel: ca.streaming.playLabel,
+      playHref: ca.streaming.playHref,
+      ...(await img("image", ca.streaming.image)),
+      cta: link(ca.streaming.cta),
+    },
+    { blockType: "codeAlongStat" as const, ...ca.stat },
+    {
+      blockType: "codeAlongEpisodes" as const,
+      badge: ca.episodes.badge,
+      headline: ca.episodes.headline,
+      lede: ca.episodes.lede,
+      episodes: await Promise.all(
+        ca.episodes.episodes.map(async (episode) => ({
+          badge: episode.badge,
+          title: episode.title,
+          href: episode.href,
+          watch: episode.watch,
+          ...(await img("image", episode.image)),
+        })),
+      ),
+    },
+    {
+      blockType: "codeAlongAbout" as const,
+      badge: ca.about.badge,
+      headline: marked(ca.about.headline),
+      body: paragraphs(ca.about.body),
+      cta: link(ca.about.cta),
+      codeLabel: ca.about.codeLabel,
+      code: ca.about.code.map((line) => ({ tokens: line.map((token) => ({ text: token.text, kind: token.kind })) })),
+    },
+    {
+      blockType: "codeAlongHosts" as const,
+      badge: ca.hosts.badge,
+      headline: ca.hosts.headline,
+      lede: ca.hosts.lede,
+      hosts: await Promise.all(
+        ca.hosts.hosts.map(async (host) => ({ name: host.name, role: host.role, image: await media(host.image) })),
+      ),
+    },
+    {
+      blockType: "codeAlongTeach" as const,
+      badge: ca.teach.badge,
+      headline: marked(ca.teach.headline),
+      lede: ca.teach.lede,
+      cta: link(ca.teach.cta),
+    },
+    {
+      blockType: "codeAlongBeFirst" as const,
+      badge: ca.beFirst.badge,
+      headline: ca.beFirst.headline,
+      lede: ca.beFirst.lede,
+      label: ca.beFirst.label,
+      placeholder: ca.beFirst.placeholder,
+      submit: ca.beFirst.submit,
+      fine: ca.beFirst.fine,
+      fineEmphasis: ca.beFirst.fineEmphasis,
+    },
+  ];
+  const codeAlongData = {
+    title: "Code Along Beyond",
+    site: "bcc" as const,
+    slug: "code-along",
+    layout: codeAlongLayout,
+    _status: "published" as const,
+  };
+  const codeAlongWhere = { site: { equals: "bcc" }, slug: { equals: "code-along" } };
+  const codeAlongExisting = await payload.find({ collection: "pages", where: codeAlongWhere, limit: 1 });
+  if (codeAlongExisting.docs[0]) await payload.update({ collection: "pages", id: codeAlongExisting.docs[0].id, data: codeAlongData });
+  else await payload.create({ collection: "pages", data: codeAlongData });
+  console.log(`Seeded the bcc code-along page: ${codeAlongLayout.map((block) => block.blockType).join(", ")}`);
+}
+// --- end page: code-along ---
 process.exit(0);

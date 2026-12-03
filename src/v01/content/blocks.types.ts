@@ -43,6 +43,15 @@ import type {
 import type { FaqContent } from "../sections/beyondShared/Faq";
 import type { WaysContent } from "./donate.types";
 import type { SimplePageContent } from "./simple.types";
+  AboutShowContent,
+  BeFirstContent,
+  CodeAlongHeroContent,
+  EpisodesContent,
+  HostsContent,
+  NowStreamingContent,
+  StatContent,
+  TeachContent,
+} from "./codeAlong.types";
 import type { ArchiveContent, EventListContent, EventsHeroContent, NeverMissContent, SessionEvent } from "./events.types";
 
 /** Beyond the Music's opener: the Simple page's hero, buttons and photo. */
@@ -105,6 +114,14 @@ export type SectionBlock =
   | Section<"btmHero", BtmHeroContent>
   | Section<"btmWays", WaysContent & { surface: Surface }>
   | Section<"btmClosing", SimplePageContent["closing"]>;
+  | Section<"codeAlongHero", CodeAlongHeroContent>
+  | Section<"codeAlongStreaming", NowStreamingContent>
+  | Section<"codeAlongStat", StatContent>
+  | Section<"codeAlongEpisodes", EpisodesContent>
+  | Section<"codeAlongAbout", AboutShowContent>
+  | Section<"codeAlongHosts", HostsContent>
+  | Section<"codeAlongTeach", TeachContent>
+  | Section<"codeAlongBeFirst", BeFirstContent>;
 
 /** A page made of blocks: the chrome and its sections in order. */
 export type BlocksPageContent = PageChrome & { blocks: SectionBlock[] };

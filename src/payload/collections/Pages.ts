@@ -18,6 +18,14 @@ import { CentersJoin } from "../blocks/CentersJoin";
 import { CentersLocations } from "../blocks/CentersLocations";
 import { CentersQuote } from "../blocks/CentersQuote";
 import { CentersStats } from "../blocks/CentersStats";
+import { CodeAlongAbout } from "../blocks/CodeAlongAbout";
+import { CodeAlongBeFirst } from "../blocks/CodeAlongBeFirst";
+import { CodeAlongEpisodes } from "../blocks/CodeAlongEpisodes";
+import { CodeAlongHero } from "../blocks/CodeAlongHero";
+import { CodeAlongHosts } from "../blocks/CodeAlongHosts";
+import { CodeAlongStat } from "../blocks/CodeAlongStat";
+import { CodeAlongStreaming } from "../blocks/CodeAlongStreaming";
+import { CodeAlongTeach } from "../blocks/CodeAlongTeach";
 import { EmailSignup } from "../blocks/EmailSignup";
 import { EventArchive } from "../blocks/EventArchive";
 import { EventList } from "../blocks/EventList";
@@ -43,6 +51,7 @@ const BLOCKS = [Hero, NextUp, ProgramList, CardGrid, EventList, Statement, Impac
   CentersHero, CentersLocations, CentersInside, CentersStats, CentersQuote, CentersJoin, CentersBring];
   EventsHero, SessionList, EventArchive, EmailSignup, ...BTG_BLOCKS];
   EventsHero, SessionList, EventArchive, EmailSignup, BtmHero, BtmWays, BtmClosing];
+  CodeAlongHero, CodeAlongStreaming, CodeAlongStat, CodeAlongEpisodes, CodeAlongAbout, CodeAlongHosts, CodeAlongTeach, CodeAlongBeFirst];
 
 /**
  * A page is a slug and an ordered list of blocks, served at /en/<slug> and /es/<slug>
