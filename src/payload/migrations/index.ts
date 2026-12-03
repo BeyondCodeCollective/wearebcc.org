@@ -2,6 +2,8 @@ import * as migration_20261203_000327_initial from './20261203_000327_initial';
 import * as migration_20261203_001414_blob_object_key from './20261203_001414_blob_object_key';
 import * as migration_20261203_002128_home_blocks_sites from './20261203_002128_home_blocks_sites';
 import * as migration_20261203_004933_localized_globals_collections from './20261203_004933_localized_globals_collections';
+import * as migration_20261203_011338_events_page from './20261203_011338_events_page';
+import * as migration_20261203_012052_news_image_alt from './20261203_012052_news_image_alt';
 
 export const migrations = [
   {
@@ -22,6 +24,16 @@ export const migrations = [
   {
     up: migration_20261203_004933_localized_globals_collections.up,
     down: migration_20261203_004933_localized_globals_collections.down,
-    name: '20261203_004933_localized_globals_collections'
+    name: '20261203_004933_localized_globals_collections',
+  },
+  {
+    up: migration_20261203_011338_events_page.up,
+    down: migration_20261203_011338_events_page.down,
+    name: '20261203_011338_events_page',
+  },
+  {
+    up: migration_20261203_012052_news_image_alt.up,
+    down: migration_20261203_012052_news_image_alt.down,
+    name: '20261203_012052_news_image_alt'
   },
 ];

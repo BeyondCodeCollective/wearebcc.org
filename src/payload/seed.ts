@@ -4,12 +4,13 @@
  * Home section from src/v01/content/home.ts into Payload as the bcc site's home, plus the
  * Programs collection (Home's program rows and the Programs menu) and the News collection
  * (news.items in src/messages, Spanish layered on where es has the post). Programs are English only.
+ * Also the Events page (src/v01/content/events.ts) as the bcc site's events, with its past events.
  * Run: npx payload run src/payload/seed.ts. Safe to re-run: it updates in place.
  */
 import path from "path";
 import { getPayload } from "payload";
 import config from "../payload.config";
-import { events as eventsPage } from "../v01/content/events";
+import { events as eventsPage, eventsFooterLinks } from "../v01/content/events";
 import { home } from "../v01/content/home";
 import { routes as siteRoutes, siteFooter, siteHeader } from "../v01/content/site";
 import { normalizeNews, newsInline, newsParagraphs, type NewsPost } from "../lib/news";
@@ -68,6 +69,50 @@ const options = (field: { label: string; options: string[] }) => ({
   options: field.options.map((option) => ({ option })),
 });
 
+/** Upserts one event by eventId, and returns its id. */
+async function upsertEvent<Data extends { eventId: string }>(data: Data) {
+  const found = await payload.find({ collection: "events", where: { site: { equals: "bcc" }, eventId: { equals: data.eventId } }, limit: 1 });
+  const doc = found.docs[0]
+    ? await payload.update({ collection: "events", id: found.docs[0].id, data })
+    : await payload.create({ collection: "events", data: data as never });
+  return doc.id;
+}
+
+/**
+ * The Events page's archive gives a day for some past events and only a month for others:
+ * the 1st stands in. Each is in the past, so it never shows in an upcoming list.
+ */
+const PAST_STARTS: Record<string, string> = {
+  "dialogues-morey-2026-11-09": "2026-11-09T00:00:00-05:00",
+  "music-lab-2026-11-19": "2026-11-19T00:00:00-05:00",
+  "future-cod3rs-camp-2026-06": "2026-06-01T00:00:00-04:00",
+  "beyond-the-game-launch-2026-04": "2026-04-01T00:00:00-04:00",
+};
+
+/** Upserts one past event from the Events page's archive, and returns its id. Its row links to the recap. */
+async function seedPastEvent(event: (typeof eventsPage.archive.events)[number]) {
+  const startsAt = PAST_STARTS[event.id];
+  if (!startsAt) throw new Error(`seed: no start date for past event ${event.id}`);
+  return upsertEvent({
+    site: "bcc" as const,
+    eventId: event.id,
+    title: event.title,
+    description: event.description,
+    startsAt,
+    timeZone: "America/New_York",
+    timeTbd: true,
+    tags: [],
+    meta: event.meta.map((text) => ({ text })),
+    facts: [],
+    dateLabel: event.dateLabel,
+    ...(await img("image", event.image)),
+    signup: {},
+    pageHidden: event.hidden,
+    recap: link(event.cta),
+    _status: "published" as const,
+  });
+}
+
 /** Upserts one Home event into the Events collection by eventId, and returns its id. */
 async function seedEvent(event: (typeof home.events.events)[number]) {
   const session = eventsPage.sessions.find((row) => row.id === event.id);
@@ -87,13 +132,10 @@ async function seedEvent(event: (typeof home.events.events)[number]) {
     pageDescription: session && session.description !== event.description ? session.description : undefined,
     descriptionTail: session?.descriptionTail ?? {},
     flyer: session?.flyer ?? {},
+    pageHidden: session ? session.hidden : "Not on the Events page.",
     _status: "published" as const,
   };
-  const found = await payload.find({ collection: "events", where: { site: { equals: "bcc" }, eventId: { equals: event.id } }, limit: 1 });
-  const doc = found.docs[0]
-    ? await payload.update({ collection: "events", id: found.docs[0].id, data })
-    : await payload.create({ collection: "events", data });
-  return doc.id;
+  return upsertEvent(data);
 }
 
 const header = siteHeader();
@@ -349,6 +391,7 @@ for (const post of enPosts) {
     category: post.category,
     excerpt: post.excerpt,
     ...(await img("image", { src: post.image, alt: post.imageAlt, position: post.imagePosition })),
+    imageAlt: post.imageAlt,
     author: post.author,
     body: lexical(post.body),
     links: postLinks(post),
@@ -387,6 +430,7 @@ for (const post of enPosts) {
       title: es.title,
       category: es.category,
       excerpt: es.excerpt,
+      imageAlt: es.imageAlt,
       author: es.author,
       body: lexical(es.body),
       ...(esLinks.length === (doc.links ?? []).length
@@ -414,4 +458,50 @@ const data = { title: "Home", site: "bcc" as const, slug: "home", layout, _statu
 if (existing.docs[0]) await payload.update({ collection: "pages", id: existing.docs[0].id, data });
 else await payload.create({ collection: "pages", data });
 console.log(`Seeded ${programRows.length} programs, ${enPosts.length} posts (${spanish} with Spanish), the header, footer, ${eventIds.length} events and the bcc home: ${layout.map((block) => block.blockType).join(", ")}`);
+// The Events page: its past events, then its sections in the order of src/v01/pages/Events.
+// The board and the list pick Home's events in the file's order, which is not date order
+// (Beyond Ready starts in January but is listed last).
+const pastIds: number[] = [];
+for (const event of eventsPage.archive.events) pastIds.push(await seedPastEvent(event));
+const { hero: eventsHero, list, archive, neverMiss } = eventsPage;
+const eventsLayout = [
+  {
+    blockType: "eventsHero" as const,
+    breadcrumbLabel: eventsHero.breadcrumbLabel,
+    breadcrumb: eventsHero.breadcrumb.map((item) => ({ label: item.label, href: item.href })),
+    headline: eventsHero.headline,
+    lede: eventsHero.lede,
+    note: eventsHero.note,
+    boardLabel: eventsHero.boardLabel,
+    events: eventIds,
+  },
+  {
+    blockType: "sessionList" as const,
+    filterLabel: list.filterLabel,
+    events: eventIds,
+    empty: list.empty,
+    ...(await img("sticker", { src: list.sticker.src, alt: "" })),
+  },
+  { blockType: "eventArchive" as const, headline: archive.headline, note: archive.note, status: archive.status, events: pastIds },
+  {
+    blockType: "emailSignup" as const,
+    headline: neverMiss.headline.map((line) => ({ line })),
+    label: neverMiss.label,
+    placeholder: neverMiss.placeholder,
+    submit: neverMiss.submit,
+  },
+];
+const eventsPageData = {
+  title: "Events",
+  site: "bcc" as const,
+  slug: "events",
+  footerLinks: eventsFooterLinks.map((row) => ({ label: row.label, href: row.href, external: Boolean(row.external) })),
+  layout: eventsLayout,
+  _status: "published" as const,
+};
+const eventsWhere = { site: { equals: "bcc" }, slug: { equals: "events" } };
+const eventsExisting = await payload.find({ collection: "pages", where: eventsWhere, limit: 1 });
+if (eventsExisting.docs[0]) await payload.update({ collection: "pages", id: eventsExisting.docs[0].id, data: eventsPageData });
+else await payload.create({ collection: "pages", data: eventsPageData });
+console.log(`Seeded ${pastIds.length} past events and the bcc events page: ${eventsLayout.map((block) => block.blockType).join(", ")}`);
 process.exit(0);

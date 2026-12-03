@@ -150,6 +150,17 @@ export interface Page {
    * For search results and link previews.
    */
   description?: string | null;
+  /**
+   * Links this page adds to the end of the footer's last column.
+   */
+  footerLinks?:
+    | {
+        label: string;
+        href: string;
+        external?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
   layout?:
     | (
         | HeroBlock
@@ -163,6 +174,10 @@ export interface Page {
         | LogoWallBlock
         | AudienceColumnsBlock
         | SignupSentenceBlock
+        | EventsHeroBlock
+        | SessionListBlock
+        | EventArchiveBlock
+        | EmailSignupBlock
       )[]
     | null;
   updatedAt: string;
@@ -444,12 +459,15 @@ export interface Event {
    * CSS object-position, for example center 40%.
    */
   imagePosition?: string | null;
-  signup: {
-    label: string;
-    href: string;
+  /**
+   * Leave empty for a past event: its link is the recap.
+   */
+  signup?: {
+    label?: string | null;
+    href?: string | null;
   };
   /**
-   * Fill in to keep the event off every page, and say why.
+   * Fill in to keep the event off Home's list, and say why.
    */
   hidden?: string | null;
   /**
@@ -478,6 +496,13 @@ export interface Event {
      */
     hidden?: string | null;
   };
+  /**
+   * Fill in to keep the event off the Events page's lists, and say why.
+   */
+  pageHidden?: string | null;
+  /**
+   * Where a past event's row links: the recording or the story.
+   */
   recap?: {
     label?: string | null;
     href?: string | null;
@@ -686,6 +711,115 @@ export interface SignupSentenceBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "EventsHeroBlock".
+ */
+export interface EventsHeroBlock {
+  breadcrumbLabel: string;
+  /**
+   * Leave the last item's link empty: it is this page.
+   */
+  breadcrumb: {
+    label: string;
+    href?: string | null;
+    id?: string | null;
+  }[];
+  headline: string;
+  lede: string;
+  note: string;
+  /**
+   * Read out by screen readers for the flyer board.
+   */
+  boardLabel: string;
+  /**
+   * The events on the board, in this order. Leave empty for every event on this site, soonest first. The board shows the next three; past events and hidden flyers leave it.
+   */
+  events?: (number | Event)[] | null;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'eventsHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SessionListBlock".
+ */
+export interface SessionListBlock {
+  filterLabel: string;
+  /**
+   * The events to list, in this order. Leave empty for every event on this site, soonest first. Past events hide themselves.
+   */
+  events?: (number | Event)[] | null;
+  empty: {
+    text: string;
+    reset: string;
+  };
+  sticker?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  stickerPosition?: string | null;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'sessionList';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "EventArchiveBlock".
+ */
+export interface EventArchiveBlock {
+  headline: string;
+  /**
+   * Says plainly that these sessions are over.
+   */
+  note: string;
+  /**
+   * The label each row wears, for example Past event.
+   */
+  status: string;
+  /**
+   * The past events to show, in this order. Each needs a recap link.
+   */
+  events: (number | Event)[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'eventArchive';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "EmailSignupBlock".
+ */
+export interface EmailSignupBlock {
+  /**
+   * One row per line.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  label: string;
+  placeholder: string;
+  submit: string;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'emailSignup';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "programs".
  */
 export interface Program {
@@ -750,6 +884,10 @@ export interface News {
    * CSS object-position, for example center 40%.
    */
   imagePosition?: string | null;
+  /**
+   * This post's alt text for the photo. Leave empty to use the photo's own.
+   */
+  imageAlt?: string | null;
   /**
    * Leave empty for posts written as the organization.
    */
@@ -930,6 +1068,14 @@ export interface PagesSelect<T extends boolean = true> {
   site?: T;
   slug?: T;
   description?: T;
+  footerLinks?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        external?: T;
+        id?: T;
+      };
   layout?:
     | T
     | {
@@ -944,6 +1090,10 @@ export interface PagesSelect<T extends boolean = true> {
         logoWall?: T | LogoWallBlockSelect<T>;
         audienceColumns?: T | AudienceColumnsBlockSelect<T>;
         signupSentence?: T | SignupSentenceBlockSelect<T>;
+        eventsHero?: T | EventsHeroBlockSelect<T>;
+        sessionList?: T | SessionListBlockSelect<T>;
+        eventArchive?: T | EventArchiveBlockSelect<T>;
+        emailSignup?: T | EmailSignupBlockSelect<T>;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -1291,6 +1441,78 @@ export interface SignupSentenceBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "EventsHeroBlock_select".
+ */
+export interface EventsHeroBlockSelect<T extends boolean = true> {
+  breadcrumbLabel?: T;
+  breadcrumb?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  headline?: T;
+  lede?: T;
+  note?: T;
+  boardLabel?: T;
+  events?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SessionListBlock_select".
+ */
+export interface SessionListBlockSelect<T extends boolean = true> {
+  filterLabel?: T;
+  events?: T;
+  empty?:
+    | T
+    | {
+        text?: T;
+        reset?: T;
+      };
+  sticker?: T;
+  stickerPosition?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "EventArchiveBlock_select".
+ */
+export interface EventArchiveBlockSelect<T extends boolean = true> {
+  headline?: T;
+  note?: T;
+  status?: T;
+  events?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "EmailSignupBlock_select".
+ */
+export interface EmailSignupBlockSelect<T extends boolean = true> {
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  label?: T;
+  placeholder?: T;
+  submit?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "events_select".
  */
 export interface EventsSelect<T extends boolean = true> {
@@ -1346,6 +1568,7 @@ export interface EventsSelect<T extends boolean = true> {
         text?: T;
         hidden?: T;
       };
+  pageHidden?: T;
   recap?:
     | T
     | {
@@ -1398,6 +1621,7 @@ export interface NewsSelect<T extends boolean = true> {
   excerpt?: T;
   image?: T;
   imagePosition?: T;
+  imageAlt?: T;
   author?: T;
   body?: T;
   links?:

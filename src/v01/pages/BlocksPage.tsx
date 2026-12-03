@@ -1,6 +1,10 @@
 import type { BlocksPageContent, SectionBlock } from "../content/blocks.types";
 import { About } from "../sections/About";
 import { Events } from "../sections/Events";
+import { Archive } from "../sections/events/Archive";
+import { EventList as SessionList } from "../sections/events/EventList";
+import { Hero as EventsHero } from "../sections/events/Hero";
+import { NeverMiss } from "../sections/events/NeverMiss";
 import { Film } from "../sections/Film";
 import { Hero } from "../sections/Hero";
 import { Impact } from "../sections/Impact";
@@ -44,6 +48,14 @@ function Section({ block }: { block: SectionBlock }) {
       return <PartnerCta id={block.id} content={block.content} />;
     case "signup":
       return <SignupSentence id={block.id} content={block.content} />;
+    case "eventsHero":
+      return <EventsHero id={block.id} content={block.content} sessions={block.content.sessions} now={RENDERED_AT} />;
+    case "sessionList":
+      return <SessionList id={block.id} content={block.content} sessions={block.content.sessions} now={RENDERED_AT} />;
+    case "archive":
+      return <Archive id={block.id} content={block.content} />;
+    case "neverMiss":
+      return <NeverMiss id={block.id} content={block.content} />;
   }
 }
 

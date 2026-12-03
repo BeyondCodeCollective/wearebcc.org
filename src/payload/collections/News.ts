@@ -30,6 +30,7 @@ export const News: CollectionConfig = {
     { name: "category", type: "text", required: true },
     { name: "excerpt", type: "textarea", required: true },
     ...imageFields("image"),
+    { name: "imageAlt", type: "text", admin: { description: "This post's alt text for the photo. Leave empty to use the photo's own." } },
     { name: "author", type: "text", admin: { description: "Leave empty for posts written as the organization." } },
     { name: "body", type: "richText", required: true },
     {

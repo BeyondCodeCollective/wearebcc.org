@@ -5,9 +5,10 @@ import { SITES } from "./sites";
  * A link, the CMS side of LinkRef in src/v01/content/types.ts.
  * Pass required: false for a link the item can go without.
  */
-export const linkField = (name: string, { required = true } = {}): Field => ({
+export const linkField = (name: string, { required = true, description }: { required?: boolean; description?: string } = {}): Field => ({
   name,
   type: "group",
+  ...(description ? { admin: { description } } : {}),
   fields: [
     { name: "label", type: "text", required },
     { name: "href", type: "text", required },
@@ -37,7 +38,7 @@ export const slugField = (description?: string): Field => ({
  * Text fields that hold code or data rather than copy (ids, times, crop positions,
  * file paths), so one value serves English and Spanish. Every other text field is copy.
  */
-const SHARED_TEXT = new Set(["slug", "eventId", "startsAt", "timeZone", "hideAfter", "anchor", "source", "src", "hidden"]);
+const SHARED_TEXT = new Set(["slug", "eventId", "startsAt", "timeZone", "hideAfter", "anchor", "source", "src", "hidden", "pageHidden"]);
 
 /**
  * Marks every copy field localized, so each page, block, global and collection item
@@ -107,6 +108,15 @@ export const timedFields: Field[] = [
   { name: "timeTbd", type: "checkbox", admin: { description: "Only the day is known: stays up until that day ends." } },
   { name: "hideAfter", type: "text", admin: { description: "Overrides the hide time, ISO 8601." } },
 ];
+
+/** A hand-picked list of events, in order. Empty means every published event on this site, soonest first. */
+export const eventsField = (description: string): Field => ({
+  name: "events",
+  type: "relationship",
+  relationTo: "events",
+  hasMany: true,
+  admin: { description },
+});
 
 /** A label and placeholder pair for one form field. */
 export const inputField = (name: string): Field => ({

@@ -3,7 +3,7 @@
 }
 
 .headline {
-  font-size: var(--archive-h2);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
 }
 
 .list {

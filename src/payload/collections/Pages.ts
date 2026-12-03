@@ -2,18 +2,23 @@ import type { CollectionConfig } from "payload";
 import { Hero } from "../blocks/Hero";
 import { AudienceColumns } from "../blocks/AudienceColumns";
 import { CardGrid } from "../blocks/CardGrid";
+import { EmailSignup } from "../blocks/EmailSignup";
+import { EventArchive } from "../blocks/EventArchive";
 import { EventList } from "../blocks/EventList";
+import { EventsHero } from "../blocks/EventsHero";
 import { ImpactStats } from "../blocks/ImpactStats";
 import { LogoWall } from "../blocks/LogoWall";
 import { MediaSplit } from "../blocks/MediaSplit";
 import { NextUp } from "../blocks/NextUp";
 import { ProgramList } from "../blocks/ProgramList";
+import { SessionList } from "../blocks/SessionList";
 import { SignupSentence } from "../blocks/SignupSentence";
 import { Statement } from "../blocks/Statement";
 import { anchorField, localizeCopy, siteField, slugField } from "../fields";
 import { THIS_SITE, revalidate } from "../sites";
 
-const BLOCKS = [Hero, NextUp, ProgramList, CardGrid, EventList, Statement, ImpactStats, MediaSplit, LogoWall, AudienceColumns, SignupSentence];
+const BLOCKS = [Hero, NextUp, ProgramList, CardGrid, EventList, Statement, ImpactStats, MediaSplit, LogoWall, AudienceColumns, SignupSentence,
+  EventsHero, SessionList, EventArchive, EmailSignup];
 
 /**
  * A page is a slug and an ordered list of blocks, served at /en/<slug> and /es/<slug>
@@ -42,6 +47,16 @@ export const Pages: CollectionConfig = {
     siteField("The site this page is published on. Its brand comes with it."),
     slugField("The path after /en/ or /es/. Home is home."),
     { name: "description", type: "textarea", admin: { description: "For search results and link previews." } },
+    {
+      name: "footerLinks",
+      type: "array",
+      admin: { description: "Links this page adds to the end of the footer's last column." },
+      fields: [
+        { name: "label", type: "text", required: true },
+        { name: "href", type: "text", required: true },
+        { name: "external", type: "checkbox" },
+      ],
+    },
     {
       name: "layout",
       type: "blocks",

@@ -1,4 +1,5 @@
 import type { EventsPageContent, SessionEvent } from "./events.types";
+import type { LinkRef } from "./types";
 import { home } from "./home";
 import { stickers } from "./stickers";
 import { routes, siteFooter, siteHeader } from "./site";
@@ -102,13 +103,14 @@ const sessions: SessionEvent[] = [
   },
 ];
 
+/** The links this page's design adds to the end of the footer's last column. */
+export const eventsFooterLinks: LinkRef[] = [
+  { label: "YouTube", href: "https://www.youtube.com/@BeyondCodeCollective", external: true },
+];
+
 export const events: EventsPageContent = {
   header: siteHeader({ current: "Events" }),
-  footer: siteFooter({
-    extraLinks: [
-      { label: "YouTube", href: "https://www.youtube.com/@BeyondCodeCollective", external: true },
-    ],
-  }),
+  footer: siteFooter({ extraLinks: eventsFooterLinks }),
   hero: {
     breadcrumbLabel: "Breadcrumb",
     breadcrumb: [{ label: "Home", href: to.home }, { label: "Events" }],

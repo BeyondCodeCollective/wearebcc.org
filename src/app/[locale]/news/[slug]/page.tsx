@@ -3,7 +3,7 @@ import { getMessages } from "next-intl/server";
 import LegacyPage from "./legacy-page";
 import { ArticlePage } from "@/v01/pages/Article";
 import { buildArticle } from "@/v01/content/article";
-import { normalizeNews } from "@/lib/news";
+import { newsPosts } from "@/v01/lib/cms";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -16,9 +16,9 @@ export default async function Page({ params }: Props) {
     const messages = (await getMessages({ locale })) as { news?: { items?: unknown } };
     const raw = messages.news?.items;
     // Drafts resolve on their own URL (the layout decides what to serve), never in the lists.
-    const post = normalizeNews(raw, { includeDrafts: true }).find((item) => item.slug === slug);
+    const post = (await newsPosts(locale, raw, { includeDrafts: true })).find((item) => item.slug === slug);
     if (!post) notFound();
-    const others = normalizeNews(raw).filter((item) => item.slug !== slug);
+    const others = (await newsPosts(locale, raw)).filter((item) => item.slug !== slug);
     return <ArticlePage content={buildArticle(post, others)} />;
   }
 

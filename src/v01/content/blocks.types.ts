@@ -12,6 +12,7 @@ import type {
   ProgramsContent,
   SignupSentenceContent,
 } from "./types";
+import type { ArchiveContent, EventListContent, EventsHeroContent, NeverMissContent, SessionEvent } from "./events.types";
 
 type Section<Type extends string, Content> = {
   type: Type;
@@ -34,7 +35,11 @@ export type SectionBlock =
   | Section<"film", FilmContent>
   | Section<"partners", PartnersStripContent>
   | Section<"partnerCta", PartnerCtaContent>
-  | Section<"signup", SignupSentenceContent>;
+  | Section<"signup", SignupSentenceContent>
+  | Section<"eventsHero", EventsHeroContent & { sessions: SessionEvent[] }>
+  | Section<"sessionList", EventListContent & { sessions: SessionEvent[] }>
+  | Section<"archive", ArchiveContent>
+  | Section<"neverMiss", NeverMissContent>;
 
 /** A page made of blocks: the chrome and its sections in order. */
 export type BlocksPageContent = PageChrome & { blocks: SectionBlock[] };
