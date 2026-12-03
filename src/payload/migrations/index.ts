@@ -15,6 +15,7 @@ import * as migration_20261203_033056_page_field_ready from './20261203_033056_p
 import * as migration_20261203_032107_page_impact_report from './20261203_032107_page_impact_report';
 import * as migration_20261203_032359_page_partners from './20261203_032359_page_partners';
 import * as migration_20261203_032403_page_sign_up from './20261203_032403_page_sign_up';
+import * as migration_20261203_032722_page_volunteer from './20261203_032722_page_volunteer';
 
 export const migrations = [
   {
@@ -83,5 +84,8 @@ export const migrations = [
     up: migration_20261203_032403_page_sign_up.up,
     down: migration_20261203_032403_page_sign_up.down,
     name: '20261203_032403_page_sign_up'
+    up: migration_20261203_032722_page_volunteer.up,
+    down: migration_20261203_032722_page_volunteer.down,
+    name: '20261203_032722_page_volunteer'
   },
 ];

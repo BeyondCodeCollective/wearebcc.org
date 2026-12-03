@@ -50,6 +50,9 @@ import { Questions } from "../sections/donate/Questions";
 import { Statement as DonateStatement } from "../sections/donate/Statement";
 import { Ways } from "../sections/donate/Ways";
 import { ReportFrame } from "../sections/impactReport/ReportFrame";
+import { BringCenter } from "../sections/centers/BringCenter";
+import { Ways } from "../sections/donate/Ways";
+import { PartnerHero } from "../sections/partner/PartnerHero";
 import { Film } from "../sections/Film";
 import { Hero } from "../sections/Hero";
 import { Impact } from "../sections/Impact";
@@ -78,6 +81,7 @@ import { PageShell } from "../ui/PageShell";
 import donate from "./Donate.module.css";
 import br from "./BeyondReady.module.css";
 import partnerStyles from "./Partner.module.css";
+import simple from "./Simple.module.css";
 
 /**
  * When this module was loaded on the server: build time for a prerendered
@@ -241,6 +245,12 @@ function Section({ block }: { block: SectionBlock }) {
       return <SignupSteps headline={block.content.headline} steps={block.content.steps} />;
     case "signupTiles":
       return <SignupTiles tiles={block.content.tiles} />;
+    case "volunteerHero":
+      return <PartnerHero content={block.content.hero} actions={block.content.actions} />;
+    case "volunteerWays":
+      return <Ways content={{ ...block.content, id: block.id }} surface={block.content.surface} />;
+    case "volunteerClosing":
+      return <BringCenter content={block.content} />;
   }
 }
 
@@ -257,6 +267,7 @@ export function BlocksPage({ content }: { content: BlocksPageContent }) {
     <PageShell header={content.header} footer={content.footer} className={content.blocks.some((block) => block.type.startsWith("beyondReady")) ? br.page : undefined}>
       className={content.blocks.some((block) => block.type === "partnerHero") ? partnerStyles.page : undefined}
     >
+    <PageShell header={content.header} footer={content.footer} className={content.blocks.some((block) => block.type === "volunteerHero") ? simple.page : undefined}>
       {content.blocks.map((block) => (
         <Section key={block.key} block={block} />
       ))}

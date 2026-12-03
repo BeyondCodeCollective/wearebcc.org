@@ -73,6 +73,9 @@ import type {
   SignupStepsBlock,
   SignupTilesBlock,
   StatementBlock,
+  VolunteerClosingBlock,
+  VolunteerHeroBlock,
+  VolunteerWaysBlock,
 } from "@/payload-types";
 import { LOCALES, THIS_SITE, type Locale } from "@/payload/sites";
 import { codeAlong } from "../content/codeAlong";
@@ -149,6 +152,8 @@ import { partner } from "../content/partner";
 import type { Audience, AudienceKey, PartnerPageContent } from "../content/partner.types";
 import { signup as signupPage } from "../content/signup";
 import type { SignupPageContent } from "../content/signup.types";
+import type { WaysContent } from "../content/donate.types";
+import type { SimplePageContent } from "../content/simple.types";
 import { dayLabel } from "./time";
 import { siteFooter, siteHeader } from "../content/site";
 import type {
@@ -941,6 +946,38 @@ export function signupStepsFromCms(block: SignupStepsBlock): SignupPageContent["
 
 export function signupTilesFromCms(block: SignupTilesBlock): SignupPageContent["tiles"] {
   return block.tiles.map((tile) => ({ lines: tile.lines.map((row) => row.line), link: link(tile.link), surface: tile.surface }));
+export function volunteerHeroFromCms(block: VolunteerHeroBlock): Pick<SimplePageContent, "hero" | "actions"> {
+  return {
+    hero: {
+      breadcrumb: { ariaLabel: block.breadcrumbLabel, home: { label: block.homeLabel, href: block.homeHref }, current: block.current },
+      headline: block.headline.map((row) => row.line),
+      lede: block.lede,
+    },
+    actions: block.actions?.length
+      ? block.actions.map((action) => ({ ...link(action), ...(action.external ? { external: true } : {}), variant: action.variant }))
+      : undefined,
+  };
+}
+
+export function volunteerWaysFromCms(block: VolunteerWaysBlock): WaysContent & { surface: Surface } {
+  return {
+    headline: block.headline.map((row) => row.line),
+    surface: block.surface as Surface,
+    items: block.items.map((item) =>
+      item.kind === "link" && item.link?.label && item.link.href
+        ? {
+            kind: "link" as const,
+            title: item.title,
+            body: item.body,
+            link: { ...link({ label: item.link.label, href: item.link.href }), ...(item.link.external ? { external: true } : {}) },
+          }
+        : { kind: "text" as const, title: item.title, body: item.body },
+    ),
+  };
+}
+
+export function volunteerClosingFromCms(block: VolunteerClosingBlock): SimplePageContent["closing"] {
+  return { headline: block.headline, cta: link(block.cta) };
 }
 
 /** Where a page sits, for the parts of the header that depend on it. */
@@ -953,6 +990,7 @@ type Place = {
   /** The languages this page exists in. */
   locales: Locale[];
   /** The English label of the nav item this page sits under, when it is not a nav link itself. */
+  /** A header item this page sits under, as a path after the locale, such as "/about". */
   navCurrent?: string;
 };
 
@@ -1042,6 +1080,7 @@ export function headerFromCms(header: Header, place: Place): HeaderContent | und
       ...(item.href === here || item.label === place.parent ? { current: true } : {}),
       // A page in a menu marks the menu's item as current, as siteHeader({ current }) does.
       ...(item.href === here || item.children?.some((child) => child.href === here) ? { current: true } : {}),
+      ...(item.href === here || (place.navCurrent && item.href === `/${place.locale}${place.navCurrent}`) ? { current: true } : {}),
       ...(item.children?.length
         ? { children: item.children.map((child) => ({ title: child.title, description: child.description, href: child.href })) }
         : {}),
@@ -1282,6 +1321,12 @@ function toSection(block: PageBlock, events: Event[]): SectionBlock | undefined 
       return { type: "signupSteps", key, id, content: signupStepsFromCms(block) };
     case "signupTiles":
       return { type: "signupTiles", key, id, content: { tiles: signupTilesFromCms(block) } };
+    case "volunteerHero":
+      return { type: "volunteerHero", key, id, content: volunteerHeroFromCms(block) };
+    case "volunteerWays":
+      return { type: "volunteerWays", key, id, content: volunteerWaysFromCms(block) };
+    case "volunteerClosing":
+      return { type: "volunteerClosing", key, id, content: volunteerClosingFromCms(block) };
     default:
       return undefined;
   }

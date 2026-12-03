@@ -63,6 +63,9 @@ import { SignupForm } from "../blocks/SignupForm";
 import { SignupSteps } from "../blocks/SignupSteps";
 import { SignupTiles } from "../blocks/SignupTiles";
 import { Statement } from "../blocks/Statement";
+import { VolunteerClosing } from "../blocks/VolunteerClosing";
+import { VolunteerHero } from "../blocks/VolunteerHero";
+import { VolunteerWays } from "../blocks/VolunteerWays";
 import { anchorField, localizeCopy, siteField, slugField } from "../fields";
 import { THIS_SITE, revalidate } from "../sites";
 
@@ -78,6 +81,7 @@ const BLOCKS = [Hero, NextUp, ProgramList, CardGrid, EventList, Statement, Impac
   EventsHero, SessionList, EventArchive, EmailSignup, ImpactReportFrame];
   EventsHero, SessionList, EventArchive, EmailSignup, PartnerHero, PartnerCompany, PartnerWho, PartnerContact];
   SignupBreadcrumb, SignupForm, SignupSteps, SignupTiles];
+  EventsHero, SessionList, EventArchive, EmailSignup, VolunteerHero, VolunteerWays, VolunteerClosing];
 
 /**
  * A page is a slug and an ordered list of blocks, served at /en/<slug> and /es/<slug>
@@ -110,6 +114,7 @@ export const Pages: CollectionConfig = {
       name: "navCurrent",
       type: "text",
       admin: { description: "The English label of the header item to mark as the current section, for example Programs. Leave empty when the page is a nav link itself." },
+      admin: { description: "The path of the header menu item this page sits under, for example /about. That item is marked as the current page." },
     },
     {
       name: "footerLinks",
