@@ -511,4 +511,78 @@ const eventsExisting = await payload.find({ collection: "pages", where: eventsWh
 if (eventsExisting.docs[0]) await payload.update({ collection: "pages", id: eventsExisting.docs[0].id, data: eventsPageData });
 else await payload.create({ collection: "pages", data: eventsPageData });
 console.log(`Seeded ${pastIds.length} past events and the bcc events page: ${eventsLayout.map((block) => block.blockType).join(", ")}`);
+// --- page: donate ---
+{
+  const { donate } = await import("../v01/content/donate");
+  const { give, statement, video, ways, questions } = donate;
+  const donateLayout = [
+    {
+      blockType: "donateGive" as const,
+      breadcrumbAriaLabel: give.breadcrumb.ariaLabel,
+      breadcrumbHome: link(give.breadcrumb.home),
+      breadcrumbCurrent: give.breadcrumb.current,
+      headlineFirst: give.headline[0],
+      headlineAccent: give.headline[1],
+      tagline: give.tagline,
+      body: give.body.map((line) => ({ line })),
+      trust: give.trust,
+      otherWays: link(give.otherWays),
+      fallbackLabel: give.fallback.label,
+      donorboxAriaLabel: give.donorbox.ariaLabel,
+    },
+    {
+      blockType: "donateStatement" as const,
+      segments: statement.segments.map((segment) => ({ text: segment.text, tone: segment.tone })),
+    },
+    {
+      blockType: "donateFilm" as const,
+      href: video.href,
+      ariaLabel: video.ariaLabel,
+      ...(await img("image", video.image)),
+      headline: video.headline.map((line) => ({ line })),
+      label: video.label,
+    },
+    {
+      blockType: "donateWays" as const,
+      headline: ways.headline.map((line) => ({ line })),
+      items: ways.items.map((item) =>
+        item.kind === "link"
+          ? { kind: "link" as const, title: item.title, body: item.body, link: link(item.link) }
+          : item.kind === "text"
+            ? { kind: "text" as const, title: item.title, body: item.body }
+            : {
+                kind: "details" as const,
+                title: item.title,
+                paragraphs: item.paragraphs.map((paragraph) =>
+                  "lines" in paragraph
+                    ? { form: "lines" as const, lines: paragraph.lines.map((line) => ({ line })) }
+                    : {
+                        form: "text" as const,
+                        parts: paragraph.text.map((part) =>
+                          typeof part === "string" ? { text: part } : { text: part.label, href: part.href },
+                        ),
+                      },
+                ),
+              },
+      ),
+    },
+    {
+      blockType: "donateQuestions" as const,
+      headline: questions.headline,
+      items: questions.items.map((item) => ({ question: item.question, answer: item.answer })),
+    },
+  ];
+  const donateData = {
+    title: "Donate",
+    site: "bcc" as const,
+    slug: "donate",
+    layout: donateLayout,
+    _status: "published" as const,
+  };
+  const donateExisting = await payload.find({ collection: "pages", where: { site: { equals: "bcc" }, slug: { equals: "donate" } }, limit: 1 });
+  if (donateExisting.docs[0]) await payload.update({ collection: "pages", id: donateExisting.docs[0].id, data: donateData });
+  else await payload.create({ collection: "pages", data: donateData });
+  console.log(`Seeded the bcc donate page: ${donateLayout.map((block) => block.blockType).join(", ")}`);
+}
+// --- end page: donate ---
 process.exit(0);

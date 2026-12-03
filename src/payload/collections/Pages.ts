@@ -1,5 +1,10 @@
 import type { CollectionConfig } from "payload";
 import { Hero } from "../blocks/Hero";
+import { DonateFilm } from "../blocks/DonateFilm";
+import { DonateGive } from "../blocks/DonateGive";
+import { DonateQuestions } from "../blocks/DonateQuestions";
+import { DonateStatement } from "../blocks/DonateStatement";
+import { DonateWays } from "../blocks/DonateWays";
 import { AudienceColumns } from "../blocks/AudienceColumns";
 import { CardGrid } from "../blocks/CardGrid";
 import { EmailSignup } from "../blocks/EmailSignup";
@@ -18,7 +23,8 @@ import { anchorField, localizeCopy, siteField, slugField } from "../fields";
 import { THIS_SITE, revalidate } from "../sites";
 
 const BLOCKS = [Hero, NextUp, ProgramList, CardGrid, EventList, Statement, ImpactStats, MediaSplit, LogoWall, AudienceColumns, SignupSentence,
-  EventsHero, SessionList, EventArchive, EmailSignup];
+  EventsHero, SessionList, EventArchive, EmailSignup,
+  DonateGive, DonateStatement, DonateFilm, DonateWays, DonateQuestions];
 
 /**
  * A page is a slug and an ordered list of blocks, served at /en/<slug> and /es/<slug>

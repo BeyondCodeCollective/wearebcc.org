@@ -178,6 +178,11 @@ export interface Page {
         | SessionListBlock
         | EventArchiveBlock
         | EmailSignupBlock
+        | DonateGiveBlock
+        | DonateStatementBlock
+        | DonateFilmBlock
+        | DonateWaysBlock
+        | DonateQuestionsBlock
       )[]
     | null;
   updatedAt: string;
@@ -872,6 +877,171 @@ export interface EmailSignupBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DonateGiveBlock".
+ */
+export interface DonateGiveBlock {
+  breadcrumbAriaLabel: string;
+  breadcrumbHome: {
+    label: string;
+    href: string;
+  };
+  breadcrumbCurrent: string;
+  headlineFirst: string;
+  /**
+   * The second line, set in the accent colour.
+   */
+  headlineAccent: string;
+  tagline: string;
+  body: {
+    line: string;
+    id?: string | null;
+  }[];
+  trust: string;
+  otherWays: {
+    label: string;
+    href: string;
+  };
+  /**
+   * The link to Donorbox's own page. Its address is code.
+   */
+  fallbackLabel: string;
+  donorboxAriaLabel: string;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'donateGive';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DonateStatementBlock".
+ */
+export interface DonateStatementBlock {
+  /**
+   * The sentence in runs, in order. Give a run a tone to colour it.
+   */
+  segments: {
+    text: string;
+    tone?: ('cobalt' | 'forest') | null;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'donateStatement';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DonateFilmBlock".
+ */
+export interface DonateFilmBlock {
+  href: string;
+  ariaLabel: string;
+  image?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  imagePosition?: string | null;
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  label: string;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'donateFilm';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DonateWaysBlock".
+ */
+export interface DonateWaysBlock {
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  items: {
+    kind: 'link' | 'text' | 'details';
+    title: string;
+    /**
+     * For link and text rows.
+     */
+    body?: string | null;
+    /**
+     * For link rows.
+     */
+    link?: {
+      label?: string | null;
+      href?: string | null;
+    };
+    /**
+     * For details rows.
+     */
+    paragraphs?:
+      | {
+          form: 'text' | 'lines';
+          /**
+           * Running text, in runs. Give a run an address to make it a link.
+           */
+          parts?:
+            | {
+                text: string;
+                href?: string | null;
+                id?: string | null;
+              }[]
+            | null;
+          /**
+           * Fixed lines, one under another.
+           */
+          lines?:
+            | {
+                line: string;
+                id?: string | null;
+              }[]
+            | null;
+          id?: string | null;
+        }[]
+      | null;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'donateWays';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DonateQuestionsBlock".
+ */
+export interface DonateQuestionsBlock {
+  headline: string;
+  items: {
+    question: string;
+    answer: string;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'donateQuestions';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "news".
  */
 export interface News {
@@ -1103,6 +1273,11 @@ export interface PagesSelect<T extends boolean = true> {
         sessionList?: T | SessionListBlockSelect<T>;
         eventArchive?: T | EventArchiveBlockSelect<T>;
         emailSignup?: T | EmailSignupBlockSelect<T>;
+        donateGive?: T | DonateGiveBlockSelect<T>;
+        donateStatement?: T | DonateStatementBlockSelect<T>;
+        donateFilm?: T | DonateFilmBlockSelect<T>;
+        donateWays?: T | DonateWaysBlockSelect<T>;
+        donateQuestions?: T | DonateQuestionsBlockSelect<T>;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -1517,6 +1692,142 @@ export interface EmailSignupBlockSelect<T extends boolean = true> {
   label?: T;
   placeholder?: T;
   submit?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DonateGiveBlock_select".
+ */
+export interface DonateGiveBlockSelect<T extends boolean = true> {
+  breadcrumbAriaLabel?: T;
+  breadcrumbHome?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  breadcrumbCurrent?: T;
+  headlineFirst?: T;
+  headlineAccent?: T;
+  tagline?: T;
+  body?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  trust?: T;
+  otherWays?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  fallbackLabel?: T;
+  donorboxAriaLabel?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DonateStatementBlock_select".
+ */
+export interface DonateStatementBlockSelect<T extends boolean = true> {
+  segments?:
+    | T
+    | {
+        text?: T;
+        tone?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DonateFilmBlock_select".
+ */
+export interface DonateFilmBlockSelect<T extends boolean = true> {
+  href?: T;
+  ariaLabel?: T;
+  image?: T;
+  imagePosition?: T;
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  label?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DonateWaysBlock_select".
+ */
+export interface DonateWaysBlockSelect<T extends boolean = true> {
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  items?:
+    | T
+    | {
+        kind?: T;
+        title?: T;
+        body?: T;
+        link?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        paragraphs?:
+          | T
+          | {
+              form?: T;
+              parts?:
+                | T
+                | {
+                    text?: T;
+                    href?: T;
+                    id?: T;
+                  };
+              lines?:
+                | T
+                | {
+                    line?: T;
+                    id?: T;
+                  };
+              id?: T;
+            };
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DonateQuestionsBlock_select".
+ */
+export interface DonateQuestionsBlockSelect<T extends boolean = true> {
+  headline?: T;
+  items?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
   anchor?: T;
   id?: T;
   blockName?: T;
