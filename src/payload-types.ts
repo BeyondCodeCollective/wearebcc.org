@@ -187,6 +187,10 @@ export interface Page {
         | CouncilBlock
         | ReportBlock
         | BuildWithUsBlock
+        | PartnerHeroBlock
+        | CompanyBlock
+        | WhoForBlock
+        | PartnerContactBlock
       )[]
     | null;
   updatedAt: string;
@@ -248,6 +252,7 @@ export interface Media {
    * Leave empty only for a decorative image.
    */
   alt?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -1168,6 +1173,154 @@ export interface BuildWithUsBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PartnerHeroBlock".
+ */
+export interface PartnerHeroBlock {
+  breadcrumb: {
+    ariaLabel: string;
+    homeLabel: string;
+    homeHref: string;
+    current: string;
+  };
+  /**
+   * One row per line. The last line is set in the accent colour.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  lede: string;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'partnerHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CompanyBlock".
+ */
+export interface CompanyBlock {
+  headline: string;
+  promise: {
+    title: string;
+    note: string;
+  };
+  logos: {
+    /**
+     * The logo's alt text is the partner's name.
+     */
+    logo: number | Media;
+    /**
+     * Cap on rendered height in px, so logos of different shapes look even.
+     */
+    maxHeight: number;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'company';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "WhoForBlock".
+ */
+export interface WhoForBlock {
+  headline: string;
+  /**
+   * Read out by screen readers for the pills.
+   */
+  groupLabel: string;
+  /**
+   * The audience selected on load.
+   */
+  initial: 'employer' | 'team' | 'board' | 'campus' | 'funder' | 'community' | 'volunteer';
+  audiences: {
+    key: 'employer' | 'team' | 'board' | 'campus' | 'funder' | 'community' | 'volunteer';
+    /**
+     * The pill that picks this audience.
+     */
+    label: string;
+    head: string;
+    body: string;
+    cta: {
+      label: string;
+      href: string;
+    };
+    image?: (number | null) | Media;
+    /**
+     * CSS object-position, for example center 40%.
+     */
+    imagePosition?: string | null;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'whoFor';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PartnerContactBlock".
+ */
+export interface PartnerContactBlock {
+  sticker?: (number | null) | Media;
+  /**
+   * One row per line.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  /**
+   * Text with links in it. A row with a label and a link is a link; any other row is plain text.
+   */
+  intro: {
+    text?: string | null;
+    label?: string | null;
+    href?: string | null;
+    id?: string | null;
+  }[];
+  address: {
+    line: string;
+    id?: string | null;
+  }[];
+  form: {
+    ariaLabel: string;
+    nameLabel: string;
+    organizationLabel: string;
+    emailLabel: string;
+    emailPlaceholder?: string | null;
+    wantLabel: string;
+    wantOptions: {
+      option: string;
+      id?: string | null;
+    }[];
+    messageLabel: string;
+    submit: string;
+    success: string;
+    successBody: string;
+    error: string;
+  };
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'partnerContact';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "news".
  */
 export interface News {
@@ -1408,6 +1561,10 @@ export interface PagesSelect<T extends boolean = true> {
         council?: T | CouncilBlockSelect<T>;
         report?: T | ReportBlockSelect<T>;
         buildWithUs?: T | BuildWithUsBlockSelect<T>;
+        partnerHero?: T | PartnerHeroBlockSelect<T>;
+        company?: T | CompanyBlockSelect<T>;
+        whoFor?: T | WhoForBlockSelect<T>;
+        partnerContact?: T | PartnerContactBlockSelect<T>;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -2073,6 +2230,133 @@ export interface BuildWithUsBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PartnerHeroBlock_select".
+ */
+export interface PartnerHeroBlockSelect<T extends boolean = true> {
+  breadcrumb?:
+    | T
+    | {
+        ariaLabel?: T;
+        homeLabel?: T;
+        homeHref?: T;
+        current?: T;
+      };
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  lede?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CompanyBlock_select".
+ */
+export interface CompanyBlockSelect<T extends boolean = true> {
+  headline?: T;
+  promise?:
+    | T
+    | {
+        title?: T;
+        note?: T;
+      };
+  logos?:
+    | T
+    | {
+        logo?: T;
+        maxHeight?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "WhoForBlock_select".
+ */
+export interface WhoForBlockSelect<T extends boolean = true> {
+  headline?: T;
+  groupLabel?: T;
+  initial?: T;
+  audiences?:
+    | T
+    | {
+        key?: T;
+        label?: T;
+        head?: T;
+        body?: T;
+        cta?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        image?: T;
+        imagePosition?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PartnerContactBlock_select".
+ */
+export interface PartnerContactBlockSelect<T extends boolean = true> {
+  sticker?: T;
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  intro?:
+    | T
+    | {
+        text?: T;
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  address?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  form?:
+    | T
+    | {
+        ariaLabel?: T;
+        nameLabel?: T;
+        organizationLabel?: T;
+        emailLabel?: T;
+        emailPlaceholder?: T;
+        wantLabel?: T;
+        wantOptions?:
+          | T
+          | {
+              option?: T;
+              id?: T;
+            };
+        messageLabel?: T;
+        submit?: T;
+        success?: T;
+        successBody?: T;
+        error?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "events_select".
  */
 export interface EventsSelect<T extends boolean = true> {
@@ -2218,6 +2502,7 @@ export interface MediaSelect<T extends boolean = true> {
   brand?: T;
   source?: T;
   alt?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;

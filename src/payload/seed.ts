@@ -5,7 +5,8 @@
  * Programs collection (Home's program rows and the Programs menu) and the News collection
  * (news.items in src/messages, Spanish layered on where es has the post). Programs are English only.
  * Also the Events page (src/v01/content/events.ts) as the bcc site's events, with its past events,
- * and the About page (src/v01/content/about.ts) as the bcc site's about.
+ * the About page (src/v01/content/about.ts) as the bcc site's about, and the Hire and partner
+ * page (src/v01/content/partner.ts) as the bcc site's partners.
  * Run: npx payload run src/payload/seed.ts. Safe to re-run: it updates in place.
  */
 import path from "path";
@@ -13,6 +14,7 @@ import { getPayload } from "payload";
 import config from "../payload.config";
 import { about as aboutPage } from "../v01/content/about";
 import { events as eventsPage, eventsFooterLinks } from "../v01/content/events";
+import { partner as partnerPage } from "../v01/content/partner";
 import { home } from "../v01/content/home";
 import { routes as siteRoutes, siteFooter, siteHeader } from "../v01/content/site";
 import { normalizeNews, newsInline, newsParagraphs, type NewsPost } from "../lib/news";
@@ -603,4 +605,66 @@ const aboutExisting = await payload.find({ collection: "pages", where: aboutWher
 if (aboutExisting.docs[0]) await payload.update({ collection: "pages", id: aboutExisting.docs[0].id, data: aboutPageData });
 else await payload.create({ collection: "pages", data: aboutPageData });
 console.log(`Seeded the bcc about page: ${aboutLayout.map((block) => block.blockType).join(", ")}`);
+// The Hire and partner page: its sections in the order of src/v01/pages/Partner, slug partners (the route is /partners).
+const { hero: partnerHero, company, who, contact: partnerContact } = partnerPage;
+const partnerLayout = [
+  {
+    blockType: "partnerHero" as const,
+    breadcrumb: {
+      ariaLabel: partnerHero.breadcrumb.ariaLabel,
+      homeLabel: partnerHero.breadcrumb.home.label,
+      homeHref: partnerHero.breadcrumb.home.href,
+      current: partnerHero.breadcrumb.current,
+    },
+    headline: partnerHero.headline.map((line) => ({ line })),
+    lede: partnerHero.lede,
+  },
+  {
+    blockType: "company" as const,
+    headline: company.headline,
+    promise: company.promise,
+    logos: await Promise.all(company.logos.map(async (logo) => ({ logo: (await media(logo)) as number, maxHeight: logo.maxHeight }))),
+  },
+  {
+    blockType: "whoFor" as const,
+    headline: who.headline,
+    groupLabel: who.groupLabel,
+    initial: who.initial,
+    audiences: await Promise.all(
+      who.audiences.map(async (audience) => ({
+        key: audience.key,
+        label: audience.label,
+        head: audience.head,
+        body: audience.body,
+        cta: link(audience.cta),
+        ...(await img("image", audience.image)),
+      })),
+    ),
+  },
+  {
+    blockType: "partnerContact" as const,
+    sticker: (await media({ src: partnerContact.sticker.src, alt: "" })) as number,
+    headline: partnerContact.headline.map((line) => ({ line })),
+    intro: partnerContact.intro.map((part) => (typeof part === "string" ? { text: part } : link(part))),
+    address: partnerContact.address.map((line) => ({ line })),
+    form: {
+      ariaLabel: partnerContact.form.ariaLabel,
+      nameLabel: partnerContact.form.name.label,
+      organizationLabel: partnerContact.form.organization.label,
+      emailLabel: partnerContact.form.email.label,
+      emailPlaceholder: partnerContact.form.email.placeholder,
+      wantLabel: partnerContact.form.want.label,
+      wantOptions: partnerContact.form.want.options.map((option) => ({ option })),
+      messageLabel: partnerContact.form.message.label,
+      submit: partnerContact.form.submit,
+      ...partnerContact.form.messages,
+    },
+  },
+];
+const partnerPageData = { title: "Hire & partner", site: "bcc" as const, slug: "partners", layout: partnerLayout, _status: "published" as const };
+const partnerWhere = { site: { equals: "bcc" }, slug: { equals: "partners" } };
+const partnerExisting = await payload.find({ collection: "pages", where: partnerWhere, limit: 1 });
+if (partnerExisting.docs[0]) await payload.update({ collection: "pages", id: partnerExisting.docs[0].id, data: partnerPageData });
+else await payload.create({ collection: "pages", data: partnerPageData });
+console.log(`Seeded the bcc partners page: ${partnerLayout.map((block) => block.blockType).join(", ")}`);
 process.exit(0);
