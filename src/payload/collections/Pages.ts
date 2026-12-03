@@ -1,4 +1,13 @@
 import type { CollectionConfig } from "payload";
+import { AboutHero } from "../blocks/AboutHero";
+import { AboutFounder } from "../blocks/AboutFounder";
+import { AboutWhatWeDo } from "../blocks/AboutWhatWeDo";
+import { AboutWhyHere } from "../blocks/AboutWhyHere";
+import { AboutTeam } from "../blocks/AboutTeam";
+import { AboutBoard } from "../blocks/AboutBoard";
+import { AboutCouncil } from "../blocks/AboutCouncil";
+import { AboutReport } from "../blocks/AboutReport";
+import { AboutBuild } from "../blocks/AboutBuild";
 import { Hero } from "../blocks/Hero";
 import { AudienceColumns } from "../blocks/AudienceColumns";
 import { CardGrid } from "../blocks/CardGrid";
@@ -18,7 +27,8 @@ import { anchorField, localizeCopy, siteField, slugField } from "../fields";
 import { THIS_SITE, revalidate } from "../sites";
 
 const BLOCKS = [Hero, NextUp, ProgramList, CardGrid, EventList, Statement, ImpactStats, MediaSplit, LogoWall, AudienceColumns, SignupSentence,
-  EventsHero, SessionList, EventArchive, EmailSignup];
+  EventsHero, SessionList, EventArchive, EmailSignup,
+  AboutHero, AboutFounder, AboutWhatWeDo, AboutWhyHere, AboutTeam, AboutBoard, AboutCouncil, AboutReport, AboutBuild];
 
 /**
  * A page is a slug and an ordered list of blocks, served at /en/<slug> and /es/<slug>

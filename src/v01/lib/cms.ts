@@ -3,6 +3,15 @@ import { getPayload, type Payload } from "payload";
 import { cache } from "react";
 import { normalizeNews, type NewsPost } from "@/lib/news";
 import type {
+  AboutBoardBlock,
+  AboutBuildBlock,
+  AboutCouncilBlock,
+  AboutFounderBlock,
+  AboutHeroBlock,
+  AboutReportBlock,
+  AboutTeamBlock,
+  AboutWhatWeDoBlock,
+  AboutWhyHereBlock,
   AudienceColumnsBlock,
   CardGridBlock,
   EmailSignupBlock,
@@ -28,6 +37,19 @@ import type {
 } from "@/payload-types";
 import { LOCALES, THIS_SITE, type Locale } from "@/payload/sites";
 import type { BlocksPageContent, SectionBlock } from "../content/blocks.types";
+import { about as aboutPage } from "../content/about";
+import type {
+  AboutHeroContent,
+  BoardContent,
+  BuildWithUsContent,
+  CouncilContent,
+  FounderContent,
+  ReportContent,
+  TeamContent,
+  TeamTone,
+  WhatWeDoContent,
+  WhyHereContent,
+} from "../content/about.types";
 import { events as eventsPage } from "../content/events";
 import type {
   ArchiveContent,
@@ -349,6 +371,134 @@ export function signupFromCms(block: SignupSentenceBlock, base: SignupSentenceCo
   };
 }
 
+/** An uploaded sticker as the StickerRef it renders as, or the file content's sticker until one is uploaded. */
+function sticker(media: number | Media | null | undefined, base: StickerRef): StickerRef;
+function sticker(media: number | Media | null | undefined, base?: StickerRef): StickerRef | undefined;
+function sticker(media: number | Media | null | undefined, base?: StickerRef): StickerRef | undefined {
+  return media && typeof media === "object" && media.url && media.width && media.height
+    ? { src: media.url, width: media.width, height: media.height }
+    : base;
+}
+
+/** A photo, or the file content's photo until one is uploaded. */
+const photo = (media: number | Media | null | undefined, position: string | null | undefined, base: ImageRef): ImageRef =>
+  image(media, position) ?? base;
+
+const lines = (rows: { line: string }[]) => rows.map((row) => row.line);
+
+export function aboutHeroFromCms(block: AboutHeroBlock, base: AboutHeroContent): AboutHeroContent {
+  const { breadcrumb, mission } = block;
+  return {
+    breadcrumb: { homeLabel: breadcrumb.homeLabel, homeHref: breadcrumb.homeHref, current: breadcrumb.current },
+    headline: lines(block.headline),
+    lede: block.lede,
+    mission: { label: mission.label, body: mission.body },
+    link: link(block.link),
+    photos: base.photos.map((fallback, index) => {
+      const row = block.photos[index];
+      return row ? photo(row.image, row.imagePosition, fallback) : fallback;
+    }) as AboutHeroContent["photos"],
+    sticker: sticker(block.sticker, base.sticker),
+  };
+}
+
+export function aboutFounderFromCms(block: AboutFounderBlock, base: FounderContent): FounderContent {
+  return {
+    ariaLabel: block.ariaLabel,
+    label: block.label,
+    aside: block.aside,
+    image: photo(block.image, block.imagePosition, base.image),
+    quote: block.quote,
+    name: block.name,
+    role: block.role,
+  };
+}
+
+export function aboutWhatWeDoFromCms(block: AboutWhatWeDoBlock, base: WhatWeDoContent): WhatWeDoContent {
+  return {
+    headline: lines(block.headline),
+    lede: block.lede,
+    cards: block.cards.map((card, index) => ({
+      surface: card.surface as Surface,
+      image: photo(card.image, card.imagePosition, base.cards[index].image),
+      title: card.title,
+      number: card.number,
+      body: card.body,
+      links: (card.links ?? []).map(link),
+    })),
+  };
+}
+
+export function aboutWhyHereFromCms(block: AboutWhyHereBlock, base: WhyHereContent): WhyHereContent {
+  const { statement, badge } = block;
+  return {
+    label: block.label,
+    statement: { before: statement.before, highlight: statement.highlight, after: statement.after },
+    columns: block.columns.map((column) => ({ title: column.title, body: column.body })),
+    image: photo(block.image, block.imagePosition, base.image),
+    badge: { title: badge.title, note: badge.note },
+    sticker: sticker(block.sticker, base.sticker),
+  };
+}
+
+export function aboutTeamFromCms(block: AboutTeamBlock, base: TeamContent, id: string): TeamContent {
+  return {
+    id,
+    headline: block.headline,
+    listLabel: block.listLabel,
+    prevLabel: block.prevLabel,
+    nextLabel: block.nextLabel,
+    members: block.members.map((member, index) => ({
+      name: member.name,
+      role: member.role,
+      href: member.href,
+      linkLabel: member.linkLabel,
+      image: photo(member.image, member.imagePosition, base.members[index]?.image ?? { src: "", alt: member.name }),
+      tone: member.tone as TeamTone,
+      tilt: member.tilt,
+    })),
+  };
+}
+
+export function aboutBoardFromCms(block: AboutBoardBlock, id: string): BoardContent {
+  return { id, headline: block.headline, members: block.members.map((member) => ({ name: member.name, role: member.role })) };
+}
+
+export function aboutCouncilFromCms(block: AboutCouncilBlock): CouncilContent {
+  return {
+    headline: block.headline,
+    lede: block.lede,
+    members: block.members.map((member) => ({ name: member.name, affiliation: member.affiliation })),
+  };
+}
+
+const download = (value: { label: string; href: string; external?: boolean | null }): LinkRef => ({
+  ...link(value),
+  ...(value.external ? { external: true } : {}),
+});
+
+export function aboutReportFromCms(block: AboutReportBlock, base: ReportContent, id: string): ReportContent {
+  return {
+    id,
+    sticker: sticker(block.sticker, base.sticker),
+    coverTop: block.coverTop,
+    coverTitle: lines(block.coverTitle),
+    coverBottom: block.coverBottom,
+    headline: block.headline,
+    paragraphs: block.paragraphs.map((row) => row.text),
+    spaced: base.spaced,
+    cta: download(block.cta),
+    also: block.also?.label && block.also.href ? download({ ...block.also, label: block.also.label, href: block.also.href }) : undefined,
+  };
+}
+
+export function aboutBuildFromCms(block: AboutBuildBlock): BuildWithUsContent {
+  return {
+    headline: block.headline,
+    actions: block.actions.map((action) => ({ label: action.label, href: action.href, variant: action.variant })),
+  };
+}
+
 /** Where a page sits, for the parts of the header that depend on it. */
 type Place = {
   locale: Locale;
@@ -430,6 +580,9 @@ const ANCHORS: Partial<Record<PageBlock["blockType"], string>> = {
   impactStats: "impact",
   audienceColumns: "partner",
   signupSentence: "signup",
+  aboutTeam: "team",
+  aboutBoard: "board",
+  aboutReport: "report",
 };
 
 type PageBlock = NonNullable<Page["layout"]>[number];
@@ -469,6 +622,24 @@ function toSection(block: PageBlock, events: Event[]): SectionBlock | undefined 
       return { type: "archive", key, id, content: archiveFromCms(block) };
     case "emailSignup":
       return { type: "neverMiss", key, id, content: neverMissFromCms(block, eventsPage.neverMiss) };
+    case "aboutHero":
+      return { type: "aboutHero", key, id, content: aboutHeroFromCms(block, aboutPage.hero) };
+    case "aboutFounder":
+      return { type: "aboutFounder", key, id, content: aboutFounderFromCms(block, aboutPage.founder) };
+    case "aboutWhatWeDo":
+      return { type: "aboutWhatWeDo", key, id, content: aboutWhatWeDoFromCms(block, aboutPage.whatWeDo) };
+    case "aboutWhyHere":
+      return { type: "aboutWhyHere", key, id, content: aboutWhyHereFromCms(block, aboutPage.whyHere) };
+    case "aboutTeam":
+      return { type: "aboutTeam", key, id, content: aboutTeamFromCms(block, aboutPage.team, id ?? "team") };
+    case "aboutBoard":
+      return { type: "aboutBoard", key, id, content: aboutBoardFromCms(block, id ?? "board") };
+    case "aboutCouncil":
+      return { type: "aboutCouncil", key, id, content: aboutCouncilFromCms(block) };
+    case "aboutReport":
+      return { type: "aboutReport", key, id, content: aboutReportFromCms(block, aboutPage.report, id ?? "report") };
+    case "aboutBuild":
+      return { type: "aboutBuild", key, id, content: aboutBuildFromCms(block) };
     default:
       return undefined;
   }
