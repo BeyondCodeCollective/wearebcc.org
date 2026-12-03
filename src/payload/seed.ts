@@ -22,6 +22,7 @@ import { beyondTheGame } from "../v01/content/beyondTheGame";
 import { beyondTheMusic } from "../v01/content/beyondTheMusic";
 import type { News } from "../payload-types";
 import type { ImageRef, LinkRef, ProgramTag } from "../v01/content/types";
+import { codeAlong as codeAlongContent } from "../v01/content/codeAlong";
 
 const payload = await getPayload({ config });
 const PUBLIC = path.resolve(process.cwd(), "public");
@@ -603,4 +604,646 @@ const aboutExisting = await payload.find({ collection: "pages", where: aboutWher
 if (aboutExisting.docs[0]) await payload.update({ collection: "pages", id: aboutExisting.docs[0].id, data: aboutPageData });
 else await payload.create({ collection: "pages", data: aboutPageData });
 console.log(`Seeded the bcc about page: ${aboutLayout.map((block) => block.blockType).join(", ")}`);
+// --- page: beyond-code-centers ---
+{
+  const { centers } = await import("../v01/content/centers");
+  const layout = [
+    {
+      blockType: "centersHero" as const,
+      breadcrumb: centers.hero.breadcrumb.map((item) => ({ label: item.label, href: item.href })),
+      headline: centers.hero.headline.map((line) => ({ text: line.text, highlight: Boolean(line.highlight) })),
+      lede: centers.hero.lede,
+      primary: link(centers.hero.primary),
+      secondary: link(centers.hero.secondary),
+      host: centers.hero.host ? link(centers.hero.host) : undefined,
+      ...(await img("sticker", { src: centers.hero.sticker.src, alt: "" })),
+    },
+    {
+      blockType: "centersLocations" as const,
+      headline: centers.locations.headline,
+      cities: centers.locations.cities.map((city) => ({
+        name: city.name,
+        status: city.status,
+        statusLabel: city.statusLabel,
+        detail: city.detail,
+        link: link(city.link),
+      })),
+      elsewhere: centers.locations.elsewhere.map((part) => (typeof part === "string" ? { label: part } : link(part))),
+    },
+    {
+      blockType: "centersInside" as const,
+      headline: centers.inside.headline.map((line) => ({ line })),
+      promiseTitle: centers.inside.promise.title,
+      promiseNote: centers.inside.promise.note,
+      stripsLabel: centers.inside.stripsLabel,
+      strips: await Promise.all(
+        centers.inside.strips.map(async (strip) => ({
+          title: strip.title,
+          text: strip.text,
+          zoom: strip.zoom,
+          ...(await img("image", strip.image)),
+        })),
+      ),
+    },
+    {
+      blockType: "centersStats" as const,
+      stats: centers.stats.stats.map((stat) => ({ value: stat.value, text: stat.text, surface: stat.surface })),
+    },
+    {
+      blockType: "centersQuote" as const,
+      text: centers.quote.text,
+      attribution: centers.quote.attribution,
+      ...(await img("image", centers.quote.image)),
+    },
+    {
+      blockType: "centersJoin" as const,
+      anchor: centers.join.id,
+      headline: centers.join.headline.map((line) => ({ line })),
+      body: centers.join.body,
+      email: centers.join.email,
+      want: options(centers.join.want),
+      zip: centers.join.zip,
+      submit: centers.join.submit,
+      ...(await img("sticker", { src: centers.join.sticker.src, alt: "" })),
+    },
+    { blockType: "centersBring" as const, headline: centers.bring.headline, cta: link(centers.bring.cta) },
+  ];
+  const data = {
+    title: "Beyond Code Centers",
+    site: "bcc" as const,
+    slug: "beyond-code-centers",
+    footerLinks: [],
+    layout,
+    _status: "published" as const,
+  };
+  const where = { site: { equals: "bcc" }, slug: { equals: "beyond-code-centers" } };
+  const found = await payload.find({ collection: "pages", where, limit: 1 });
+  if (found.docs[0]) await payload.update({ collection: "pages", id: found.docs[0].id, data });
+  else await payload.create({ collection: "pages", data });
+  console.log(`Seeded the bcc beyond-code-centers page: ${layout.map((block) => block.blockType).join(", ")}`);
+}
+// --- end page: beyond-code-centers ---
+// --- page: beyond-the-game ---
+{
+  const { hero, glance, stages, path, story, team, faq, apply } = beyondTheGame;
+  const lines = (rows: string[]) => rows.map((line) => ({ line }));
+  const btgLayout = [
+    {
+      blockType: "btgHero" as const,
+      breadcrumb: hero.breadcrumb.links.map(link),
+      current: hero.breadcrumb.current,
+      badge: hero.badge,
+      headline: lines(hero.headline.lines),
+      accent: hero.headline.accent,
+      ledeStrong: hero.lede.strong,
+      ledeRest: hero.lede.rest,
+      primary: link(hero.primary),
+      secondary: link(hero.secondary),
+      thenCaption: hero.then.caption,
+      ...(await img("thenImage", hero.then.image)),
+      nextCaption: hero.next.caption,
+      nextAccent: hero.next.accent,
+      ...(await img("nextImage", hero.next.image)),
+    },
+    {
+      blockType: "btgGlance" as const,
+      label: glance.label,
+      items: glance.items.map((item) => ({
+        label: item.label,
+        value: item.value,
+        note: item.note,
+        ...(item.when ? timed(item.when) : {}),
+      })),
+    },
+    {
+      blockType: "btgStages" as const,
+      headline: lines(stages.headline),
+      intro: stages.intro,
+      groupLabel: stages.groupLabel,
+      startLabel: stages.startLabel,
+      cta: link(stages.cta),
+      stages: stages.stages.map((stage) => ({ label: stage.label, head: stage.head, body: stage.body, start: stage.start })),
+    },
+    {
+      blockType: "btgPath" as const,
+      headline: lines(path.headline),
+      intro: path.intro,
+      diagramLabel: path.diagramLabel,
+      steps: path.steps.map((step) => ({ kicker: step.kicker, title: step.title, body: step.body, upcoming: Boolean(step.upcoming) })),
+    },
+    {
+      blockType: "btgStory" as const,
+      groupLabel: story.groupLabel,
+      thenLabel: story.thenLabel,
+      nowLabel: story.nowLabel,
+      learners: await Promise.all(
+        story.learners.map(async (learner) => ({
+          label: learner.label,
+          then: learner.then,
+          now: learner.now,
+          ...(await img("image", learner.image)),
+          quote: learner.quote,
+          name: learner.name,
+          text: learner.text,
+          link: link(learner.link),
+        })),
+      ),
+    },
+    {
+      blockType: "btgTeam" as const,
+      headline: lines(team.headline),
+      intro: team.intro,
+      people: await Promise.all(
+        team.people.map(async (person) => ({ name: person.name, role: person.role, bio: person.bio, ...(await img("image", person.image)) })),
+      ),
+    },
+    {
+      blockType: "btgFaq" as const,
+      headline: faq.headline,
+      items: faq.items.map((item) => ({ question: item.question, answer: item.answer, open: Boolean(item.open) })),
+    },
+    {
+      blockType: "btgApply" as const,
+      headline: lines(apply.headline),
+      body: apply.body,
+      aside: {
+        title: apply.aside.title,
+        meta: apply.aside.meta,
+        cta: link(apply.aside.cta),
+        ctaExternal: Boolean(apply.aside.cta.external),
+      },
+      sponsor: { strong: apply.sponsor.strong, rest: apply.sponsor.rest, link: link(apply.sponsor.link) },
+    },
+  ];
+  const btgData = {
+    title: "Beyond the Game",
+    site: "bcc" as const,
+    slug: "beyond-the-game",
+    navCurrent: "Programs",
+    layout: btgLayout,
+    _status: "published" as const,
+  };
+  const btgWhere = { site: { equals: "bcc" }, slug: { equals: "beyond-the-game" } };
+  const btgExisting = await payload.find({ collection: "pages", where: btgWhere, limit: 1 });
+  if (btgExisting.docs[0]) await payload.update({ collection: "pages", id: btgExisting.docs[0].id, data: btgData });
+  else await payload.create({ collection: "pages", data: btgData });
+  console.log(`Seeded the bcc beyond-the-game page: ${btgLayout.map((block) => block.blockType).join(", ")}`);
+}
+// --- end page: beyond-the-game ---
+// --- page: beyond-the-music ---
+// Beyond the Music: the Simple page in src/v01/content/beyondTheMusic.ts as three block kinds, in page order.
+{
+  const { hero, actions, image, sections, closing } = beyondTheMusic;
+  const btmLayout = [
+    {
+      blockType: "btmHero" as const,
+      breadcrumbAriaLabel: hero.breadcrumb.ariaLabel,
+      home: link(hero.breadcrumb.home),
+      current: hero.breadcrumb.current,
+      headline: hero.headline.map((line) => ({ line })),
+      lede: hero.lede,
+      actions: (actions ?? []).map((action) => ({ ...link(action), variant: action.variant })),
+      ...(await img("image", image)),
+    },
+    ...sections.map((section, index) => ({
+      blockType: "btmWays" as const,
+      headline: section.headline.map((line) => ({ line })),
+      surface: section.surface ?? (index % 2 === 0 ? ("paper-warm" as const) : ("paper" as const)),
+      items: section.items.map((item) => ({
+        title: item.title,
+        body: item.kind === "details" ? "" : item.body,
+        link: item.kind === "link" ? link(item.link) : {},
+      })),
+    })),
+    { blockType: "btmClosing" as const, headline: closing.headline, cta: link(closing.cta) },
+  ];
+  const btmData = { title: "Beyond the Music", site: "bcc" as const, slug: "beyond-the-music", layout: btmLayout, _status: "published" as const };
+  const btmWhere = { site: { equals: "bcc" }, slug: { equals: "beyond-the-music" } };
+  const btmExisting = await payload.find({ collection: "pages", where: btmWhere, limit: 1 });
+  if (btmExisting.docs[0]) await payload.update({ collection: "pages", id: btmExisting.docs[0].id, data: btmData });
+  else await payload.create({ collection: "pages", data: btmData });
+  console.log(`Seeded the bcc beyond-the-music page: ${btmLayout.map((block) => block.blockType).join(", ")}`);
+}
+// --- end page: beyond-the-music ---
+// --- page: code-along ---
+{
+  const ca = codeAlongContent;
+  const marked = (rows: { text: string; mark?: boolean }[]) => rows.map((row) => ({ text: row.text, mark: Boolean(row.mark) }));
+  const paragraphs = (rows: string[]) => rows.map((paragraph) => ({ paragraph }));
+  const codeAlongLayout = [
+    {
+      blockType: "codeAlongHero" as const,
+      breadcrumbLabel: ca.hero.breadcrumbLabel,
+      breadcrumb: ca.hero.breadcrumb.map((item) => ({ label: item.label, href: item.href })),
+      badge: ca.hero.badge,
+      ...(await img("logo", ca.hero.logo)),
+      logoSize: ca.hero.logo.size,
+      headline: marked(ca.hero.headline),
+      credit: ca.hero.credit,
+      creditEmphasis: ca.hero.creditEmphasis,
+      lede: paragraphs(ca.hero.lede),
+      primaryCta: link(ca.hero.primaryCta),
+      secondaryCta: link(ca.hero.secondaryCta),
+      ...(await img("still", ca.hero.still)),
+    },
+    {
+      blockType: "codeAlongStreaming" as const,
+      badge: ca.streaming.badge,
+      headline: ca.streaming.headline,
+      playLabel: ca.streaming.playLabel,
+      playHref: ca.streaming.playHref,
+      ...(await img("image", ca.streaming.image)),
+      cta: link(ca.streaming.cta),
+    },
+    { blockType: "codeAlongStat" as const, ...ca.stat },
+    {
+      blockType: "codeAlongEpisodes" as const,
+      badge: ca.episodes.badge,
+      headline: ca.episodes.headline,
+      lede: ca.episodes.lede,
+      episodes: await Promise.all(
+        ca.episodes.episodes.map(async (episode) => ({
+          badge: episode.badge,
+          title: episode.title,
+          href: episode.href,
+          watch: episode.watch,
+          ...(await img("image", episode.image)),
+        })),
+      ),
+    },
+    {
+      blockType: "codeAlongAbout" as const,
+      badge: ca.about.badge,
+      headline: marked(ca.about.headline),
+      body: paragraphs(ca.about.body),
+      cta: link(ca.about.cta),
+      codeLabel: ca.about.codeLabel,
+      code: ca.about.code.map((line) => ({ tokens: line.map((token) => ({ text: token.text, kind: token.kind })) })),
+    },
+    {
+      blockType: "codeAlongHosts" as const,
+      badge: ca.hosts.badge,
+      headline: ca.hosts.headline,
+      lede: ca.hosts.lede,
+      hosts: await Promise.all(
+        ca.hosts.hosts.map(async (host) => ({ name: host.name, role: host.role, image: await media(host.image) })),
+      ),
+    },
+    {
+      blockType: "codeAlongTeach" as const,
+      badge: ca.teach.badge,
+      headline: marked(ca.teach.headline),
+      lede: ca.teach.lede,
+      cta: link(ca.teach.cta),
+    },
+    {
+      blockType: "codeAlongBeFirst" as const,
+      badge: ca.beFirst.badge,
+      headline: ca.beFirst.headline,
+      lede: ca.beFirst.lede,
+      label: ca.beFirst.label,
+      placeholder: ca.beFirst.placeholder,
+      submit: ca.beFirst.submit,
+      fine: ca.beFirst.fine,
+      fineEmphasis: ca.beFirst.fineEmphasis,
+    },
+  ];
+  const codeAlongData = {
+    title: "Code Along Beyond",
+    site: "bcc" as const,
+    slug: "code-along",
+    layout: codeAlongLayout,
+    _status: "published" as const,
+  };
+  const codeAlongWhere = { site: { equals: "bcc" }, slug: { equals: "code-along" } };
+  const codeAlongExisting = await payload.find({ collection: "pages", where: codeAlongWhere, limit: 1 });
+  if (codeAlongExisting.docs[0]) await payload.update({ collection: "pages", id: codeAlongExisting.docs[0].id, data: codeAlongData });
+  else await payload.create({ collection: "pages", data: codeAlongData });
+  console.log(`Seeded the bcc code-along page: ${codeAlongLayout.map((block) => block.blockType).join(", ")}`);
+}
+// --- end page: code-along ---
+// --- page: donate ---
+{
+  const { donate } = await import("../v01/content/donate");
+  const { give, statement, video, ways, questions } = donate;
+  const donateLayout = [
+    {
+      blockType: "donateGive" as const,
+      breadcrumbAriaLabel: give.breadcrumb.ariaLabel,
+      breadcrumbHome: link(give.breadcrumb.home),
+      breadcrumbCurrent: give.breadcrumb.current,
+      headlineFirst: give.headline[0],
+      headlineAccent: give.headline[1],
+      tagline: give.tagline,
+      body: give.body.map((line) => ({ line })),
+      trust: give.trust,
+      otherWays: link(give.otherWays),
+      fallbackLabel: give.fallback.label,
+      donorboxAriaLabel: give.donorbox.ariaLabel,
+    },
+    {
+      blockType: "donateStatement" as const,
+      segments: statement.segments.map((segment) => ({ text: segment.text, tone: segment.tone })),
+    },
+    {
+      blockType: "donateFilm" as const,
+      href: video.href,
+      ariaLabel: video.ariaLabel,
+      ...(await img("image", video.image)),
+      headline: video.headline.map((line) => ({ line })),
+      label: video.label,
+    },
+    {
+      blockType: "donateWays" as const,
+      headline: ways.headline.map((line) => ({ line })),
+      items: ways.items.map((item) =>
+        item.kind === "link"
+          ? { kind: "link" as const, title: item.title, body: item.body, link: link(item.link) }
+          : item.kind === "text"
+            ? { kind: "text" as const, title: item.title, body: item.body }
+            : {
+                kind: "details" as const,
+                title: item.title,
+                paragraphs: item.paragraphs.map((paragraph) =>
+                  "lines" in paragraph
+                    ? { form: "lines" as const, lines: paragraph.lines.map((line) => ({ line })) }
+                    : {
+                        form: "text" as const,
+                        parts: paragraph.text.map((part) =>
+                          typeof part === "string" ? { text: part } : { text: part.label, href: part.href },
+                        ),
+                      },
+                ),
+              },
+      ),
+    },
+    {
+      blockType: "donateQuestions" as const,
+      headline: questions.headline,
+      items: questions.items.map((item) => ({ question: item.question, answer: item.answer })),
+    },
+  ];
+  const donateData = {
+    title: "Donate",
+    site: "bcc" as const,
+    slug: "donate",
+    layout: donateLayout,
+    _status: "published" as const,
+  };
+  const donateExisting = await payload.find({ collection: "pages", where: { site: { equals: "bcc" }, slug: { equals: "donate" } }, limit: 1 });
+  if (donateExisting.docs[0]) await payload.update({ collection: "pages", id: donateExisting.docs[0].id, data: donateData });
+  else await payload.create({ collection: "pages", data: donateData });
+  console.log(`Seeded the bcc donate page: ${donateLayout.map((block) => block.blockType).join(", ")}`);
+}
+// --- end page: donate ---
+// --- page: field-ready ---
+{
+  const { beyondReady: br } = await import("../v01/content/beyondReady");
+  const wk = br.week;
+  const frLayout = [
+    {
+      blockType: "beyondReadyHero" as const,
+      breadcrumb: br.hero.breadcrumb.links.map(link),
+      breadcrumbCurrent: br.hero.breadcrumb.current,
+      brand: br.hero.cover.brand,
+      cohort: br.hero.cover.cohort,
+      title: br.hero.cover.title.map((line) => ({ line })),
+      facts: br.hero.cover.facts,
+      claimBefore: br.hero.claim.before,
+      claimHighlight: br.hero.claim.highlight,
+      lede: br.hero.lede,
+      primary: link(br.hero.primary),
+      secondary: link(br.hero.secondary),
+      groups: link(br.hero.groups),
+      ...(await img("image", br.hero.image)),
+    },
+    {
+      blockType: "beyondReadyRoles" as const,
+      headline: br.roles.headline.map((line) => ({ line })),
+      intro: br.roles.intro,
+      groupLabel: br.roles.groupLabel,
+      problemLabel: br.roles.problemLabel,
+      buildLabel: br.roles.buildLabel,
+      roles: br.roles.roles.map((role) => ({ slug: role.key, label: role.label, problem: role.problem, build: role.build })),
+    },
+    {
+      blockType: "beyondReadySkills" as const,
+      headline: br.skills.headline.map((line) => ({ line })),
+      intro: br.skills.intro,
+      skills: br.skills.skills,
+      centerLabel: br.skills.centerLabel,
+      loopLabel: br.skills.loopLabel,
+    },
+    {
+      blockType: "beyondReadyWeek" as const,
+      headline: wk.headline.map((line) => ({ line })),
+      intro: wk.intro,
+      days: wk.days.map((day) => ({ day: day.day, off: day.off, title: day.card?.title, note: day.card?.note, tone: day.card?.tone })),
+      closing: wk.closing,
+    },
+    {
+      blockType: "beyondReadyWhy" as const,
+      headline: br.why.headline,
+      claimBefore: br.why.claim.before,
+      claimHighlight: br.why.claim.highlight,
+      body: br.why.body,
+    },
+    {
+      blockType: "beyondReadyFaq" as const,
+      headline: br.faq.headline,
+      items: br.faq.items.map((item) => ({ question: item.question, answer: item.answer, open: Boolean(item.open) })),
+    },
+    {
+      blockType: "beyondReadyJoin" as const,
+      headline: br.join.headline,
+      body: br.join.body.map((line) => ({ line })),
+      asideLines: br.join.aside.lines.map((line) => ({ line })),
+      cta: link(br.join.aside.cta),
+      bringHeadline: br.join.bring.headline,
+      bringItems: br.join.bring.items.map((item) => ({ title: item.title, body: item.body, link: link(item.link) })),
+    },
+  ];
+  const frData = { title: "Field Ready", site: "bcc" as const, slug: "field-ready", navCurrent: "Programs", layout: frLayout, _status: "published" as const };
+  const frFound = await payload.find({ collection: "pages", where: { site: { equals: "bcc" }, slug: { equals: "field-ready" } }, limit: 1 });
+  if (frFound.docs[0]) await payload.update({ collection: "pages", id: frFound.docs[0].id, data: frData });
+  else await payload.create({ collection: "pages", data: frData });
+  console.log(`Seeded the bcc field-ready page: ${frLayout.map((block) => block.blockType).join(", ")}`);
+}
+// --- end page: field-ready ---
+// --- page: impact-report ---
+{
+  const { impactReport } = await import("../v01/content/impactReport");
+  const data = {
+    title: "Impact report",
+    site: "bcc" as const,
+    slug: "impact-report",
+    layout: [{ blockType: "impactReportFrame" as const, src: impactReport.report.src, title: impactReport.report.title }],
+    _status: "published" as const,
+  };
+  const found = await payload.find({ collection: "pages", where: { site: { equals: "bcc" }, slug: { equals: "impact-report" } }, limit: 1 });
+  if (found.docs[0]) await payload.update({ collection: "pages", id: found.docs[0].id, data });
+  else await payload.create({ collection: "pages", data });
+  console.log("Seeded the bcc impact-report page: impactReportFrame");
+}
+// --- end page: impact-report ---
+// --- page: partners ---
+{
+  const { partner } = await import("../v01/content/partner");
+  const { hero, company, who, contact } = partner;
+  const partnersLayout = [
+    {
+      blockType: "partnerHero" as const,
+      breadcrumbLabel: hero.breadcrumb.ariaLabel,
+      home: link(hero.breadcrumb.home),
+      current: hero.breadcrumb.current,
+      headline: hero.headline.map((line) => ({ line })),
+      lede: hero.lede,
+    },
+    {
+      blockType: "partnerCompany" as const,
+      headline: company.headline,
+      promiseTitle: company.promise.title,
+      promiseNote: company.promise.note,
+      logos: await Promise.all(company.logos.map(async (logo) => ({ logo: (await media(logo)) as number, maxHeight: logo.maxHeight }))),
+    },
+    {
+      blockType: "partnerWho" as const,
+      headline: who.headline,
+      groupLabel: who.groupLabel,
+      initial: who.initial,
+      audiences: await Promise.all(
+        who.audiences.map(async (audience) => ({
+          key: audience.key,
+          label: audience.label,
+          head: audience.head,
+          body: audience.body,
+          cta: link(audience.cta),
+          ...(await img("image", audience.image)),
+        })),
+      ),
+    },
+    {
+      blockType: "partnerContact" as const,
+      headline: contact.headline.map((line) => ({ line })),
+      intro: contact.intro.map((part) => (typeof part === "string" ? { text: part } : { text: part.label, href: part.href })),
+      address: contact.address.map((line) => ({ line })),
+      formLabel: contact.form.ariaLabel,
+      nameLabel: contact.form.name.label,
+      organizationLabel: contact.form.organization.label,
+      emailLabel: contact.form.email.label,
+      emailPlaceholder: contact.form.email.placeholder ?? "",
+      want: options(contact.form.want),
+      messageLabel: contact.form.message.label,
+      submit: contact.form.submit,
+    },
+  ];
+  const partnersData = { title: "Hire and partner", site: "bcc" as const, slug: "partners", layout: partnersLayout, _status: "published" as const };
+  const partnersWhere = { site: { equals: "bcc" }, slug: { equals: "partners" } };
+  const partnersExisting = await payload.find({ collection: "pages", where: partnersWhere, limit: 1 });
+  if (partnersExisting.docs[0]) await payload.update({ collection: "pages", id: partnersExisting.docs[0].id, data: partnersData });
+  else await payload.create({ collection: "pages", data: partnersData });
+  console.log(`Seeded the bcc partners page: ${partnersLayout.map((block) => block.blockType).join(", ")}`);
+}
+// --- end page: partners ---
+// --- page: sign-up ---
+{
+  const { signup: signupFile } = await import("../v01/content/signup");
+  const form = signupFile.form;
+  const signupLayout = [
+    {
+      blockType: "signupBreadcrumb" as const,
+      ariaLabel: signupFile.breadcrumb.ariaLabel,
+      home: link(signupFile.breadcrumb.home),
+      current: signupFile.breadcrumb.current,
+    },
+    {
+      blockType: "signupForm" as const,
+      ariaLabel: form.ariaLabel,
+      headline: form.headline,
+      lede: form.lede,
+      words: { ...form.words },
+      fields: {
+        name: { label: form.fields.name.label, placeholder: form.fields.name.placeholder },
+        email: { label: form.fields.email.label, placeholder: form.fields.email.placeholder },
+        interest: options(form.fields.interest),
+        city: { label: form.fields.city.label, placeholder: form.fields.city.placeholder },
+        language: options(form.fields.language),
+      },
+      submit: form.submit,
+      note: form.note,
+      ...(await img("sticker", form.sticker)),
+    },
+    {
+      blockType: "signupSteps" as const,
+      headline: signupFile.next.headline,
+      steps: signupFile.next.steps.map((step) => ({ title: step.title, body: step.body })),
+    },
+    {
+      blockType: "signupTiles" as const,
+      tiles: signupFile.tiles.map((tile) => ({
+        lines: tile.lines.map((line) => ({ line })),
+        link: link(tile.link),
+        surface: tile.surface,
+      })),
+    },
+  ];
+  const signupData = { title: "Sign up", site: "bcc" as const, slug: "sign-up", layout: signupLayout, _status: "published" as const };
+  const signupWhere = { site: { equals: "bcc" }, slug: { equals: "sign-up" } };
+  const signupExisting = await payload.find({ collection: "pages", where: signupWhere, limit: 1 });
+  if (signupExisting.docs[0]) await payload.update({ collection: "pages", id: signupExisting.docs[0].id, data: signupData });
+  else await payload.create({ collection: "pages", data: signupData });
+  console.log(`Seeded the bcc sign-up page: ${signupLayout.map((block) => block.blockType).join(", ")}`);
+}
+// --- end page: sign-up ---
+// --- page: volunteer ---
+{
+  const { volunteer } = await import("../v01/content/volunteer");
+  const { hero, actions = [], sections, closing } = volunteer;
+  const layout = [
+    {
+      blockType: "volunteerHero" as const,
+      breadcrumbLabel: hero.breadcrumb.ariaLabel,
+      homeLabel: hero.breadcrumb.home.label,
+      homeHref: hero.breadcrumb.home.href,
+      current: hero.breadcrumb.current,
+      headline: hero.headline.map((line) => ({ line })),
+      lede: hero.lede,
+      actions: actions.map((action) => ({ label: action.label, href: action.href, external: Boolean(action.external), variant: action.variant })),
+    },
+    ...sections.map((section, index) => ({
+      blockType: "volunteerWays" as const,
+      anchor: section.id,
+      headline: section.headline.map((line) => ({ line })),
+      surface: (section as { surface?: string }).surface ?? (index % 2 === 0 ? "paper-warm" : "paper"),
+      items: section.items.flatMap((item) =>
+        item.kind === "details"
+          ? []
+          : [
+              {
+                kind: item.kind,
+                title: item.title,
+                body: item.body,
+                ...(item.kind === "link" ? { link: { label: item.link.label, href: item.link.href, external: Boolean(item.link.external) } } : {}),
+              },
+            ],
+      ),
+    })),
+    { blockType: "volunteerClosing" as const, headline: closing.headline, cta: { label: closing.cta.label, href: closing.cta.href } },
+  ];
+  const data = {
+    title: "Volunteer",
+    description: "Mentor, teach or support an event with Beyond Code Collective. Sign up, browse open roles and report your hours.",
+    site: "bcc" as const,
+    slug: "volunteer",
+    navCurrent: "/about",
+    layout,
+    _status: "published" as const,
+  };
+  const where = { site: { equals: "bcc" }, slug: { equals: "volunteer" } };
+  const existing = await payload.find({ collection: "pages", where, limit: 1 });
+  if (existing.docs[0]) await payload.update({ collection: "pages", id: existing.docs[0].id, data: data as never });
+  else await payload.create({ collection: "pages", data: data as never });
+  console.log(`Seeded the bcc volunteer page: ${layout.map((block) => block.blockType).join(", ")}`);
+}
+// --- end page: volunteer ---
 process.exit(0);

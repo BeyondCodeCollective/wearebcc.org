@@ -11,7 +11,7 @@ type Props = { content: StatContent };
 /** One big number on navy. */
 export function Stat({ content }: Props) {
   return (
-    <Section surface="navy" pad="lg" className={t.night}>
+    <Section surface="navy" pad="lg" className={cx(t.night, s.root)}>
       <div className={s.stack}>
         <Badge>{content.badge}</Badge>
         <p className={cx(p.display, s.value)}>{content.value}</p>

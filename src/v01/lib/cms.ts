@@ -13,11 +13,42 @@ import type {
   TeamBlock,
   WhatWeDoBlock,
   WhyHereBlock,
+  BtmClosingBlock,
+  BtmHeroBlock,
+  BtmWaysBlock,
+  BeyondReadyFaqBlock,
+  BeyondReadyHeroBlock,
+  BeyondReadyJoinBlock,
+  BeyondReadyRolesBlock,
+  BeyondReadySkillsBlock,
+  BeyondReadyWeekBlock,
+  BeyondReadyWhyBlock,
   CardGridBlock,
+  CentersBringBlock,
+  CentersHeroBlock,
+  CentersInsideBlock,
+  CentersJoinBlock,
+  CentersLocationsBlock,
+  CentersQuoteBlock,
+  CentersStatsBlock,
+  CodeAlongAboutBlock,
+  CodeAlongBeFirstBlock,
+  CodeAlongEpisodesBlock,
+  CodeAlongHeroBlock,
+  CodeAlongHostsBlock,
+  CodeAlongStatBlock,
+  CodeAlongStreamingBlock,
+  CodeAlongTeachBlock,
   EmailSignupBlock,
   EventArchiveBlock,
   EventsHeroBlock,
+  DonateFilmBlock,
+  DonateGiveBlock,
+  DonateQuestionsBlock,
+  DonateStatementBlock,
+  DonateWaysBlock,
   Event,
+  ImpactReportFrameBlock,
   EventListBlock,
   Footer,
   Header,
@@ -28,15 +59,37 @@ import type {
   MediaSplitBlock,
   News,
   NextUpBlock,
+  PartnerCompanyBlock,
+  PartnerContactBlock,
+  PartnerHeroBlock,
+  PartnerWhoBlock,
   Page,
   Program as ProgramDoc,
   ProgramListBlock,
   SessionListBlock,
+  SignupBreadcrumbBlock,
+  SignupFormBlock,
   SignupSentenceBlock,
+  SignupStepsBlock,
+  SignupTilesBlock,
   StatementBlock,
+  VolunteerClosingBlock,
+  VolunteerHeroBlock,
+  VolunteerWaysBlock,
 } from "@/payload-types";
 import { LOCALES, THIS_SITE, type Locale } from "@/payload/sites";
-import type { BlocksPageContent, SectionBlock } from "../content/blocks.types";
+import { codeAlong } from "../content/codeAlong";
+import type {
+  AboutShowContent,
+  BeFirstContent,
+  CodeAlongHeroContent,
+  EpisodesContent,
+  HostsContent,
+  MarkedText,
+  NowStreamingContent,
+  StatContent,
+  TeachContent,
+} from "../content/codeAlong.types";
 import { about as aboutPage } from "../content/about";
 import type {
   AboutHeroContent,
@@ -49,6 +102,19 @@ import type {
   WhatWeDoContent,
   WhyHereContent,
 } from "../content/about.types";
+import { centers } from "../content/centers";
+import type {
+  CentersBringContent,
+  CentersHeroContent,
+  CentersInsideContent,
+  CentersJoinContent,
+  CentersLocationsContent,
+  CentersQuoteContent,
+  CentersStatsContent,
+} from "../content/centers.types";
+import type { BlocksPageContent, BtmHeroContent, SectionBlock } from "../content/blocks.types";
+import { donate } from "../content/donate";
+import type { DonatePageContent, Way, WayParagraph, WaysContent } from "../content/donate.types";
 import { events as eventsPage } from "../content/events";
 import type {
   ArchiveContent,
@@ -59,7 +125,31 @@ import type {
   PastEvent,
   SessionEvent,
 } from "../content/events.types";
+import type {
+  BeyondReadyHeroContent,
+  BeyondReadyJoinContent,
+  BeyondReadyRolesContent,
+  BeyondReadySkillsContent,
+  BeyondReadyWeekContent,
+  BeyondReadyWhyContent,
+} from "../content/beyondReady.types";
+import type { FaqContent } from "../sections/beyondShared/Faq";
 import { home } from "../content/home";
+import {
+  btgApplyFromCms,
+  btgFaqFromCms,
+  btgGlanceFromCms,
+  btgHeroFromCms,
+  btgPathFromCms,
+  btgStagesFromCms,
+  btgStoryFromCms,
+  btgTeamFromCms,
+} from "./cmsBeyondTheGame";
+import { partner } from "../content/partner";
+import type { Audience, AudienceKey, PartnerPageContent } from "../content/partner.types";
+import { signup as signupPage } from "../content/signup";
+import type { SignupPageContent } from "../content/signup.types";
+import type { SimplePageContent } from "../content/simple.types";
 import { dayLabel } from "./time";
 import { siteFooter, siteHeader } from "../content/site";
 import type {
@@ -80,6 +170,7 @@ import type {
   PartnersStripContent,
   PathsContent,
   ProgramsContent,
+  SignupContent,
   SignupSentenceContent,
   StickerRef,
   Surface,
@@ -102,13 +193,10 @@ function timed(block: { startsAt: string; timeZone: string; timeTbd?: boolean | 
 
 /** A Payload upload as the ImageRef the v0.1 sections take. */
 function image(media: number | Media | null | undefined, position?: string | null): ImageRef | undefined {
-  if (!media || typeof media === "number" || !media.url) return undefined;
-  return { src: media.url, alt: media.alt ?? "", position: position ?? undefined };
+  if (!media || typeof media === "number" || !media.url) return undefined;  return { src: media.url, alt: media.alt ?? "", position: position ?? undefined };
 }
 
-/** The form's endpoint and messages are code, so they come from the file content. */
-export function heroFromCms(block: HeroBlock, base: HeroContent): HeroContent {
-  return {
+/** The form's endpoint and messages are code, so they come from the file content. */export function heroFromCms(block: HeroBlock, base: HeroContent): HeroContent {  return {
     headline: block.headline.map((line) => ({ text: line.text, highlight: line.highlight || undefined })),
     lede: block.lede,
     form: { ...base.form, ...block.form },
@@ -266,6 +354,76 @@ export function neverMissFromCms(block: EmailSignupBlock, base: NeverMissContent
   };
 }
 
+export function centersHeroFromCms(block: CentersHeroBlock, base: CentersHeroContent): CentersHeroContent {
+  return {
+    breadcrumb: block.breadcrumb.map((item) => ({ label: item.label, href: opt(item.href) })),
+    headline: block.headline.map((line) => ({ text: line.text, highlight: line.highlight || undefined })),
+    lede: block.lede,
+    primary: link(block.primary),
+    secondary: link(block.secondary),
+    host: block.host?.label && block.host.href ? link({ label: block.host.label, href: block.host.href }) : undefined,
+    sticker: stickerOf(block.sticker, base.sticker),
+  };
+}
+
+export function centersLocationsFromCms(block: CentersLocationsBlock): CentersLocationsContent {
+  return {
+    headline: block.headline,
+    cities: block.cities.map((city) => ({
+      name: city.name,
+      status: city.status,
+      statusLabel: city.statusLabel,
+      detail: city.detail,
+      link: link(city.link),
+    })),
+    elsewhere: block.elsewhere.map((part) => (part.href ? { label: part.label, href: part.href } : part.label)),
+  };
+}
+
+export function centersInsideFromCms(block: CentersInsideBlock): CentersInsideContent {
+  return {
+    headline: block.headline.map((row) => row.line),
+    promise: { title: block.promiseTitle, note: block.promiseNote },    stripsLabel: block.stripsLabel,
+    strips: block.strips.map((strip) => ({
+      title: strip.title,
+      text: strip.text,
+      image: image(strip.image, strip.imagePosition) ?? { src: "", alt: "" },      zoom: opt(strip.zoom),
+    })),  };
+}
+
+export function centersStatsFromCms(block: CentersStatsBlock): CentersStatsContent {
+  return { stats: block.stats.map((stat) => ({ value: stat.value, text: stat.text, surface: stat.surface })) };
+}
+
+export function centersQuoteFromCms(block: CentersQuoteBlock): CentersQuoteContent {
+  return {
+    image: image(block.image, block.imagePosition) ?? { src: "", alt: "" },
+    text: block.text,
+    attribution: block.attribution,
+  };
+}
+
+/** The form's endpoint and messages are code, so they come from the file content. */
+export function centersJoinFromCms(block: CentersJoinBlock, base: CentersJoinContent, id: string): CentersJoinContent {
+  const input = (field: { label: string; placeholder: string }) => ({ label: field.label, placeholder: field.placeholder });
+  return {
+    id,
+    sticker: stickerOf(block.sticker, base.sticker),
+    headline: block.headline.map((row) => row.line),
+    body: block.body,
+    email: input(block.email),
+    want: { label: block.want.label, options: block.want.options.map((row) => row.option) },
+    zip: input(block.zip),
+    submit: block.submit,
+    subscribe: base.subscribe,
+    messages: base.messages,
+  };
+}
+
+export function centersBringFromCms(block: CentersBringBlock): CentersBringContent {
+  return { headline: block.headline, cta: link(block.cta) };
+}
+
 /** The filter chips match on tags, so they come from the file content. The events come resolved, in order. */
 export function eventsFromCms(block: EventListBlock, base: EventsContent, events: Event[]): EventsContent {
   return {
@@ -335,6 +493,58 @@ export function partnerCtaFromCms(block: AudienceColumnsBlock): PartnerCtaConten
       cta: link(column.cta),
       image: image(column.image, column.imagePosition),
     })),
+  };
+}
+
+export function partnerHeroFromCms(block: PartnerHeroBlock): PartnerPageContent["hero"] {
+  return {
+    breadcrumb: { ariaLabel: block.breadcrumbLabel, home: link(block.home), current: block.current },
+    headline: block.headline.map((row) => row.line),
+    lede: block.lede,
+  };
+}
+
+export function partnerCompanyFromCms(block: PartnerCompanyBlock): PartnerPageContent["company"] {
+  const { logos } = partnersFromCms({ ...block, label: "", ariaLabel: "", blockType: "logoWall" });
+  return { headline: block.headline, promise: { title: block.promiseTitle, note: block.promiseNote }, logos };
+}
+
+export function partnerWhoFromCms(block: PartnerWhoBlock): PartnerPageContent["who"] {
+  return {
+    headline: block.headline,
+    groupLabel: block.groupLabel,
+    initial: block.initial as AudienceKey,
+    audiences: block.audiences.map(
+      (row): Audience => ({
+        key: row.key as AudienceKey,
+        label: row.label,
+        head: row.head,
+        body: row.body,
+        cta: link(row.cta),
+        image: image(row.image, row.imagePosition),
+      }),
+    ),
+  };
+}
+
+/** The field ids and names, the endpoint, the sticker and the sent or failed lines are code, so they come from the file content. */
+export function partnerContactFromCms(block: PartnerContactBlock, base: PartnerPageContent["contact"]): PartnerPageContent["contact"] {
+  const { form } = base;
+  return {
+    ...base,
+    headline: block.headline.map((row) => row.line),
+    intro: block.intro.map((row) => (row.href ? { label: row.text, href: row.href } : row.text)),
+    address: block.address.map((row) => row.line),
+    form: {
+      ...form,
+      ariaLabel: block.formLabel,
+      name: { ...form.name, label: block.nameLabel },
+      organization: { ...form.organization, label: block.organizationLabel },
+      email: { ...form.email, label: block.emailLabel, placeholder: block.emailPlaceholder },
+      want: { ...form.want, label: block.want.label, options: block.want.options.map((row) => row.option) },
+      message: { ...form.message, label: block.messageLabel },
+      submit: block.submit,
+    },
   };
 }
 
@@ -491,15 +701,329 @@ export function buildWithUsFromCms(block: BuildWithUsBlock): BuildWithUsContent 
     actions: block.actions.map((action) => ({ label: action.label, href: action.href, variant: action.variant })),
   };
 }
+/**
+ * Pages that sit under a primary nav item their own path does not match, by slug: the item they
+ * mark as current (src/v01/content/site.ts passes the same label as siteHeader's current).
+ */
+const NAV_PARENT: Record<string, string> = { "beyond-the-music": "Programs" };
+/** A link row; one to another site opens in a new tab, as the file content sets them. */
+const ctaLink = (value: { label: string; href: string }): LinkRef => ({
+  ...link(value),
+  ...(/^https?:/.test(value.href) ? { external: true } : {}),
+});
+
+const marked = (rows: { text: string; mark?: boolean | null }[]): MarkedText =>
+  rows.map((row) => ({ text: row.text, ...(row.mark ? { mark: true } : {}) }));
+
+export function codeAlongHeroFromCms(block: CodeAlongHeroBlock, base: CodeAlongHeroContent): CodeAlongHeroContent {
+  const logo = image(block.logo);
+  return {
+    breadcrumbLabel: block.breadcrumbLabel,
+    breadcrumb: block.breadcrumb.map((item) => ({ label: item.label, href: opt(item.href) })),
+    badge: block.badge,
+    logo: { src: logo?.src ?? base.logo.src, alt: logo?.alt ?? base.logo.alt, size: block.logoSize },
+    headline: marked(block.headline),
+    credit: block.credit,
+    creditEmphasis: block.creditEmphasis,
+    lede: block.lede.map((row) => row.paragraph),
+    primaryCta: ctaLink(block.primaryCta),
+    secondaryCta: ctaLink(block.secondaryCta),
+    still: image(block.still, block.stillPosition) ?? base.still,
+  };
+}
+
+export function codeAlongStreamingFromCms(block: CodeAlongStreamingBlock, base: NowStreamingContent): NowStreamingContent {
+  return {
+    badge: block.badge,
+    headline: block.headline,
+    playLabel: block.playLabel,
+    playHref: block.playHref,
+    image: image(block.image, block.imagePosition) ?? base.image,
+    cta: ctaLink(block.cta),
+  };
+}
+
+export function codeAlongStatFromCms(block: CodeAlongStatBlock): StatContent {
+  return { badge: block.badge, value: block.value, caption: block.caption };
+}
+
+export function codeAlongEpisodesFromCms(block: CodeAlongEpisodesBlock, base: EpisodesContent): EpisodesContent {
+  return {
+    badge: block.badge,
+    headline: block.headline,
+    lede: block.lede,
+    episodes: block.episodes.map((row, index) => ({
+      id: `ep-${index + 1}`,
+      badge: row.badge,
+      title: row.title,
+      href: row.href,
+      watch: row.watch,
+      image: image(row.image, row.imagePosition) ?? base.episodes[index]?.image ?? base.episodes[0].image,
+    })),
+  };
+}
+
+export function codeAlongAboutFromCms(block: CodeAlongAboutBlock): AboutShowContent {
+  return {
+    badge: block.badge,
+    headline: marked(block.headline),
+    body: block.body.map((row) => row.paragraph),
+    cta: ctaLink(block.cta),
+    codeLabel: block.codeLabel,
+    code: block.code.map((line) =>
+      (line.tokens ?? []).map((token) => ({ text: token.text, ...(token.kind ? { kind: token.kind } : {}) })),
+    ),
+  };
+}export function codeAlongHostsFromCms(block: CodeAlongHostsBlock, base: HostsContent): HostsContent {
+  return {
+    badge: block.badge,
+    headline: block.headline,
+    lede: block.lede,
+    hosts: block.hosts.map((row, index) => ({
+      name: row.name,      role: row.role,
+      image: image(row.image) ?? base.hosts[index]?.image ?? base.hosts[0].image,
+    })),
+  };}
+
+export function codeAlongTeachFromCms(block: CodeAlongTeachBlock): TeachContent {
+  return { badge: block.badge, headline: marked(block.headline), lede: block.lede, cta: ctaLink(block.cta) };
+}
+
+/** The form's endpoint and messages are code, so they come from the file content. */
+export function codeAlongBeFirstFromCms(block: CodeAlongBeFirstBlock, base: BeFirstContent): BeFirstContent {
+  return {
+    badge: block.badge,
+    headline: block.headline,
+    lede: block.lede,
+    label: block.label,
+    placeholder: block.placeholder,
+    submit: block.submit,
+    fine: block.fine,
+    fineEmphasis: block.fineEmphasis,
+    subscribe: base.subscribe,
+    messages: base.messages,
+  };
+}
+
+const lines = (rows: { line: string }[]) => rows.map((row) => row.line);
+
+export function beyondReadyHeroFromCms(block: BeyondReadyHeroBlock): BeyondReadyHeroContent {
+  return {
+    breadcrumb: { links: block.breadcrumb.map(link), current: block.breadcrumbCurrent },
+    cover: {
+      brand: block.brand,
+      cohort: block.cohort,
+      title: lines(block.title),
+      facts: block.facts.map((fact) => ({ label: fact.label, value: fact.value })),
+    },
+    claim: { before: block.claimBefore, highlight: block.claimHighlight },
+    lede: block.lede,
+    primary: link(block.primary),
+    secondary: link(block.secondary),
+    groups: link(block.groups),
+    image: image(block.image, block.imagePosition) ?? { src: "", alt: "" },
+  };
+}
+
+export function beyondReadyRolesFromCms(block: BeyondReadyRolesBlock): BeyondReadyRolesContent {
+  return {
+    headline: lines(block.headline),
+    intro: block.intro,
+    groupLabel: block.groupLabel,
+    problemLabel: block.problemLabel,
+    buildLabel: block.buildLabel,
+    roles: block.roles.map((role) => ({ key: role.slug, label: role.label, problem: role.problem, build: role.build })),
+  };
+}
+
+export function beyondReadySkillsFromCms(block: BeyondReadySkillsBlock): BeyondReadySkillsContent {
+  return {
+    headline: lines(block.headline),
+    intro: block.intro,
+    skills: block.skills.map((skill) => ({ name: skill.name, body: skill.body })),
+    centerLabel: block.centerLabel,
+    loopLabel: block.loopLabel,
+  };
+}
+
+export function beyondReadyWeekFromCms(block: BeyondReadyWeekBlock): BeyondReadyWeekContent {
+  return {
+    headline: lines(block.headline),
+    intro: block.intro,
+    days: block.days.map((day) =>
+      day.off
+        ? { day: day.day, off: day.off }
+        : { day: day.day, card: { title: day.title ?? "", note: day.note ?? "", tone: day.tone ?? "paper" } },
+    ),
+    closing: block.closing,
+  };
+}
+
+export function beyondReadyWhyFromCms(block: BeyondReadyWhyBlock): BeyondReadyWhyContent {
+  return { headline: block.headline, claim: { before: block.claimBefore, highlight: block.claimHighlight }, body: block.body };
+}
+
+export function beyondReadyFaqFromCms(block: BeyondReadyFaqBlock): FaqContent {
+  return {
+    headline: block.headline,
+    items: block.items.map((item) => ({
+      question: item.question,
+      answer: opt(item.answer),
+      open: item.open || undefined,
+    })),
+  };
+}
+
+export function beyondReadyJoinFromCms(block: BeyondReadyJoinBlock): BeyondReadyJoinContent {
+  return {
+    headline: block.headline,
+    body: lines(block.body),
+    aside: { lines: lines(block.asideLines), cta: link(block.cta) },
+    bring: {
+      headline: block.bringHeadline,
+      items: block.bringItems.map((item) => ({ title: item.title, body: item.body, link: link(item.link) })),
+    },
+  };
+}
+
+/** The Sign up page's breadcrumb. */
+export function signupBreadcrumbFromCms(block: SignupBreadcrumbBlock): SignupPageContent["breadcrumb"] {
+  return { ariaLabel: block.ariaLabel, home: link(block.home), current: block.current };
+}
+
+/** The Sign up form. Its endpoint and messages are code, so they come from the file content. */
+export function signupFormFromCms(block: SignupFormBlock, base: SignupContent): SignupContent {
+  const input = (field: { label: string; placeholder: string }) => ({ label: field.label, placeholder: field.placeholder });
+  const options = (field: { label: string; options: { option: string }[] }) => ({
+    label: field.label,
+    options: field.options.map((row) => row.option),
+  });
+  return {
+    ariaLabel: block.ariaLabel,
+    headline: block.headline,
+    lede: block.lede,
+    words: { ...block.words },
+    fields: {
+      name: input(block.fields.name),
+      email: input(block.fields.email),
+      interest: options(block.fields.interest),
+      city: input(block.fields.city),
+      language: options(block.fields.language),
+    },
+    submit: block.submit,
+    note: block.note,
+    subscribe: base.subscribe,
+    messages: base.messages,
+    sticker: image(block.sticker, block.stickerPosition),
+  };
+}
+
+export function signupStepsFromCms(block: SignupStepsBlock): SignupPageContent["next"] {
+  return { headline: block.headline, steps: block.steps.map((row) => ({ title: row.title, body: row.body })) };
+}
+
+export function signupTilesFromCms(block: SignupTilesBlock): SignupPageContent["tiles"] {
+  return block.tiles.map((tile) => ({ lines: tile.lines.map((row) => row.line), link: link(tile.link), surface: tile.surface }));
+}
+
+export function volunteerHeroFromCms(block: VolunteerHeroBlock): Pick<SimplePageContent, "hero" | "actions"> {
+  return {
+    hero: {
+      breadcrumb: { ariaLabel: block.breadcrumbLabel, home: { label: block.homeLabel, href: block.homeHref }, current: block.current },
+      headline: block.headline.map((row) => row.line),
+      lede: block.lede,
+    },
+    actions: block.actions?.length
+      ? block.actions.map((action) => ({ ...link(action), ...(action.external ? { external: true } : {}), variant: action.variant }))
+      : undefined,
+  };
+}
+
+export function volunteerWaysFromCms(block: VolunteerWaysBlock): WaysContent & { surface: Surface } {
+  return {
+    headline: block.headline.map((row) => row.line),
+    surface: block.surface as Surface,
+    items: block.items.map((item) =>
+      item.kind === "link" && item.link?.label && item.link.href
+        ? {
+            kind: "link" as const,
+            title: item.title,
+            body: item.body,
+            link: { ...link({ label: item.link.label, href: item.link.href }), ...(item.link.external ? { external: true } : {}) },
+          }
+        : { kind: "text" as const, title: item.title, body: item.body },
+    ),
+  };
+}
+
+export function volunteerClosingFromCms(block: VolunteerClosingBlock): SimplePageContent["closing"] {
+  return { headline: block.headline, cta: link(block.cta) };
+}
 
 /** Where a page sits, for the parts of the header that depend on it. */
 type Place = {
+  /** The nav item this page sits under when its path is not the item's link. */
+  parent?: string;
   locale: Locale;
   /** The path after the locale: "" for Home, "/donate" for Donate. */
   path: string;
   /** The languages this page exists in. */
   locales: Locale[];
+  /** The nav item this page sits under, as its English label ("Programs") or its path after the locale ("/about"). */
+  navCurrent?: string;
 };
+
+/** The Donate opener. The Donorbox form, its campaign and the fallback address are code, from the file content. */
+export function donateGiveFromCms(block: DonateGiveBlock, base: DonatePageContent["give"]): DonatePageContent["give"] {
+  return {
+    breadcrumb: { ariaLabel: block.breadcrumbAriaLabel, home: link(block.breadcrumbHome), current: block.breadcrumbCurrent },
+    headline: [block.headlineFirst, block.headlineAccent],
+    tagline: block.tagline,    body: block.body.map((row) => row.line),
+    trust: block.trust,
+    otherWays: link(block.otherWays),
+    fallback: { ...base.fallback, label: block.fallbackLabel },
+    donorbox: { ...base.donorbox, ariaLabel: block.donorboxAriaLabel },  };
+}
+
+/** The Donate sentence. Its sticker is code. */
+export function donateStatementFromCms(block: DonateStatementBlock, base: DonatePageContent["statement"]): DonatePageContent["statement"] {
+  return {
+    sticker: base.sticker,
+    segments: block.segments.map((row) => ({ text: row.text, ...(row.tone ? { tone: row.tone } : {}) })),
+  };
+}
+
+export function donateFilmFromCms(block: DonateFilmBlock): DonatePageContent["video"] {
+  return {
+    href: block.href,
+    ariaLabel: block.ariaLabel,
+    image: image(block.image, block.imagePosition) ?? { src: "", alt: "" },
+    headline: block.headline.map((row) => row.line),
+    label: block.label,
+  };
+}
+
+function wayFromCms(row: NonNullable<DonateWaysBlock["items"]>[number]): Way {
+  if (row.kind === "link") return { kind: "link", title: row.title, body: row.body ?? "", link: { label: row.link?.label ?? "", href: row.link?.href ?? "" } };
+  if (row.kind === "text") return { kind: "text", title: row.title, body: row.body ?? "" };
+  return {
+    kind: "details",
+    title: row.title,
+    paragraphs: (row.paragraphs ?? []).map((paragraph): WayParagraph =>
+      paragraph.form === "lines"
+        ? { lines: (paragraph.lines ?? []).map((line) => line.line) }
+        : { text: (paragraph.parts ?? []).map((part) => (part.href ? { label: part.text, href: part.href } : part.text)) },
+    ),
+  };
+}
+
+export function donateWaysFromCms(block: DonateWaysBlock): DonatePageContent["ways"] {
+  return { headline: block.headline.map((row) => row.line), items: block.items.map(wayFromCms) };
+}
+
+export function donateQuestionsFromCms(block: DonateQuestionsBlock): DonatePageContent["questions"] {
+  return { headline: block.headline, items: block.items.map((row) => ({ question: row.question, answer: row.answer })) };
+}
 
 /** The language switch: this page in the other language when it has one, that language's Home otherwise. */
 function languages(place: Place): HeaderContent["languages"] {
@@ -529,7 +1053,12 @@ export function headerFromCms(header: Header, place: Place): HeaderContent | und
     nav: (header.nav ?? []).map((item) => ({
       label: item.label,
       href: item.href,
-      ...(item.href === here ? { current: true } : {}),
+      // A page under a menu marks that item as current: by its parent label or navCurrent (a label or a path).
+      ...(item.href === here ||
+      item.label === place.parent ||
+      (place.navCurrent && (item.label === place.navCurrent || item.href === `/${place.locale}${place.navCurrent}`))
+        ? { current: true }
+        : {}),
       ...(item.children?.length
         ? { children: item.children.map((child) => ({ title: child.title, description: child.description, href: child.href })) }
         : {}),
@@ -565,6 +1094,36 @@ export function footerFromCms(footer: Footer): FooterContent | undefined {
 }
 
 /** The usual section id for each block type, as Home has always used them. A block's anchor field overrides it. */
+/** Beyond the Music's opener. The breadcrumb's home link and the buttons are links, the photo comes from Media. */
+export function btmHeroFromCms(block: BtmHeroBlock): BtmHeroContent {
+  return {
+    hero: {
+      breadcrumb: { ariaLabel: block.breadcrumbAriaLabel, home: link(block.home), current: block.current },
+      headline: block.headline.map((row) => row.line),
+      lede: block.lede,
+    },
+    actions: block.actions?.length ? block.actions.map((row) => ({ ...link(row), variant: row.variant })) : undefined,
+    image: image(block.image, block.imagePosition),
+  };
+}
+
+/** A row with a link is a link row, one without is a plain text row. */
+export function btmWaysFromCms(block: BtmWaysBlock): WaysContent & { surface: Surface } {
+  return {
+    headline: block.headline.map((row) => row.line),
+    surface: block.surface,
+    items: block.items.map((row): Way =>
+      row.link?.href && row.link.label
+        ? { kind: "link", title: row.title, body: row.body, link: link({ label: row.link.label, href: row.link.href }) }
+        : { kind: "text", title: row.title, body: row.body },
+    ),
+  };
+}
+
+export function btmClosingFromCms(block: BtmClosingBlock): { headline: string; cta: LinkRef } {
+  return { headline: block.headline, cta: link(block.cta) };
+}
+
 const ANCHORS: Partial<Record<PageBlock["blockType"], string>> = {
   programList: "programs",
   cardGrid: "paths",
@@ -576,6 +1135,19 @@ const ANCHORS: Partial<Record<PageBlock["blockType"], string>> = {
   team: "team",
   board: "board",
   report: "report",
+  btgStages: "stage",
+  btgPath: "path",
+  btgStory: "proof",
+  btgTeam: "team",
+  btgFaq: "faq",
+  btgApply: "apply",
+  donateWays: "ways",
+  beyondReadyRoles: "roles",
+  beyondReadySkills: "outcomes",
+  beyondReadyWeek: "how",
+  beyondReadyWhy: "why",
+  beyondReadyFaq: "faq",
+  beyondReadyJoin: "join",
 };
 
 type PageBlock = NonNullable<Page["layout"]>[number];
@@ -596,8 +1168,7 @@ function toSection(block: PageBlock, events: Event[]): SectionBlock | undefined 
     case "eventList":
       return { type: "events", key, id, content: eventsFromCms(block, home.events, events) };
     case "statement":
-      return { type: "about", key, id, content: aboutFromCms(block) };
-    case "impactStats":
+      return { type: "about", key, id, content: aboutFromCms(block) };    case "impactStats":
       return { type: "impact", key, id, content: impactFromCms(block) };
     case "mediaSplit":
       return { type: "film", key, id, content: filmFromCms(block) };
@@ -606,13 +1177,13 @@ function toSection(block: PageBlock, events: Event[]): SectionBlock | undefined 
     case "audienceColumns":
       return { type: "partnerCta", key, id, content: partnerCtaFromCms(block) };
     case "signupSentence":
-      return { type: "signup", key, id, content: signupFromCms(block, home.signup) };
-    case "eventsHero":
+      return { type: "signup", key, id, content: signupFromCms(block, home.signup) };    case "eventsHero":
       return { type: "eventsHero", key, id, content: eventsHeroFromCms(block, events) };
     case "sessionList":
-      return { type: "sessionList", key, id, content: sessionListFromCms(block, eventsPage.list, events) };
-    case "eventArchive":
+      return { type: "sessionList", key, id, content: sessionListFromCms(block, eventsPage.list, events) };    case "eventArchive":
       return { type: "archive", key, id, content: archiveFromCms(block) };
+    case "impactReportFrame":
+      return { type: "impactReportFrame", key, id, content: { src: block.src, title: block.title } };
     case "emailSignup":
       return { type: "neverMiss", key, id, content: neverMissFromCms(block, eventsPage.neverMiss) };
     case "aboutHero":
@@ -633,6 +1204,104 @@ function toSection(block: PageBlock, events: Event[]): SectionBlock | undefined 
       return { type: "report", key, id, content: reportFromCms(block, id ?? "report") };
     case "buildWithUs":
       return { type: "buildWithUs", key, id, content: buildWithUsFromCms(block) };
+    case "centersHero":
+      return { type: "centersHero", key, id, content: centersHeroFromCms(block, centers.hero) };
+    case "centersLocations":
+      return { type: "centersLocations", key, id, content: centersLocationsFromCms(block) };
+    case "centersInside":
+      return { type: "centersInside", key, id, content: centersInsideFromCms(block) };
+    case "centersStats":
+      return { type: "centersStats", key, id, content: centersStatsFromCms(block) };
+    case "centersQuote":
+      return { type: "centersQuote", key, id, content: centersQuoteFromCms(block) };
+    case "centersJoin":
+      return { type: "centersJoin", key, id, content: centersJoinFromCms(block, centers.join, id ?? centers.join.id) };
+    case "centersBring":
+      return { type: "centersBring", key, id, content: centersBringFromCms(block) };
+    case "btgHero":
+      return { type: "btgHero", key, id, content: btgHeroFromCms(block) };
+    case "btgGlance":
+      return { type: "btgGlance", key, id, content: btgGlanceFromCms(block) };
+    case "btgStages":
+      return { type: "btgStages", key, id, content: btgStagesFromCms(block) };
+    case "btgPath":
+      return { type: "btgPath", key, id, content: btgPathFromCms(block) };
+    case "btgStory":
+      return { type: "btgStory", key, id, content: btgStoryFromCms(block) };
+    case "btgTeam":
+      return { type: "btgTeam", key, id, content: btgTeamFromCms(block) };
+    case "btgFaq":
+      return { type: "btgFaq", key, id, content: btgFaqFromCms(block) };
+    case "btgApply":
+      return { type: "btgApply", key, id, content: btgApplyFromCms(block) };
+    case "btmHero":
+      return { type: "btmHero", key, id, content: btmHeroFromCms(block) };
+    case "btmWays":
+      return { type: "btmWays", key, id, content: btmWaysFromCms(block) };
+    case "btmClosing":
+      return { type: "btmClosing", key, id, content: btmClosingFromCms(block) };
+    case "codeAlongHero":
+      return { type: "codeAlongHero", key, id, content: codeAlongHeroFromCms(block, codeAlong.hero) };
+    case "codeAlongStreaming":
+      return { type: "codeAlongStreaming", key, id, content: codeAlongStreamingFromCms(block, codeAlong.streaming) };
+    case "codeAlongStat":
+      return { type: "codeAlongStat", key, id, content: codeAlongStatFromCms(block) };
+    case "codeAlongEpisodes":
+      return { type: "codeAlongEpisodes", key, id, content: codeAlongEpisodesFromCms(block, codeAlong.episodes) };
+    case "codeAlongAbout":
+      return { type: "codeAlongAbout", key, id, content: codeAlongAboutFromCms(block) };
+    case "codeAlongHosts":
+      return { type: "codeAlongHosts", key, id, content: codeAlongHostsFromCms(block, codeAlong.hosts) };
+    case "codeAlongTeach":
+      return { type: "codeAlongTeach", key, id, content: codeAlongTeachFromCms(block) };
+    case "codeAlongBeFirst":
+      return { type: "codeAlongBeFirst", key, id, content: codeAlongBeFirstFromCms(block, codeAlong.beFirst) };
+    case "donateGive":
+      return { type: "donateGive", key, id, content: donateGiveFromCms(block, donate.give) };
+    case "donateStatement":
+      return { type: "donateStatement", key, id, content: donateStatementFromCms(block, donate.statement) };
+    case "donateFilm":
+      return { type: "donateFilm", key, id, content: donateFilmFromCms(block) };
+    case "donateWays":
+      return { type: "donateWays", key, id, content: donateWaysFromCms(block) };
+    case "donateQuestions":
+      return { type: "donateQuestions", key, id, content: donateQuestionsFromCms(block) };
+    case "beyondReadyHero":
+      return { type: "beyondReadyHero", key, id, content: beyondReadyHeroFromCms(block) };
+    case "beyondReadyRoles":
+      return { type: "beyondReadyRoles", key, id, content: beyondReadyRolesFromCms(block) };
+    case "beyondReadySkills":
+      return { type: "beyondReadySkills", key, id, content: beyondReadySkillsFromCms(block) };
+    case "beyondReadyWeek":
+      return { type: "beyondReadyWeek", key, id, content: beyondReadyWeekFromCms(block) };
+    case "beyondReadyWhy":
+      return { type: "beyondReadyWhy", key, id, content: beyondReadyWhyFromCms(block) };
+    case "beyondReadyFaq":
+      return { type: "beyondReadyFaq", key, id, content: beyondReadyFaqFromCms(block) };
+    case "beyondReadyJoin":
+      return { type: "beyondReadyJoin", key, id, content: beyondReadyJoinFromCms(block) };
+    case "partnerHero":
+      return { type: "partnerHero", key, id, content: partnerHeroFromCms(block) };
+    case "partnerCompany":
+      return { type: "partnerCompany", key, id, content: partnerCompanyFromCms(block) };
+    case "partnerWho":
+      return { type: "partnerWho", key, id, content: partnerWhoFromCms(block) };
+    case "partnerContact":
+      return { type: "partnerContact", key, id, content: partnerContactFromCms(block, partner.contact) };
+    case "signupBreadcrumb":
+      return { type: "signupBreadcrumb", key, id, content: signupBreadcrumbFromCms(block) };
+    case "signupForm":
+      return { type: "signupForm", key, id, content: signupFormFromCms(block, signupPage.form) };
+    case "signupSteps":
+      return { type: "signupSteps", key, id, content: signupStepsFromCms(block) };
+    case "signupTiles":
+      return { type: "signupTiles", key, id, content: { tiles: signupTilesFromCms(block) } };
+    case "volunteerHero":
+      return { type: "volunteerHero", key, id, content: volunteerHeroFromCms(block) };
+    case "volunteerWays":
+      return { type: "volunteerWays", key, id, content: volunteerWaysFromCms(block) };
+    case "volunteerClosing":
+      return { type: "volunteerClosing", key, id, content: volunteerClosingFromCms(block) };
     default:
       return undefined;
   }
@@ -696,8 +1365,7 @@ export async function loadPage(slug: string, locale: Locale): Promise<LoadedPage
     return "offline";
   }
   if (!payload) return "offline";
-  try {
-    const where = { site: { equals: THIS_SITE }, slug: { equals: slug }, _status: { equals: "published" } };
+  try {    const where = { site: { equals: THIS_SITE }, slug: { equals: slug }, _status: { equals: "published" } };
     const titles = await payload.find({ collection: "pages", where, locale: "all", depth: 0, limit: 1, select: { title: true } });
     const title = titles.docs[0]?.title as unknown as Partial<Record<Locale, string | null>> | undefined;
     if (!title) return "missing";
@@ -707,18 +1375,16 @@ export async function loadPage(slug: string, locale: Locale): Promise<LoadedPage
     const [{ docs }, header, footer] = await Promise.all([
       payload.find({ collection: "pages", where, locale, fallbackLocale: "en", depth: 2, limit: 1 }),
       payload.findGlobal({ slug: "header", locale, fallbackLocale: "en", depth: 1 }),
-      payload.findGlobal({ slug: "footer", locale, fallbackLocale: "en", depth: 1 }),
-    ]);
+      payload.findGlobal({ slug: "footer", locale, fallbackLocale: "en", depth: 1 }),    ]);
     const page = docs[0];
     if (!page) return "missing";
 
-    const blocks = await Promise.all(
-      (page.layout ?? []).map(async (block) =>
+    const blocks = await Promise.all(      (page.layout ?? []).map(async (block) =>
         toSection(block, PICKS_EVENTS.has(block.blockType) && "events" in block ? await eventsFor(payload, block, locale) : []),
       ),
     );
     const path = slug === "home" ? "" : `/${slug}`;
-    const place = { locale, path, locales };
+    const place = { locale, path, locales, navCurrent: opt(page.navCurrent), parent: NAV_PARENT[slug] };
     return {
       title: page.title,
       description: opt(page.description),
