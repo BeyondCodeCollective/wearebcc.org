@@ -9,6 +9,13 @@ import type {
   BuildWithUsBlock,
   BeyondFaqBlock,
   CentersBringBlock,
+  GameApplyBlock,
+  GameGlanceBlock,
+  GameHeroBlock,
+  GamePathBlock,
+  GameStagesBlock,
+  GameStoryBlock,
+  GameTeamBlock,
   CentersHeroBlock,
   CentersInsideBlock,
   CentersJoinBlock,
@@ -79,6 +86,17 @@ import type {
 } from "../content/beyondReady.types";
 import type { FaqContent } from "../sections/beyondShared/Faq";
 import { centers as centersPage } from "../content/centers";
+import { beyondTheGame as gamePage } from "../content/beyondTheGame";
+import type {
+  BeyondTheGameApplyContent,
+  BeyondTheGameGlanceContent,
+  BeyondTheGameHeroContent,
+  BeyondTheGamePathContent,
+  BeyondTheGameStagesContent,
+  BeyondTheGameStoryContent,
+  BeyondTheGameTeamContent,
+  GlanceItem,
+} from "../content/beyondTheGame.types";
 import type {
   CentersBringContent,
   CentersHeroContent,
@@ -740,6 +758,100 @@ export function centersBringFromCms(block: CentersBringBlock): CentersBringConte
   return { headline: block.headline, cta: link(block.cta) };
 }
 
+/** A photo with the alt text set where it is used, when that differs from the photo's own. */
+const withAlt = (ref: ImageRef, alt: string | null | undefined): ImageRef => (alt ? { ...ref, alt } : ref);
+
+export function gameHeroFromCms(block: GameHeroBlock): BeyondTheGameHeroContent {
+  const thenImage = image(block.then.image, block.then.imagePosition);
+  const nextImage = image(block.next.image, block.next.imagePosition);
+  return {
+    breadcrumb: { links: block.breadcrumb.map((row) => link(row.link)), current: block.current },
+    badge: block.badge,
+    headline: { lines: block.headline.lines.map(lineOf), accent: block.headline.accent },
+    lede: { strong: block.lede.strong, rest: block.lede.rest },
+    primary: link(block.primary),
+    secondary: link(block.secondary),
+    then: { caption: block.then.caption, ...(thenImage ? { image: thenImage } : {}) },
+    next: { caption: block.next.caption, accent: block.next.accent, ...(nextImage ? { image: nextImage } : {}) },
+  };
+}
+
+export function gameGlanceFromCms(block: GameGlanceBlock): BeyondTheGameGlanceContent {
+  return {
+    label: block.label,
+    items: block.items.map((row): GlanceItem => ({
+      label: row.label,
+      value: row.value,
+      ...(row.note ? { note: row.note } : {}),
+      ...(row.startsAt
+        ? { when: timed({ startsAt: row.startsAt, timeZone: row.timeZone || "America/New_York", timeTbd: row.timeTbd, hideAfter: row.hideAfter }) }
+        : {}),
+    })),
+  };
+}
+
+export function gameStagesFromCms(block: GameStagesBlock): BeyondTheGameStagesContent {
+  return {
+    headline: block.headline.map(lineOf),
+    intro: block.intro,
+    groupLabel: block.groupLabel,
+    startLabel: block.startLabel,
+    cta: link(block.cta),
+    stages: block.stages.map((row) => ({ key: row.key, label: row.label, head: row.head, body: row.body, start: row.start })),
+  };
+}
+
+export function gamePathFromCms(block: GamePathBlock): BeyondTheGamePathContent {
+  return {
+    headline: block.headline.map(lineOf),
+    intro: block.intro,
+    diagramLabel: block.diagramLabel,
+    steps: block.steps.map((row) => ({ kicker: row.kicker, title: row.title, body: row.body, ...(row.upcoming ? { upcoming: true } : {}) })),
+  };
+}
+
+export function gameStoryFromCms(block: GameStoryBlock, base: BeyondTheGameStoryContent): BeyondTheGameStoryContent {
+  return {
+    groupLabel: block.groupLabel,
+    thenLabel: block.thenLabel,
+    nowLabel: block.nowLabel,
+    learners: block.learners.map((row, i) => ({
+      key: row.key,
+      label: row.label,
+      then: row.then,
+      now: row.now,
+      image: withAlt(photo(row.image, row.imagePosition, base.learners.find((learner) => learner.key === row.key)?.image ?? base.learners[i]?.image ?? { src: "", alt: "" }), row.imageAlt),
+      ...(row.quote ? { quote: row.quote } : {}),
+      name: row.name,
+      text: row.text,
+      link: link(row.link),
+    })),
+  };
+}
+
+export function gameTeamFromCms(block: GameTeamBlock, base: BeyondTheGameTeamContent): BeyondTheGameTeamContent {
+  return {
+    headline: block.headline.map(lineOf),
+    intro: block.intro,
+    people: block.people.map((row, i) => ({
+      name: row.name,
+      role: row.role,
+      bio: row.bio,
+      image: withAlt(photo(row.image, row.imagePosition, base.people.find((person) => person.name === row.name)?.image ?? base.people[i]?.image ?? { src: "", alt: "" }), row.imageAlt),
+    })),
+  };
+}
+
+export function gameApplyFromCms(block: GameApplyBlock): BeyondTheGameApplyContent {
+  const { aside, sponsor } = block;
+  return {
+    headline: block.headline.map(lineOf),
+    body: block.body,
+    aside: { title: aside.title, meta: aside.meta, cta: { ...link(aside.cta), ...(aside.cta.external ? { external: true } : {}) } },
+    sponsor: { strong: sponsor.strong, rest: sponsor.rest, link: link(sponsor.link) },
+  };
+}
+
 /** Where a page sits, for the parts of the header that depend on it. */
 type Place = {
   locale: Locale;
@@ -919,6 +1031,20 @@ function toSection(block: PageBlock, events: Event[]): SectionBlock | undefined 
       return { type: "centersJoin", key, id, content: centersJoinFromCms(block, centersPage.join, id ?? "join") };
     case "centersBring":
       return { type: "centersBring", key, id, content: centersBringFromCms(block) };
+    case "gameHero":
+      return { type: "gameHero", key, id, content: gameHeroFromCms(block) };
+    case "gameGlance":
+      return { type: "gameGlance", key, id, content: gameGlanceFromCms(block) };
+    case "gameStages":
+      return { type: "gameStages", key, id, content: gameStagesFromCms(block) };
+    case "gamePath":
+      return { type: "gamePath", key, id, content: gamePathFromCms(block) };
+    case "gameStory":
+      return { type: "gameStory", key, id, content: gameStoryFromCms(block, gamePage.story) };
+    case "gameTeam":
+      return { type: "gameTeam", key, id, content: gameTeamFromCms(block, gamePage.team) };
+    case "gameApply":
+      return { type: "gameApply", key, id, content: gameApplyFromCms(block) };
     default:
       return undefined;
   }
@@ -966,7 +1092,10 @@ async function eventsFor(payload: Payload, block: { events?: (number | Event)[] 
 }
 
 /** Pages that sit under a nav item without a nav link of their own, by slug. */
-const NAV_PARENT: Record<string, string> = { "field-ready": "Programs", "beyond-code-centers": "Programs" };
+/** Pages whose other language is still a legacy page at the same path, so the language switch links there and not to that language's Home. */
+const LEGACY_LOCALES: Record<string, Locale[]> = { "field-ready": ["es"], "beyond-code-centers": ["es"], "beyond-the-game": ["es"] };
+
+const NAV_PARENT: Record<string, string> = { "field-ready": "Programs", "beyond-code-centers": "Programs", "beyond-the-game": "Programs" };
 
 export type LoadedPage = BlocksPageContent & { title: string; description?: string; locales: Locale[] };
 
@@ -1007,7 +1136,7 @@ export async function loadPage(slug: string, locale: Locale): Promise<LoadedPage
       ),
     );
     const path = slug === "home" ? "" : `/${slug}`;
-    const place = { locale, path, locales, navLabel: NAV_PARENT[slug] };
+    const place = { locale, path, locales: [...new Set([...locales, ...(LEGACY_LOCALES[slug] ?? [])])], navLabel: NAV_PARENT[slug] };
     return {
       title: page.title,
       description: opt(page.description),

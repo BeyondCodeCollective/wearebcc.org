@@ -205,6 +205,13 @@ export interface Page {
         | CentersQuoteBlock
         | CentersJoinBlock
         | CentersBringBlock
+        | GameHeroBlock
+        | GameGlanceBlock
+        | GameStagesBlock
+        | GamePathBlock
+        | GameStoryBlock
+        | GameTeamBlock
+        | GameApplyBlock
       )[]
     | null;
   updatedAt: string;
@@ -1819,6 +1826,322 @@ export interface CentersBringBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GameHeroBlock".
+ */
+export interface GameHeroBlock {
+  /**
+   * The links before the current page.
+   */
+  breadcrumb: {
+    link: {
+      label: string;
+      href: string;
+    };
+    id?: string | null;
+  }[];
+  /**
+   * The last breadcrumb item, this page.
+   */
+  current: string;
+  badge: string;
+  headline: {
+    /**
+     * The white lines of the headline, one row per line.
+     */
+    lines: {
+      line: string;
+      id?: string | null;
+    }[];
+    /**
+     * The lemon line at the end.
+     */
+    accent: string;
+  };
+  lede: {
+    strong: string;
+    /**
+     * Follows the bold words, in the same sentence.
+     */
+    rest: string;
+  };
+  primary: {
+    label: string;
+    href: string;
+  };
+  secondary: {
+    label: string;
+    href: string;
+  };
+  /**
+   * The before photo and its caption. The photo is left out until there is one.
+   */
+  then: {
+    caption: string;
+    image?: (number | null) | Media;
+    /**
+     * CSS object-position, for example center 40%.
+     */
+    imagePosition?: string | null;
+  };
+  /**
+   * The after photo and its caption, the accent in lemon. The photo is left out until there is one.
+   */
+  next: {
+    caption: string;
+    accent: string;
+    image?: (number | null) | Media;
+    /**
+     * CSS object-position, for example center 40%.
+     */
+    imagePosition?: string | null;
+  };
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'gameHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GameGlanceBlock".
+ */
+export interface GameGlanceBlock {
+  label: string;
+  items: {
+    label: string;
+    value: string;
+    note?: string | null;
+    /**
+     * Optional. ISO 8601 with offset: the fact hides once this has started.
+     */
+    startsAt?: string | null;
+    timeZone?: string | null;
+    /**
+     * Only the day is known: stays up until that day ends.
+     */
+    timeTbd?: boolean | null;
+    /**
+     * Overrides the hide time, ISO 8601.
+     */
+    hideAfter?: string | null;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'gameGlance';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GameStagesBlock".
+ */
+export interface GameStagesBlock {
+  /**
+   * One row per line.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  intro: string;
+  /**
+   * Read out by screen readers for the pills.
+   */
+  groupLabel: string;
+  startLabel: string;
+  cta: {
+    label: string;
+    href: string;
+  };
+  stages: {
+    /**
+     * A stable id for the pill.
+     */
+    key: string;
+    label: string;
+    head: string;
+    body: string;
+    start: string;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'gameStages';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GamePathBlock".
+ */
+export interface GamePathBlock {
+  /**
+   * One row per line.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  intro: string;
+  /**
+   * Read out by screen readers for the path diagram.
+   */
+  diagramLabel: string;
+  steps: {
+    kicker: string;
+    title: string;
+    body: string;
+    /**
+     * Not open yet: shows dimmed.
+     */
+    upcoming?: boolean | null;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'gamePath';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GameStoryBlock".
+ */
+export interface GameStoryBlock {
+  /**
+   * Read out by screen readers for the pills.
+   */
+  groupLabel: string;
+  thenLabel: string;
+  nowLabel: string;
+  learners: {
+    /**
+     * A stable id for the pill.
+     */
+    key: string;
+    label: string;
+    then: string;
+    now: string;
+    image?: (number | null) | Media;
+    /**
+     * CSS object-position, for example center 40%.
+     */
+    imagePosition?: string | null;
+    /**
+     * Alt text for the photo here. Empty uses the photo's own alt text.
+     */
+    imageAlt?: string | null;
+    /**
+     * Left out until the learner's own words exist.
+     */
+    quote?: string | null;
+    name: string;
+    /**
+     * Follows the name, in the same sentence.
+     */
+    text: string;
+    link: {
+      label: string;
+      href: string;
+    };
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'gameStory';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GameTeamBlock".
+ */
+export interface GameTeamBlock {
+  /**
+   * One row per line.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  intro: string;
+  people: {
+    name: string;
+    role: string;
+    bio: string;
+    image?: (number | null) | Media;
+    /**
+     * CSS object-position, for example center 40%.
+     */
+    imagePosition?: string | null;
+    /**
+     * Alt text for the photo here. Empty uses the photo's own alt text.
+     */
+    imageAlt?: string | null;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'gameTeam';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GameApplyBlock".
+ */
+export interface GameApplyBlock {
+  /**
+   * One row per line.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  body: string;
+  aside: {
+    title: string;
+    meta: string;
+    cta: {
+      label: string;
+      href: string;
+      /**
+       * Leaves the site.
+       */
+      external?: boolean | null;
+    };
+  };
+  sponsor: {
+    strong: string;
+    rest: string;
+    link: {
+      label: string;
+      href: string;
+    };
+  };
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'gameApply';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "news".
  */
 export interface News {
@@ -2077,6 +2400,13 @@ export interface PagesSelect<T extends boolean = true> {
         centersQuote?: T | CentersQuoteBlockSelect<T>;
         centersJoin?: T | CentersJoinBlockSelect<T>;
         centersBring?: T | CentersBringBlockSelect<T>;
+        gameHero?: T | GameHeroBlockSelect<T>;
+        gameGlance?: T | GameGlanceBlockSelect<T>;
+        gameStages?: T | GameStagesBlockSelect<T>;
+        gamePath?: T | GamePathBlockSelect<T>;
+        gameStory?: T | GameStoryBlockSelect<T>;
+        gameTeam?: T | GameTeamBlockSelect<T>;
+        gameApply?: T | GameApplyBlockSelect<T>;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -3296,6 +3626,255 @@ export interface CentersBringBlockSelect<T extends boolean = true> {
     | {
         label?: T;
         href?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GameHeroBlock_select".
+ */
+export interface GameHeroBlockSelect<T extends boolean = true> {
+  breadcrumb?:
+    | T
+    | {
+        link?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        id?: T;
+      };
+  current?: T;
+  badge?: T;
+  headline?:
+    | T
+    | {
+        lines?:
+          | T
+          | {
+              line?: T;
+              id?: T;
+            };
+        accent?: T;
+      };
+  lede?:
+    | T
+    | {
+        strong?: T;
+        rest?: T;
+      };
+  primary?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  secondary?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  then?:
+    | T
+    | {
+        caption?: T;
+        image?: T;
+        imagePosition?: T;
+      };
+  next?:
+    | T
+    | {
+        caption?: T;
+        accent?: T;
+        image?: T;
+        imagePosition?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GameGlanceBlock_select".
+ */
+export interface GameGlanceBlockSelect<T extends boolean = true> {
+  label?: T;
+  items?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        note?: T;
+        startsAt?: T;
+        timeZone?: T;
+        timeTbd?: T;
+        hideAfter?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GameStagesBlock_select".
+ */
+export interface GameStagesBlockSelect<T extends boolean = true> {
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  intro?: T;
+  groupLabel?: T;
+  startLabel?: T;
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  stages?:
+    | T
+    | {
+        key?: T;
+        label?: T;
+        head?: T;
+        body?: T;
+        start?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GamePathBlock_select".
+ */
+export interface GamePathBlockSelect<T extends boolean = true> {
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  intro?: T;
+  diagramLabel?: T;
+  steps?:
+    | T
+    | {
+        kicker?: T;
+        title?: T;
+        body?: T;
+        upcoming?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GameStoryBlock_select".
+ */
+export interface GameStoryBlockSelect<T extends boolean = true> {
+  groupLabel?: T;
+  thenLabel?: T;
+  nowLabel?: T;
+  learners?:
+    | T
+    | {
+        key?: T;
+        label?: T;
+        then?: T;
+        now?: T;
+        image?: T;
+        imagePosition?: T;
+        imageAlt?: T;
+        quote?: T;
+        name?: T;
+        text?: T;
+        link?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GameTeamBlock_select".
+ */
+export interface GameTeamBlockSelect<T extends boolean = true> {
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  intro?: T;
+  people?:
+    | T
+    | {
+        name?: T;
+        role?: T;
+        bio?: T;
+        image?: T;
+        imagePosition?: T;
+        imageAlt?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GameApplyBlock_select".
+ */
+export interface GameApplyBlockSelect<T extends boolean = true> {
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  body?: T;
+  aside?:
+    | T
+    | {
+        title?: T;
+        meta?: T;
+        cta?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              external?: T;
+            };
+      };
+  sponsor?:
+    | T
+    | {
+        strong?: T;
+        rest?: T;
+        link?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
       };
   anchor?: T;
   id?: T;
