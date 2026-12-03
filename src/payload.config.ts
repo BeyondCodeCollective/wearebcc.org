@@ -11,6 +11,11 @@ import { Users } from "./payload/collections/Users";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
+// Vercel previews get the CMS's own Neon database and Blob store under a PAYLOAD_ prefix,
+// so they never touch the quiz database or the site's shared Blob store.
+export const databaseUrl = process.env.DATABASE_URI || process.env.PAYLOAD_DATABASE_URL || "";
+const blobToken = process.env.PAYLOAD_BLOB_READ_WRITE_TOKEN;
+
 export default buildConfig({
   // /admin is already the quiz dashboard, so the CMS lives at /cms.
   routes: { admin: "/cms", api: "/api/cms" },
@@ -26,16 +31,16 @@ export default buildConfig({
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: { outputFile: path.resolve(dirname, "payload-types.ts") },
   db: postgresAdapter({
-    pool: { connectionString: process.env.DATABASE_URI || "" },
+    pool: { connectionString: databaseUrl },
     migrationDir: path.resolve(dirname, "payload/migrations"),
     // Schema changes go through migrations (payload migrate:create), never dev push.
     push: false,
   }),
   plugins: [
     vercelBlobStorage({
-      enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+      enabled: Boolean(blobToken),
       collections: { media: true },
-      token: process.env.BLOB_READ_WRITE_TOKEN,
+      token: blobToken,
     }),
   ],
   sharp,
