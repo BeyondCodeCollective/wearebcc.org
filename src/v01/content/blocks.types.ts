@@ -10,6 +10,7 @@ import type {
   PartnersStripContent,
   PathsContent,
   ProgramsContent,
+  SignupContent,
   SignupSentenceContent,
   Surface,
 } from "./types";
@@ -63,6 +64,7 @@ import type { DonatePageContent } from "./donate.types";
 import type { FaqContent } from "../sections/beyondShared/Faq";
 import type { ImpactReportContent } from "./impactReport";
 import type { PartnerPageContent } from "./partner.types";
+import type { SignupPageContent } from "./signup.types";
 import type { ArchiveContent, EventListContent, EventsHeroContent, NeverMissContent, SessionEvent } from "./events.types";
 
 /** Beyond the Music's opener: the Simple page's hero, buttons and photo. */
@@ -150,6 +152,10 @@ export type SectionBlock =
   | Section<"partnerCompany", PartnerPageContent["company"]>
   | Section<"partnerWho", PartnerPageContent["who"]>
   | Section<"partnerContact", PartnerPageContent["contact"]>;
+  | Section<"signupBreadcrumb", SignupPageContent["breadcrumb"]>
+  | Section<"signupForm", SignupContent>
+  | Section<"signupSteps", SignupPageContent["next"]>
+  | Section<"signupTiles", { tiles: SignupPageContent["tiles"] }>;
 
 /** A page made of blocks: the chrome and its sections in order. */
 export type BlocksPageContent = PageChrome & { blocks: SectionBlock[] };

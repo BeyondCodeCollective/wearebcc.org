@@ -606,6 +606,56 @@ else await payload.create({ collection: "pages", data: eventsPageData });
   console.log("Seeded the bcc impact-report page: impactReportFrame");
 }
 // --- end page: impact-report ---
+// --- page: sign-up ---
+{
+  const { signup: signupFile } = await import("../v01/content/signup");
+  const form = signupFile.form;
+  const signupLayout = [
+    {
+      blockType: "signupBreadcrumb" as const,
+      ariaLabel: signupFile.breadcrumb.ariaLabel,
+      home: link(signupFile.breadcrumb.home),
+      current: signupFile.breadcrumb.current,
+    },
+    {
+      blockType: "signupForm" as const,
+      ariaLabel: form.ariaLabel,
+      headline: form.headline,
+      lede: form.lede,
+      words: { ...form.words },
+      fields: {
+        name: { label: form.fields.name.label, placeholder: form.fields.name.placeholder },
+        email: { label: form.fields.email.label, placeholder: form.fields.email.placeholder },
+        interest: options(form.fields.interest),
+        city: { label: form.fields.city.label, placeholder: form.fields.city.placeholder },
+        language: options(form.fields.language),
+      },
+      submit: form.submit,
+      note: form.note,
+      ...(await img("sticker", form.sticker)),
+    },
+    {
+      blockType: "signupSteps" as const,
+      headline: signupFile.next.headline,
+      steps: signupFile.next.steps.map((step) => ({ title: step.title, body: step.body })),
+    },
+    {
+      blockType: "signupTiles" as const,
+      tiles: signupFile.tiles.map((tile) => ({
+        lines: tile.lines.map((line) => ({ line })),
+        link: link(tile.link),
+        surface: tile.surface,
+      })),
+    },
+  ];
+  const signupData = { title: "Sign up", site: "bcc" as const, slug: "sign-up", layout: signupLayout, _status: "published" as const };
+  const signupWhere = { site: { equals: "bcc" }, slug: { equals: "sign-up" } };
+  const signupExisting = await payload.find({ collection: "pages", where: signupWhere, limit: 1 });
+  if (signupExisting.docs[0]) await payload.update({ collection: "pages", id: signupExisting.docs[0].id, data: signupData });
+  else await payload.create({ collection: "pages", data: signupData });
+  console.log(`Seeded the bcc sign-up page: ${signupLayout.map((block) => block.blockType).join(", ")}`);
+}
+// --- end page: sign-up ---
 console.log(`Seeded ${pastIds.length} past events and the bcc events page: ${eventsLayout.map((block) => block.blockType).join(", ")}`);
 // --- page: about ---
 {

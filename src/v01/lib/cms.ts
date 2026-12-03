@@ -67,7 +67,11 @@ import type {
   Program as ProgramDoc,
   ProgramListBlock,
   SessionListBlock,
+  SignupBreadcrumbBlock,
+  SignupFormBlock,
   SignupSentenceBlock,
+  SignupStepsBlock,
+  SignupTilesBlock,
   StatementBlock,
 } from "@/payload-types";
 import { LOCALES, THIS_SITE, type Locale } from "@/payload/sites";
@@ -143,6 +147,8 @@ import {
 import type { Way, WaysContent } from "../content/donate.types";
 import { partner } from "../content/partner";
 import type { Audience, AudienceKey, PartnerPageContent } from "../content/partner.types";
+import { signup as signupPage } from "../content/signup";
+import type { SignupPageContent } from "../content/signup.types";
 import { dayLabel } from "./time";
 import { siteFooter, siteHeader } from "../content/site";
 import type {
@@ -163,6 +169,7 @@ import type {
   PartnersStripContent,
   PathsContent,
   ProgramsContent,
+  SignupContent,
   SignupSentenceContent,
   StickerRef,
   Surface,
@@ -896,6 +903,44 @@ export function beyondReadyJoinFromCms(block: BeyondReadyJoinBlock): BeyondReady
       items: block.bringItems.map((item) => ({ title: item.title, body: item.body, link: link(item.link) })),
     },
   };
+/** The Sign up page's breadcrumb. */
+export function signupBreadcrumbFromCms(block: SignupBreadcrumbBlock): SignupPageContent["breadcrumb"] {
+  return { ariaLabel: block.ariaLabel, home: link(block.home), current: block.current };
+}
+
+/** The Sign up form. Its endpoint and messages are code, so they come from the file content. */
+export function signupFormFromCms(block: SignupFormBlock, base: SignupContent): SignupContent {
+  const input = (field: { label: string; placeholder: string }) => ({ label: field.label, placeholder: field.placeholder });
+  const options = (field: { label: string; options: { option: string }[] }) => ({
+    label: field.label,
+    options: field.options.map((row) => row.option),
+  });
+  return {
+    ariaLabel: block.ariaLabel,
+    headline: block.headline,
+    lede: block.lede,
+    words: { ...block.words },
+    fields: {
+      name: input(block.fields.name),
+      email: input(block.fields.email),
+      interest: options(block.fields.interest),
+      city: input(block.fields.city),
+      language: options(block.fields.language),
+    },
+    submit: block.submit,
+    note: block.note,
+    subscribe: base.subscribe,
+    messages: base.messages,
+    sticker: image(block.sticker, block.stickerPosition),
+  };
+}
+
+export function signupStepsFromCms(block: SignupStepsBlock): SignupPageContent["next"] {
+  return { headline: block.headline, steps: block.steps.map((row) => ({ title: row.title, body: row.body })) };
+}
+
+export function signupTilesFromCms(block: SignupTilesBlock): SignupPageContent["tiles"] {
+  return block.tiles.map((tile) => ({ lines: tile.lines.map((row) => row.line), link: link(tile.link), surface: tile.surface }));
 }
 
 /** Where a page sits, for the parts of the header that depend on it. */
@@ -1229,6 +1274,14 @@ function toSection(block: PageBlock, events: Event[]): SectionBlock | undefined 
       return { type: "partnerWho", key, id, content: partnerWhoFromCms(block) };
     case "partnerContact":
       return { type: "partnerContact", key, id, content: partnerContactFromCms(block, partner.contact) };
+    case "signupBreadcrumb":
+      return { type: "signupBreadcrumb", key, id, content: signupBreadcrumbFromCms(block) };
+    case "signupForm":
+      return { type: "signupForm", key, id, content: signupFormFromCms(block, signupPage.form) };
+    case "signupSteps":
+      return { type: "signupSteps", key, id, content: signupStepsFromCms(block) };
+    case "signupTiles":
+      return { type: "signupTiles", key, id, content: { tiles: signupTilesFromCms(block) } };
     default:
       return undefined;
   }

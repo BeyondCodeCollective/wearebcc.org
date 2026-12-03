@@ -58,6 +58,10 @@ import { PartnerWho } from "../blocks/PartnerWho";
 import { ProgramList } from "../blocks/ProgramList";
 import { SessionList } from "../blocks/SessionList";
 import { SignupSentence } from "../blocks/SignupSentence";
+import { SignupBreadcrumb } from "../blocks/SignupBreadcrumb";
+import { SignupForm } from "../blocks/SignupForm";
+import { SignupSteps } from "../blocks/SignupSteps";
+import { SignupTiles } from "../blocks/SignupTiles";
 import { Statement } from "../blocks/Statement";
 import { anchorField, localizeCopy, siteField, slugField } from "../fields";
 import { THIS_SITE, revalidate } from "../sites";
@@ -73,6 +77,7 @@ const BLOCKS = [Hero, NextUp, ProgramList, CardGrid, EventList, Statement, Impac
   BeyondReadyHero, BeyondReadyRoles, BeyondReadySkills, BeyondReadyWeek, BeyondReadyWhy, BeyondReadyFaq, BeyondReadyJoin];
   EventsHero, SessionList, EventArchive, EmailSignup, ImpactReportFrame];
   EventsHero, SessionList, EventArchive, EmailSignup, PartnerHero, PartnerCompany, PartnerWho, PartnerContact];
+  SignupBreadcrumb, SignupForm, SignupSteps, SignupTiles];
 
 /**
  * A page is a slug and an ordered list of blocks, served at /en/<slug> and /es/<slug>

@@ -70,6 +70,10 @@ import { Skills as BeyondReadySkills } from "../sections/beyondReady/Skills";
 import { Week as BeyondReadyWeek } from "../sections/beyondReady/Week";
 import { Why as BeyondReadyWhy } from "../sections/beyondReady/Why";
 import { Faq } from "../sections/beyondShared/Faq";
+import { Signup } from "../sections/Signup";
+import { Breadcrumb as SignupBreadcrumb } from "../sections/signup/Breadcrumb";
+import { NextSteps as SignupSteps } from "../sections/signup/NextSteps";
+import { Tiles as SignupTiles } from "../sections/signup/Tiles";
 import { PageShell } from "../ui/PageShell";
 import donate from "./Donate.module.css";
 import br from "./BeyondReady.module.css";
@@ -229,6 +233,14 @@ function Section({ block }: { block: SectionBlock }) {
       return <PartnerWho content={block.content} />;
     case "partnerContact":
       return <PartnerContact content={block.content} />;
+    case "signupBreadcrumb":
+      return <SignupBreadcrumb {...block.content} />;
+    case "signupForm":
+      return <Signup id={block.id} content={block.content} heading="h1" />;
+    case "signupSteps":
+      return <SignupSteps headline={block.content.headline} steps={block.content.steps} />;
+    case "signupTiles":
+      return <SignupTiles tiles={block.content.tiles} />;
   }
 }
 
