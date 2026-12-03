@@ -68,6 +68,9 @@ export interface Config {
   blocks: {};
   collections: {
     pages: Page;
+    events: Event;
+    programs: Program;
+    news: News;
     media: Media;
     users: User;
     'payload-kv': PayloadKv;
@@ -78,6 +81,9 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     pages: PagesSelect<false> | PagesSelect<true>;
+    events: EventsSelect<false> | EventsSelect<true>;
+    programs: ProgramsSelect<false> | ProgramsSelect<true>;
+    news: NewsSelect<false> | NewsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -88,10 +94,16 @@ export interface Config {
   db: {
     defaultIDType: number;
   };
-  fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
-  locale: null;
+  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('en' | 'es') | ('en' | 'es')[];
+  globals: {
+    header: Header;
+    footer: Footer;
+  };
+  globalsSelect: {
+    header: HeaderSelect<false> | HeaderSelect<true>;
+    footer: FooterSelect<false> | FooterSelect<true>;
+  };
+  locale: 'en' | 'es';
   widgets: {
     collections: CollectionsWidget;
   };
@@ -130,7 +142,14 @@ export interface Page {
    * The site this page is published on. Its brand comes with it.
    */
   site: 'bcc' | 'bgc';
+  /**
+   * The path after /en/ or /es/. Home is home.
+   */
   slug: string;
+  /**
+   * For search results and link previews.
+   */
+  description?: string | null;
   layout?:
     | (
         | HeroBlock
@@ -179,6 +198,10 @@ export interface HeroBlock {
    * CSS object-position, for example center 40%.
    */
   imagePosition?: string | null;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'hero';
@@ -237,6 +260,10 @@ export interface NextUpBlock {
    * Overrides the hide time, ISO 8601.
    */
   hideAfter?: string | null;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'nextUp';
@@ -286,6 +313,10 @@ export interface ProgramListBlock {
         }[]
       | null;
   };
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'programList';
@@ -316,6 +347,10 @@ export interface CardGridBlock {
     imagePosition?: string | null;
     id?: string | null;
   }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'cardGrid';
@@ -328,64 +363,10 @@ export interface EventListBlock {
   headline: string;
   note: string;
   filterLabel: string;
-  events?:
-    | {
-        /**
-         * Stable id, for example older-adult-ai-lab-2026-12-02.
-         */
-        eventId: string;
-        title: string;
-        description: string;
-        /**
-         * ISO 8601 with offset, for example 2026-12-14T12:00:00-05:00. The item hides once it starts.
-         */
-        startsAt: string;
-        timeZone: string;
-        /**
-         * Only the day is known: stays up until that day ends.
-         */
-        timeTbd?: boolean | null;
-        /**
-         * Overrides the hide time, ISO 8601.
-         */
-        hideAfter?: string | null;
-        tags?: ('virtual' | 'in-person' | 'linkedin-live' | 'open' | 'invite-only')[] | null;
-        meta?:
-          | {
-              text: string;
-              id?: string | null;
-            }[]
-          | null;
-        facts?:
-          | {
-              label: string;
-              value: string;
-              id?: string | null;
-            }[]
-          | null;
-        /**
-         * Replaces the weekday and date drawn from startsAt. Leave both empty to use the date.
-         */
-        dateLabel?: {
-          eyebrow?: string | null;
-          value?: string | null;
-        };
-        image?: (number | null) | Media;
-        /**
-         * CSS object-position, for example center 40%.
-         */
-        imagePosition?: string | null;
-        signup: {
-          label: string;
-          href: string;
-        };
-        /**
-         * Fill in to keep the event off the page, and say why.
-         */
-        hidden?: string | null;
-        id?: string | null;
-      }[]
-    | null;
+  /**
+   * The events to show, in this order. Leave empty to show every event on this site, soonest first. Past events hide themselves.
+   */
+  events?: (number | Event)[] | null;
   empty: {
     text: string;
     reset: string;
@@ -394,9 +375,116 @@ export interface EventListBlock {
     label: string;
     href: string;
   };
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'eventList';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "events".
+ */
+export interface Event {
+  id: number;
+  /**
+   * The site this is published on.
+   */
+  site: 'bcc' | 'bgc';
+  /**
+   * Stable id, for example older-adult-ai-lab-2026-12-02. Sign-up links use it.
+   */
+  eventId: string;
+  title: string;
+  description: string;
+  /**
+   * ISO 8601 with offset, for example 2026-12-14T12:00:00-05:00. The item hides once it starts.
+   */
+  startsAt: string;
+  timeZone: string;
+  /**
+   * Only the day is known: stays up until that day ends.
+   */
+  timeTbd?: boolean | null;
+  /**
+   * Overrides the hide time, ISO 8601.
+   */
+  hideAfter?: string | null;
+  tags?: ('virtual' | 'in-person' | 'linkedin-live' | 'open' | 'invite-only')[] | null;
+  /**
+   * The bracketed labels, for example [Virtual]. Shown only when there are no facts.
+   */
+  meta?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Plain answers to when, where and who it is for.
+   */
+  facts?:
+    | {
+        label: string;
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Replaces the weekday and date drawn from startsAt. Leave both empty to use the date.
+   */
+  dateLabel?: {
+    eyebrow?: string | null;
+    value?: string | null;
+  };
+  image?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  imagePosition?: string | null;
+  signup: {
+    label: string;
+    href: string;
+  };
+  /**
+   * Fill in to keep the event off every page, and say why.
+   */
+  hidden?: string | null;
+  /**
+   * The Events page's description, when it differs from Home's.
+   */
+  pageDescription?: string | null;
+  /**
+   * Text after the description, with an underlined lead-in.
+   */
+  descriptionTail?: {
+    lead?: string | null;
+    rest?: string | null;
+  };
+  /**
+   * The flyer pinned to the board.
+   */
+  flyer?: {
+    tone?: ('green' | 'cobalt' | 'lemon' | 'crimson' | 'peach') | null;
+    /**
+     * Degrees, for example -1.5.
+     */
+    tilt?: number | null;
+    text?: string | null;
+    /**
+     * Fill in to keep the flyer off the board, and say why.
+     */
+    hidden?: string | null;
+  };
+  recap?: {
+    label?: string | null;
+    href?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -419,6 +507,10 @@ export interface StatementBlock {
    * CSS object-position, for example center 40%.
    */
   imagePosition?: string | null;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'statement';
@@ -448,6 +540,10 @@ export interface ImpactStatsBlock {
      */
     imagePosition?: string | null;
   };
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'impactStats';
@@ -469,6 +565,10 @@ export interface MediaSplitBlock {
    * CSS object-position, for example center 40%.
    */
   posterPosition?: string | null;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'mediaSplit';
@@ -491,6 +591,10 @@ export interface LogoWallBlock {
     maxHeight: number;
     id?: string | null;
   }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'logoWall';
@@ -516,6 +620,10 @@ export interface AudienceColumnsBlock {
     imagePosition?: string | null;
     id?: string | null;
   }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'audienceColumns';
@@ -568,9 +676,134 @@ export interface SignupSentenceBlock {
    * CSS object-position, for example center 40%.
    */
   stickerPosition?: string | null;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'signupSentence';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "programs".
+ */
+export interface Program {
+  id: number;
+  /**
+   * The site this is published on.
+   */
+  site: 'bcc' | 'bgc';
+  /**
+   * For example beyond-ready.
+   */
+  slug: string;
+  title: string;
+  /**
+   * The line under its name in the Programs menu.
+   */
+  navDescription?: string | null;
+  description: string;
+  tags?:
+    | {
+        label: string;
+        /**
+         * ISO 8601. The tag hides after this, for example [Starts Jan].
+         */
+        hideAfter?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  cta: {
+    label: string;
+    href: string;
+  };
+  image?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  imagePosition?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "news".
+ */
+export interface News {
+  id: number;
+  /**
+   * The site this is published on.
+   */
+  site: 'bcc' | 'bgc';
+  /**
+   * The path after /news/.
+   */
+  slug: string;
+  title: string;
+  date: string;
+  category: string;
+  excerpt: string;
+  image?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  imagePosition?: string | null;
+  /**
+   * Leave empty for posts written as the organization.
+   */
+  author?: string | null;
+  body: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  };
+  /**
+   * Shown under the story, in this order.
+   */
+  links?:
+    | {
+        label: string;
+        description?: string | null;
+        href: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * A short film that plays in the card under the story.
+   */
+  video?: {
+    /**
+     * The film's path, for example /videos/post.mp4.
+     */
+    src?: string | null;
+    poster?: (number | null) | Media;
+    headline?:
+      | {
+          line: string;
+          id?: string | null;
+        }[]
+      | null;
+    body?: string | null;
+    /**
+     * Running time as shown, for example 0:47.
+     */
+    duration?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -625,6 +858,18 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'pages';
         value: number | Page;
+      } | null)
+    | ({
+        relationTo: 'events';
+        value: number | Event;
+      } | null)
+    | ({
+        relationTo: 'programs';
+        value: number | Program;
+      } | null)
+    | ({
+        relationTo: 'news';
+        value: number | News;
       } | null)
     | ({
         relationTo: 'media';
@@ -684,6 +929,7 @@ export interface PagesSelect<T extends boolean = true> {
   title?: T;
   site?: T;
   slug?: T;
+  description?: T;
   layout?:
     | T
     | {
@@ -732,6 +978,7 @@ export interface HeroBlockSelect<T extends boolean = true> {
       };
   image?: T;
   imagePosition?: T;
+  anchor?: T;
   id?: T;
   blockName?: T;
 }
@@ -752,6 +999,7 @@ export interface NextUpBlockSelect<T extends boolean = true> {
   timeZone?: T;
   timeTbd?: T;
   hideAfter?: T;
+  anchor?: T;
   id?: T;
   blockName?: T;
 }
@@ -802,6 +1050,7 @@ export interface ProgramListBlockSelect<T extends boolean = true> {
               id?: T;
             };
       };
+  anchor?: T;
   id?: T;
   blockName?: T;
 }
@@ -829,6 +1078,7 @@ export interface CardGridBlockSelect<T extends boolean = true> {
         imagePosition?: T;
         id?: T;
       };
+  anchor?: T;
   id?: T;
   blockName?: T;
 }
@@ -840,47 +1090,7 @@ export interface EventListBlockSelect<T extends boolean = true> {
   headline?: T;
   note?: T;
   filterLabel?: T;
-  events?:
-    | T
-    | {
-        eventId?: T;
-        title?: T;
-        description?: T;
-        startsAt?: T;
-        timeZone?: T;
-        timeTbd?: T;
-        hideAfter?: T;
-        tags?: T;
-        meta?:
-          | T
-          | {
-              text?: T;
-              id?: T;
-            };
-        facts?:
-          | T
-          | {
-              label?: T;
-              value?: T;
-              id?: T;
-            };
-        dateLabel?:
-          | T
-          | {
-              eyebrow?: T;
-              value?: T;
-            };
-        image?: T;
-        imagePosition?: T;
-        signup?:
-          | T
-          | {
-              label?: T;
-              href?: T;
-            };
-        hidden?: T;
-        id?: T;
-      };
+  events?: T;
   empty?:
     | T
     | {
@@ -893,6 +1103,7 @@ export interface EventListBlockSelect<T extends boolean = true> {
         label?: T;
         href?: T;
       };
+  anchor?: T;
   id?: T;
   blockName?: T;
 }
@@ -913,6 +1124,7 @@ export interface StatementBlockSelect<T extends boolean = true> {
       };
   image?: T;
   imagePosition?: T;
+  anchor?: T;
   id?: T;
   blockName?: T;
 }
@@ -944,6 +1156,7 @@ export interface ImpactStatsBlockSelect<T extends boolean = true> {
         image?: T;
         imagePosition?: T;
       };
+  anchor?: T;
   id?: T;
   blockName?: T;
 }
@@ -963,6 +1176,7 @@ export interface MediaSplitBlockSelect<T extends boolean = true> {
       };
   poster?: T;
   posterPosition?: T;
+  anchor?: T;
   id?: T;
   blockName?: T;
 }
@@ -980,6 +1194,7 @@ export interface LogoWallBlockSelect<T extends boolean = true> {
         maxHeight?: T;
         id?: T;
       };
+  anchor?: T;
   id?: T;
   blockName?: T;
 }
@@ -1005,6 +1220,7 @@ export interface AudienceColumnsBlockSelect<T extends boolean = true> {
         imagePosition?: T;
         id?: T;
       };
+  anchor?: T;
   id?: T;
   blockName?: T;
 }
@@ -1069,8 +1285,146 @@ export interface SignupSentenceBlockSelect<T extends boolean = true> {
   note?: T;
   sticker?: T;
   stickerPosition?: T;
+  anchor?: T;
   id?: T;
   blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "events_select".
+ */
+export interface EventsSelect<T extends boolean = true> {
+  site?: T;
+  eventId?: T;
+  title?: T;
+  description?: T;
+  startsAt?: T;
+  timeZone?: T;
+  timeTbd?: T;
+  hideAfter?: T;
+  tags?: T;
+  meta?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  facts?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        id?: T;
+      };
+  dateLabel?:
+    | T
+    | {
+        eyebrow?: T;
+        value?: T;
+      };
+  image?: T;
+  imagePosition?: T;
+  signup?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  hidden?: T;
+  pageDescription?: T;
+  descriptionTail?:
+    | T
+    | {
+        lead?: T;
+        rest?: T;
+      };
+  flyer?:
+    | T
+    | {
+        tone?: T;
+        tilt?: T;
+        text?: T;
+        hidden?: T;
+      };
+  recap?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "programs_select".
+ */
+export interface ProgramsSelect<T extends boolean = true> {
+  site?: T;
+  slug?: T;
+  title?: T;
+  navDescription?: T;
+  description?: T;
+  tags?:
+    | T
+    | {
+        label?: T;
+        hideAfter?: T;
+        id?: T;
+      };
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  image?: T;
+  imagePosition?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "news_select".
+ */
+export interface NewsSelect<T extends boolean = true> {
+  site?: T;
+  slug?: T;
+  title?: T;
+  date?: T;
+  category?: T;
+  excerpt?: T;
+  image?: T;
+  imagePosition?: T;
+  author?: T;
+  body?: T;
+  links?:
+    | T
+    | {
+        label?: T;
+        description?: T;
+        href?: T;
+        id?: T;
+      };
+  video?:
+    | T
+    | {
+        src?: T;
+        poster?: T;
+        headline?:
+          | T
+          | {
+              line?: T;
+              id?: T;
+            };
+        body?: T;
+        duration?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1154,6 +1508,237 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "header".
+ */
+export interface Header {
+  id: number;
+  /**
+   * The lines in the top strip.
+   */
+  strip?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  logo: number | Media;
+  /**
+   * What a screen reader says for the logo link.
+   */
+  homeLabel: string;
+  navLabel: string;
+  menuLabel: string;
+  nav?:
+    | {
+        label: string;
+        href: string;
+        /**
+         * The items in this menu. Leave empty for a plain link.
+         */
+        children?:
+          | {
+              title: string;
+              description: string;
+              href: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  cta: {
+    label: string;
+    href: string;
+  };
+  donate: {
+    label: string;
+    href: string;
+  };
+  /**
+   * The line beside Donate in the yellow bar.
+   */
+  campaign: string;
+  languagesLabel: string;
+  /**
+   * Shown first in the open phone menu.
+   */
+  quickLinks?:
+    | {
+        label: string;
+        href: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer".
+ */
+export interface Footer {
+  id: number;
+  /**
+   * Its alt text comes from the Media item.
+   */
+  logo: number | Media;
+  tagline: string;
+  navLabel: string;
+  columns?:
+    | {
+        title: string;
+        links?:
+          | {
+              label: string;
+              href: string;
+              /**
+               * Leaves the site.
+               */
+              external?: boolean | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  contact: {
+    title: string;
+    phone: {
+      label: string;
+      href: string;
+    };
+    email: {
+      label: string;
+      href: string;
+    };
+    address?:
+      | {
+          line: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  legal?:
+    | {
+        line: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "header_select".
+ */
+export interface HeaderSelect<T extends boolean = true> {
+  strip?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  logo?: T;
+  homeLabel?: T;
+  navLabel?: T;
+  menuLabel?: T;
+  nav?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        children?:
+          | T
+          | {
+              title?: T;
+              description?: T;
+              href?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  donate?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  campaign?: T;
+  languagesLabel?: T;
+  quickLinks?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer_select".
+ */
+export interface FooterSelect<T extends boolean = true> {
+  logo?: T;
+  tagline?: T;
+  navLabel?: T;
+  columns?:
+    | T
+    | {
+        title?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              external?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  contact?:
+    | T
+    | {
+        title?: T;
+        phone?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        email?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        address?:
+          | T
+          | {
+              line?: T;
+              id?: T;
+            };
+      };
+  legal?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

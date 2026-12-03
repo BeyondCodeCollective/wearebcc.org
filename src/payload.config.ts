@@ -5,9 +5,14 @@ import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
 import { buildConfig } from "payload";
 import sharp from "sharp";
+import { Events } from "./payload/collections/Events";
 import { Media } from "./payload/collections/Media";
+import { News } from "./payload/collections/News";
 import { Pages } from "./payload/collections/Pages";
+import { Programs } from "./payload/collections/Programs";
 import { Users } from "./payload/collections/Users";
+import { Footer } from "./payload/globals/Footer";
+import { Header } from "./payload/globals/Header";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -27,7 +32,17 @@ export default buildConfig({
       importMapFile: path.resolve(dirname, "app/(payload)/cms/importMap.js"),
     },
   },
-  collections: [Pages, Media, Users],
+  collections: [Pages, Events, Programs, News, Media, Users],
+  globals: [Header, Footer],
+  // Every copy field holds English and Spanish (see localizeCopy). An empty Spanish field shows the English.
+  localization: {
+    locales: [
+      { label: "English", code: "en" },
+      { label: "Español", code: "es" },
+    ],
+    defaultLocale: "en",
+    fallback: true,
+  },
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || "",
   typescript: { outputFile: path.resolve(dirname, "payload-types.ts") },

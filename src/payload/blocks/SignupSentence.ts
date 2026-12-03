@@ -8,6 +8,8 @@ import { imageFields, inputField, optionsField } from "../fields";
  */
 export const SignupSentence: Block = {
   slug: "signupSentence",
+  // Shorter tables: the localized option lists otherwise run past Postgres's 63-character limit.
+  dbName: "signup",
   interfaceName: "SignupSentenceBlock",
   fields: [
     { name: "ariaLabel", type: "text", required: true },

@@ -1,11 +1,15 @@
 /**
- * Loads every Home section from src/v01/content/home.ts into Payload as the bcc site's home.
+ * Loads the site chrome (header and footer globals), Home's events (into the Events
+ * collection, with the Events page's extras from src/v01/content/events.ts) and every
+ * Home section from src/v01/content/home.ts into Payload as the bcc site's home. English only.
  * Run: npx payload run src/payload/seed.ts. Safe to re-run: it updates in place.
  */
 import path from "path";
 import { getPayload } from "payload";
 import config from "../payload.config";
+import { events as eventsPage } from "../v01/content/events";
 import { home } from "../v01/content/home";
+import { siteFooter, siteHeader } from "../v01/content/site";
 import type { ImageRef, LinkRef } from "../v01/content/types";
 
 const payload = await getPayload({ config });
@@ -56,6 +60,75 @@ const options = (field: { label: string; options: string[] }) => ({
   options: field.options.map((option) => ({ option })),
 });
 
+/** Upserts one Home event into the Events collection by eventId, and returns its id. */
+async function seedEvent(event: (typeof home.events.events)[number]) {
+  const session = eventsPage.sessions.find((row) => row.id === event.id);
+  const data = {
+    site: "bcc" as const,
+    eventId: event.id,
+    title: event.title,
+    description: event.description,
+    ...timed(event),
+    tags: event.tags,
+    meta: event.meta.map((text) => ({ text })),
+    facts: event.facts ?? [],
+    dateLabel: event.dateLabel ?? {},
+    ...(await img("image", event.image)),
+    signup: link(event.signup),
+    hidden: event.hidden,
+    pageDescription: session && session.description !== event.description ? session.description : undefined,
+    descriptionTail: session?.descriptionTail ?? {},
+    flyer: session?.flyer ?? {},
+    _status: "published" as const,
+  };
+  const found = await payload.find({ collection: "events", where: { site: { equals: "bcc" }, eventId: { equals: event.id } }, limit: 1 });
+  const doc = found.docs[0]
+    ? await payload.update({ collection: "events", id: found.docs[0].id, data })
+    : await payload.create({ collection: "events", data });
+  return doc.id;
+}
+
+const header = siteHeader();
+const footer = siteFooter();
+await payload.updateGlobal({
+  slug: "header",
+  data: {
+    strip: header.strip.map((text) => ({ text })),
+    logo: (await media({ src: header.logo.src, alt: footer.logo.alt })) as number,
+    homeLabel: header.homeLabel,
+    navLabel: header.navLabel,
+    menuLabel: header.menuLabel,
+    nav: header.nav.map((item) => ({ label: item.label, href: item.href, children: item.children ?? [] })),
+    cta: link(header.cta),
+    donate: link(header.donate),
+    campaign: header.campaign,
+    languagesLabel: header.languagesLabel,
+    quickLinks: (header.quickLinks ?? []).map(link),
+  },
+});
+await payload.updateGlobal({
+  slug: "footer",
+  data: {
+    logo: (await media(footer.logo)) as number,
+    tagline: footer.tagline,
+    navLabel: footer.navLabel,
+    columns: footer.columns.map((column) => ({
+      title: column.title,
+      links: column.links.map((row) => ({ ...link(row), external: Boolean(row.external) })),
+    })),
+    contact: {
+      title: footer.contact.title,
+      phone: link(footer.contact.phone),
+      email: link(footer.contact.email),
+      address: footer.contact.address.map((line) => ({ line })),
+    },
+    legal: footer.legal.map((line) => ({ line })),
+  },
+});
+
+const eventIds: number[] = [];
+for (const event of home.events.events) eventIds.push(await seedEvent(event));
+
 const { hero, nextUp, programs, paths, events, about, impact, film, partners, partnerCta, signup } = home;
 const s = signup.sentence;
 
@@ -105,21 +178,7 @@ const layout = [
     headline: events.headline,
     note: events.note,
     filterLabel: events.filterLabel,
-    events: await Promise.all(
-      events.events.map(async (event) => ({
-        eventId: event.id,
-        title: event.title,
-        description: event.description,
-        ...timed(event),
-        tags: event.tags,
-        meta: event.meta.map((text) => ({ text })),
-        facts: event.facts ?? [],
-        dateLabel: event.dateLabel ?? {},
-        ...(await img("image", event.image)),
-        signup: link(event.signup),
-        hidden: event.hidden,
-      })),
-    ),
+    events: eventIds,
     empty: events.empty,
     calendar: link(events.calendar),
   },
@@ -199,5 +258,5 @@ const existing = await payload.find({ collection: "pages", where, limit: 1 });
 const data = { title: "Home", site: "bcc" as const, slug: "home", layout, _status: "published" as const };
 if (existing.docs[0]) await payload.update({ collection: "pages", id: existing.docs[0].id, data });
 else await payload.create({ collection: "pages", data });
-console.log(`Seeded the bcc home: ${layout.map((block) => block.blockType).join(", ")}`);
+console.log(`Seeded the header, footer, ${eventIds.length} events and the bcc home: ${layout.map((block) => block.blockType).join(", ")}`);
 process.exit(0);
