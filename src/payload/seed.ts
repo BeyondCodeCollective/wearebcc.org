@@ -6,7 +6,8 @@
  * (news.items in src/messages, Spanish layered on where es has the post). Programs are English only.
  * Also the Events page (src/v01/content/events.ts) as the bcc site's events, with its past events,
  * the About page (src/v01/content/about.ts) as the bcc site's about, and the Hire and partner
- * page (src/v01/content/partner.ts) as the bcc site's partners.
+ * page (src/v01/content/partner.ts) as the bcc site's partners, and the Beyond Ready page
+ * (src/v01/content/beyondReady.ts) as the bcc site's field-ready.
  * Run: npx payload run src/payload/seed.ts. Safe to re-run: it updates in place.
  */
 import path from "path";
@@ -14,6 +15,7 @@ import { getPayload } from "payload";
 import config from "../payload.config";
 import { about as aboutPage } from "../v01/content/about";
 import { events as eventsPage, eventsFooterLinks } from "../v01/content/events";
+import { beyondReady as beyondPage } from "../v01/content/beyondReady";
 import { partner as partnerPage } from "../v01/content/partner";
 import { home } from "../v01/content/home";
 import { routes as siteRoutes, siteFooter, siteHeader } from "../v01/content/site";
@@ -667,4 +669,66 @@ const partnerExisting = await payload.find({ collection: "pages", where: partner
 if (partnerExisting.docs[0]) await payload.update({ collection: "pages", id: partnerExisting.docs[0].id, data: partnerPageData });
 else await payload.create({ collection: "pages", data: partnerPageData });
 console.log(`Seeded the bcc partners page: ${partnerLayout.map((block) => block.blockType).join(", ")}`);
+// The Beyond Ready page: its sections in the order of src/v01/pages/BeyondReady, slug field-ready (the route is /field-ready).
+// Page-specific copy stays in blocks. The Programs collection only feeds Home's cards and the menu.
+const lineRows = (lines: string[]) => lines.map((line) => ({ line }));
+const beyondLayout = [
+  {
+    blockType: "beyondHero" as const,
+    breadcrumb: beyondPage.hero.breadcrumb.links.map((ref) => ({ link: link(ref) })),
+    current: beyondPage.hero.breadcrumb.current,
+    cover: { ...beyondPage.hero.cover, title: lineRows(beyondPage.hero.cover.title) },
+    claim: beyondPage.hero.claim,
+    lede: beyondPage.hero.lede,
+    primary: link(beyondPage.hero.primary),
+    secondary: link(beyondPage.hero.secondary),
+    groups: link(beyondPage.hero.groups),
+    ...(await img("image", beyondPage.hero.image)),
+  },
+  {
+    blockType: "rolePicker" as const,
+    anchor: "roles",
+    ...beyondPage.roles,
+    headline: lineRows(beyondPage.roles.headline),
+  },
+  {
+    blockType: "beyondSkills" as const,
+    anchor: "outcomes",
+    ...beyondPage.skills,
+    headline: lineRows(beyondPage.skills.headline),
+  },
+  {
+    blockType: "beyondWeek" as const,
+    anchor: "how",
+    headline: lineRows(beyondPage.week.headline),
+    intro: beyondPage.week.intro,
+    days: beyondPage.week.days.map((day) => ({
+      day: day.day,
+      cardTitle: day.card?.title,
+      cardNote: day.card?.note,
+      tone: day.card?.tone,
+      off: day.off,
+    })),
+    closing: beyondPage.week.closing,
+  },
+  { blockType: "beyondWhy" as const, anchor: "why", ...beyondPage.why },
+  { blockType: "beyondFaq" as const, anchor: "faq", ...beyondPage.faq },
+  {
+    blockType: "beyondJoin" as const,
+    anchor: "join",
+    headline: beyondPage.join.headline,
+    body: lineRows(beyondPage.join.body),
+    aside: { lines: lineRows(beyondPage.join.aside.lines), cta: link(beyondPage.join.aside.cta) },
+    bring: {
+      headline: beyondPage.join.bring.headline,
+      items: beyondPage.join.bring.items.map((item) => ({ title: item.title, body: item.body, link: link(item.link) })),
+    },
+  },
+];
+const beyondPageData = { title: "Beyond Ready", site: "bcc" as const, slug: "field-ready", layout: beyondLayout, _status: "published" as const };
+const beyondWhere = { site: { equals: "bcc" }, slug: { equals: "field-ready" } };
+const beyondExisting = await payload.find({ collection: "pages", where: beyondWhere, limit: 1 });
+if (beyondExisting.docs[0]) await payload.update({ collection: "pages", id: beyondExisting.docs[0].id, data: beyondPageData });
+else await payload.create({ collection: "pages", data: beyondPageData });
+console.log(`Seeded the bcc field-ready page: ${beyondLayout.map((block) => block.blockType).join(", ")}`);
 process.exit(0);

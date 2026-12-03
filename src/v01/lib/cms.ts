@@ -7,7 +7,14 @@ import type {
   AudienceColumnsBlock,
   BoardBlock,
   BuildWithUsBlock,
+  BeyondFaqBlock,
+  BeyondHeroBlock,
+  BeyondJoinBlock,
+  BeyondSkillsBlock,
+  BeyondWeekBlock,
+  BeyondWhyBlock,
   CompanyBlock,
+  RolePickerBlock,
   PartnerContactBlock,
   PartnerHeroBlock,
   WhoForBlock,
@@ -54,6 +61,16 @@ import type {
   WhyHereContent,
 } from "../content/about.types";
 import { events as eventsPage } from "../content/events";
+import { beyondReady as beyondPage } from "../content/beyondReady";
+import type {
+  BeyondReadyHeroContent,
+  BeyondReadyJoinContent,
+  BeyondReadyRolesContent,
+  BeyondReadySkillsContent,
+  BeyondReadyWeekContent,
+  BeyondReadyWhyContent,
+} from "../content/beyondReady.types";
+import type { FaqContent } from "../sections/beyondShared/Faq";
 import { partner as partnerPage } from "../content/partner";
 import type { PartnerPageContent } from "../content/partner.types";
 import type {
@@ -561,6 +578,81 @@ export function partnerContactFromCms(block: PartnerContactBlock, base: PartnerP
   };
 }
 
+export function beyondHeroFromCms(block: BeyondHeroBlock, base: BeyondReadyHeroContent): BeyondReadyHeroContent {
+  return {
+    breadcrumb: { links: block.breadcrumb.map((row) => link(row.link)), current: block.current },
+    cover: {
+      brand: block.cover.brand,
+      cohort: block.cover.cohort,
+      title: block.cover.title.map(lineOf),
+      facts: block.cover.facts.map((row) => ({ label: row.label, value: row.value })),
+    },
+    claim: { before: block.claim.before, highlight: block.claim.highlight },
+    lede: block.lede,
+    primary: link(block.primary),
+    secondary: link(block.secondary),
+    groups: link(block.groups),
+    image: photo(block.image, block.imagePosition, base.image),
+  };
+}
+
+export function rolePickerFromCms(block: RolePickerBlock): BeyondReadyRolesContent {
+  return {
+    headline: block.headline.map(lineOf),
+    intro: block.intro,
+    groupLabel: block.groupLabel,
+    problemLabel: block.problemLabel,
+    buildLabel: block.buildLabel,
+    roles: block.roles.map((row) => ({ key: row.key, label: row.label, problem: row.problem, build: row.build })),
+  };
+}
+
+export function beyondSkillsFromCms(block: BeyondSkillsBlock): BeyondReadySkillsContent {
+  return {
+    headline: block.headline.map(lineOf),
+    intro: block.intro,
+    skills: block.skills.map((row) => ({ name: row.name, body: row.body })),
+    centerLabel: block.centerLabel,
+    loopLabel: block.loopLabel,
+  };
+}
+
+export function beyondWeekFromCms(block: BeyondWeekBlock): BeyondReadyWeekContent {
+  return {
+    headline: block.headline.map(lineOf),
+    intro: block.intro,
+    days: block.days.map((row) =>
+      row.cardTitle
+        ? { day: row.day, card: { title: row.cardTitle, note: row.cardNote ?? "", tone: row.tone ?? "paper" } }
+        : { day: row.day, off: opt(row.off) },
+    ),
+    closing: block.closing,
+  };
+}
+
+export function beyondWhyFromCms(block: BeyondWhyBlock): BeyondReadyWhyContent {
+  return { headline: block.headline, claim: { before: block.claim.before, highlight: block.claim.highlight }, body: block.body };
+}
+
+export function beyondFaqFromCms(block: BeyondFaqBlock): FaqContent {
+  return {
+    headline: block.headline,
+    items: block.items.map((row) => ({ question: row.question, answer: opt(row.answer), ...(row.open ? { open: true } : {}) })),
+  };
+}
+
+export function beyondJoinFromCms(block: BeyondJoinBlock): BeyondReadyJoinContent {
+  return {
+    headline: block.headline,
+    body: block.body.map(lineOf),
+    aside: { lines: block.aside.lines.map(lineOf), cta: link(block.aside.cta) },
+    bring: {
+      headline: block.bring.headline,
+      items: block.bring.items.map((row) => ({ title: row.title, body: row.body, link: link(row.link) })),
+    },
+  };
+}
+
 /** Where a page sits, for the parts of the header that depend on it. */
 type Place = {
   locale: Locale;
@@ -568,6 +660,8 @@ type Place = {
   path: string;
   /** The languages this page exists in. */
   locales: Locale[];
+  /** The nav item this page sits under when its own path is not in the nav, for example a program page under Programs. */
+  navLabel?: string;
 };
 
 /** The language switch: this page in the other language when it has one, that language's Home otherwise. */
@@ -598,7 +692,7 @@ export function headerFromCms(header: Header, place: Place): HeaderContent | und
     nav: (header.nav ?? []).map((item) => ({
       label: item.label,
       href: item.href,
-      ...(item.href === here ? { current: true } : {}),
+      ...(item.href === here || item.label === place.navLabel ? { current: true } : {}),
       ...(item.children?.length
         ? { children: item.children.map((child) => ({ title: child.title, description: child.description, href: child.href })) }
         : {}),
@@ -710,6 +804,20 @@ function toSection(block: PageBlock, events: Event[]): SectionBlock | undefined 
       return { type: "whoFor", key, id, content: whoForFromCms(block, partnerPage.who) };
     case "partnerContact":
       return { type: "partnerContact", key, id, content: partnerContactFromCms(block, partnerPage.contact, id ?? "contact") };
+    case "beyondHero":
+      return { type: "beyondHero", key, id, content: beyondHeroFromCms(block, beyondPage.hero) };
+    case "rolePicker":
+      return { type: "rolePicker", key, id, content: rolePickerFromCms(block) };
+    case "beyondSkills":
+      return { type: "beyondSkills", key, id, content: beyondSkillsFromCms(block) };
+    case "beyondWeek":
+      return { type: "beyondWeek", key, id, content: beyondWeekFromCms(block) };
+    case "beyondWhy":
+      return { type: "beyondWhy", key, id, content: beyondWhyFromCms(block) };
+    case "beyondFaq":
+      return { type: "beyondFaq", key, id, content: beyondFaqFromCms(block) };
+    case "beyondJoin":
+      return { type: "beyondJoin", key, id, content: beyondJoinFromCms(block) };
     default:
       return undefined;
   }
@@ -756,6 +864,9 @@ async function eventsFor(payload: Payload, block: { events?: (number | Event)[] 
   return docs;
 }
 
+/** Pages that sit under a nav item without a nav link of their own, by slug. */
+const NAV_PARENT: Record<string, string> = { "field-ready": "Programs" };
+
 export type LoadedPage = BlocksPageContent & { title: string; description?: string; locales: Locale[] };
 
 /**
@@ -795,7 +906,7 @@ export async function loadPage(slug: string, locale: Locale): Promise<LoadedPage
       ),
     );
     const path = slug === "home" ? "" : `/${slug}`;
-    const place = { locale, path, locales };
+    const place = { locale, path, locales, navLabel: NAV_PARENT[slug] };
     return {
       title: page.title,
       description: opt(page.description),

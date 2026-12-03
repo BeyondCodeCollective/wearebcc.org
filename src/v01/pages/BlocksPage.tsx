@@ -20,6 +20,13 @@ import { Impact } from "../sections/Impact";
 import { NextUp } from "../sections/NextUp";
 import { PartnerCta } from "../sections/PartnerCta";
 import { PartnersStrip } from "../sections/PartnersStrip";
+import { Hero as BeyondHero } from "../sections/beyondReady/Hero";
+import { Join as BeyondJoin } from "../sections/beyondReady/Join";
+import { RolePicker } from "../sections/beyondReady/RolePicker";
+import { Skills as BeyondSkills } from "../sections/beyondReady/Skills";
+import { Week as BeyondWeek } from "../sections/beyondReady/Week";
+import { Why as BeyondWhy } from "../sections/beyondReady/Why";
+import { Faq as BeyondFaq } from "../sections/beyondShared/Faq";
 import { Company } from "../sections/partner/Company";
 import { Contact as PartnerContact } from "../sections/partner/Contact";
 import { PartnerHero } from "../sections/partner/PartnerHero";
@@ -95,6 +102,20 @@ function Section({ block }: { block: SectionBlock }) {
       return <WhoFor content={block.content} />;
     case "partnerContact":
       return <PartnerContact content={block.content} />;
+    case "beyondHero":
+      return <BeyondHero id={block.id} content={block.content} />;
+    case "rolePicker":
+      return <RolePicker id={block.id} content={block.content} />;
+    case "beyondSkills":
+      return <BeyondSkills id={block.id} content={block.content} />;
+    case "beyondWeek":
+      return <BeyondWeek id={block.id} content={block.content} />;
+    case "beyondWhy":
+      return <BeyondWhy id={block.id} content={block.content} />;
+    case "beyondFaq":
+      return <BeyondFaq id={block.id} content={block.content} />;
+    case "beyondJoin":
+      return <BeyondJoin id={block.id} content={block.content} />;
   }
 }
 
