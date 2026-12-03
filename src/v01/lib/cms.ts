@@ -20,6 +20,7 @@ import type {
   News,
   NextUpBlock,
   Page,
+  Program as ProgramDoc,
   ProgramListBlock,
   SessionListBlock,
   SignupSentenceBlock,
@@ -257,17 +258,29 @@ export function eventsFromCms(block: EventListBlock, base: EventsContent, events
   };
 }
 
+type ProgramRow = NonNullable<ProgramListBlock["programs"]>[number];
+
+/** A program, from the Programs collection or a block row, as the card Programs renders. */
+export function programFromCms(program: ProgramDoc | ProgramRow): ProgramsContent["programs"][number] {
+  return {
+    title: program.title,
+    description: program.description,
+    tags: (program.tags ?? []).map((tag) => ({ label: tag.label, hideAfter: opt(tag.hideAfter) })),
+    cta: link(program.cta),
+    image: image(program.image, program.imagePosition),
+  };
+}
+
+/**
+ * The block's picked programs (published ones, in its order), or its own rows when it
+ * picks none or none of its picks is published.
+ */
 export function programsFromCms(block: ProgramListBlock): ProgramsContent {
+  const picked = (block.picks ?? []).filter((doc): doc is ProgramDoc => typeof doc === "object" && published(doc));
   return {
     headline: block.headline,
     promise: { title: block.promise.title, note: block.promise.note, body: block.promise.body },
-    programs: block.programs.map((program) => ({
-      title: program.title,
-      description: program.description,
-      tags: (program.tags ?? []).map((tag) => ({ label: tag.label, hideAfter: opt(tag.hideAfter) })),
-      cta: link(program.cta),
-      image: image(program.image, program.imagePosition),
-    })),
+    programs: picked.length ? picked.map(programFromCms) : (block.programs ?? []).map(programFromCms),
     more: { label: block.more.label, links: (block.more.links ?? []).map(link) },
   };
 }

@@ -294,30 +294,39 @@ export interface ProgramListBlock {
     note: string;
     body: string;
   };
-  programs: {
-    title: string;
-    description: string;
-    tags?:
-      | {
+  /**
+   * The programs shown, in this order. Leave empty to show the rows below.
+   */
+  picks?: (number | Program)[] | null;
+  /**
+   * Used only when no programs are picked above.
+   */
+  programs?:
+    | {
+        title: string;
+        description: string;
+        tags?:
+          | {
+              label: string;
+              /**
+               * ISO 8601. The tag drops off after this time.
+               */
+              hideAfter?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        cta: {
           label: string;
-          /**
-           * ISO 8601. The tag drops off after this time.
-           */
-          hideAfter?: string | null;
-          id?: string | null;
-        }[]
-      | null;
-    cta: {
-      label: string;
-      href: string;
-    };
-    image?: (number | null) | Media;
-    /**
-     * CSS object-position, for example center 40%.
-     */
-    imagePosition?: string | null;
-    id?: string | null;
-  }[];
+          href: string;
+        };
+        image?: (number | null) | Media;
+        /**
+         * CSS object-position, for example center 40%.
+         */
+        imagePosition?: string | null;
+        id?: string | null;
+      }[]
+    | null;
   more: {
     label: string;
     links?:
@@ -335,6 +344,49 @@ export interface ProgramListBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'programList';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "programs".
+ */
+export interface Program {
+  id: number;
+  /**
+   * The site this is published on.
+   */
+  site: 'bcc' | 'bgc';
+  /**
+   * For example beyond-ready.
+   */
+  slug: string;
+  title: string;
+  /**
+   * The line under its name in the Programs menu.
+   */
+  navDescription?: string | null;
+  description: string;
+  tags?:
+    | {
+        label: string;
+        /**
+         * ISO 8601. The tag hides after this, for example [Starts Jan].
+         */
+        hideAfter?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  cta: {
+    label: string;
+    href: string;
+  };
+  image?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  imagePosition?: string | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -820,49 +872,6 @@ export interface EmailSignupBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "programs".
- */
-export interface Program {
-  id: number;
-  /**
-   * The site this is published on.
-   */
-  site: 'bcc' | 'bgc';
-  /**
-   * For example beyond-ready.
-   */
-  slug: string;
-  title: string;
-  /**
-   * The line under its name in the Programs menu.
-   */
-  navDescription?: string | null;
-  description: string;
-  tags?:
-    | {
-        label: string;
-        /**
-         * ISO 8601. The tag hides after this, for example [Starts Jan].
-         */
-        hideAfter?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  cta: {
-    label: string;
-    href: string;
-  };
-  image?: (number | null) | Media;
-  /**
-   * CSS object-position, for example center 40%.
-   */
-  imagePosition?: string | null;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "news".
  */
 export interface News {
@@ -1166,6 +1175,7 @@ export interface ProgramListBlockSelect<T extends boolean = true> {
         note?: T;
         body?: T;
       };
+  picks?: T;
   programs?:
     | T
     | {
