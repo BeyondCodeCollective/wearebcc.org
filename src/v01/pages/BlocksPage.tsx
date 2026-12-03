@@ -9,12 +9,17 @@ import { Film } from "../sections/Film";
 import { Hero } from "../sections/Hero";
 import { Impact } from "../sections/Impact";
 import { NextUp } from "../sections/NextUp";
+import { Company as PartnerCompany } from "../sections/partner/Company";
+import { Contact as PartnerContact } from "../sections/partner/Contact";
+import { PartnerHero } from "../sections/partner/PartnerHero";
+import { WhoFor as PartnerWho } from "../sections/partner/WhoFor";
 import { PartnerCta } from "../sections/PartnerCta";
 import { PartnersStrip } from "../sections/PartnersStrip";
 import { Paths } from "../sections/Paths";
 import { Programs } from "../sections/Programs";
 import { SignupSentence } from "../sections/SignupSentence";
 import { PageShell } from "../ui/PageShell";
+import partnerStyles from "./Partner.module.css";
 
 /**
  * When this module was loaded on the server: build time for a prerendered
@@ -56,13 +61,25 @@ function Section({ block }: { block: SectionBlock }) {
       return <Archive id={block.id} content={block.content} />;
     case "neverMiss":
       return <NeverMiss id={block.id} content={block.content} />;
+    case "partnerHero":
+      return <PartnerHero content={block.content} />;
+    case "partnerCompany":
+      return <PartnerCompany content={block.content} />;
+    case "partnerWho":
+      return <PartnerWho content={block.content} />;
+    case "partnerContact":
+      return <PartnerContact content={block.content} />;
   }
 }
 
 /** Any page built from CMS blocks: the site header, its sections in block order, the footer. */
 export function BlocksPage({ content }: { content: BlocksPageContent }) {
   return (
-    <PageShell header={content.header} footer={content.footer}>
+    <PageShell
+      header={content.header}
+      footer={content.footer}
+      className={content.blocks.some((block) => block.type === "partnerHero") ? partnerStyles.page : undefined}
+    >
       {content.blocks.map((block) => (
         <Section key={block.key} block={block} />
       ))}

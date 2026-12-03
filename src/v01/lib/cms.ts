@@ -19,6 +19,10 @@ import type {
   MediaSplitBlock,
   News,
   NextUpBlock,
+  PartnerCompanyBlock,
+  PartnerContactBlock,
+  PartnerHeroBlock,
+  PartnerWhoBlock,
   Page,
   Program as ProgramDoc,
   ProgramListBlock,
@@ -39,6 +43,8 @@ import type {
   SessionEvent,
 } from "../content/events.types";
 import { home } from "../content/home";
+import { partner } from "../content/partner";
+import type { Audience, AudienceKey, PartnerPageContent } from "../content/partner.types";
 import { dayLabel } from "./time";
 import { siteFooter, siteHeader } from "../content/site";
 import type {
@@ -317,6 +323,58 @@ export function partnerCtaFromCms(block: AudienceColumnsBlock): PartnerCtaConten
   };
 }
 
+export function partnerHeroFromCms(block: PartnerHeroBlock): PartnerPageContent["hero"] {
+  return {
+    breadcrumb: { ariaLabel: block.breadcrumbLabel, home: link(block.home), current: block.current },
+    headline: block.headline.map((row) => row.line),
+    lede: block.lede,
+  };
+}
+
+export function partnerCompanyFromCms(block: PartnerCompanyBlock): PartnerPageContent["company"] {
+  const { logos } = partnersFromCms({ ...block, label: "", ariaLabel: "", blockType: "logoWall" });
+  return { headline: block.headline, promise: { title: block.promiseTitle, note: block.promiseNote }, logos };
+}
+
+export function partnerWhoFromCms(block: PartnerWhoBlock): PartnerPageContent["who"] {
+  return {
+    headline: block.headline,
+    groupLabel: block.groupLabel,
+    initial: block.initial as AudienceKey,
+    audiences: block.audiences.map(
+      (row): Audience => ({
+        key: row.key as AudienceKey,
+        label: row.label,
+        head: row.head,
+        body: row.body,
+        cta: link(row.cta),
+        image: image(row.image, row.imagePosition),
+      }),
+    ),
+  };
+}
+
+/** The field ids and names, the endpoint, the sticker and the sent or failed lines are code, so they come from the file content. */
+export function partnerContactFromCms(block: PartnerContactBlock, base: PartnerPageContent["contact"]): PartnerPageContent["contact"] {
+  const { form } = base;
+  return {
+    ...base,
+    headline: block.headline.map((row) => row.line),
+    intro: block.intro.map((row) => (row.href ? { label: row.text, href: row.href } : row.text)),
+    address: block.address.map((row) => row.line),
+    form: {
+      ...form,
+      ariaLabel: block.formLabel,
+      name: { ...form.name, label: block.nameLabel },
+      organization: { ...form.organization, label: block.organizationLabel },
+      email: { ...form.email, label: block.emailLabel, placeholder: block.emailPlaceholder },
+      want: { ...form.want, label: block.want.label, options: block.want.options.map((row) => row.option) },
+      message: { ...form.message, label: block.messageLabel },
+      submit: block.submit,
+    },
+  };
+}
+
 /** The form's endpoint and messages are code, so they come from the file content. */
 export function signupFromCms(block: SignupSentenceBlock, base: SignupSentenceContent): SignupSentenceContent {
   const { sentence } = block;
@@ -469,6 +527,14 @@ function toSection(block: PageBlock, events: Event[]): SectionBlock | undefined 
       return { type: "archive", key, id, content: archiveFromCms(block) };
     case "emailSignup":
       return { type: "neverMiss", key, id, content: neverMissFromCms(block, eventsPage.neverMiss) };
+    case "partnerHero":
+      return { type: "partnerHero", key, id, content: partnerHeroFromCms(block) };
+    case "partnerCompany":
+      return { type: "partnerCompany", key, id, content: partnerCompanyFromCms(block) };
+    case "partnerWho":
+      return { type: "partnerWho", key, id, content: partnerWhoFromCms(block) };
+    case "partnerContact":
+      return { type: "partnerContact", key, id, content: partnerContactFromCms(block, partner.contact) };
     default:
       return undefined;
   }
