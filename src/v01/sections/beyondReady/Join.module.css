@@ -23,7 +23,7 @@
 
 .headline {
   margin: 0;
-  font-size: var(--br-ready);
+  font-size: var(--br-ready, clamp(4rem, 8.4vw, 8rem));
   line-height: 0.82;
 }
 

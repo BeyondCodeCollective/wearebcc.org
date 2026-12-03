@@ -13,6 +13,13 @@ import { PartnerHero } from "../blocks/PartnerHero";
 import { Company } from "../blocks/Company";
 import { WhoFor } from "../blocks/WhoFor";
 import { PartnerContact } from "../blocks/PartnerContact";
+import { BeyondHero } from "../blocks/BeyondHero";
+import { RolePicker } from "../blocks/RolePicker";
+import { BeyondSkills } from "../blocks/BeyondSkills";
+import { BeyondWeek } from "../blocks/BeyondWeek";
+import { BeyondWhy } from "../blocks/BeyondWhy";
+import { BeyondFaq } from "../blocks/BeyondFaq";
+import { BeyondJoin } from "../blocks/BeyondJoin";
 import { AudienceColumns } from "../blocks/AudienceColumns";
 import { CardGrid } from "../blocks/CardGrid";
 import { EmailSignup } from "../blocks/EmailSignup";
@@ -32,7 +39,7 @@ import { THIS_SITE, revalidate } from "../sites";
 
 const BLOCKS = [Hero, NextUp, ProgramList, CardGrid, EventList, Statement, ImpactStats, MediaSplit, LogoWall, AudienceColumns, SignupSentence,
   EventsHero, SessionList, EventArchive, EmailSignup, AboutHero, Founder, WhatWeDo, WhyHere, Team, Board, Council, Report, BuildWithUs,
-  PartnerHero, Company, WhoFor, PartnerContact];
+  PartnerHero, Company, WhoFor, PartnerContact, BeyondHero, RolePicker, BeyondSkills, BeyondWeek, BeyondWhy, BeyondFaq, BeyondJoin];
 
 /**
  * A page is a slug and an ordered list of blocks, served at /en/<slug> and /es/<slug>

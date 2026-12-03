@@ -23,6 +23,15 @@ import type {
   WhatWeDoContent,
   WhyHereContent,
 } from "./about.types";
+import type {
+  BeyondReadyHeroContent,
+  BeyondReadyJoinContent,
+  BeyondReadyRolesContent,
+  BeyondReadySkillsContent,
+  BeyondReadyWeekContent,
+  BeyondReadyWhyContent,
+} from "./beyondReady.types";
+import type { FaqContent } from "../sections/beyondShared/Faq";
 import type { PartnerPageContent } from "./partner.types";
 import type { ArchiveContent, EventListContent, EventsHeroContent, NeverMissContent, SessionEvent } from "./events.types";
 
@@ -64,7 +73,14 @@ export type SectionBlock =
   | Section<"partnerHero", PartnerPageContent["hero"]>
   | Section<"company", PartnerPageContent["company"]>
   | Section<"whoFor", PartnerPageContent["who"]>
-  | Section<"partnerContact", PartnerPageContent["contact"]>;
+  | Section<"partnerContact", PartnerPageContent["contact"]>
+  | Section<"beyondHero", BeyondReadyHeroContent>
+  | Section<"rolePicker", BeyondReadyRolesContent>
+  | Section<"beyondSkills", BeyondReadySkillsContent>
+  | Section<"beyondWeek", BeyondReadyWeekContent>
+  | Section<"beyondWhy", BeyondReadyWhyContent>
+  | Section<"beyondFaq", FaqContent>
+  | Section<"beyondJoin", BeyondReadyJoinContent>;
 
 /** A page made of blocks: the chrome and its sections in order. */
 export type BlocksPageContent = PageChrome & { blocks: SectionBlock[] };
