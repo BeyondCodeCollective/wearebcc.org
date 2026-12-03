@@ -1,8 +1,13 @@
 import config from "@payload-config";
 import { getPayload, type Payload } from "payload";
+import { cache } from "react";
+import { normalizeNews, type NewsPost } from "@/lib/news";
 import type {
   AudienceColumnsBlock,
   CardGridBlock,
+  EmailSignupBlock,
+  EventArchiveBlock,
+  EventsHeroBlock,
   Event,
   EventListBlock,
   Footer,
@@ -12,15 +17,28 @@ import type {
   LogoWallBlock,
   Media,
   MediaSplitBlock,
+  News,
   NextUpBlock,
   Page,
   ProgramListBlock,
+  SessionListBlock,
   SignupSentenceBlock,
   StatementBlock,
 } from "@/payload-types";
 import { LOCALES, THIS_SITE, type Locale } from "@/payload/sites";
 import type { BlocksPageContent, SectionBlock } from "../content/blocks.types";
+import { events as eventsPage } from "../content/events";
+import type {
+  ArchiveContent,
+  EventListContent,
+  EventsHeroContent,
+  FlyerTone,
+  NeverMissContent,
+  PastEvent,
+  SessionEvent,
+} from "../content/events.types";
 import { home } from "../content/home";
+import { dayLabel } from "./time";
 import { siteFooter, siteHeader } from "../content/site";
 import type {
   AboutContent,
@@ -41,6 +59,7 @@ import type {
   PathsContent,
   ProgramsContent,
   SignupSentenceContent,
+  StickerRef,
   Surface,
   Timed,
 } from "../content/types";
@@ -136,8 +155,92 @@ export function eventFromCms(event: Event): HomeEvent {
         ? { eyebrow: event.dateLabel.eyebrow, value: event.dateLabel.value }
         : undefined,
     image: image(event.image, event.imagePosition),
-    signup: link(event.signup),
+    signup: { label: event.signup?.label ?? "", href: event.signup?.href ?? "" },
     hidden: opt(event.hidden),
+  };
+}
+
+/** An event as the Events page's board and list take it. With no flyer tone set, it stays off the board. */
+export function sessionFromCms(event: Event): SessionEvent {
+  const { flyer, descriptionTail } = event;
+  return {
+    ...eventFromCms(event),
+    description: event.pageDescription || event.description,
+    descriptionTail: descriptionTail?.lead && descriptionTail.rest ? { lead: descriptionTail.lead, rest: descriptionTail.rest } : undefined,
+    flyer: {
+      tone: (flyer?.tone ?? "green") as FlyerTone,
+      tilt: flyer?.tilt ?? 0,
+      text: flyer?.text ?? "",
+      hidden: opt(flyer?.hidden) ?? (flyer?.tone ? undefined : "No flyer tone set."),
+    },
+    hidden: opt(event.pageHidden),
+  };
+}
+
+/** A past event as an archive row. Its link is the recap; external links open in a new tab. */
+export function pastEventFromCms(event: Event): PastEvent {
+  const recap = event.recap?.href ? { label: event.recap.label ?? "", href: event.recap.href } : undefined;
+  return {
+    id: event.eventId,
+    title: event.title,
+    description: event.pageDescription || event.description,
+    meta: (event.meta ?? []).map((row) => row.text),
+    dateLabel:
+      event.dateLabel?.eyebrow && event.dateLabel.value
+        ? { eyebrow: event.dateLabel.eyebrow, value: event.dateLabel.value }
+        : dayLabel(timed(event)),
+    image: image(event.image, event.imagePosition),
+    cta: recap ? { ...recap, ...(/^https?:/.test(recap.href) ? { external: true } : {}) } : { label: "", href: "" },
+    hidden: opt(event.pageHidden) ?? (recap ? undefined : "No recap link."),
+  };
+}
+
+export function eventsHeroFromCms(block: EventsHeroBlock, events: Event[]): EventsHeroContent & { sessions: SessionEvent[] } {
+  return {
+    breadcrumbLabel: block.breadcrumbLabel,
+    breadcrumb: block.breadcrumb.map((item) => ({ label: item.label, href: opt(item.href) })),
+    headline: block.headline,
+    lede: block.lede,
+    note: block.note,
+    boardLabel: block.boardLabel,
+    sessions: events.map(sessionFromCms),
+  };
+}
+
+/** The filter chips match on tags, so they come from the file content, as does the sticker until one is uploaded. */
+export function sessionListFromCms(
+  block: SessionListBlock,
+  base: EventListContent,
+  events: Event[],
+): EventListContent & { sessions: SessionEvent[] } {
+  const media = block.sticker;
+  const sticker: StickerRef =
+    media && typeof media === "object" && media.url && media.width && media.height
+      ? { src: media.url, width: media.width, height: media.height }
+      : base.sticker;
+  return {
+    filterLabel: block.filterLabel,
+    filters: base.filters,
+    empty: { text: block.empty.text, reset: block.empty.reset },
+    sticker,
+    sessions: events.map(sessionFromCms),
+  };
+}
+
+export function archiveFromCms(block: EventArchiveBlock): ArchiveContent {
+  const picked = block.events.filter((event): event is Event => typeof event === "object" && published(event));
+  return { headline: block.headline, note: block.note, status: block.status, events: picked.map(pastEventFromCms) };
+}
+
+/** The form's endpoint and messages are code, so they come from the file content. */
+export function neverMissFromCms(block: EmailSignupBlock, base: NeverMissContent): NeverMissContent {
+  return {
+    headline: block.headline.map((row) => row.line),
+    label: block.label,
+    placeholder: block.placeholder,
+    submit: block.submit,
+    subscribe: base.subscribe,
+    messages: base.messages,
   };
 }
 
@@ -345,12 +448,34 @@ function toSection(block: PageBlock, events: Event[]): SectionBlock | undefined 
       return { type: "partnerCta", key, id, content: partnerCtaFromCms(block) };
     case "signupSentence":
       return { type: "signup", key, id, content: signupFromCms(block, home.signup) };
+    case "eventsHero":
+      return { type: "eventsHero", key, id, content: eventsHeroFromCms(block, events) };
+    case "sessionList":
+      return { type: "sessionList", key, id, content: sessionListFromCms(block, eventsPage.list, events) };
+    case "eventArchive":
+      return { type: "archive", key, id, content: archiveFromCms(block) };
+    case "emailSignup":
+      return { type: "neverMiss", key, id, content: neverMissFromCms(block, eventsPage.neverMiss) };
     default:
       return undefined;
   }
 }
 
 const published = (doc: { _status?: string | null }) => doc._status !== "draft";
+
+/** Blocks whose events list falls back to every event on this site when nothing is picked. */
+const PICKS_EVENTS = new Set<PageBlock["blockType"]>(["eventList", "eventsHero", "sessionList"]);
+
+/** A page's own footer links, added to the end of the last column, as siteFooter's extraLinks does. */
+function withFooterLinks(footer: FooterContent, links: Page["footerLinks"]): FooterContent {
+  if (!links?.length) return footer;
+  const extra = links.map((row) => ({ ...link(row), ...(row.external ? { external: true } : {}) }));
+  const last = footer.columns.length - 1;
+  return {
+    ...footer,
+    columns: footer.columns.map((column, index) => (index === last ? { ...column, links: [...column.links, ...extra] } : column)),
+  };
+}
 
 /** The CMS, or null when this build has no database. */
 async function cms(): Promise<Payload | null> {
@@ -362,7 +487,7 @@ async function cms(): Promise<Payload | null> {
  * The events an event list shows: the ones it picked, in its order, or every
  * published event on this site, soonest first. Past events hide themselves in the section.
  */
-async function eventsFor(payload: Payload, block: EventListBlock, locale: Locale): Promise<Event[]> {
+async function eventsFor(payload: Payload, block: { events?: (number | Event)[] | null }, locale: Locale): Promise<Event[]> {
   const picked = (block.events ?? []).filter((event): event is Event => typeof event === "object" && published(event));
   if (block.events?.length) return picked;
   const { docs } = await payload.find({
@@ -412,7 +537,7 @@ export async function loadPage(slug: string, locale: Locale): Promise<LoadedPage
 
     const blocks = await Promise.all(
       (page.layout ?? []).map(async (block) =>
-        toSection(block, block.blockType === "eventList" ? await eventsFor(payload, block, locale) : []),
+        toSection(block, PICKS_EVENTS.has(block.blockType) && "events" in block ? await eventsFor(payload, block, locale) : []),
       ),
     );
     const path = slug === "home" ? "" : `/${slug}`;
@@ -423,11 +548,111 @@ export async function loadPage(slug: string, locale: Locale): Promise<LoadedPage
       locales,
       // Until the globals are filled in, the chrome comes from src/v01/content/site.ts.
       header: headerFromCms(header, place) ?? { ...siteHeader({ homeHref: path ? undefined : "#top" }), languages: languages(place) },
-      footer: footerFromCms(footer) ?? siteFooter(),
+      footer: withFooterLinks(footerFromCms(footer) ?? siteFooter(), page.footerLinks),
       blocks: blocks.filter((block): block is SectionBlock => Boolean(block)),
     };
   } catch (error) {
     console.warn(`Payload unavailable, /${locale}/${slug} falls back to the file content`, error);
     return "offline";
   }
+}
+/**
+ * A Payload upload as a repo path. Seeded uploads keep the public/ path they came from
+ * in source, so a post shows the same file as before; an upload made in the admin has no
+ * source, or a different file name, and is served from the CMS.
+ */
+function mediaPath(media: number | Media | null | undefined): { src: string; alt: string } | undefined {
+  if (!media || typeof media === "number") return undefined;
+  const fromRepo = media.source && media.filename && media.source.split("/").pop() === media.filename;
+  const src = fromRepo ? media.source : media.url;
+  return src ? { src, alt: media.alt ?? "" } : undefined;
+}
+
+type LexicalNode = { type?: string; text?: string; fields?: { url?: string | null }; children?: LexicalNode[] };
+
+/**
+ * A post's rich text back as the body the news pages split: paragraphs on blank lines,
+ * a line break as a newline and a link as [label](url), the inverse of the seed's lexical().
+ * Other formatting (bold, headings, lists) keeps its words and drops its style.
+ */
+export function newsBodyFromCms(body: News["body"]): string {
+  const text = (node: LexicalNode): string => (node.children ?? []).map(inline).join("");
+  const inline = (node: LexicalNode): string => {
+    if (node.type === "text") return node.text ?? "";
+    if (node.type === "linebreak") return "\n";
+    if ((node.type === "link" || node.type === "autolink") && node.fields?.url) return `[${text(node)}](${node.fields.url})`;
+    return text(node);
+  };
+  const root = (body as { root?: LexicalNode } | null)?.root;
+  return (root?.children ?? []).map(text).filter(Boolean).join("\n\n");
+}
+
+/** A News post as the NewsPost the news pages take. */
+export function newsPostFromCms(doc: News): NewsPost {
+  const photo = mediaPath(doc.image);
+  const poster = mediaPath(doc.video?.poster);
+  const video = doc.video;
+  return {
+    slug: doc.slug,
+    // The date field holds a timestamp; the pages take the day.
+    date: doc.date.slice(0, 10),
+    category: doc.category,
+    title: doc.title,
+    excerpt: doc.excerpt,
+    image: photo?.src ?? "",
+    imageAlt: opt(doc.imageAlt) ?? photo?.alt ?? "",
+    imagePosition: opt(doc.imagePosition),
+    body: newsBodyFromCms(doc.body),
+    author: opt(doc.author),
+    draft: doc._status === "draft" || undefined,
+    links: doc.links?.length
+      ? doc.links.map((row) => ({ label: row.label, url: row.href, description: opt(row.description) }))
+      : undefined,
+    video:
+      video?.src && poster
+        ? {
+            src: video.src,
+            poster: poster.src,
+            headline: (video.headline ?? []).map((row) => row.line),
+            body: video.body ?? "",
+            duration: opt(video.duration),
+          }
+        : undefined,
+  };
+}
+
+/**
+ * This site's posts from the CMS, newest first, drafts included when asked (their latest
+ * draft). Null when the CMS is offline or has no published post here yet, so the caller
+ * keeps the posts in the messages. Cached per request: the article's page and layout share it.
+ */
+const loadNews = cache(async (locale: Locale, includeDrafts: boolean): Promise<NewsPost[] | null> => {
+  try {
+    const payload = await cms();
+    if (!payload) return null;
+    const query = { collection: "news" as const, locale, fallbackLocale: "en" as const, depth: 1, limit: 500, sort: "-date" };
+    const [published, drafts] = await Promise.all([
+      payload.find({ ...query, where: { site: { equals: THIS_SITE }, _status: { equals: "published" } } }),
+      includeDrafts
+        ? payload.find({ ...query, draft: true, where: { site: { equals: THIS_SITE }, _status: { equals: "draft" } } })
+        : null,
+    ]);
+    if (!published.docs.length) return null;
+    return normalizeNews([...published.docs, ...(drafts?.docs ?? [])].map(newsPostFromCms), { includeDrafts });
+  } catch (error) {
+    console.warn("Payload unavailable, news falls back to the messages", error);
+    return null;
+  }
+});
+
+/**
+ * The posts the news pages show: the CMS's when it has any, the messages' news.items
+ * otherwise. Drafts only with includeDrafts, as normalizeNews.
+ */
+export async function newsPosts(
+  locale: Locale,
+  fallback: unknown,
+  { includeDrafts = false }: { includeDrafts?: boolean } = {},
+): Promise<NewsPost[]> {
+  return (await loadNews(locale, includeDrafts)) ?? normalizeNews(fallback, { includeDrafts });
 }

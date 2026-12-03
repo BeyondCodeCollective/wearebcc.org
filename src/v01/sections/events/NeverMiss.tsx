@@ -8,10 +8,14 @@ import p from "../../ui/primitives.module.css";
 import { Section } from "../../ui/Section";
 import s from "./NeverMiss.module.css";
 
-type Props = { content: NeverMissContent };
+type Props = {
+  content: NeverMissContent;
+  /** The section's id on the page, for #links. */
+  id?: string;
+};
 
 /** Email sign-up on lemon. Posts to the endpoint named in its content. */
-export function NeverMiss({ content }: Props) {
+export function NeverMiss({ content, id: sectionId = "signup" }: Props) {
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const id = useId();
 
@@ -28,7 +32,7 @@ export function NeverMiss({ content }: Props) {
   }
 
   return (
-    <Section id="signup" surface="lemon" pad="lg">
+    <Section id={sectionId} surface="lemon" pad="lg">
       <div className={s.inner}>
         <h2 className={cx(p.display, s.headline)}>
           {content.headline.map((line) => (

@@ -6,12 +6,18 @@ import { Section } from "../../ui/Section";
 import { Flyers } from "./Flyers";
 import s from "./Hero.module.css";
 
-type Props = { content: EventsHeroContent; sessions: SessionEvent[]; now: number };
+type Props = {
+  content: EventsHeroContent;
+  sessions: SessionEvent[];
+  now: number;
+  /** The section's id on the page, for #links. */
+  id?: string;
+};
 
 /** Page opener: breadcrumb, the one h1, a line of help and the flyer board. */
-export function Hero({ content, sessions, now }: Props) {
+export function Hero({ content, sessions, now, id = "top" }: Props) {
   return (
-    <Section id="top" surface="paper-warm" pad="sm">
+    <Section id={id} surface="paper-warm" pad="sm">
       <div className={s.stack}>
         <nav aria-label={content.breadcrumbLabel} className={cx(p.mono, s.trail)}>
           {content.breadcrumb.map((item, index) => (
