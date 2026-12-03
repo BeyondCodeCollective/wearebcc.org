@@ -178,6 +178,10 @@ export interface Page {
         | SessionListBlock
         | EventArchiveBlock
         | EmailSignupBlock
+        | SignupBreadcrumbBlock
+        | SignupFormBlock
+        | SignupStepsBlock
+        | SignupTilesBlock
       )[]
     | null;
   updatedAt: string;
@@ -872,6 +876,132 @@ export interface EmailSignupBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SignupBreadcrumbBlock".
+ */
+export interface SignupBreadcrumbBlock {
+  ariaLabel: string;
+  home: {
+    label: string;
+    href: string;
+  };
+  current: string;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'signupBreadcrumb';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SignupFormBlock".
+ */
+export interface SignupFormBlock {
+  ariaLabel: string;
+  headline: string;
+  lede: string;
+  words: {
+    intro: string;
+    want: string;
+    place: string;
+    cityEnd: string;
+    write: string;
+    at: string;
+    end: string;
+  };
+  fields: {
+    name: {
+      label: string;
+      placeholder: string;
+    };
+    email: {
+      label: string;
+      placeholder: string;
+    };
+    interest: {
+      label: string;
+      options: {
+        option: string;
+        id?: string | null;
+      }[];
+    };
+    city: {
+      label: string;
+      placeholder: string;
+    };
+    language: {
+      label: string;
+      options: {
+        option: string;
+        id?: string | null;
+      }[];
+    };
+  };
+  submit: string;
+  note: string;
+  sticker?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  stickerPosition?: string | null;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'signupForm';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SignupStepsBlock".
+ */
+export interface SignupStepsBlock {
+  headline: string;
+  steps: {
+    title: string;
+    body: string;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'signupSteps';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SignupTilesBlock".
+ */
+export interface SignupTilesBlock {
+  tiles: {
+    /**
+     * The headline, one row per line.
+     */
+    lines: {
+      line: string;
+      id?: string | null;
+    }[];
+    link: {
+      label: string;
+      href: string;
+    };
+    surface: 'cobalt' | 'forest';
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'signupTiles';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "news".
  */
 export interface News {
@@ -1103,6 +1233,10 @@ export interface PagesSelect<T extends boolean = true> {
         sessionList?: T | SessionListBlockSelect<T>;
         eventArchive?: T | EventArchiveBlockSelect<T>;
         emailSignup?: T | EmailSignupBlockSelect<T>;
+        signupBreadcrumb?: T | SignupBreadcrumbBlockSelect<T>;
+        signupForm?: T | SignupFormBlockSelect<T>;
+        signupSteps?: T | SignupStepsBlockSelect<T>;
+        signupTiles?: T | SignupTilesBlockSelect<T>;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -1517,6 +1651,138 @@ export interface EmailSignupBlockSelect<T extends boolean = true> {
   label?: T;
   placeholder?: T;
   submit?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SignupBreadcrumbBlock_select".
+ */
+export interface SignupBreadcrumbBlockSelect<T extends boolean = true> {
+  ariaLabel?: T;
+  home?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  current?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SignupFormBlock_select".
+ */
+export interface SignupFormBlockSelect<T extends boolean = true> {
+  ariaLabel?: T;
+  headline?: T;
+  lede?: T;
+  words?:
+    | T
+    | {
+        intro?: T;
+        want?: T;
+        place?: T;
+        cityEnd?: T;
+        write?: T;
+        at?: T;
+        end?: T;
+      };
+  fields?:
+    | T
+    | {
+        name?:
+          | T
+          | {
+              label?: T;
+              placeholder?: T;
+            };
+        email?:
+          | T
+          | {
+              label?: T;
+              placeholder?: T;
+            };
+        interest?:
+          | T
+          | {
+              label?: T;
+              options?:
+                | T
+                | {
+                    option?: T;
+                    id?: T;
+                  };
+            };
+        city?:
+          | T
+          | {
+              label?: T;
+              placeholder?: T;
+            };
+        language?:
+          | T
+          | {
+              label?: T;
+              options?:
+                | T
+                | {
+                    option?: T;
+                    id?: T;
+                  };
+            };
+      };
+  submit?: T;
+  note?: T;
+  sticker?: T;
+  stickerPosition?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SignupStepsBlock_select".
+ */
+export interface SignupStepsBlockSelect<T extends boolean = true> {
+  headline?: T;
+  steps?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SignupTilesBlock_select".
+ */
+export interface SignupTilesBlockSelect<T extends boolean = true> {
+  tiles?:
+    | T
+    | {
+        lines?:
+          | T
+          | {
+              line?: T;
+              id?: T;
+            };
+        link?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        surface?: T;
+        id?: T;
+      };
   anchor?: T;
   id?: T;
   blockName?: T;

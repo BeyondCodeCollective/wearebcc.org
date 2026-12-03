@@ -14,6 +14,10 @@ import { PartnersStrip } from "../sections/PartnersStrip";
 import { Paths } from "../sections/Paths";
 import { Programs } from "../sections/Programs";
 import { SignupSentence } from "../sections/SignupSentence";
+import { Signup } from "../sections/Signup";
+import { Breadcrumb as SignupBreadcrumb } from "../sections/signup/Breadcrumb";
+import { NextSteps as SignupSteps } from "../sections/signup/NextSteps";
+import { Tiles as SignupTiles } from "../sections/signup/Tiles";
 import { PageShell } from "../ui/PageShell";
 
 /**
@@ -56,6 +60,14 @@ function Section({ block }: { block: SectionBlock }) {
       return <Archive id={block.id} content={block.content} />;
     case "neverMiss":
       return <NeverMiss id={block.id} content={block.content} />;
+    case "signupBreadcrumb":
+      return <SignupBreadcrumb {...block.content} />;
+    case "signupForm":
+      return <Signup id={block.id} content={block.content} heading="h1" />;
+    case "signupSteps":
+      return <SignupSteps headline={block.content.headline} steps={block.content.steps} />;
+    case "signupTiles":
+      return <SignupTiles tiles={block.content.tiles} />;
   }
 }
 
