@@ -788,3 +788,39 @@ console.log(`Seeded ${pastIds.length} past events and the bcc events page: ${eve
 }
 // --- end page: beyond-the-game ---
 process.exit(0);
+// --- page: beyond-the-music ---
+// Beyond the Music: the Simple page in src/v01/content/beyondTheMusic.ts as three block kinds, in page order.
+{
+  const { hero, actions, image, sections, closing } = beyondTheMusic;
+  const btmLayout = [
+    {
+      blockType: "btmHero" as const,
+      breadcrumbAriaLabel: hero.breadcrumb.ariaLabel,
+      home: link(hero.breadcrumb.home),
+      current: hero.breadcrumb.current,
+      headline: hero.headline.map((line) => ({ line })),
+      lede: hero.lede,
+      actions: (actions ?? []).map((action) => ({ ...link(action), variant: action.variant })),
+      ...(await img("image", image)),
+    },
+    ...sections.map((section, index) => ({
+      blockType: "btmWays" as const,
+      headline: section.headline.map((line) => ({ line })),
+      surface: section.surface ?? (index % 2 === 0 ? ("paper-warm" as const) : ("paper" as const)),
+      items: section.items.map((item) => ({
+        title: item.title,
+        body: item.kind === "details" ? "" : item.body,
+        link: item.kind === "link" ? link(item.link) : {},
+      })),
+    })),
+    { blockType: "btmClosing" as const, headline: closing.headline, cta: link(closing.cta) },
+  ];
+  const btmData = { title: "Beyond the Music", site: "bcc" as const, slug: "beyond-the-music", layout: btmLayout, _status: "published" as const };
+  const btmWhere = { site: { equals: "bcc" }, slug: { equals: "beyond-the-music" } };
+  const btmExisting = await payload.find({ collection: "pages", where: btmWhere, limit: 1 });
+  if (btmExisting.docs[0]) await payload.update({ collection: "pages", id: btmExisting.docs[0].id, data: btmData });
+  else await payload.create({ collection: "pages", data: btmData });
+  console.log(`Seeded the bcc beyond-the-music page: ${btmLayout.map((block) => block.blockType).join(", ")}`);
+}
+// --- end page: beyond-the-music ---
+process.exit(0);

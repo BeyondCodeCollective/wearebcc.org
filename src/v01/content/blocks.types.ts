@@ -11,6 +11,7 @@ import type {
   PathsContent,
   ProgramsContent,
   SignupSentenceContent,
+  Surface,
 } from "./types";
 import type {
   AboutHeroContent,
@@ -40,7 +41,16 @@ import type {
   BeyondTheGameTeamContent,
 } from "./beyondTheGame.types";
 import type { FaqContent } from "../sections/beyondShared/Faq";
+import type { WaysContent } from "./donate.types";
+import type { SimplePageContent } from "./simple.types";
 import type { ArchiveContent, EventListContent, EventsHeroContent, NeverMissContent, SessionEvent } from "./events.types";
+
+/** Beyond the Music's opener: the Simple page's hero, buttons and photo. */
+export type BtmHeroContent = {
+  hero: SimplePageContent["hero"];
+  actions?: SimplePageContent["actions"];
+  image?: SimplePageContent["image"];
+};
 
 type Section<Type extends string, Content> = {
   type: Type;
@@ -92,6 +102,9 @@ export type SectionBlock =
   | Section<"btgTeam", BeyondTheGameTeamContent>
   | Section<"btgFaq", FaqContent>
   | Section<"btgApply", BeyondTheGameApplyContent>;
+  | Section<"btmHero", BtmHeroContent>
+  | Section<"btmWays", WaysContent & { surface: Surface }>
+  | Section<"btmClosing", SimplePageContent["closing"]>;
 
 /** A page made of blocks: the chrome and its sections in order. */
 export type BlocksPageContent = PageChrome & { blocks: SectionBlock[] };

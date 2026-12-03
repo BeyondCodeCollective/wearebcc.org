@@ -22,6 +22,9 @@ import { EmailSignup } from "../blocks/EmailSignup";
 import { EventArchive } from "../blocks/EventArchive";
 import { EventList } from "../blocks/EventList";
 import { BTG_BLOCKS } from "../blocks/BeyondTheGame";
+import { BtmClosing } from "../blocks/BtmClosing";
+import { BtmHero } from "../blocks/BtmHero";
+import { BtmWays } from "../blocks/BtmWays";
 import { EventsHero } from "../blocks/EventsHero";
 import { ImpactStats } from "../blocks/ImpactStats";
 import { LogoWall } from "../blocks/LogoWall";
@@ -39,6 +42,7 @@ const BLOCKS = [Hero, NextUp, ProgramList, CardGrid, EventList, Statement, Impac
   AboutHero, AboutFounder, AboutWhatWeDo, AboutWhyHere, AboutTeam, AboutBoard, AboutCouncil, AboutReport, AboutBuild];
   CentersHero, CentersLocations, CentersInside, CentersStats, CentersQuote, CentersJoin, CentersBring];
   EventsHero, SessionList, EventArchive, EmailSignup, ...BTG_BLOCKS];
+  EventsHero, SessionList, EventArchive, EmailSignup, BtmHero, BtmWays, BtmClosing];
 
 /**
  * A page is a slug and an ordered list of blocks, served at /en/<slug> and /es/<slug>

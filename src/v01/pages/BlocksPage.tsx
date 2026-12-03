@@ -1,4 +1,10 @@
 import type { BlocksPageContent, SectionBlock } from "../content/blocks.types";
+import { BringCenter } from "../sections/centers/BringCenter";
+import { Ways } from "../sections/donate/Ways";
+import { PartnerHero } from "../sections/partner/PartnerHero";
+import { Photo } from "../ui/Photo";
+import { Section as Band } from "../ui/Section";
+import simple from "./Simple.module.css";
 import { About } from "../sections/About";
 import { BringCenter } from "../sections/centers/BringCenter";
 import { CentersHero } from "../sections/centers/CentersHero";
@@ -129,6 +135,21 @@ function Section({ block }: { block: SectionBlock }) {
       return <BtgFaq id={block.id} content={block.content} />;
     case "btgApply":
       return <BtgApply id={block.id} content={block.content} />;
+    case "btmHero":
+      return (
+        <>
+          <PartnerHero content={block.content.hero} actions={block.content.actions} />
+          {block.content.image && (
+            <Band pad="none" className={simple.band}>
+              <Photo image={block.content.image} sizes="(min-width: 1440px) 1360px, 94vw" priority className={simple.photo} />
+            </Band>
+          )}
+        </>
+      );
+    case "btmWays":
+      return <Ways content={{ id: block.id, headline: block.content.headline, items: block.content.items }} surface={block.content.surface} />;
+    case "btmClosing":
+      return <BringCenter content={block.content} />;
   }
 }
 
@@ -140,6 +161,7 @@ export function BlocksPage({ content }: { content: BlocksPageContent }) {
       footer={content.footer}
       className={content.blocks.some((block) => block.type.startsWith("btg")) ? btg.page : undefined}
     >
+    <PageShell header={content.header} footer={content.footer} className={content.blocks.some((block) => block.type === "btmHero") ? simple.page : undefined}>
       {content.blocks.map((block) => (
         <Section key={block.key} block={block} />
       ))}
