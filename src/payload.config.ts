@@ -14,7 +14,8 @@ const dirname = path.dirname(fileURLToPath(import.meta.url));
 // Vercel previews get the CMS's own Neon database and Blob store under a PAYLOAD_ prefix,
 // so they never touch the quiz database or the site's shared Blob store.
 export const databaseUrl = process.env.DATABASE_URI || process.env.PAYLOAD_DATABASE_URL || "";
-const blobToken = process.env.PAYLOAD_BLOB_READ_WRITE_TOKEN;
+// Connecting a Blob store with the PAYLOAD prefix names its token PAYLOAD_READ_WRITE_TOKEN.
+const blobToken = process.env.PAYLOAD_READ_WRITE_TOKEN;
 
 export default buildConfig({
   // /admin is already the quiz dashboard, so the CMS lives at /cms.
