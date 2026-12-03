@@ -1,6 +1,6 @@
 import type { CollectionConfig } from "payload";
 
-/** Photos. Stored in the CMS Blob store when PAYLOAD_BLOB_READ_WRITE_TOKEN is set, on local disk otherwise. */
+/** Photos. Stored in the CMS Blob store when PAYLOAD_READ_WRITE_TOKEN is set, on local disk otherwise. */
 export const Media: CollectionConfig = {
   slug: "media",
   access: { read: () => true },
