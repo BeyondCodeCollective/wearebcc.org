@@ -511,4 +511,94 @@ const eventsExisting = await payload.find({ collection: "pages", where: eventsWh
 if (eventsExisting.docs[0]) await payload.update({ collection: "pages", id: eventsExisting.docs[0].id, data: eventsPageData });
 else await payload.create({ collection: "pages", data: eventsPageData });
 console.log(`Seeded ${pastIds.length} past events and the bcc events page: ${eventsLayout.map((block) => block.blockType).join(", ")}`);
+// --- page: about ---
+{
+  const { about } = await import("../v01/content/about");
+  const stickerOf = (ref: { src: string }) => media({ src: ref.src, alt: "" });
+  const aboutLayout = [
+    {
+      blockType: "aboutHero" as const,
+      breadcrumb: about.hero.breadcrumb,
+      headline: about.hero.headline.map((line) => ({ line })),
+      lede: about.hero.lede,
+      mission: about.hero.mission,
+      link: link(about.hero.link),
+      photos: await Promise.all(about.hero.photos.map(async (photo) => ({ image: await media(photo), imagePosition: photo.position }))),
+      sticker: await stickerOf(about.hero.sticker),
+    },
+    {
+      blockType: "aboutFounder" as const,
+      ariaLabel: about.founder.ariaLabel,
+      label: about.founder.label,
+      aside: about.founder.aside,
+      ...(await img("image", about.founder.image)),
+      quote: about.founder.quote,
+      name: about.founder.name,
+      role: about.founder.role,
+    },
+    {
+      blockType: "aboutWhatWeDo" as const,
+      headline: about.whatWeDo.headline.map((line) => ({ line })),
+      lede: about.whatWeDo.lede,
+      cards: await Promise.all(
+        about.whatWeDo.cards.map(async (card) => ({
+          surface: card.surface,
+          ...(await img("image", card.image)),
+          title: card.title,
+          number: card.number,
+          body: card.body,
+          links: card.links.map(link),
+        })),
+      ),
+    },
+    {
+      blockType: "aboutWhyHere" as const,
+      label: about.whyHere.label,
+      statement: about.whyHere.statement,
+      columns: about.whyHere.columns,
+      ...(await img("image", about.whyHere.image)),
+      badge: about.whyHere.badge,
+      sticker: await stickerOf(about.whyHere.sticker),
+    },
+    {
+      blockType: "aboutTeam" as const,
+      headline: about.team.headline,
+      listLabel: about.team.listLabel,
+      prevLabel: about.team.prevLabel,
+      nextLabel: about.team.nextLabel,
+      members: await Promise.all(
+        about.team.members.map(async (member) => ({
+          name: member.name,
+          role: member.role,
+          href: member.href,
+          linkLabel: member.linkLabel,
+          ...(await img("image", member.image)),
+          tone: member.tone,
+          tilt: member.tilt,
+        })),
+      ),
+    },
+    { blockType: "aboutBoard" as const, headline: about.board.headline, members: about.board.members },
+    { blockType: "aboutCouncil" as const, headline: about.council.headline, lede: about.council.lede, members: about.council.members },
+    {
+      blockType: "aboutReport" as const,
+      coverTop: about.report.coverTop,
+      coverTitle: about.report.coverTitle.map((line) => ({ line })),
+      coverBottom: about.report.coverBottom,
+      headline: about.report.headline,
+      paragraphs: about.report.paragraphs.map((text) => ({ text })),
+      cta: { ...link(about.report.cta), external: Boolean(about.report.cta.external) },
+      also: about.report.also ? { ...link(about.report.also), external: Boolean(about.report.also.external) } : {},
+      sticker: about.report.sticker ? await stickerOf(about.report.sticker) : null,
+    },
+    { blockType: "aboutBuild" as const, headline: about.build.headline, actions: about.build.actions },
+  ];
+  const aboutPageData = { title: "About", site: "bcc" as const, slug: "about", layout: aboutLayout, _status: "published" as const };
+  const aboutWhere = { site: { equals: "bcc" }, slug: { equals: "about" } };
+  const aboutExisting = await payload.find({ collection: "pages", where: aboutWhere, limit: 1 });
+  if (aboutExisting.docs[0]) await payload.update({ collection: "pages", id: aboutExisting.docs[0].id, data: aboutPageData });
+  else await payload.create({ collection: "pages", data: aboutPageData });
+  console.log(`Seeded the bcc about page: ${aboutLayout.map((block) => block.blockType).join(", ")}`);
+}
+// --- end page: about ---
 process.exit(0);

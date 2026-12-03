@@ -5,6 +5,15 @@ import { Archive } from "../sections/events/Archive";
 import { EventList as SessionList } from "../sections/events/EventList";
 import { Hero as EventsHero } from "../sections/events/Hero";
 import { NeverMiss } from "../sections/events/NeverMiss";
+import { Board as AboutBoard } from "../sections/about/Board";
+import { BuildWithUs as AboutBuild } from "../sections/about/BuildWithUs";
+import { Council as AboutCouncil } from "../sections/about/Council";
+import { Founder as AboutFounder } from "../sections/about/Founder";
+import { Hero as AboutHero } from "../sections/about/Hero";
+import { Report as AboutReport } from "../sections/about/Report";
+import { Team as AboutTeam } from "../sections/about/Team";
+import { WhatWeDo as AboutWhatWeDo } from "../sections/about/WhatWeDo";
+import { WhyHere as AboutWhyHere } from "../sections/about/WhyHere";
 import { Film } from "../sections/Film";
 import { Hero } from "../sections/Hero";
 import { Impact } from "../sections/Impact";
@@ -56,6 +65,24 @@ function Section({ block }: { block: SectionBlock }) {
       return <Archive id={block.id} content={block.content} />;
     case "neverMiss":
       return <NeverMiss id={block.id} content={block.content} />;
+    case "aboutHero":
+      return <AboutHero content={block.content} />;
+    case "aboutFounder":
+      return <AboutFounder content={block.content} />;
+    case "aboutWhatWeDo":
+      return <AboutWhatWeDo content={block.content} />;
+    case "aboutWhyHere":
+      return <AboutWhyHere content={block.content} />;
+    case "aboutTeam":
+      return <AboutTeam content={block.content} />;
+    case "aboutBoard":
+      return <AboutBoard content={block.content} />;
+    case "aboutCouncil":
+      return <AboutCouncil content={block.content} />;
+    case "aboutReport":
+      return <AboutReport content={block.content} />;
+    case "aboutBuild":
+      return <AboutBuild content={block.content} />;
   }
 }
 

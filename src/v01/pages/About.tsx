@@ -9,14 +9,13 @@ import { Team } from "../sections/about/Team";
 import { WhatWeDo } from "../sections/about/WhatWeDo";
 import { WhyHere } from "../sections/about/WhyHere";
 import { PageShell } from "../ui/PageShell";
-import s from "./About.module.css";
 
 type Props = { content: AboutPageContent };
 
 /** About, v0.1. Sections in the order of the design. All copy comes in as content. */
 export function AboutPage({ content }: Props) {
   return (
-    <PageShell header={content.header} footer={content.footer} className={s.page}>
+    <PageShell header={content.header} footer={content.footer}>
       <Hero content={content.hero} />
       <Founder content={content.founder} />
       <WhatWeDo content={content.whatWeDo} />

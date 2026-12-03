@@ -178,6 +178,15 @@ export interface Page {
         | SessionListBlock
         | EventArchiveBlock
         | EmailSignupBlock
+        | AboutHeroBlock
+        | AboutFounderBlock
+        | AboutWhatWeDoBlock
+        | AboutWhyHereBlock
+        | AboutTeamBlock
+        | AboutBoardBlock
+        | AboutCouncilBlock
+        | AboutReportBlock
+        | AboutBuildBlock
       )[]
     | null;
   updatedAt: string;
@@ -872,6 +881,305 @@ export interface EmailSignupBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutHeroBlock".
+ */
+export interface AboutHeroBlock {
+  breadcrumb: {
+    homeLabel: string;
+    homeHref: string;
+    current: string;
+  };
+  /**
+   * One row per line of the h1.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  lede: string;
+  mission: {
+    label: string;
+    body: string;
+  };
+  link: {
+    label: string;
+    href: string;
+  };
+  /**
+   * The collage, in the order of its four slots.
+   */
+  photos: {
+    image?: (number | null) | Media;
+    /**
+     * CSS object-position, for example center 40%.
+     */
+    imagePosition?: string | null;
+    id?: string | null;
+  }[];
+  sticker?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  stickerPosition?: string | null;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'aboutHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutFounderBlock".
+ */
+export interface AboutFounderBlock {
+  ariaLabel: string;
+  label: string;
+  aside: string;
+  image?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  imagePosition?: string | null;
+  quote: string;
+  name: string;
+  role: string;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'aboutFounder';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutWhatWeDoBlock".
+ */
+export interface AboutWhatWeDoBlock {
+  /**
+   * One row per line of the h2.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  lede: string;
+  cards: {
+    surface: 'paper' | 'paper-warm' | 'ink' | 'navy' | 'cobalt' | 'lemon' | 'forest' | 'crimson' | 'peach';
+    image?: (number | null) | Media;
+    /**
+     * CSS object-position, for example center 40%.
+     */
+    imagePosition?: string | null;
+    title: string;
+    number: string;
+    body: string;
+    links?:
+      | {
+          label: string;
+          href: string;
+          id?: string | null;
+        }[]
+      | null;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'aboutWhatWeDo';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutWhyHereBlock".
+ */
+export interface AboutWhyHereBlock {
+  label: string;
+  statement: {
+    before: string;
+    /**
+     * The word set in the highlight colour.
+     */
+    highlight: string;
+    after: string;
+  };
+  columns: {
+    title: string;
+    body: string;
+    id?: string | null;
+  }[];
+  image?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  imagePosition?: string | null;
+  badge: {
+    title: string;
+    note: string;
+  };
+  sticker?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  stickerPosition?: string | null;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'aboutWhyHere';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutTeamBlock".
+ */
+export interface AboutTeamBlock {
+  headline: string;
+  /**
+   * Read out by screen readers for the board.
+   */
+  listLabel: string;
+  prevLabel: string;
+  nextLabel: string;
+  members: {
+    name: string;
+    role: string;
+    /**
+     * LinkedIn profile.
+     */
+    href: string;
+    linkLabel: string;
+    image?: (number | null) | Media;
+    /**
+     * CSS object-position, for example center 40%.
+     */
+    imagePosition?: string | null;
+    tone: 'peach-warm' | 'lemon' | 'forest' | 'cream' | 'crimson';
+    /**
+     * Tilt of the flyer at rest, in degrees.
+     */
+    tilt: number;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'aboutTeam';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutBoardBlock".
+ */
+export interface AboutBoardBlock {
+  headline: string;
+  members: {
+    name: string;
+    role: string;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'aboutBoard';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutCouncilBlock".
+ */
+export interface AboutCouncilBlock {
+  headline: string;
+  lede: string;
+  members: {
+    name: string;
+    affiliation: string;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'aboutCouncil';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutReportBlock".
+ */
+export interface AboutReportBlock {
+  coverTop: string;
+  /**
+   * One row per line of the cover title.
+   */
+  coverTitle: {
+    line: string;
+    id?: string | null;
+  }[];
+  coverBottom: string;
+  headline: string;
+  paragraphs: {
+    text: string;
+    id?: string | null;
+  }[];
+  cta: {
+    label: string;
+    href: string;
+    external?: boolean | null;
+  };
+  /**
+   * A second, shorter download beside the report. Leave empty for none.
+   */
+  also?: {
+    label?: string | null;
+    href?: string | null;
+    external?: boolean | null;
+  };
+  sticker?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  stickerPosition?: string | null;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'aboutReport';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutBuildBlock".
+ */
+export interface AboutBuildBlock {
+  headline: string;
+  actions: {
+    label: string;
+    href: string;
+    variant: 'ink' | 'ghost';
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'aboutBuild';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "news".
  */
 export interface News {
@@ -1103,6 +1411,15 @@ export interface PagesSelect<T extends boolean = true> {
         sessionList?: T | SessionListBlockSelect<T>;
         eventArchive?: T | EventArchiveBlockSelect<T>;
         emailSignup?: T | EmailSignupBlockSelect<T>;
+        aboutHero?: T | AboutHeroBlockSelect<T>;
+        aboutFounder?: T | AboutFounderBlockSelect<T>;
+        aboutWhatWeDo?: T | AboutWhatWeDoBlockSelect<T>;
+        aboutWhyHere?: T | AboutWhyHereBlockSelect<T>;
+        aboutTeam?: T | AboutTeamBlockSelect<T>;
+        aboutBoard?: T | AboutBoardBlockSelect<T>;
+        aboutCouncil?: T | AboutCouncilBlockSelect<T>;
+        aboutReport?: T | AboutReportBlockSelect<T>;
+        aboutBuild?: T | AboutBuildBlockSelect<T>;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -1517,6 +1834,254 @@ export interface EmailSignupBlockSelect<T extends boolean = true> {
   label?: T;
   placeholder?: T;
   submit?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutHeroBlock_select".
+ */
+export interface AboutHeroBlockSelect<T extends boolean = true> {
+  breadcrumb?:
+    | T
+    | {
+        homeLabel?: T;
+        homeHref?: T;
+        current?: T;
+      };
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  lede?: T;
+  mission?:
+    | T
+    | {
+        label?: T;
+        body?: T;
+      };
+  link?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  photos?:
+    | T
+    | {
+        image?: T;
+        imagePosition?: T;
+        id?: T;
+      };
+  sticker?: T;
+  stickerPosition?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutFounderBlock_select".
+ */
+export interface AboutFounderBlockSelect<T extends boolean = true> {
+  ariaLabel?: T;
+  label?: T;
+  aside?: T;
+  image?: T;
+  imagePosition?: T;
+  quote?: T;
+  name?: T;
+  role?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutWhatWeDoBlock_select".
+ */
+export interface AboutWhatWeDoBlockSelect<T extends boolean = true> {
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  lede?: T;
+  cards?:
+    | T
+    | {
+        surface?: T;
+        image?: T;
+        imagePosition?: T;
+        title?: T;
+        number?: T;
+        body?: T;
+        links?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutWhyHereBlock_select".
+ */
+export interface AboutWhyHereBlockSelect<T extends boolean = true> {
+  label?: T;
+  statement?:
+    | T
+    | {
+        before?: T;
+        highlight?: T;
+        after?: T;
+      };
+  columns?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        id?: T;
+      };
+  image?: T;
+  imagePosition?: T;
+  badge?:
+    | T
+    | {
+        title?: T;
+        note?: T;
+      };
+  sticker?: T;
+  stickerPosition?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutTeamBlock_select".
+ */
+export interface AboutTeamBlockSelect<T extends boolean = true> {
+  headline?: T;
+  listLabel?: T;
+  prevLabel?: T;
+  nextLabel?: T;
+  members?:
+    | T
+    | {
+        name?: T;
+        role?: T;
+        href?: T;
+        linkLabel?: T;
+        image?: T;
+        imagePosition?: T;
+        tone?: T;
+        tilt?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutBoardBlock_select".
+ */
+export interface AboutBoardBlockSelect<T extends boolean = true> {
+  headline?: T;
+  members?:
+    | T
+    | {
+        name?: T;
+        role?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutCouncilBlock_select".
+ */
+export interface AboutCouncilBlockSelect<T extends boolean = true> {
+  headline?: T;
+  lede?: T;
+  members?:
+    | T
+    | {
+        name?: T;
+        affiliation?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutReportBlock_select".
+ */
+export interface AboutReportBlockSelect<T extends boolean = true> {
+  coverTop?: T;
+  coverTitle?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  coverBottom?: T;
+  headline?: T;
+  paragraphs?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        external?: T;
+      };
+  also?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        external?: T;
+      };
+  sticker?: T;
+  stickerPosition?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AboutBuildBlock_select".
+ */
+export interface AboutBuildBlockSelect<T extends boolean = true> {
+  headline?: T;
+  actions?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        variant?: T;
+        id?: T;
+      };
   anchor?: T;
   id?: T;
   blockName?: T;
