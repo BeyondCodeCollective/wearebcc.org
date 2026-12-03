@@ -6,7 +6,6 @@ import { Photo } from "../ui/Photo";
 import { Section as Band } from "../ui/Section";
 import simple from "./Simple.module.css";
 import { About } from "../sections/About";
-import { BringCenter } from "../sections/centers/BringCenter";
 import { CentersHero } from "../sections/centers/CentersHero";
 import { Inside as CentersInside } from "../sections/centers/Inside";
 import { JoinForm as CentersJoin } from "../sections/centers/JoinForm";
@@ -48,18 +47,13 @@ import { FilmLink } from "../sections/donate/FilmLink";
 import { GiveHero } from "../sections/donate/GiveHero";
 import { Questions } from "../sections/donate/Questions";
 import { Statement as DonateStatement } from "../sections/donate/Statement";
-import { Ways } from "../sections/donate/Ways";
 import { ReportFrame } from "../sections/impactReport/ReportFrame";
-import { BringCenter } from "../sections/centers/BringCenter";
-import { Ways } from "../sections/donate/Ways";
-import { PartnerHero } from "../sections/partner/PartnerHero";
 import { Film } from "../sections/Film";
 import { Hero } from "../sections/Hero";
 import { Impact } from "../sections/Impact";
 import { NextUp } from "../sections/NextUp";
 import { Company as PartnerCompany } from "../sections/partner/Company";
 import { Contact as PartnerContact } from "../sections/partner/Contact";
-import { PartnerHero } from "../sections/partner/PartnerHero";
 import { WhoFor as PartnerWho } from "../sections/partner/WhoFor";
 import { PartnerCta } from "../sections/PartnerCta";
 import { PartnersStrip } from "../sections/PartnersStrip";
@@ -81,7 +75,6 @@ import { PageShell } from "../ui/PageShell";
 import donate from "./Donate.module.css";
 import br from "./BeyondReady.module.css";
 import partnerStyles from "./Partner.module.css";
-import simple from "./Simple.module.css";
 
 /**
  * When this module was loaded on the server: build time for a prerendered
@@ -197,8 +190,7 @@ function Section({ block }: { block: SectionBlock }) {
       return <CodeAlongEpisodes content={block.content} />;
     case "codeAlongAbout":
       return <CodeAlongAbout content={block.content} />;
-    case "codeAlongHosts":
-      return <CodeAlongHosts content={block.content} />;
+    case "codeAlongHosts":      return <CodeAlongHosts content={block.content} />;
     case "codeAlongTeach":
       return <CodeAlongTeach content={block.content} />;
     case "codeAlongBeFirst":
@@ -256,18 +248,20 @@ function Section({ block }: { block: SectionBlock }) {
 
 /** Any page built from CMS blocks: the site header, its sections in block order, the footer. */
 export function BlocksPage({ content }: { content: BlocksPageContent }) {
+  const has = (test: (type: string) => boolean) => content.blocks.some((block) => test(block.type));
+  const pageClass = has((type) => type.startsWith("btg"))
+    ? btg.page
+    : has((type) => type === "btmHero" || type === "volunteerHero")
+      ? simple.page
+      : has((type) => type.startsWith("donate"))
+        ? donate.page
+        : has((type) => type.startsWith("beyondReady"))
+          ? br.page
+          : has((type) => type === "partnerHero")
+            ? partnerStyles.page
+            : undefined;
   return (
-    <PageShell
-      header={content.header}
-      footer={content.footer}
-      className={content.blocks.some((block) => block.type.startsWith("btg")) ? btg.page : undefined}
-    >
-    <PageShell header={content.header} footer={content.footer} className={content.blocks.some((block) => block.type === "btmHero") ? simple.page : undefined}>
-    <PageShell header={content.header} footer={content.footer} className={content.blocks.some((block) => block.type.startsWith("donate")) ? donate.page : undefined}>
-    <PageShell header={content.header} footer={content.footer} className={content.blocks.some((block) => block.type.startsWith("beyondReady")) ? br.page : undefined}>
-      className={content.blocks.some((block) => block.type === "partnerHero") ? partnerStyles.page : undefined}
-    >
-    <PageShell header={content.header} footer={content.footer} className={content.blocks.some((block) => block.type === "volunteerHero") ? simple.page : undefined}>
+    <PageShell header={content.header} footer={content.footer} className={pageClass}>
       {content.blocks.map((block) => (
         <Section key={block.key} block={block} />
       ))}

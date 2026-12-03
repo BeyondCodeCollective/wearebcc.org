@@ -90,7 +90,6 @@ import type {
   StatContent,
   TeachContent,
 } from "../content/codeAlong.types";
-import type { BlocksPageContent, SectionBlock } from "../content/blocks.types";
 import { about as aboutPage } from "../content/about";
 import type {
   AboutHeroContent,
@@ -116,7 +115,7 @@ import type {
 } from "../content/centers.types";
 import type { BlocksPageContent, BtmHeroContent, SectionBlock } from "../content/blocks.types";
 import { donate } from "../content/donate";
-import type { DonatePageContent, Way, WayParagraph } from "../content/donate.types";
+import type { DonatePageContent, Way, WayParagraph, WaysContent } from "../content/donate.types";
 import { events as eventsPage } from "../content/events";
 import type {
   ArchiveContent,
@@ -147,12 +146,10 @@ import {
   btgStoryFromCms,
   btgTeamFromCms,
 } from "./cmsBeyondTheGame";
-import type { Way, WaysContent } from "../content/donate.types";
 import { partner } from "../content/partner";
 import type { Audience, AudienceKey, PartnerPageContent } from "../content/partner.types";
 import { signup as signupPage } from "../content/signup";
 import type { SignupPageContent } from "../content/signup.types";
-import type { WaysContent } from "../content/donate.types";
 import type { SimplePageContent } from "../content/simple.types";
 import { dayLabel } from "./time";
 import { siteFooter, siteHeader } from "../content/site";
@@ -197,13 +194,10 @@ function timed(block: { startsAt: string; timeZone: string; timeTbd?: boolean | 
 
 /** A Payload upload as the ImageRef the v0.1 sections take. */
 function image(media: number | Media | null | undefined, position?: string | null): ImageRef | undefined {
-  if (!media || typeof media === "number" || !media.url) return undefined;
-  return { src: media.url, alt: media.alt ?? "", position: position ?? undefined };
+  if (!media || typeof media === "number" || !media.url) return undefined;  return { src: media.url, alt: media.alt ?? "", position: position ?? undefined };
 }
 
-/** The form's endpoint and messages are code, so they come from the file content. */
-export function heroFromCms(block: HeroBlock, base: HeroContent): HeroContent {
-  return {
+/** The form's endpoint and messages are code, so they come from the file content. */export function heroFromCms(block: HeroBlock, base: HeroContent): HeroContent {  return {
     headline: block.headline.map((line) => ({ text: line.text, highlight: line.highlight || undefined })),
     lede: block.lede,
     form: { ...base.form, ...block.form },
@@ -397,15 +391,12 @@ export function centersLocationsFromCms(block: CentersLocationsBlock): CentersLo
 export function centersInsideFromCms(block: CentersInsideBlock): CentersInsideContent {
   return {
     headline: block.headline.map((row) => row.line),
-    promise: { title: block.promiseTitle, note: block.promiseNote },
-    stripsLabel: block.stripsLabel,
+    promise: { title: block.promiseTitle, note: block.promiseNote },    stripsLabel: block.stripsLabel,
     strips: block.strips.map((strip) => ({
       title: strip.title,
       text: strip.text,
-      image: image(strip.image, strip.imagePosition) ?? { src: "", alt: "" },
-      zoom: opt(strip.zoom),
-    })),
-  };
+      image: image(strip.image, strip.imagePosition) ?? { src: "", alt: "" },      zoom: opt(strip.zoom),
+    })),  };
 }
 
 export function centersStatsFromCms(block: CentersStatsBlock): CentersStatsContent {
@@ -597,17 +588,14 @@ export function signupFromCms(block: SignupSentenceBlock, base: SignupSentenceCo
   };
 }
 
-/** An uploaded sticker as the StickerRef it renders as, or the file content's sticker until one is uploaded. */
-function sticker(media: number | Media | null | undefined, base: StickerRef): StickerRef;
+/** An uploaded sticker as the StickerRef it renders as, or the file content's sticker until one is uploaded. */function sticker(media: number | Media | null | undefined, base: StickerRef): StickerRef;
 function sticker(media: number | Media | null | undefined, base?: StickerRef): StickerRef | undefined;
 function sticker(media: number | Media | null | undefined, base?: StickerRef): StickerRef | undefined {
   return media && typeof media === "object" && media.url && media.width && media.height
     ? { src: media.url, width: media.width, height: media.height }
-    : base;
-}
+    : base;}
 
-/** A photo, or the file content's photo until one is uploaded. */
-const photo = (media: number | Media | null | undefined, position: string | null | undefined, base: ImageRef): ImageRef =>
+/** A photo, or the file content's photo until one is uploaded. */const photo = (media: number | Media | null | undefined, position: string | null | undefined, base: ImageRef): ImageRef =>
   image(media, position) ?? base;
 
 const lines = (rows: { line: string }[]) => rows.map((row) => row.line);
@@ -797,20 +785,16 @@ export function codeAlongAboutFromCms(block: CodeAlongAboutBlock): AboutShowCont
       (line.tokens ?? []).map((token) => ({ text: token.text, ...(token.kind ? { kind: token.kind } : {}) })),
     ),
   };
-}
-
-export function codeAlongHostsFromCms(block: CodeAlongHostsBlock, base: HostsContent): HostsContent {
+}export function codeAlongHostsFromCms(block: CodeAlongHostsBlock, base: HostsContent): HostsContent {
   return {
     badge: block.badge,
     headline: block.headline,
     lede: block.lede,
     hosts: block.hosts.map((row, index) => ({
-      name: row.name,
-      role: row.role,
+      name: row.name,      role: row.role,
       image: image(row.image) ?? base.hosts[index]?.image ?? base.hosts[0].image,
     })),
-  };
-}
+  };}
 
 export function codeAlongTeachFromCms(block: CodeAlongTeachBlock): TeachContent {
   return { badge: block.badge, headline: marked(block.headline), lede: block.lede, cta: ctaLink(block.cta) };
@@ -829,6 +813,9 @@ export function codeAlongBeFirstFromCms(block: CodeAlongBeFirstBlock, base: BeFi
     fineEmphasis: block.fineEmphasis,
     subscribe: base.subscribe,
     messages: base.messages,
+  };
+}
+
 const lineOf = (rows: { line: string }[]) => rows.map((row) => row.line);
 
 export function beyondReadyHeroFromCms(block: BeyondReadyHeroBlock): BeyondReadyHeroContent {
@@ -908,6 +895,8 @@ export function beyondReadyJoinFromCms(block: BeyondReadyJoinBlock): BeyondReady
       items: block.bringItems.map((item) => ({ title: item.title, body: item.body, link: link(item.link) })),
     },
   };
+}
+
 /** The Sign up page's breadcrumb. */
 export function signupBreadcrumbFromCms(block: SignupBreadcrumbBlock): SignupPageContent["breadcrumb"] {
   return { ariaLabel: block.ariaLabel, home: link(block.home), current: block.current };
@@ -946,6 +935,8 @@ export function signupStepsFromCms(block: SignupStepsBlock): SignupPageContent["
 
 export function signupTilesFromCms(block: SignupTilesBlock): SignupPageContent["tiles"] {
   return block.tiles.map((tile) => ({ lines: tile.lines.map((row) => row.line), link: link(tile.link), surface: tile.surface }));
+}
+
 export function volunteerHeroFromCms(block: VolunteerHeroBlock): Pick<SimplePageContent, "hero" | "actions"> {
   return {
     hero: {
@@ -989,8 +980,7 @@ type Place = {
   path: string;
   /** The languages this page exists in. */
   locales: Locale[];
-  /** The English label of the nav item this page sits under, when it is not a nav link itself. */
-  /** A header item this page sits under, as a path after the locale, such as "/about". */
+  /** The nav item this page sits under, as its English label ("Programs") or its path after the locale ("/about"). */
   navCurrent?: string;
 };
 
@@ -999,13 +989,11 @@ export function donateGiveFromCms(block: DonateGiveBlock, base: DonatePageConten
   return {
     breadcrumb: { ariaLabel: block.breadcrumbAriaLabel, home: link(block.breadcrumbHome), current: block.breadcrumbCurrent },
     headline: [block.headlineFirst, block.headlineAccent],
-    tagline: block.tagline,
-    body: block.body.map((row) => row.line),
+    tagline: block.tagline,    body: block.body.map((row) => row.line),
     trust: block.trust,
     otherWays: link(block.otherWays),
     fallback: { ...base.fallback, label: block.fallbackLabel },
-    donorbox: { ...base.donorbox, ariaLabel: block.donorboxAriaLabel },
-  };
+    donorbox: { ...base.donorbox, ariaLabel: block.donorboxAriaLabel },  };
 }
 
 /** The Donate sentence. Its sticker is code. */
@@ -1076,11 +1064,12 @@ export function headerFromCms(header: Header, place: Place): HeaderContent | und
     nav: (header.nav ?? []).map((item) => ({
       label: item.label,
       href: item.href,
-      ...(item.href === here || (place.navCurrent && item.label === place.navCurrent) ? { current: true } : {}),
-      ...(item.href === here || item.label === place.parent ? { current: true } : {}),
-      // A page in a menu marks the menu's item as current, as siteHeader({ current }) does.
-      ...(item.href === here || item.children?.some((child) => child.href === here) ? { current: true } : {}),
-      ...(item.href === here || (place.navCurrent && item.href === `/${place.locale}${place.navCurrent}`) ? { current: true } : {}),
+      // A page under a menu marks that item as current: by its parent label or navCurrent (a label or a path).
+      ...(item.href === here ||
+      item.label === place.parent ||
+      (place.navCurrent && (item.label === place.navCurrent || item.href === `/${place.locale}${place.navCurrent}`))
+        ? { current: true }
+        : {}),
       ...(item.children?.length
         ? { children: item.children.map((child) => ({ title: child.title, description: child.description, href: child.href })) }
         : {}),
@@ -1190,8 +1179,7 @@ function toSection(block: PageBlock, events: Event[]): SectionBlock | undefined 
     case "eventList":
       return { type: "events", key, id, content: eventsFromCms(block, home.events, events) };
     case "statement":
-      return { type: "about", key, id, content: aboutFromCms(block) };
-    case "impactStats":
+      return { type: "about", key, id, content: aboutFromCms(block) };    case "impactStats":
       return { type: "impact", key, id, content: impactFromCms(block) };
     case "mediaSplit":
       return { type: "film", key, id, content: filmFromCms(block) };
@@ -1200,12 +1188,10 @@ function toSection(block: PageBlock, events: Event[]): SectionBlock | undefined 
     case "audienceColumns":
       return { type: "partnerCta", key, id, content: partnerCtaFromCms(block) };
     case "signupSentence":
-      return { type: "signup", key, id, content: signupFromCms(block, home.signup) };
-    case "eventsHero":
+      return { type: "signup", key, id, content: signupFromCms(block, home.signup) };    case "eventsHero":
       return { type: "eventsHero", key, id, content: eventsHeroFromCms(block, events) };
     case "sessionList":
-      return { type: "sessionList", key, id, content: sessionListFromCms(block, eventsPage.list, events) };
-    case "eventArchive":
+      return { type: "sessionList", key, id, content: sessionListFromCms(block, eventsPage.list, events) };    case "eventArchive":
       return { type: "archive", key, id, content: archiveFromCms(block) };
     case "impactReportFrame":
       return { type: "impactReportFrame", key, id, content: { src: block.src, title: block.title } };
@@ -1390,8 +1376,7 @@ export async function loadPage(slug: string, locale: Locale): Promise<LoadedPage
     return "offline";
   }
   if (!payload) return "offline";
-  try {
-    const where = { site: { equals: THIS_SITE }, slug: { equals: slug }, _status: { equals: "published" } };
+  try {    const where = { site: { equals: THIS_SITE }, slug: { equals: slug }, _status: { equals: "published" } };
     const titles = await payload.find({ collection: "pages", where, locale: "all", depth: 0, limit: 1, select: { title: true } });
     const title = titles.docs[0]?.title as unknown as Partial<Record<Locale, string | null>> | undefined;
     if (!title) return "missing";
@@ -1401,19 +1386,16 @@ export async function loadPage(slug: string, locale: Locale): Promise<LoadedPage
     const [{ docs }, header, footer] = await Promise.all([
       payload.find({ collection: "pages", where, locale, fallbackLocale: "en", depth: 2, limit: 1 }),
       payload.findGlobal({ slug: "header", locale, fallbackLocale: "en", depth: 1 }),
-      payload.findGlobal({ slug: "footer", locale, fallbackLocale: "en", depth: 1 }),
-    ]);
+      payload.findGlobal({ slug: "footer", locale, fallbackLocale: "en", depth: 1 }),    ]);
     const page = docs[0];
     if (!page) return "missing";
 
-    const blocks = await Promise.all(
-      (page.layout ?? []).map(async (block) =>
+    const blocks = await Promise.all(      (page.layout ?? []).map(async (block) =>
         toSection(block, PICKS_EVENTS.has(block.blockType) && "events" in block ? await eventsFor(payload, block, locale) : []),
       ),
     );
     const path = slug === "home" ? "" : `/${slug}`;
-    const place = { locale, path, locales, navCurrent: opt(page.navCurrent) };
-    const place = { locale, path, locales, parent: NAV_PARENT[slug] };
+    const place = { locale, path, locales, navCurrent: opt(page.navCurrent), parent: NAV_PARENT[slug] };
     return {
       title: page.title,
       description: opt(page.description),

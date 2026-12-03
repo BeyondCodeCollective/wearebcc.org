@@ -71,17 +71,17 @@ import { THIS_SITE, revalidate } from "../sites";
 
 const BLOCKS = [Hero, NextUp, ProgramList, CardGrid, EventList, Statement, ImpactStats, MediaSplit, LogoWall, AudienceColumns, SignupSentence,
   EventsHero, SessionList, EventArchive, EmailSignup,
-  AboutHero, AboutFounder, AboutWhatWeDo, AboutWhyHere, AboutTeam, AboutBoard, AboutCouncil, AboutReport, AboutBuild];
-  CentersHero, CentersLocations, CentersInside, CentersStats, CentersQuote, CentersJoin, CentersBring];
-  EventsHero, SessionList, EventArchive, EmailSignup, ...BTG_BLOCKS];
-  EventsHero, SessionList, EventArchive, EmailSignup, BtmHero, BtmWays, BtmClosing];
-  CodeAlongHero, CodeAlongStreaming, CodeAlongStat, CodeAlongEpisodes, CodeAlongAbout, CodeAlongHosts, CodeAlongTeach, CodeAlongBeFirst];
-  DonateGive, DonateStatement, DonateFilm, DonateWays, DonateQuestions];
-  BeyondReadyHero, BeyondReadyRoles, BeyondReadySkills, BeyondReadyWeek, BeyondReadyWhy, BeyondReadyFaq, BeyondReadyJoin];
-  EventsHero, SessionList, EventArchive, EmailSignup, ImpactReportFrame];
-  EventsHero, SessionList, EventArchive, EmailSignup, PartnerHero, PartnerCompany, PartnerWho, PartnerContact];
-  SignupBreadcrumb, SignupForm, SignupSteps, SignupTiles];
-  EventsHero, SessionList, EventArchive, EmailSignup, VolunteerHero, VolunteerWays, VolunteerClosing];
+  AboutHero, AboutFounder, AboutWhatWeDo, AboutWhyHere, AboutTeam, AboutBoard, AboutCouncil, AboutReport, AboutBuild,
+  CentersHero, CentersLocations, CentersInside, CentersStats, CentersQuote, CentersJoin, CentersBring,
+  ...BTG_BLOCKS,
+  BtmHero, BtmWays, BtmClosing,
+  CodeAlongHero, CodeAlongStreaming, CodeAlongStat, CodeAlongEpisodes, CodeAlongAbout, CodeAlongHosts, CodeAlongTeach, CodeAlongBeFirst,
+  DonateGive, DonateStatement, DonateFilm, DonateWays, DonateQuestions,
+  BeyondReadyHero, BeyondReadyRoles, BeyondReadySkills, BeyondReadyWeek, BeyondReadyWhy, BeyondReadyFaq, BeyondReadyJoin,
+  ImpactReportFrame,
+  PartnerHero, PartnerCompany, PartnerWho, PartnerContact,
+  SignupBreadcrumb, SignupForm, SignupSteps, SignupTiles,
+  VolunteerHero, VolunteerWays, VolunteerClosing];
 
 /**
  * A page is a slug and an ordered list of blocks, served at /en/<slug> and /es/<slug>
@@ -114,7 +114,6 @@ export const Pages: CollectionConfig = {
       name: "navCurrent",
       type: "text",
       admin: { description: "The English label of the header item to mark as the current section, for example Programs. Leave empty when the page is a nav link itself." },
-      admin: { description: "The path of the header menu item this page sits under, for example /about. That item is marked as the current page." },
     },
     {
       name: "footerLinks",
