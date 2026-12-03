@@ -11,7 +11,7 @@
 
 .statement {
   max-width: 77.5rem;
-  font-size: var(--about-statement);
+  font-size: clamp(3.5rem, 6.6vw, 7rem);
   line-height: 0.9;
   text-wrap: wrap;
 }
