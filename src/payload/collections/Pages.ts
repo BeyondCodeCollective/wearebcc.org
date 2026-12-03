@@ -20,6 +20,13 @@ import { BeyondWeek } from "../blocks/BeyondWeek";
 import { BeyondWhy } from "../blocks/BeyondWhy";
 import { BeyondFaq } from "../blocks/BeyondFaq";
 import { BeyondJoin } from "../blocks/BeyondJoin";
+import { CentersHero } from "../blocks/CentersHero";
+import { CentersLocations } from "../blocks/CentersLocations";
+import { CentersInside } from "../blocks/CentersInside";
+import { CentersStats } from "../blocks/CentersStats";
+import { CentersQuote } from "../blocks/CentersQuote";
+import { CentersJoin } from "../blocks/CentersJoin";
+import { CentersBring } from "../blocks/CentersBring";
 import { AudienceColumns } from "../blocks/AudienceColumns";
 import { CardGrid } from "../blocks/CardGrid";
 import { EmailSignup } from "../blocks/EmailSignup";
@@ -39,7 +46,8 @@ import { THIS_SITE, revalidate } from "../sites";
 
 const BLOCKS = [Hero, NextUp, ProgramList, CardGrid, EventList, Statement, ImpactStats, MediaSplit, LogoWall, AudienceColumns, SignupSentence,
   EventsHero, SessionList, EventArchive, EmailSignup, AboutHero, Founder, WhatWeDo, WhyHere, Team, Board, Council, Report, BuildWithUs,
-  PartnerHero, Company, WhoFor, PartnerContact, BeyondHero, RolePicker, BeyondSkills, BeyondWeek, BeyondWhy, BeyondFaq, BeyondJoin];
+  PartnerHero, Company, WhoFor, PartnerContact, BeyondHero, RolePicker, BeyondSkills, BeyondWeek, BeyondWhy, BeyondFaq, BeyondJoin,
+  CentersHero, CentersLocations, CentersInside, CentersStats, CentersQuote, CentersJoin, CentersBring];
 
 /**
  * A page is a slug and an ordered list of blocks, served at /en/<slug> and /es/<slug>

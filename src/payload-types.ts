@@ -198,6 +198,13 @@ export interface Page {
         | BeyondWhyBlock
         | BeyondFaqBlock
         | BeyondJoinBlock
+        | CentersHeroBlock
+        | CentersLocationsBlock
+        | CentersInsideBlock
+        | CentersStatsBlock
+        | CentersQuoteBlock
+        | CentersJoinBlock
+        | CentersBringBlock
       )[]
     | null;
   updatedAt: string;
@@ -1587,6 +1594,231 @@ export interface BeyondJoinBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CentersHeroBlock".
+ */
+export interface CentersHeroBlock {
+  sticker?: (number | null) | Media;
+  /**
+   * The trail. The last row is the current page and takes no link.
+   */
+  breadcrumb: {
+    label: string;
+    href?: string | null;
+    id?: string | null;
+  }[];
+  /**
+   * One row per line.
+   */
+  headline: {
+    text: string;
+    highlight?: boolean | null;
+    id?: string | null;
+  }[];
+  lede: string;
+  primary: {
+    label: string;
+    href: string;
+  };
+  secondary: {
+    label: string;
+    href: string;
+  };
+  /**
+   * A third, quieter way in: for groups that want to host.
+   */
+  host?: {
+    label?: string | null;
+    href?: string | null;
+  };
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'centersHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CentersLocationsBlock".
+ */
+export interface CentersLocationsBlock {
+  headline: string;
+  cities: {
+    name: string;
+    /**
+     * Open cities are set solid, coming ones in outline.
+     */
+    status: 'open' | 'soon';
+    statusLabel: string;
+    detail: string;
+    link: {
+      label: string;
+      href: string;
+    };
+    id?: string | null;
+  }[];
+  /**
+   * Text with links in it, for people with no Center nearby. A row with a label and a link is a link; any other row is plain text.
+   */
+  elsewhere: {
+    text?: string | null;
+    label?: string | null;
+    href?: string | null;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'centersLocations';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CentersInsideBlock".
+ */
+export interface CentersInsideBlock {
+  /**
+   * One row per line.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  promise: {
+    title: string;
+    note: string;
+  };
+  /**
+   * The accessible name of the row of strips.
+   */
+  stripsLabel: string;
+  strips: {
+    title: string;
+    text: string;
+    image?: (number | null) | Media;
+    /**
+     * CSS object-position, for example center 40%.
+     */
+    imagePosition?: string | null;
+    /**
+     * Extra zoom the design applied to this crop, for example 1.27.
+     */
+    zoom?: number | null;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'centersInside';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CentersStatsBlock".
+ */
+export interface CentersStatsBlock {
+  stats: {
+    value: string;
+    text: string;
+    surface: 'cobalt' | 'lemon';
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'centersStats';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CentersQuoteBlock".
+ */
+export interface CentersQuoteBlock {
+  image?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  imagePosition?: string | null;
+  text: string;
+  attribution: string;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'centersQuote';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CentersJoinBlock".
+ */
+export interface CentersJoinBlock {
+  sticker?: (number | null) | Media;
+  /**
+   * One row per line.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  body: string;
+  email: {
+    label: string;
+    placeholder: string;
+  };
+  want: {
+    label: string;
+    options: {
+      option: string;
+      id?: string | null;
+    }[];
+  };
+  zip: {
+    label: string;
+    placeholder: string;
+  };
+  submit: string;
+  messages: {
+    success: string;
+    successBody: string;
+    error: string;
+  };
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'centersJoin';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CentersBringBlock".
+ */
+export interface CentersBringBlock {
+  headline: string;
+  cta: {
+    label: string;
+    href: string;
+  };
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'centersBring';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "news".
  */
 export interface News {
@@ -1838,6 +2070,13 @@ export interface PagesSelect<T extends boolean = true> {
         beyondWhy?: T | BeyondWhyBlockSelect<T>;
         beyondFaq?: T | BeyondFaqBlockSelect<T>;
         beyondJoin?: T | BeyondJoinBlockSelect<T>;
+        centersHero?: T | CentersHeroBlockSelect<T>;
+        centersLocations?: T | CentersLocationsBlockSelect<T>;
+        centersInside?: T | CentersInsideBlockSelect<T>;
+        centersStats?: T | CentersStatsBlockSelect<T>;
+        centersQuote?: T | CentersQuoteBlockSelect<T>;
+        centersJoin?: T | CentersJoinBlockSelect<T>;
+        centersBring?: T | CentersBringBlockSelect<T>;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -2855,6 +3094,208 @@ export interface BeyondJoinBlockSelect<T extends boolean = true> {
                   };
               id?: T;
             };
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CentersHeroBlock_select".
+ */
+export interface CentersHeroBlockSelect<T extends boolean = true> {
+  sticker?: T;
+  breadcrumb?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  headline?:
+    | T
+    | {
+        text?: T;
+        highlight?: T;
+        id?: T;
+      };
+  lede?: T;
+  primary?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  secondary?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  host?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CentersLocationsBlock_select".
+ */
+export interface CentersLocationsBlockSelect<T extends boolean = true> {
+  headline?: T;
+  cities?:
+    | T
+    | {
+        name?: T;
+        status?: T;
+        statusLabel?: T;
+        detail?: T;
+        link?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        id?: T;
+      };
+  elsewhere?:
+    | T
+    | {
+        text?: T;
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CentersInsideBlock_select".
+ */
+export interface CentersInsideBlockSelect<T extends boolean = true> {
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  promise?:
+    | T
+    | {
+        title?: T;
+        note?: T;
+      };
+  stripsLabel?: T;
+  strips?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        image?: T;
+        imagePosition?: T;
+        zoom?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CentersStatsBlock_select".
+ */
+export interface CentersStatsBlockSelect<T extends boolean = true> {
+  stats?:
+    | T
+    | {
+        value?: T;
+        text?: T;
+        surface?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CentersQuoteBlock_select".
+ */
+export interface CentersQuoteBlockSelect<T extends boolean = true> {
+  image?: T;
+  imagePosition?: T;
+  text?: T;
+  attribution?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CentersJoinBlock_select".
+ */
+export interface CentersJoinBlockSelect<T extends boolean = true> {
+  sticker?: T;
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  body?: T;
+  email?:
+    | T
+    | {
+        label?: T;
+        placeholder?: T;
+      };
+  want?:
+    | T
+    | {
+        label?: T;
+        options?:
+          | T
+          | {
+              option?: T;
+              id?: T;
+            };
+      };
+  zip?:
+    | T
+    | {
+        label?: T;
+        placeholder?: T;
+      };
+  submit?: T;
+  messages?:
+    | T
+    | {
+        success?: T;
+        successBody?: T;
+        error?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CentersBringBlock_select".
+ */
+export interface CentersBringBlockSelect<T extends boolean = true> {
+  headline?: T;
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
       };
   anchor?: T;
   id?: T;

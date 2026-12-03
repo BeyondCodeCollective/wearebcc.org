@@ -8,6 +8,7 @@ import * as migration_20261203_031126_program_list_picks from './20261203_031126
 import * as migration_20261203_032800_about_page from './20261203_032800_about_page';
 import * as migration_20261203_034205_partner_page from './20261203_034205_partner_page';
 import * as migration_20261203_045809_beyond_ready_page from './20261203_045809_beyond_ready_page';
+import * as migration_20261203_051129_centers_page from './20261203_051129_centers_page';
 
 export const migrations = [
   {
@@ -58,6 +59,11 @@ export const migrations = [
   {
     up: migration_20261203_045809_beyond_ready_page.up,
     down: migration_20261203_045809_beyond_ready_page.down,
-    name: '20261203_045809_beyond_ready_page'
+    name: '20261203_045809_beyond_ready_page',
+  },
+  {
+    up: migration_20261203_051129_centers_page.up,
+    down: migration_20261203_051129_centers_page.down,
+    name: '20261203_051129_centers_page'
   },
 ];
