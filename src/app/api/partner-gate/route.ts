@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 
 // Simple shared password for the partner portal. Set PARTNER_PORTAL_PASSWORD
-// in Vercel to rotate it without a deploy of new code.
-const FALLBACK_PASSWORD = "BCCPartners2026";
+// in Vercel to rotate it without a deploy of new code. With no env var set the
+// gate stays locked.
 
 export async function POST(request: Request) {
   let password = "";
@@ -13,8 +13,8 @@ export async function POST(request: Request) {
     // fall through with empty password
   }
 
-  const expected = process.env.PARTNER_PORTAL_PASSWORD || FALLBACK_PASSWORD;
-  if (password === expected) {
+  const expected = process.env.PARTNER_PORTAL_PASSWORD;
+  if (expected && password === expected) {
     const res = NextResponse.json({ ok: true });
     // Session cookie so gated static assets (/decks/*) can be served by the
     // middleware without re-prompting. Host-only on purpose.
