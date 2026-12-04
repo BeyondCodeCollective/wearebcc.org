@@ -1,5 +1,5 @@
 import type { Access, FieldAccess, PayloadRequest, Where } from "payload";
-import type { Site } from "./sites";
+import { defaultSite, type Site } from "./sites";
 
 /**
  * Who can do what in the CMS.
@@ -18,51 +18,72 @@ export const isAdmin = (req: PayloadRequest) => userOf(req)?.role === "admin";
 
 const sitesOf = (req: PayloadRequest): Site[] => userOf(req)?.sites ?? [];
 
+/** Matches documents whose `field` is one of the user's sites. An editor with no sites matches nothing. */
+const onOwnSites = (req: PayloadRequest, field = "site"): Where | false => {
+  const sites = sitesOf(req);
+  return sites.length ? { [field]: { in: sites } } : false;
+};
+
+/** True when the incoming value is absent (left as it is) or one of the user's sites. */
+const mayUse = (req: PayloadRequest, value: unknown) => value == null || sitesOf(req).includes(value as Site);
+
 export const adminOnly: Access = ({ req }) => isAdmin(req);
 
 export const adminOnlyField: FieldAccess = ({ req }) => isAdmin(req);
 
-/** Anyone may read published documents; signed-in users see drafts too, editors only on their sites. */
+/**
+ * The public reads published documents. A signed-in editor reads their own sites only, drafts
+ * and published alike, so a bgc editor never sees bcc documents in the admin or the REST API.
+ */
 export const readPublishedOrOwnSite: Access = ({ req }) => {
   if (isAdmin(req)) return true;
-  const published: Where = { _status: { equals: "published" } };
-  if (!req.user) return published;
-  return { or: [published, { site: { in: sitesOf(req) } }] };
+  if (!req.user) return { _status: { equals: "published" } };
+  return onOwnSites(req);
+};
+
+/** Version history and drafts: admins everywhere, editors on their own sites. */
+export const readVersionsOwnSite: Access = ({ req }) => {
+  if (isAdmin(req)) return true;
+  if (!req.user) return false;
+  return onOwnSites(req, "version.site");
 };
 
 /** Signed-in users only: admins everywhere, editors on their sites. For collections with no public reads. */
 export const readOwnSite: Access = ({ req }) => {
   if (isAdmin(req)) return true;
   if (!req.user) return false;
-  return { site: { in: sitesOf(req) } };
+  return onOwnSites(req);
 };
 
-/** Update and delete: admins everywhere, editors on their own sites. */
-export const writeOwnSite: Access = ({ req }) => {
+/** Update and delete: admins everywhere, editors on their own sites, and they can't move a document to a site that isn't theirs. */
+export const writeOwnSite: Access = ({ req, data }) => {
   if (isAdmin(req)) return true;
   if (!req.user) return false;
-  return { site: { in: sitesOf(req) } };
+  if (!mayUse(req, (data as { site?: unknown } | undefined)?.site)) return false;
+  return onOwnSites(req);
 };
 
 /** Create: an editor can only create on one of their own sites. */
 export const createOwnSite: Access = ({ req, data }) => {
   if (isAdmin(req)) return true;
   if (!req.user) return false;
-  const site = (data as { site?: Site } | undefined)?.site ?? "bcc";
+  const site = (data as { site?: Site } | undefined)?.site ?? defaultSite(userOf(req));
   return sitesOf(req).includes(site);
 };
 
 /** Media: editors upload and edit their own sites' files and shared ones. Only admins delete. */
-export const writeOwnBrand: Access = ({ req }) => {
+export const writeOwnBrand: Access = ({ req, data }) => {
   if (isAdmin(req)) return true;
   if (!req.user) return false;
+  const brand = (data as { brand?: unknown } | undefined)?.brand;
+  if (brand !== "shared" && !mayUse(req, brand)) return false;
   return { brand: { in: [...sitesOf(req), "shared"] } };
 };
 
 export const createOwnBrand: Access = ({ req, data }) => {
   if (isAdmin(req)) return true;
   if (!req.user) return false;
-  const brand = (data as { brand?: string } | undefined)?.brand ?? "bcc";
+  const brand = (data as { brand?: string } | undefined)?.brand ?? defaultSite(userOf(req));
   return brand === "shared" || sitesOf(req).includes(brand as Site);
 };
 

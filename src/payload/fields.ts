@@ -1,5 +1,5 @@
 import type { Block, Field } from "payload";
-import { SITES } from "./sites";
+import { SITES, defaultSite, type Site } from "./sites";
 
 /**
  * A link, the CMS side of LinkRef in src/v01/content/types.ts.
@@ -20,7 +20,7 @@ export const siteField = (description = "The site this is published on."): Field
   name: "site",
   type: "select",
   required: true,
-  defaultValue: "bcc",
+  defaultValue: ({ user }: { user?: { sites?: Site[] | null } | null }) => defaultSite(user),
   options: SITES,
   admin: { position: "sidebar", description },
 });
