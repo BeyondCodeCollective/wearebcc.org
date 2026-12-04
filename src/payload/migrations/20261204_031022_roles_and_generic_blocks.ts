@@ -411,8 +411,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   CREATE INDEX "_pages_v_blocks_thread_band_parent_id_idx" ON "_pages_v_blocks_thread_band" USING btree ("_parent_id");
   CREATE INDEX "_pages_v_blocks_thread_band_path_idx" ON "_pages_v_blocks_thread_band" USING btree ("_path");
   CREATE INDEX "users_sites_order_idx" ON "users_sites" USING btree ("order");
-  CREATE INDEX "users_sites_parent_idx" ON "users_sites" USING btree ("parent_id");
-  ALTER TABLE "media" DROP COLUMN "_objectkey";`)
+  CREATE INDEX "users_sites_parent_idx" ON "users_sites" USING btree ("parent_id");`)
 }
 
 export async function down({ db, payload, req }: MigrateDownArgs): Promise<void> {
@@ -452,7 +451,6 @@ export async function down({ db, payload, req }: MigrateDownArgs): Promise<void>
   DROP TABLE "_pages_v_blocks_thread_band_colors_locales" CASCADE;
   DROP TABLE "_pages_v_blocks_thread_band" CASCADE;
   DROP TABLE "users_sites" CASCADE;
-  ALTER TABLE "media" ADD COLUMN "_objectkey" varchar;
   ALTER TABLE "users" DROP COLUMN "role";
   DROP TYPE "public"."enum_pages_blocks_closing_cta_surface";
   DROP TYPE "public"."enum_pages_blocks_rich_text_surface";
