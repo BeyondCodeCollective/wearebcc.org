@@ -14,12 +14,18 @@ import { EventRow } from "./EventRow";
 import s from "./EventList.module.css";
 import l from "./RowList.module.css";
 
-type Props = { content: EventListContent; sessions: SessionEvent[]; now: number };
+type Props = {
+  content: EventListContent;
+  sessions: SessionEvent[];
+  now: number;
+  /** The section's id on the page, for #links. */
+  id?: string;
+};
 
 type Filter = "all" | EventTag;
 
 /** Upcoming sessions as rows, with filter chips. A row leaves once its session starts. */
-export function EventList({ content, sessions, now }: Props) {
+export function EventList({ content, sessions, now, id = "list" }: Props) {
   const [filter, setFilter] = useState<Filter>("all");
   const current = useNow(now);
 
@@ -27,7 +33,7 @@ export function EventList({ content, sessions, now }: Props) {
   const shown = filter === "all" ? upcoming : upcoming.filter((event) => event.tags.includes(filter));
 
   return (
-    <Section id="list" surface="paper-warm" pad="none" className={s.section}>
+    <Section id={id} surface="paper-warm" pad="none" className={s.section}>
       <Sticker sticker={content.sticker} className={s.sticker} />
       <div role="group" aria-label={content.filterLabel} className={s.filters}>
         {content.filters.map((option) => (

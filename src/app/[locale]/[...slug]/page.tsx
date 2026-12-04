@@ -1,0 +1,39 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { pageAlternates } from "@/lib/seo";
+import { LOCALES, type Locale } from "@/payload/sites";
+import { BlocksPage } from "@/v01/pages/BlocksPage";
+import { loadPage } from "@/v01/lib/cms";
+
+type Props = { params: Promise<{ locale: string; slug: string[] }> };
+
+/**
+ * Any page made in the CMS, by this site and its slug: /en/<slug> and, once the page
+ * has Spanish, /es/<slug>. Routes with their own folder under [locale] take precedence.
+ */
+async function load(params: Props["params"]) {
+  const { locale, slug } = await params;
+  const path = slug.join("/");
+  // Home is served at /en and /es by the page beside this folder.
+  if (path === "home" || !LOCALES.includes(locale as Locale)) return undefined;
+  const page = await loadPage(path, locale as Locale);
+  return typeof page === "object" ? { page, locale, path } : undefined;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const loaded = await load(params);
+  if (!loaded) return {};
+  const { page, locale, path } = loaded;
+  const alternates = pageAlternates(locale, `/${path}`);
+  return {
+    title: `${page.title} | Beyond Code Collective`,
+    description: page.description,
+    alternates: page.locales.length > 1 ? alternates : { canonical: alternates.canonical },
+  };
+}
+
+export default async function Page({ params }: Props) {
+  const loaded = await load(params);
+  if (!loaded) notFound();
+  return <BlocksPage content={loaded.page} />;
+}

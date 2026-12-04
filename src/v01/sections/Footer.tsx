@@ -67,7 +67,17 @@ export function Footer({ content }: Props) {
 
         <div className={cx(p.mono, s.legal)}>
           {content.legal.map((line) => (
-            <p key={line}>{line}</p>
+            <p key={line}>
+              {line.split(/(EIN [\d-]+)/).map((part, i) =>
+                i % 2 ? (
+                  <span key={i} className={s.nowrap}>
+                    {part}
+                  </span>
+                ) : (
+                  part
+                ),
+              )}
+            </p>
           ))}
         </div>
       </div>

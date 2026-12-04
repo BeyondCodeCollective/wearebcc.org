@@ -25,7 +25,7 @@ export function buildArticle(post: NewsPost, others: NewsPost[]): ArticlePageCon
     label: link.label,
     description: link.description,
     href: link.url,
-    external: true,
+    external: /^https?:/i.test(link.url),
   }));
   if (post.linkUrl) {
     links.push({
