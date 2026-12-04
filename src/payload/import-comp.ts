@@ -4,11 +4,11 @@
  * Every GFX block type has a Payload block (see MATCHED); an unknown type is skipped and listed, and so is any
  * field the Payload block has no place for. Photos and logos are uploaded once each to the Media collection
  * (Vercel Blob when PAYLOAD_READ_WRITE_TOKEN is set, local disk otherwise) and swapped for media IDs. A file
- * already in Media (matched by its source tag, then filename) is reused. --dry-run uploads nothing. English only.
+ * already in Media (matched by its source tag, then filename plus filesize) is reused. --dry-run uploads nothing. English only.
  * Run: npx payload run src/payload/import-comp.ts -- [spec.json] [--site bcc] [--slug home] [--dry-run]
  * Safe to re-run: it updates the draft in place.
  */
-import { existsSync, readFileSync } from "fs";
+import { existsSync, readFileSync, statSync } from "fs";
 import path from "path";
 
 type Json = Record<string, any>;
@@ -213,14 +213,20 @@ try {
   console.warn(`Dry run could not reach the database, so reuse is not checked: ${(err as Error).message}`);
 }
 
-/** Media doc for a file already uploaded: the source tag first, then the filename on the same brand. */
+/** Media doc for a file already uploaded: the source tag first, then the same filename and filesize on the same brand. */
 const findMedia = async (src: string, file: string) => {
   if (!payload) return undefined;
   const bySource = await payload.find({ collection: "media", where: { source: { equals: `gfx:${src}` } }, limit: 1, depth: 0 });
   if (bySource.docs[0]) return bySource.docs[0];
   const byName = await payload.find({
     collection: "media",
-    where: { and: [{ filename: { equals: path.basename(file) } }, { brand: { equals: site } }] },
+    where: {
+      and: [
+        { filename: { equals: path.basename(file) } },
+        { filesize: { equals: statSync(file).size } },
+        { brand: { equals: site } },
+      ],
+    },
     limit: 1,
     depth: 0,
   });
