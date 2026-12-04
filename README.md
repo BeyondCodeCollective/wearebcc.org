@@ -85,6 +85,20 @@ rm /tmp/preview.env
 
 `PAYLOAD_SECRET` is a sensitive variable that Vercel won't pull, so the seed uses the one in `.env.local`. To confirm the seed worked, check that the preview's `/en` HTML contains `/api/cms/media/file` URLs.
 
+### Importing a GFX comp as a draft
+
+`src/payload/import-comp.ts` turns a GFX1000 home spec into a draft of a Pages document, so the published page is untouched until someone publishes it in the admin. It keeps the block types both sides share (hero, statement, cards, stats, split, logos, columns), maps each field onto the Payload block, and skips the rest: photos and logos are not uploaded yet, and GFX-only blocks (glance, faq, cta, richtext, threadband) are left out. Both lists are printed. English only.
+
+```bash
+# Print the mapped blocks and the skipped fields, write nothing
+npx payload run src/payload/import-comp.ts -- --dry-run
+
+# Save as a draft; args after -- are the spec path, --site (default bcc) and --slug (default home)
+npx payload run src/payload/import-comp.ts -- /path/to/spec_B.json --slug home
+```
+
+The default spec is `spec_A.json` in the GFX1000 repo. The write goes to whatever `DATABASE_URI` points at, so try it on a scratch database first. Re-running updates the same draft.
+
 ## Project Documentation
 
 For a comprehensive guide to the brand system, voice rules, quiz logic, course mappings, safety measures, and infrastructure — see **[BCC.md](./BCC.md)**.
