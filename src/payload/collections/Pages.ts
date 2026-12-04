@@ -1,4 +1,5 @@
 import type { CollectionConfig } from "payload";
+import { readPublishedOrOwnSite, createOwnSite, writeOwnSite } from "../access";
 import { BeyondReadyHero } from "../blocks/BeyondReadyHero";
 import { BeyondReadyRoles } from "../blocks/BeyondReadyRoles";
 import { BeyondReadySkills } from "../blocks/BeyondReadySkills";
@@ -64,6 +65,11 @@ import { SignupSteps } from "../blocks/SignupSteps";
 import { SignupTiles } from "../blocks/SignupTiles";
 import { Statement } from "../blocks/Statement";
 import { VolunteerClosing } from "../blocks/VolunteerClosing";
+import { Glance } from "../blocks/Glance";
+import { Faq } from "../blocks/Faq";
+import { ClosingCta } from "../blocks/ClosingCta";
+import { RichText } from "../blocks/RichText";
+import { ThreadBand } from "../blocks/ThreadBand";
 import { VolunteerHero } from "../blocks/VolunteerHero";
 import { VolunteerWays } from "../blocks/VolunteerWays";
 import { anchorField, localizeCopy, siteField, slugField } from "../fields";
@@ -81,7 +87,9 @@ const BLOCKS = [Hero, NextUp, ProgramList, CardGrid, EventList, Statement, Impac
   ImpactReportFrame,
   PartnerHero, PartnerCompany, PartnerWho, PartnerContact,
   SignupBreadcrumb, SignupForm, SignupSteps, SignupTiles,
-  VolunteerHero, VolunteerWays, VolunteerClosing];
+  VolunteerHero, VolunteerWays, VolunteerClosing,
+  // Generic blocks any page can use; they match GFX1000's glance, faq, cta, richtext and threadband.
+  Glance, Faq, ClosingCta, RichText, ThreadBand];
 
 /**
  * A page is a slug and an ordered list of blocks, served at /en/<slug> and /es/<slug>
@@ -96,6 +104,7 @@ export const Pages: CollectionConfig = {
   slug: "pages",
   admin: { useAsTitle: "title", defaultColumns: ["title", "site", "slug", "updatedAt"] },
   indexes: [{ fields: ["site", "slug"], unique: true }],
+  access: { read: readPublishedOrOwnSite, create: createOwnSite, update: writeOwnSite, delete: writeOwnSite },
   versions: { drafts: true },
   hooks: {
     afterChange: [

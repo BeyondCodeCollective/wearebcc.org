@@ -76,6 +76,11 @@ import type {
   VolunteerClosingBlock,
   VolunteerHeroBlock,
   VolunteerWaysBlock,
+  ClosingCtaBlock,
+  FaqBlock,
+  GlanceBlock,
+  RichTextBlock,
+  ThreadBandBlock,
 } from "@/payload-types";
 import { LOCALES, THIS_SITE, type Locale } from "@/payload/sites";
 import { codeAlong } from "../content/codeAlong";
@@ -134,6 +139,10 @@ import type {
   BeyondReadyWhyContent,
 } from "../content/beyondReady.types";
 import type { FaqContent } from "../sections/beyondShared/Faq";
+import type { BeyondTheGameGlanceContent } from "../content/beyondTheGame.types";
+import type { ClosingCtaContent } from "../sections/generic/ClosingCta";
+import type { RichTextContent } from "../sections/generic/RichText";
+import type { ThreadBandContent } from "../sections/generic/ThreadBand";
 import { home } from "../content/home";
 import {
   btgApplyFromCms,
@@ -1120,6 +1129,36 @@ export function btmWaysFromCms(block: BtmWaysBlock): WaysContent & { surface: Su
   };
 }
 
+/* Generic blocks, shared by any page and by GFX1000 comps. */
+
+export function glanceFromCms(block: GlanceBlock): BeyondTheGameGlanceContent {
+  return { label: block.label, items: block.items.map((item) => ({ label: item.label, value: item.value, note: opt(item.note) })) };
+}
+
+export function faqFromCms(block: FaqBlock): FaqContent {
+  return {
+    headline: block.headline,
+    items: block.items.map((item) => ({ question: item.question, answer: opt(item.answer), open: item.open || undefined })),
+  };
+}
+
+export function closingCtaFromCms(block: ClosingCtaBlock): ClosingCtaContent {
+  return { headline: block.headline, body: opt(block.body), cta: link(block.cta), surface: block.surface };
+}
+
+export function richTextFromCms(block: RichTextBlock): RichTextContent {
+  return {
+    label: opt(block.label),
+    headline: opt(block.headline),
+    paragraphs: block.paragraphs.map((row) => row.text),
+    surface: block.surface,
+  };
+}
+
+export function threadBandFromCms(block: ThreadBandBlock): ThreadBandContent {
+  return { colors: block.colors.map((row) => row.color) };
+}
+
 export function btmClosingFromCms(block: BtmClosingBlock): { headline: string; cta: LinkRef } {
   return { headline: block.headline, cta: link(block.cta) };
 }
@@ -1148,6 +1187,7 @@ const ANCHORS: Partial<Record<PageBlock["blockType"], string>> = {
   beyondReadyWhy: "why",
   beyondReadyFaq: "faq",
   beyondReadyJoin: "join",
+  faq: "faq",
 };
 
 type PageBlock = NonNullable<Page["layout"]>[number];
@@ -1302,6 +1342,16 @@ function toSection(block: PageBlock, events: Event[]): SectionBlock | undefined 
       return { type: "volunteerWays", key, id, content: volunteerWaysFromCms(block) };
     case "volunteerClosing":
       return { type: "volunteerClosing", key, id, content: volunteerClosingFromCms(block) };
+    case "glance":
+      return { type: "glance", key, id, content: glanceFromCms(block) };
+    case "faq":
+      return { type: "faq", key, id, content: faqFromCms(block) };
+    case "closingCta":
+      return { type: "closingCta", key, id, content: closingCtaFromCms(block) };
+    case "richText":
+      return { type: "richText", key, id, content: richTextFromCms(block) };
+    case "threadBand":
+      return { type: "threadBand", key, id, content: threadBandFromCms(block) };
     default:
       return undefined;
   }

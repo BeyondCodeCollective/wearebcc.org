@@ -44,6 +44,9 @@ import type {
   BeyondTheGameTeamContent,
 } from "./beyondTheGame.types";
 import type { FaqContent } from "../sections/beyondShared/Faq";
+import type { ClosingCtaContent } from "../sections/generic/ClosingCta";
+import type { RichTextContent } from "../sections/generic/RichText";
+import type { ThreadBandContent } from "../sections/generic/ThreadBand";
 import type { WaysContent } from "./donate.types";
 import type { SimplePageContent } from "./simple.types";
 import type {
@@ -161,7 +164,12 @@ export type SectionBlock =
   | Section<"signupTiles", { tiles: SignupPageContent["tiles"] }>
   | Section<"volunteerHero", Pick<SimplePageContent, "hero" | "actions">>
   | Section<"volunteerWays", WaysContent & { surface: Surface }>
-  | Section<"volunteerClosing", SimplePageContent["closing"]>;
+  | Section<"volunteerClosing", SimplePageContent["closing"]>
+  | Section<"glance", BeyondTheGameGlanceContent>
+  | Section<"faq", FaqContent>
+  | Section<"closingCta", ClosingCtaContent>
+  | Section<"richText", RichTextContent>
+  | Section<"threadBand", ThreadBandContent>;
 
 /** A page made of blocks: the chrome and its sections in order. */
 export type BlocksPageContent = PageChrome & { blocks: SectionBlock[] };

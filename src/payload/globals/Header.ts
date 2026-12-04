@@ -1,4 +1,5 @@
 import type { GlobalConfig } from "payload";
+import { adminOnly } from "../access";
 import { linkField, localizeCopy } from "../fields";
 import { revalidate } from "../sites";
 
@@ -8,7 +9,7 @@ import { revalidate } from "../sites";
  */
 export const Header: GlobalConfig = {
   slug: "header",
-  access: { read: () => true },
+  access: { read: () => true, update: adminOnly },
   hooks: { afterChange: [async () => revalidate([""]) ] },
   fields: localizeCopy([
     { name: "strip", type: "array", admin: { description: "The lines in the top strip." }, fields: [{ name: "text", type: "text", required: true }] },

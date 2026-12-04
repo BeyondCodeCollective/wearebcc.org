@@ -36,6 +36,9 @@ import { Hero as EventsHero } from "../sections/events/Hero";
 import { NeverMiss } from "../sections/events/NeverMiss";
 import { Apply as BtgApply } from "../sections/beyondTheGame/Apply";
 import { Glance as BtgGlance } from "../sections/beyondTheGame/Glance";
+import { ClosingCta } from "../sections/generic/ClosingCta";
+import { RichText } from "../sections/generic/RichText";
+import { ThreadBand } from "../sections/generic/ThreadBand";
 import { Hero as BtgHero } from "../sections/beyondTheGame/Hero";
 import { Path as BtgPath } from "../sections/beyondTheGame/Path";
 import { StagePicker as BtgStages } from "../sections/beyondTheGame/StagePicker";
@@ -243,6 +246,16 @@ function Section({ block }: { block: SectionBlock }) {
       return <Ways content={{ ...block.content, id: block.id }} surface={block.content.surface} />;
     case "volunteerClosing":
       return <BringCenter content={block.content} />;
+    case "glance":
+      return <BtgGlance content={block.content} now={RENDERED_AT} />;
+    case "faq":
+      return <Faq id={block.id} content={block.content} />;
+    case "closingCta":
+      return <ClosingCta id={block.id} content={block.content} />;
+    case "richText":
+      return <RichText id={block.id} content={block.content} />;
+    case "threadBand":
+      return <ThreadBand content={block.content} />;
   }
 }
 
