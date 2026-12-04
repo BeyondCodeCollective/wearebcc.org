@@ -8,6 +8,7 @@ import * as migration_20261203_031126_program_list_picks from './20261203_031126
 import * as migration_20261203_032800_about_page from './20261203_032800_about_page';
 import * as migration_20261203_034949_pages_into_cms from './20261203_034949_pages_into_cms';
 import * as migration_20261204_031022_roles_and_generic_blocks from './20261204_031022_roles_and_generic_blocks';
+import * as migration_20261204_033911_restore_blob_object_key from './20261204_033911_restore_blob_object_key';
 
 export const migrations = [
   {
@@ -58,6 +59,11 @@ export const migrations = [
   {
     up: migration_20261204_031022_roles_and_generic_blocks.up,
     down: migration_20261204_031022_roles_and_generic_blocks.down,
-    name: '20261204_031022_roles_and_generic_blocks'
+    name: '20261204_031022_roles_and_generic_blocks',
+  },
+  {
+    up: migration_20261204_033911_restore_blob_object_key.up,
+    down: migration_20261204_033911_restore_blob_object_key.down,
+    name: '20261204_033911_restore_blob_object_key'
   },
 ];
