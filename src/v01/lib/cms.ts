@@ -206,6 +206,8 @@ function image(media: number | Media | null | undefined, position?: string | nul
 }
 
 /** The form's endpoint and messages are code, so they come from the file content. */export function heroFromCms(block: HeroBlock, base: HeroContent): HeroContent {  return {
+    eyebrow: opt(block.eyebrow),
+    surface: block.surface ?? undefined,
     headline: block.headline.map((line) => ({ text: line.text, highlight: line.highlight || undefined })),
     lede: block.lede,
     form: { ...base.form, ...block.form },
@@ -251,6 +253,8 @@ export function pathsFromCms(block: CardGridBlock): PathsContent {
     cards: block.cards.map((card) => ({
       title: card.title.map((row) => row.line),
       titleHighlight: card.titleHighlight || undefined,
+      label: opt(card.label),
+      text: opt(card.text),
       cta: card.cta,
       href: card.href,
       surface: card.surface as Surface,

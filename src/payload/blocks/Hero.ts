@@ -1,5 +1,5 @@
 import type { Block } from "payload";
-import { imageFields, linkField } from "../fields";
+import { imageFields, linkField, surfaceField } from "../fields";
 
 /**
  * Page opener: HeroContent in src/v01/content/types.ts, rendered by src/v01/sections/Hero.
@@ -9,6 +9,7 @@ export const Hero: Block = {
   slug: "hero",
   interfaceName: "HeroBlock",
   fields: [
+    { name: "eyebrow", type: "text", admin: { description: 'A short bracketed line over the headline, for example "[Free for everyone]". Optional.' } },
     {
       name: "headline",
       type: "array",
@@ -33,5 +34,11 @@ export const Hero: Block = {
     },
     linkField("cta"),
     ...imageFields("image"),
+    surfaceField("surface", {
+      required: false,
+      options: ["paper", "paper-warm", "peach", "lemon"],
+      defaultValue: "paper",
+      description: "Light grounds only: the ink button and the photo shade are drawn for them.",
+    }),
   ],
 };

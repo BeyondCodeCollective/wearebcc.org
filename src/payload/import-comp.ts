@@ -32,7 +32,30 @@ const MATCHED: Record<string, string> = {
 };
 
 /** GFX surface names that are also (or map to) a Payload surface option. */
-const SURFACES: Record<string, string> = { cream: "paper", black: "ink", forest: "forest", crimson: "crimson", lemon: "lemon", cobalt: "cobalt", navy: "navy" };
+const SURFACES: Record<string, string> = {
+  cream: "paper",
+  black: "ink",
+  forest: "forest",
+  crimson: "crimson",
+  lemon: "lemon",
+  cobalt: "cobalt",
+  "dark-cobalt": "dark-cobalt",
+  navy: "navy",
+  peach: "peach",
+};
+
+/** Surfaces the hero offers: light grounds only, since its ink button and photo shade are drawn for them. */
+const HERO_SURFACES = new Set(["paper", "paper-warm", "peach", "lemon"]);
+
+/**
+ * Sections that always render on one surface. A comp bg that matches is already honored;
+ * any other is reported, since these sections were designed for their one ground.
+ */
+const FIXED_SURFACE: Record<string, string> = { statement: "ink", impactStats: "forest", mediaSplit: "ink", audienceColumns: "crimson" };
+const checkFixedBg = (n: string, blockType: string, bg: string | undefined) => {
+  if (!bg || SURFACES[bg] === FIXED_SURFACE[blockType]) return;
+  skip(n, "bg", `"${bg}" asked, but ${blockType} always renders on ${FIXED_SURFACE[blockType]}`);
+};
 
 const args = process.argv.slice(2);
 const flag = (name: string) => args.includes(`--${name}`);
@@ -87,10 +110,12 @@ const compact = (o: Json): Json => Object.fromEntries(Object.entries(o).filter((
 /** Each mapper takes one GFX block and returns the Payload block's fields. */
 const MAPPERS: Record<string, (b: Json, n: string) => Json> = {
   hero: (b, n) => {
-    skip(n, "eyebrow", "no field on hero");
-    skip(n, "bg", "no field on hero");
+    const surface = SURFACES[b.bg ?? "cream"];
+    if (b.bg && !HERO_SURFACES.has(surface)) skip(n, "bg", `"${b.bg}" is not a hero surface (paper, paper-warm, peach, lemon)`);
     skip(n, "form.placeholder, form.helper, cta", "required in Payload, absent from the comp");
     return {
+      eyebrow: b.eyebrow,
+      surface: HERO_SURFACES.has(surface) ? surface : "paper",
       headline: (b.lines ?? []).map((text: string, i: number) => ({ text, highlight: i === b.accent })),
       lede: b.text,
       image: image(n, "image", b.image, b.alt, (b.lines ?? []).join(" ")),
@@ -98,22 +123,22 @@ const MAPPERS: Record<string, (b: Json, n: string) => Json> = {
     };
   },
   statement: (b, n) => {
-    skip(n, "bg", "no field on statement");
+    checkFixedBg(n, "statement", b.bg);
     skip(n, "link", "absent from the comp");
     return { headline: b.headline, headlineHighlight: b.emphasis, label: b.label, body: b.text, image: image(n, "image", b.image, b.alt, b.headline) };
   },
   cardGrid: (b, n) => {
-    skip(n, "items[].label, items[].text", "no field on a card");
     skip(n, "items[].cta", "required in Payload, absent from the comp");
     const cards = (b.items ?? []).map((c: Json, i: number) => {
-      const surface = c.bg ? SURFACES[c.bg] : undefined;
+      // A card with no bg is cobalt, as build_web.py draws it.
+      const surface = SURFACES[c.bg ?? "cobalt"];
       if (c.bg && !surface) skip(n, `items[${i}].bg`, `"${c.bg}" is not a Payload surface`);
-      return compact({ title: [{ line: c.title }], href: c.url, surface, image: image(n, `items[${i}].image`, c.image, c.alt, c.title) });
+      return compact({ label: c.label, title: [{ line: c.title }], text: c.text, href: c.url, surface, image: image(n, `items[${i}].image`, c.image, c.alt, c.title) });
     });
     return { headline: b.headline, lede: b.text, cards };
   },
   impactStats: (b, n) => {
-    skip(n, "bg", "no field on impactStats");
+    checkFixedBg(n, "impactStats", b.bg);
     skip(n, "quote.label", "required in Payload, absent from the comp");
     return {
       headline: b.headline,
@@ -122,7 +147,7 @@ const MAPPERS: Record<string, (b: Json, n: string) => Json> = {
     };
   },
   mediaSplit: (b, n) => {
-    skip(n, "bg", "no field on mediaSplit");
+    checkFixedBg(n, "mediaSplit", b.bg);
     return {
       headline: b.headline,
       body: b.text,
@@ -132,7 +157,7 @@ const MAPPERS: Record<string, (b: Json, n: string) => Json> = {
     };
   },
   audienceColumns: (b, n) => {
-    skip(n, "bg", "no field on audienceColumns");
+    checkFixedBg(n, "audienceColumns", b.bg);
     return {
       headline: b.headline,
       columns: (b.items ?? []).map((c: Json, i: number) => ({
