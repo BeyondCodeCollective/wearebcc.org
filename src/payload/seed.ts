@@ -31,7 +31,16 @@ const PUBLIC = path.resolve(process.cwd(), "public");
  * The Media id for a repo image, uploading it the first time. Uploads made before the
  * source field existed are matched by file name, including the -1 a name clash adds.
  */
-async function media(ref?: { src: string; alt: string }) {
+// Uploads run one at a time: blocks map their images with Promise.all, and two parallel
+// uploads of the same file both miss the lookup and clash on the file name.
+let mediaQueue: Promise<unknown> = Promise.resolve();
+function media(ref?: { src: string; alt: string }) {
+  const run = mediaQueue.then(() => mediaOnce(ref));
+  mediaQueue = run.catch(() => undefined);
+  return run;
+}
+
+async function mediaOnce(ref?: { src: string; alt: string }) {
   if (!ref) return null;
   const filename = path.basename(ref.src);
   const ext = path.extname(filename);
