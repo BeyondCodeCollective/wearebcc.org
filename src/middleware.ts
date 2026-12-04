@@ -5,11 +5,12 @@ import { routing } from "./i18n/routing";
 const intlMiddleware = createMiddleware(routing);
 
 const BTG_DECK = "/decks/beyond-the-game_2026-08.html";
+const INNOVATE_IT_DECK = "/decks/innovate-it-github-projects.html";
 
 // Decks that are shareable with no gate at all. Everything else under /decks
 // is partner-only. Add a path here ONLY when the deck is cleared to be public:
 // there is no second check behind this, and no gate page fronting it.
-const UNGATED_DECKS = new Set([BTG_DECK]);
+const UNGATED_DECKS = new Set([BTG_DECK, INNOVATE_IT_DECK]);
 
 export default function middleware(request: NextRequest) {
   // The Beyond the Game deck is shared as /beyond-the-game-deck. Rewritten, not
@@ -19,6 +20,10 @@ export default function middleware(request: NextRequest) {
   const bare = request.nextUrl.pathname.replace(/^\/(en|es)(?=\/|$)/, "");
   if (bare === "/beyond-the-game-deck") {
     return NextResponse.rewrite(new URL(BTG_DECK, request.url));
+  }
+  // Innovate IT session deck (GitHub Projects & legacy code), public, shared as /innovate-it.
+  if (bare === "/innovate-it") {
+    return NextResponse.rewrite(new URL(INNOVATE_IT_DECK, request.url));
   }
   // Instagram link-in-bio landing page (static), shared as /join; /ig is the short link.
   if (bare === "/join") {
@@ -33,6 +38,11 @@ export default function middleware(request: NextRequest) {
   // frames the static report (/impact-report.html) in the site header and footer.
   if (bare === "/impact-report") {
     return NextResponse.rewrite(new URL("/en/impact-report", request.url));
+  }
+  // The Beyond Code Collective overview deck, public at /beyond-code-overview.
+  // Kept out of search with a noindex tag in the file itself.
+  if (bare === "/beyond-code-overview") {
+    return NextResponse.rewrite(new URL("/beyond-code-overview.html", request.url));
   }
   // The dated path the filename used to imply, for links already sent.
   if (bare === "/beyond-the-game_2026-08") {
