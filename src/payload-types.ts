@@ -315,6 +315,7 @@ export interface Media {
    * Leave empty only for a decorative image.
    */
   alt?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -5645,6 +5646,7 @@ export interface MediaSelect<T extends boolean = true> {
   brand?: T;
   source?: T;
   alt?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
