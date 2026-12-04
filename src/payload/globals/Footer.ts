@@ -1,11 +1,12 @@
 import type { GlobalConfig } from "payload";
+import { adminOnly } from "../access";
 import { linkField, localizeCopy } from "../fields";
 import { revalidate } from "../sites";
 
 /** The footer on every v0.1 page: the CMS side of FooterContent. */
 export const Footer: GlobalConfig = {
   slug: "footer",
-  access: { read: () => true },
+  access: { read: () => true, update: adminOnly },
   hooks: { afterChange: [async () => revalidate([""]) ] },
   fields: localizeCopy([
     { name: "logo", type: "upload", relationTo: "media", required: true, admin: { description: "Its alt text comes from the Media item." } },

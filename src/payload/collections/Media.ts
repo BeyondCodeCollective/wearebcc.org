@@ -1,10 +1,11 @@
 import type { CollectionConfig } from "payload";
+import { adminOnly, createOwnBrand, writeOwnBrand } from "../access";
 import { SITES } from "../sites";
 
 /** Photos. Stored in the CMS Blob store when PAYLOAD_READ_WRITE_TOKEN is set, on local disk otherwise. */
 export const Media: CollectionConfig = {
   slug: "media",
-  access: { read: () => true },
+  access: { read: () => true, create: createOwnBrand, update: writeOwnBrand, delete: adminOnly },
   upload: { mimeTypes: ["image/*"] },
   admin: { defaultColumns: ["filename", "alt", "brand"] },
   fields: [

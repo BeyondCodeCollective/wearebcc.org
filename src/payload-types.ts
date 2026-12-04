@@ -241,6 +241,11 @@ export interface Page {
         | VolunteerHeroBlock
         | VolunteerWaysBlock
         | VolunteerClosingBlock
+        | GlanceBlock
+        | FaqBlock
+        | ClosingCtaBlock
+        | RichTextBlock
+        | ThreadBandBlock
       )[]
     | null;
   updatedAt: string;
@@ -2897,6 +2902,118 @@ export interface VolunteerClosingBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GlanceBlock".
+ */
+export interface GlanceBlock {
+  /**
+   * Read by screen readers only. Names the strip.
+   */
+  label: string;
+  items: {
+    /**
+     * The small caption, for example Cost.
+     */
+    label: string;
+    /**
+     * The fact, for example Always free.
+     */
+    value: string;
+    note?: string | null;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'glance';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FaqBlock".
+ */
+export interface FaqBlock {
+  headline: string;
+  items: {
+    question: string;
+    answer?: string | null;
+    /**
+     * Opens with the page.
+     */
+    open?: boolean | null;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'faq';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ClosingCtaBlock".
+ */
+export interface ClosingCtaBlock {
+  headline: string;
+  body?: string | null;
+  cta: {
+    label: string;
+    href: string;
+  };
+  surface: 'paper' | 'paper-warm' | 'ink' | 'navy' | 'cobalt' | 'lemon' | 'forest' | 'crimson' | 'peach';
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'closingCta';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "RichTextBlock".
+ */
+export interface RichTextBlock {
+  /**
+   * Small mono caption beside the headline.
+   */
+  label?: string | null;
+  headline?: string | null;
+  paragraphs: {
+    text: string;
+    id?: string | null;
+  }[];
+  surface: 'paper' | 'paper-warm' | 'ink' | 'navy' | 'cobalt' | 'lemon' | 'forest' | 'crimson' | 'peach';
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'richText';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ThreadBandBlock".
+ */
+export interface ThreadBandBlock {
+  colors: {
+    color: string;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'threadBand';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "news".
  */
 export interface News {
@@ -2983,6 +3100,14 @@ export interface News {
  */
 export interface User {
   id: number;
+  /**
+   * Admins manage users, the header, the footer and every site. Editors work on their sites only.
+   */
+  role: 'admin' | 'editor';
+  /**
+   * The sites an editor can work on. Admins can work on every site.
+   */
+  sites?: ('bcc' | 'bgc')[] | null;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -3188,6 +3313,11 @@ export interface PagesSelect<T extends boolean = true> {
         volunteerHero?: T | VolunteerHeroBlockSelect<T>;
         volunteerWays?: T | VolunteerWaysBlockSelect<T>;
         volunteerClosing?: T | VolunteerClosingBlockSelect<T>;
+        glance?: T | GlanceBlockSelect<T>;
+        faq?: T | FaqBlockSelect<T>;
+        closingCta?: T | ClosingCtaBlockSelect<T>;
+        richText?: T | RichTextBlockSelect<T>;
+        threadBand?: T | ThreadBandBlockSelect<T>;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -5257,6 +5387,93 @@ export interface VolunteerClosingBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GlanceBlock_select".
+ */
+export interface GlanceBlockSelect<T extends boolean = true> {
+  label?: T;
+  items?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        note?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FaqBlock_select".
+ */
+export interface FaqBlockSelect<T extends boolean = true> {
+  headline?: T;
+  items?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        open?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ClosingCtaBlock_select".
+ */
+export interface ClosingCtaBlockSelect<T extends boolean = true> {
+  headline?: T;
+  body?: T;
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  surface?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "RichTextBlock_select".
+ */
+export interface RichTextBlockSelect<T extends boolean = true> {
+  label?: T;
+  headline?: T;
+  paragraphs?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  surface?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ThreadBandBlock_select".
+ */
+export interface ThreadBandBlockSelect<T extends boolean = true> {
+  colors?:
+    | T
+    | {
+        color?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "events_select".
  */
 export interface EventsSelect<T extends boolean = true> {
@@ -5419,6 +5636,8 @@ export interface MediaSelect<T extends boolean = true> {
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
+  role?: T;
+  sites?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;

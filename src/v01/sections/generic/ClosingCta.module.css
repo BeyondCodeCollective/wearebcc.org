@@ -1,0 +1,36 @@
+.section {
+  padding-block: var(--section-pad-lg);
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-6);
+  align-items: end;
+}
+
+.headline {
+  margin: 0;
+  font-size: clamp(var(--text-52), 8.5vw, 6rem);
+  line-height: 0.88;
+}
+
+.side {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-5);
+}
+
+.body {
+  max-width: 38ch;
+  margin: 0;
+  font-size: var(--text-body-lg);
+  line-height: 1.45;
+  color: var(--surface-fg2);
+}
+
+@media (min-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: var(--space-9);
+  }
+}
