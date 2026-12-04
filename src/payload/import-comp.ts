@@ -1,13 +1,14 @@
 /**
  * Imports a GFX1000 home comp spec (bcc/web/specs/home/spec_A.json) into Payload as a DRAFT
  * of a Pages document, so the published version is untouched until someone publishes in the admin.
- * Every GFX block type has a Payload block (see MATCHED); an unknown type is skipped and listed. Photos and logos are not
- * uploaded yet: image fields are dropped and listed, and so is any field the Payload block has no
- * place for. English only.
+ * Every GFX block type has a Payload block (see MATCHED); an unknown type is skipped and listed, and so is any
+ * field the Payload block has no place for. Photos and logos are uploaded once each to the Media collection
+ * (Vercel Blob when PAYLOAD_READ_WRITE_TOKEN is set, local disk otherwise) and swapped for media IDs. A file
+ * already in Media (matched by its source tag, then filename) is reused. --dry-run uploads nothing. English only.
  * Run: npx payload run src/payload/import-comp.ts -- [spec.json] [--site bcc] [--slug home] [--dry-run]
  * Safe to re-run: it updates the draft in place.
  */
-import { readFileSync } from "fs";
+import { existsSync, readFileSync } from "fs";
 import path from "path";
 
 type Json = Record<string, any>;
@@ -48,33 +49,66 @@ const dryRun = flag("dry-run");
 const spec: Json = JSON.parse(readFileSync(specPath, "utf8"));
 const skipped: string[] = [];
 const skip = (block: string, field: string, why: string) => skipped.push(`${block}.${field}: ${why}`);
+
+/** Image paths resolve against the spec's folder, then web/comps (photos/, logos/), as build_web.py does. */
+const specDir = path.dirname(specPath);
+const compsDir = specPath.includes(`${path.sep}web${path.sep}`)
+  ? path.join(specPath.slice(0, specPath.lastIndexOf(`${path.sep}web${path.sep}`)), "web", "comps")
+  : specDir;
+const MEDIA_TOKEN = "\u0000media:";
+/** Spec image path to its resolved file and the first alt text seen for it. */
+const images = new Map<string, { file: string; alt: string; altIsFallback: boolean }>();
+
+/**
+ * Registers an image and returns a placeholder swapped for the media ID after upload. A remote URL or a
+ * missing file is warned about and returns undefined, so that field is left empty and the run goes on.
+ */
+const image = (block: string, field: string, src: string | undefined, alt: string | undefined, fallbackAlt: string | undefined): string | undefined => {
+  if (!src) return undefined;
+  if (/^(https?:|data:)/.test(src)) {
+    skip(block, field, `remote image ${src} not uploaded`);
+    return undefined;
+  }
+  const file = [specDir, compsDir].map((root) => path.join(root, src)).find((f) => existsSync(f));
+  if (!file) {
+    skip(block, field, `file not found, field left empty: ${src}`);
+    return undefined;
+  }
+  const known = images.get(src);
+  if (!known || (known.altIsFallback && alt)) {
+    const text = alt || fallbackAlt || path.basename(src, path.extname(src)).replace(/[-_]+/g, " ");
+    images.set(src, { file, alt: text, altIsFallback: !alt });
+    if (!alt) skip(block, field, `no alt in the spec for ${src}, used "${text}"`);
+  }
+  return MEDIA_TOKEN + src;
+};
 const compact = (o: Json): Json => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== undefined));
 
 /** Each mapper takes one GFX block and returns the Payload block's fields. */
 const MAPPERS: Record<string, (b: Json, n: string) => Json> = {
   hero: (b, n) => {
     skip(n, "eyebrow", "no field on hero");
-    skip(n, "image/alt/bg", "image fields dropped; bg has no field");
+    skip(n, "bg", "no field on hero");
     skip(n, "form.placeholder, form.helper, cta", "required in Payload, absent from the comp");
     return {
       headline: (b.lines ?? []).map((text: string, i: number) => ({ text, highlight: i === b.accent })),
       lede: b.text,
+      image: image(n, "image", b.image, b.alt, (b.lines ?? []).join(" ")),
       form: b.form ? { label: b.form.label, submit: b.form.button } : undefined,
     };
   },
   statement: (b, n) => {
     skip(n, "bg", "no field on statement");
-    skip(n, "link, image", "link absent from the comp; image dropped");
-    return { headline: b.headline, headlineHighlight: b.emphasis, label: b.label, body: b.text };
+    skip(n, "link", "absent from the comp");
+    return { headline: b.headline, headlineHighlight: b.emphasis, label: b.label, body: b.text, image: image(n, "image", b.image, b.alt, b.headline) };
   },
   cardGrid: (b, n) => {
-    skip(n, "items[].image/alt", "image fields dropped");
     skip(n, "items[].label, items[].text", "no field on a card");
     skip(n, "items[].cta", "required in Payload, absent from the comp");
     const cards = (b.items ?? []).map((c: Json, i: number) => {
       const surface = c.bg ? SURFACES[c.bg] : undefined;
       if (c.bg && !surface) skip(n, `items[${i}].bg`, `"${c.bg}" is not a Payload surface`);
-      return compact({ title: [{ line: c.title }], href: c.url, surface });
+      return compact({ title: [{ line: c.title }], href: c.url, surface, image: image(n, `items[${i}].image`, c.image, c.alt, c.title) });
     });
     return { headline: b.headline, lede: b.text, cards };
   },
@@ -88,20 +122,21 @@ const MAPPERS: Record<string, (b: Json, n: string) => Json> = {
     };
   },
   mediaSplit: (b, n) => {
-    skip(n, "image/alt/bg", "poster image dropped; bg has no field");
+    skip(n, "bg", "no field on mediaSplit");
     return {
       headline: b.headline,
       body: b.text,
       label: b.label,
+      poster: image(n, "poster", b.image, b.alt, b.headline),
       play: b.button ? { label: b.button.text, href: b.button.url } : undefined,
     };
   },
   audienceColumns: (b, n) => {
     skip(n, "bg", "no field on audienceColumns");
-    skip(n, "items[].image/alt", "image fields dropped");
     return {
       headline: b.headline,
-      columns: (b.items ?? []).map((c: Json) => ({
+      columns: (b.items ?? []).map((c: Json, i: number) => ({
+        image: image(n, `items[${i}].image`, c.image, c.alt, c.title),
         label: c.label,
         title: c.title,
         body: c.text,
@@ -139,9 +174,12 @@ const MAPPERS: Record<string, (b: Json, n: string) => Json> = {
   },
   threadBand: (b) => ({ colors: (b.colors ?? ["#FF9200", "#FFEF00"]).map((color: string) => ({ color })) }),
   logoWall: (b, n) => {
-    skip(n, "items[]", `${(b.items ?? []).length} logos dropped, the field is an upload`);
     skip(n, "ariaLabel", "required in Payload, absent from the comp");
-    return { label: b.label, logos: [] };
+    const logos = (b.items ?? []).flatMap((l: Json, i: number) => {
+      const logo = image(n, `items[${i}].logo`, l.src, l.alt, undefined);
+      return logo ? [{ logo }] : [];
+    });
+    return { label: b.label, logos };
   },
 };
 
@@ -157,23 +195,74 @@ for (const block of spec.blocks ?? []) {
   layout.push({ blockType, ...compact(MAPPERS[blockType](block, n)) });
 }
 
+/** Replaces every media placeholder in the layout with its ID (deep, in place). */
+const swapMedia = (node: any, ids: Map<string, number | string>): void => {
+  for (const [k, v] of Object.entries(node ?? {})) {
+    if (typeof v === "string" && v.startsWith(MEDIA_TOKEN)) node[k] = ids.get(v.slice(MEDIA_TOKEN.length));
+    else if (v && typeof v === "object") swapMedia(v, ids);
+  }
+};
+
+const { getPayload } = await import("payload");
+const { default: config } = await import("../payload.config");
+let payload: Awaited<ReturnType<typeof getPayload>> | undefined;
+try {
+  payload = await getPayload({ config });
+} catch (err) {
+  if (!dryRun) throw err;
+  console.warn(`Dry run could not reach the database, so reuse is not checked: ${(err as Error).message}`);
+}
+
+/** Media doc for a file already uploaded: the source tag first, then the filename on the same brand. */
+const findMedia = async (src: string, file: string) => {
+  if (!payload) return undefined;
+  const bySource = await payload.find({ collection: "media", where: { source: { equals: `gfx:${src}` } }, limit: 1, depth: 0 });
+  if (bySource.docs[0]) return bySource.docs[0];
+  const byName = await payload.find({
+    collection: "media",
+    where: { and: [{ filename: { equals: path.basename(file) } }, { brand: { equals: site } }] },
+    limit: 1,
+    depth: 0,
+  });
+  return byName.docs[0];
+};
+
+const ids = new Map<string, number | string>();
+const uploads: string[] = [];
+const reused: string[] = [];
+for (const [src, { file, alt }] of images) {
+  const found = await findMedia(src, file);
+  if (found) {
+    ids.set(src, found.id);
+    reused.push(src);
+  } else {
+    uploads.push(src);
+    if (!dryRun && payload) {
+      const doc = await payload.create({ collection: "media", data: { brand: site, source: `gfx:${src}`, alt } as never, filePath: file });
+      ids.set(src, doc.id);
+    }
+  }
+}
+const mediaReport = `Media: ${uploads.length} ${dryRun ? "would upload" : "uploaded"}, ${reused.length} reused (${images.size} unique files)` +
+  `${uploads.length ? `\n  ${dryRun ? "would upload" : "uploaded"}: ${uploads.join(", ")}` : ""}${reused.length ? `\n  reused: ${reused.join(", ")}` : ""}`;
+
 if (dryRun) {
+  swapMedia(layout, ids);
   console.log(JSON.stringify({ site, slug, title: spec.title, layout }, null, 2));
-  console.log(`\nMapped ${layout.length} blocks: ${layout.map((b) => b.blockType).join(", ")}`);
+  console.log(`\n${mediaReport}`);
+  console.log(`Mapped ${layout.length} blocks: ${layout.map((b) => b.blockType).join(", ")}`);
   console.log(`GFX-only, skipped: ${gfxOnly.join(", ") || "none"}`);
   console.log(`Skipped fields (${skipped.length}):\n  ${skipped.join("\n  ")}`);
   process.exit(0);
 }
 
-const { getPayload } = await import("payload");
-const { default: config } = await import("../payload.config");
-const payload = await getPayload({ config });
-
+swapMedia(layout, ids);
+console.log(mediaReport);
 const where = { site: { equals: site }, slug: { equals: slug } };
-const existing = await payload.find({ collection: "pages", where, limit: 1, draft: true });
+const existing = await payload!.find({ collection: "pages", where, limit: 1, draft: true });
 // A draft save skips required-field validation, so blocks the comp only half fills still land.
 const data = { title: spec.title, site, slug, layout, _status: "draft" as const } as never;
-if (existing.docs[0]) await payload.update({ collection: "pages", id: existing.docs[0].id, data, draft: true, locale: "en" });
-else await payload.create({ collection: "pages", data, draft: true, locale: "en" });
+if (existing.docs[0]) await payload!.update({ collection: "pages", id: existing.docs[0].id, data, draft: true, locale: "en" });
+else await payload!.create({ collection: "pages", data, draft: true, locale: "en" });
 console.log(`Saved ${site}/${slug} as a draft: ${layout.map((b) => b.blockType).join(", ")} (GFX-only skipped: ${gfxOnly.join(", ") || "none"}; ${skipped.length} fields skipped)`);
 process.exit(0);
