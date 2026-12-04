@@ -1,0 +1,31 @@
+.statement {
+  max-width: 75rem;
+  font-size: var(--donate-statement);
+  line-height: 0.95;
+  text-wrap: pretty;
+}
+
+.cobalt {
+  color: var(--fg-accent);
+}
+
+.forest {
+  color: var(--bg-forest);
+}
+
+.section {
+  position: relative;
+}
+
+.sticker {
+  display: none;
+}
+
+@media (min-width: 1440px) {
+  .sticker {
+    display: block;
+    bottom: calc(var(--space-8) * -1);
+    right: calc(var(--gutter) + var(--space-4) + var(--space-3));
+    width: clamp(100px, 9.7vw, 140px);
+  }
+}

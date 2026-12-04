@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
 import landing from "@/messages/en/landing.json";
+import { newsPosts } from "@/v01/lib/cms";
 
 const BASE = "https://www.wearebcc.org";
 const LOCALES = ["en", "es"] as const;
 
 // Indexable marketing surfaces only. Anything carrying robots noindex
-// (platform, partners, rancho-cordova, theo-tech, links) stays
+// (platform, Spanish partners, rancho-cordova, theo-tech, links) stays
 // out: listing a noindex URL in the sitemap just asks Google to crawl a page
 // it is then told to drop. Gated pages and app surfaces stay out too.
 const PAGES = [
@@ -22,20 +23,23 @@ const PAGES = [
   "/terms",
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const newsItems = (landing.news?.items ?? []) as {
-    slug?: string;
-    date?: string;
-    draft?: boolean;
-  }[];
-  const paths = [
-    ...PAGES,
-    ...newsItems
-      .filter((p) => p.slug && !p.draft)
-      .map((p) => `/news/${p.slug}`),
-  ];
+// v0.1 pages that exist, or are indexable, in English only. Spanish has no
+// version of the first four, and Spanish /partners is still the gated preview.
+const ENGLISH_ONLY_PAGES = ["/events", "/about", "/sign-up", "/partners", "/volunteer", "/contact", "/beyond-the-music"];
 
-  return paths.flatMap((path) =>
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  // The CMS's published posts, or the messages' when it has none. Drafts stay out.
+  const posts = await newsPosts("en", landing.news?.items);
+  const paths = [...PAGES, ...posts.map((p) => `/news/${p.slug}`)];
+
+  const englishOnly = ENGLISH_ONLY_PAGES.map((path) => ({
+    url: `${BASE}/en${path}`,
+    lastModified: new Date(),
+    changeFrequency: "weekly" as const,
+    priority: 0.7,
+  }));
+
+  const bothLocales = paths.flatMap((path) =>
     LOCALES.map((locale) => ({
       url: `${BASE}/${locale}${path}`,
       lastModified: new Date(),
@@ -48,4 +52,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     })),
   );
+
+  return [...bothLocales, ...englishOnly];
 }

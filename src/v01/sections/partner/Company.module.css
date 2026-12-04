@@ -1,0 +1,116 @@
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-7);
+}
+
+.headline {
+  font-size: var(--text-h2);
+}
+
+.promise {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.promiseTitle {
+  font-size: var(--text-title);
+}
+
+.note {
+  font-size: var(--text-mono-xs);
+  white-space: nowrap;
+  color: var(--surface-fg);
+}
+
+/* The window the ticker slides behind. */
+.viewport {
+  margin-top: var(--space-7);
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: ticker 54s linear infinite;
+  will-change: transform;
+}
+
+.viewport:hover .track,
+.viewport:focus-within .track {
+  animation-play-state: paused;
+}
+
+/* Each list ends with the gap that sits between tiles, so one list is exactly half the track. */
+.logos {
+  display: flex;
+  flex: none;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  padding-inline-end: var(--space-3);
+  list-style: none;
+}
+
+.logo {
+  flex: none;
+  width: 12.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 76px;
+  padding: 0 var(--space-3);
+  border: var(--rule) solid color-mix(in srgb, var(--surface-fg) 50%, transparent);
+  border-radius: var(--radius-xs);
+  background: var(--bcc-cream);
+}
+
+.image {
+  width: auto;
+  max-width: 80%;
+  height: auto;
+  max-height: var(--logo-h);
+  object-fit: contain;
+}
+
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 559px) {
+  .logo {
+    width: 10rem;
+  }
+}
+
+/* Without motion: the still grid, one copy. */
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    width: auto;
+    animation: none;
+  }
+
+  .logos {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    padding-inline-end: 0;
+  }
+
+  .logo {
+    width: auto;
+  }
+
+  .copy {
+    display: none;
+  }
+}

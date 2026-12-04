@@ -34,9 +34,10 @@ export default function middleware(request: NextRequest) {
       new URL("/join?utm_source=instagram&utm_medium=social&utm_campaign=linkinbio", request.url),
     );
   }
-  // The six month impact report is a public static page, shared as /impact-report.
+  // The six month impact report is shared as /impact-report: the site page that
+  // frames the static report (/impact-report.html) in the site header and footer.
   if (bare === "/impact-report") {
-    return NextResponse.rewrite(new URL("/impact-report.html", request.url));
+    return NextResponse.rewrite(new URL("/en/impact-report", request.url));
   }
   // The Beyond Code Collective overview deck, public at /beyond-code-overview.
   // Kept out of search with a noindex tag in the file itself.
@@ -105,7 +106,7 @@ export const config = {
   // icon/apple-icon are Next's extensionless metadata routes — the intl
   // redirect must not touch them or the favicon 404s on every page.
   matcher: [
-    "/((?!api|_next|_vercel|icon|apple-icon|.*\\..*).*)",
+    "/((?!api|cms|_next|_vercel|icon|apple-icon|.*\\..*).*)",
     "/decks/:path*",
     // Matched explicitly despite the extension, so the cookie check above runs
     // before the PDF is served.

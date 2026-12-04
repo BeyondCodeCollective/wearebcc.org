@@ -1,0 +1,153 @@
+.layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-7) 4.5rem;
+}
+
+.copy {
+  display: flex;
+  flex: 1 1 23.75rem;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.headline {
+  font-size: clamp(48px, 6.4vw, 96px);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+
+.intro {
+  max-width: 23.75rem;
+  font-size: var(--text-19);
+  line-height: var(--leading-body);
+}
+
+.intro a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.intro a:hover {
+  color: var(--surface-link-hover);
+  text-decoration-thickness: 2px;
+}
+
+.address {
+  max-width: 23.75rem;
+  font-size: var(--text-15);
+  line-height: var(--leading-body);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  min-width: 0;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.25rem), 1fr));
+  gap: var(--space-4);
+  width: 100%;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.label {
+  font-size: 11px;
+  line-height: 15px;
+  letter-spacing: 0.04em;
+}
+
+.control {
+  width: 100%;
+  height: var(--control-h-lg);
+  padding: 0 var(--space-4);
+  border: var(--rule) solid var(--surface-rule);
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--surface-fg);
+  font-family: inherit;
+  font-size: var(--text-body);
+}
+
+.control::placeholder {
+  color: var(--surface-fg3);
+  opacity: 1;
+}
+
+.message {
+  height: 132px;
+  padding: 14px var(--space-4);
+  resize: vertical;
+}
+
+.formWrap {
+  display: flex;
+  flex: 1 1 32.5rem;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 47.5rem;
+  min-width: 0;
+}
+
+/* Honeypot: off screen for people, still in the form for bots. */
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.done {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-block: var(--space-4);
+  border-block: var(--rule) solid var(--surface-rule);
+}
+
+.doneTitle {
+  font-size: var(--text-title);
+}
+
+.error {
+  font-size: var(--text-body-sm);
+  font-weight: var(--weight-medium);
+}
+
+.section {
+  position: relative;
+}
+
+.submit {
+  height: 52px;
+  padding: 0 30px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+
+.sticker {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .sticker {
+    display: block;
+    top: calc(var(--space-8) * -1);
+    right: calc(var(--gutter) + var(--space-5));
+    width: clamp(80px, 9vw, 130px);
+  }
+}

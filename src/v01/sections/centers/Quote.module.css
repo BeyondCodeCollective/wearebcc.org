@@ -1,0 +1,35 @@
+.section {
+  padding-bottom: var(--section-pad-lg);
+}
+
+.figure {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6) var(--space-9);
+}
+
+.portrait {
+  flex: 0 1 21.25rem;
+  width: 100%;
+  max-width: 21.25rem;
+  height: 25rem;
+}
+
+.words {
+  display: flex;
+  flex: 1 1 30rem;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.quote {
+  font-size: clamp(2rem, 4.8vw, 4.5rem);
+  line-height: 1;
+  text-transform: none;
+}
+
+.caption {
+  font-size: var(--text-mono-sm);
+}

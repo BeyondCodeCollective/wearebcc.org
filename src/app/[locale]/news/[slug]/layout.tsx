@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getMessages } from "next-intl/server";
-import { normalizeNews } from "@/lib/news";
+import { normalizeNews, type NewsPost } from "@/lib/news";
+import { newsPosts } from "@/v01/lib/cms";
+
+/** English reads the CMS (falling back to the messages), as the v0.1 page does; Spanish keeps the messages, as its legacy page does. */
+async function postsFor(locale: string, raw: unknown): Promise<NewsPost[]> {
+  return locale === "en" ? newsPosts("en", raw, { includeDrafts: true }) : normalizeNews(raw, { includeDrafts: true });
+}
 
 const SITE_URL = "https://www.wearebcc.org";
 
@@ -14,7 +20,7 @@ export async function generateMetadata({
   const messages = (await getMessages({ locale })) as {
     news?: { items?: unknown };
   };
-  const posts = normalizeNews(messages.news?.items, { includeDrafts: true });
+  const posts = await postsFor(locale, messages.news?.items);
   const post = posts.find((p) => p.slug === slug);
   // Drafts answer 404, so they get no title, description or OG tags
   // either — otherwise the not-found page still advertises the piece.
@@ -70,9 +76,7 @@ export default async function NewsArticleLayout({
   const messages = (await getMessages({ locale })) as {
     news?: { items?: unknown };
   };
-  const post = normalizeNews(messages.news?.items, {
-    includeDrafts: true,
-  }).find((p) => p.slug === slug);
+  const post = (await postsFor(locale, messages.news?.items)).find((p) => p.slug === slug);
 
   // A draft is not a page yet: return a real 404 rather than serving the
   // piece to anyone holding the link.
