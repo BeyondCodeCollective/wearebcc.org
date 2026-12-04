@@ -87,7 +87,7 @@ rm /tmp/preview.env
 
 ### Importing a GFX comp as a draft
 
-`src/payload/import-comp.ts` turns a GFX1000 home spec into a draft of a Pages document, so the published page is untouched until someone publishes it in the admin. It keeps the block types both sides share (hero, statement, cards, stats, split, logos, columns), maps each field onto the Payload block, and skips the rest: photos and logos are not uploaded yet, and GFX-only blocks (glance, faq, cta, richtext, threadband) are left out. Both lists are printed. English only.
+`src/payload/import-comp.ts` turns a GFX1000 home spec into a draft of a Pages document, so the published page is untouched until someone publishes it in the admin. It maps all 12 GFX block types onto their Payload blocks (cta becomes closingCta, cards cardGrid, and so on) and skips what has no place yet: photos and logos are not uploaded, so image fields are dropped and listed. English only.
 
 ```bash
 # Print the mapped blocks and the skipped fields, write nothing

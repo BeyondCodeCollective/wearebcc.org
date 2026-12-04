@@ -1,7 +1,7 @@
 /**
  * Imports a GFX1000 home comp spec (bcc/web/specs/home/spec_A.json) into Payload as a DRAFT
  * of a Pages document, so the published version is untouched until someone publishes in the admin.
- * Only the block types that exist in both places are kept (see MATCHED). Photos and logos are not
+ * Every GFX block type has a Payload block (see MATCHED); an unknown type is skipped and listed. Photos and logos are not
  * uploaded yet: image fields are dropped and listed, and so is any field the Payload block has no
  * place for. English only.
  * Run: npx payload run src/payload/import-comp.ts -- [spec.json] [--site bcc] [--slug home] [--dry-run]
@@ -14,7 +14,7 @@ type Json = Record<string, any>;
 
 const GFX_SPEC = "/Users/fonz.morris/dev/shared/GFX1000/bcc/web/specs/home/spec_A.json";
 
-/** GFX block type to Payload block slug, the matched subset of PAYLOAD in GFX1000 pipeline/build_web.py. */
+/** GFX block type to Payload block slug: PAYLOAD in GFX1000 pipeline/build_web.py, all 12 types. */
 const MATCHED: Record<string, string> = {
   hero: "hero",
   statement: "statement",
@@ -23,6 +23,11 @@ const MATCHED: Record<string, string> = {
   split: "mediaSplit",
   columns: "audienceColumns",
   logos: "logoWall",
+  glance: "glance",
+  faq: "faq",
+  cta: "closingCta",
+  richtext: "richText",
+  threadband: "threadBand",
 };
 
 /** GFX surface names that are also (or map to) a Payload surface option. */
@@ -104,6 +109,35 @@ const MAPPERS: Record<string, (b: Json, n: string) => Json> = {
       })),
     };
   },
+  glance: (b, n) => {
+    if (b.bg && b.bg !== "lemon") skip(n, "bg", "glance is always lemon on the site");
+    return { label: "At a glance", items: (b.items ?? []).map((i: Json) => ({ label: i.k, value: i.v })) };
+  },
+  faq: (b) => ({
+    headline: b.headline ?? "Questions.",
+    items: (b.items ?? []).map((i: Json) => compact({ question: i.q, answer: i.a })),
+  }),
+  closingCta: (b, n) => {
+    const surface = SURFACES[b.bg ?? "lemon"];
+    if (b.bg && !surface) skip(n, "bg", `"${b.bg}" is not a Payload surface`);
+    return {
+      headline: b.headline,
+      body: b.text,
+      cta: b.button ? { label: b.button.text, href: b.button.url } : undefined,
+      surface: surface ?? "lemon",
+    };
+  },
+  richText: (b, n) => {
+    const surface = SURFACES[b.bg ?? "cream"];
+    if (b.bg && !surface) skip(n, "bg", `"${b.bg}" is not a Payload surface`);
+    return {
+      label: b.label,
+      headline: b.headline,
+      paragraphs: (b.paras ?? []).map((text: string) => ({ text })),
+      surface: surface ?? "paper",
+    };
+  },
+  threadBand: (b) => ({ colors: (b.colors ?? ["#FF9200", "#FFEF00"]).map((color: string) => ({ color })) }),
   logoWall: (b, n) => {
     skip(n, "items[]", `${(b.items ?? []).length} logos dropped, the field is an upload`);
     skip(n, "ariaLabel", "required in Payload, absent from the comp");
