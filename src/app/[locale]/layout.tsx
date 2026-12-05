@@ -125,7 +125,7 @@ export default async function LocaleLayout({
     url: "https://www.wearebcc.org",
     logo: "https://www.wearebcc.org/images/bcc-logo-stacked-black.png",
     // Identity details Google can match against the nonprofit registration.
-    taxID: "45-4930539",
+    taxID: "39-4554736",
     nonprofitStatus: "Nonprofit501c3",
     telephone: ORG_ADDRESS.phoneE164,
     email: CONTACT.info,

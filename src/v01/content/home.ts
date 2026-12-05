@@ -120,7 +120,6 @@ export const home: HomeContent = {
       { id: "in-person", label: "In person" },
       { id: "linkedin-live", label: "Streamed on LinkedIn" },
       { id: "open", label: "Open to the public" },
-      { id: "invite-only", label: "Invite only" },
     ],
     // DATES NOT CONFIRMED. Where the design gives no time, timeTbd keeps the
     // event up until the end of its day. An event hides itself once it starts.
@@ -218,7 +217,7 @@ export const home: HomeContent = {
         timeZone: EASTERN,
         dateLabel: { eyebrow: "Starts", value: "Jan" },
         tags: [],
-        meta: ["[8 weeks]", "[Free]", "[Any role]"],
+        meta: ["[8 weeks]", "[Free]", "[18+]"],
         facts: [
           { label: "Starts", value: "January. Exact date to be confirmed." },
           { label: "Length", value: "8 weeks" },
@@ -244,7 +243,7 @@ export const home: HomeContent = {
       {
         title: "Beyond Ready",
         description: "An 8-week course that teaches people in any role to work with AI.",
-        tags: [{ label: "[Any role]" }, { label: "[8 weeks]" }, { label: "[Free]" }, { label: "[Starts Jan]" }],
+        tags: [{ label: "[18+]" }, { label: "[8 weeks]" }, { label: "[Free]" }, { label: "[Starts Jan]" }],
         cta: { label: "Join the waitlist", href: to.beyondReady },
         image: {
           src: `${IMG}/field-ready.jpg`,
@@ -256,7 +255,7 @@ export const home: HomeContent = {
         title: "Beyond Labs",
         description: "Live online workshops, one topic per session.",
         tags: [
-          { label: "[Everyone]" },
+          { label: "[18+]" },
           { label: "[1 session]" },
           // Nov 19 has passed, so this tag hides itself.
           { label: "[Next: Nov 19]", hideAfter: "2026-11-20T00:00:00-05:00" },
@@ -268,7 +267,7 @@ export const home: HomeContent = {
       {
         title: "Beyond Centers",
         description: "Hands-on learning in person. Atlanta, New York, Los Angeles and more.",
-        tags: [{ label: "[Atlanta]" }, { label: "[LA soon]" }, { label: "[NY soon]" }],
+        tags: [{ label: "[All ages]" }, { label: "[National]" }, { label: "[Atlanta]" }, { label: "[LA soon]" }, { label: "[NY soon]" }],
         cta: { label: "See the Centers", href: to.centers },
         image: {
           src: `${IMG}/smiling-group.jpg`,

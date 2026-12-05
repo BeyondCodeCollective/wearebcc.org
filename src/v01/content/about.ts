@@ -8,8 +8,6 @@ const IMG = "/images/v01";
  * About, v0.1. Every word and link on the page lives here.
  * Copy is taken exactly from docs/design/v0-1/S-About-yep3.dc.html.
  *
- * Copy kept as the design has it, for the team to confirm:
- * - "Linda Ackha-Mensah" may be a misspelling of "Ackah" (her LinkedIn URL says ackah).
  */
 export const about: AboutPageContent = {
   header: siteHeader({ current: "About" }),
@@ -226,11 +224,11 @@ export const about: AboutPageContent = {
       tilt: 1.5,
     },
     {
-      name: "Linda Ackha-Mensah",
+      name: "Linda Ackah-Mensah",
       role: "Ecosystem Fellow",
       href: "https://www.linkedin.com/in/linda-ackah-mensah/",
-      linkLabel: "Linda Ackha-Mensah on LinkedIn",
-      image: { src: `${IMG}/team-linda.jpg`, alt: "Linda Ackha-Mensah", position: "center 20%" },
+      linkLabel: "Linda Ackah-Mensah on LinkedIn",
+      image: { src: `${IMG}/team-linda.jpg`, alt: "Linda Ackah-Mensah", position: "center 20%" },
       tone: "peach-warm",
       tilt: -1.5,
     },
