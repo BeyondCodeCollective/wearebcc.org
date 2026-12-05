@@ -1,5 +1,5 @@
 import type { BeyondTheGamePageContent } from "./beyondTheGame.types";
-import { routes, siteFooter, siteHeader } from "./site";
+import { routes, signupFor, siteFooter, siteHeader } from "./site";
 
 /**
  * BeyondTheGame, v0.1. Every word and link on the page lives here.
@@ -23,7 +23,7 @@ export const beyondTheGame: BeyondTheGamePageContent = {
       strong: "Beyond the Game",
       rest: " helps athletes move into tech careers when they leave their sport. Free certifications, career coaching, and people who have made the same move.",
     },
-    primary: { label: "Apply free", href: "#apply" },
+    primary: { label: "Tell me when the next cohort opens", href: signupFor("beyond-the-game") },
     secondary: { label: "How it works", href: "#path" },
     // The design's two photos are files the design tool could not export, so there is no image yet.
     then: { caption: "Then: the team, the schedule, the work." },
@@ -50,7 +50,7 @@ export const beyondTheGame: BeyondTheGamePageContent = {
     intro: "Every athlete leaves the game at a different moment. Pick yours to see where to start.",
     groupLabel: "Where are you in your transition",
     startLabel: "Start with",
-    cta: { label: "Apply for the next cohort", href: "#apply" },
+    cta: { label: "Tell me when it opens", href: signupFor("beyond-the-game") },
     stages: [
       {
         key: "competing",
@@ -175,20 +175,29 @@ export const beyondTheGame: BeyondTheGamePageContent = {
         answer: "No. The path starts from zero, with an instructor in every session.",
         open: true,
       },
-      { question: "Can I start while I’m still competing?" },
-      { question: "What does it cost?" },
-      { question: "Who can apply?" },
+      {
+        question: "Can I start while I’m still competing?",
+        answer: "Yes. Sessions are part-time and fit around a training schedule. Start with one free Beyond Lab, then join a 4-week AI Fundamentals cohort.",
+      },
+      {
+        question: "What does it cost?",
+        answer: "Nothing. Beyond the Game is free to learners, thanks to our partners.",
+      },
+      {
+        question: "Who can apply?",
+        answer: "Athletes at any point in their transition: still competing, just finished, or a few years out. You don’t need a tech background.",
+      },
     ],
   },
 
   apply: {
     headline: ["Your next", "chapter."],
-    body: "Apply in a few minutes on BCC Academy, our learning platform. You finish your forms there after you apply.",
+    body: "Add your name and email and we will write to you when the next cohort opens.",
     aside: {
       title: "Next cohort",
       // The design also has "[Date TBC]" above this line. It is left out until there is a date.
       meta: "Free · Part-time",
-      cta: { label: "Apply on BCC Academy ↗", href: "https://bccacademy.io", external: true },
+      cta: { label: "Tell me when it opens", href: signupFor("beyond-the-game") },
     },
     sponsor: {
       strong: "Leagues, teams, and athletic departments",

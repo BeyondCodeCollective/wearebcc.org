@@ -63,7 +63,7 @@ export const home: HomeContent = {
     headline: "AI is reshaping work.",
     headlineHighlight: "Navigate it with us.",
     // NOT IN DESIGN: the design sets "[Our mission]" as a label over the sentence. Mica asked for one line (2026-11-23).
-    body: "Our mission: to build intergenerational access in the technologies of today and tomorrow.",
+    body: "Our mission: build intergenerational access in the technologies of today and tomorrow.",
     link: { label: "About Beyond Code", href: to.story },
     image: { src: `${IMG}/mission.jpg`, alt: "A group of builders gathered close together, laughing", position: "center 30%" },
   },

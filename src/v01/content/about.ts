@@ -47,7 +47,8 @@ export const about: AboutPageContent = {
       alt: "Cristina Mancini speaking at a Beyond Code event",
       position: "center 30%",
     },
-    quote: "“It's people, not tech, who build the future.”",
+    // Mica picked option 1 of the three quotes sent 2026-12-02 (Rolling Out interview).
+    quote: "“Getting a seat at the table is not enough, and it's never been enough.”",
     name: "Cristina Mancini",
     role: "Founder & CEO",
   },
