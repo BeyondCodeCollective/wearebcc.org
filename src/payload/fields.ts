@@ -1,4 +1,5 @@
 import type { Block, Field } from "payload";
+import { adminOnlyField } from "./access";
 import { SITES, defaultSite, type Site } from "./sites";
 
 /**
@@ -22,6 +23,8 @@ export const siteField = (description = "The site this is published on."): Field
   required: true,
   defaultValue: ({ user }: { user?: { sites?: Site[] | null } | null }) => defaultSite(user),
   options: SITES,
+  // An editor can't move a document to a site they don't hold; writeOwnSite only checks the document as it was.
+  access: { update: adminOnlyField },
   admin: { position: "sidebar", description },
 });
 
@@ -89,11 +92,27 @@ export const imageFields = (name: string): Field[] => [
 ];
 
 /** The v0.1 surface colours, the CMS side of Surface. */
-export const surfaceField = (name = "surface"): Field => ({
+export const SURFACES = ["paper", "paper-warm", "ink", "navy", "cobalt", "dark-cobalt", "lemon", "forest", "crimson", "peach"] as const;
+
+/**
+ * A surface picker. Pass options to limit it to the surfaces a section was designed for, and
+ * required: false with a defaultValue for a section that has always had one fixed surface.
+ */
+export const surfaceField = (
+  name = "surface",
+  {
+    required = true,
+    options = SURFACES,
+    defaultValue,
+    description,
+  }: { required?: boolean; options?: readonly (typeof SURFACES)[number][]; defaultValue?: string; description?: string } = {},
+): Field => ({
   name,
   type: "select",
-  required: true,
-  options: ["paper", "paper-warm", "ink", "navy", "cobalt", "lemon", "forest", "crimson", "peach"],
+  required,
+  options: [...options],
+  ...(defaultValue ? { defaultValue } : {}),
+  ...(description ? { admin: { description } } : {}),
 });
 
 /** When a timed item shows and hides: the CMS side of Timed. */

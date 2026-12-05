@@ -23,6 +23,8 @@ export const CardGrid: Block = {
           fields: [{ name: "line", type: "text", required: true }],
         },
         { name: "titleHighlight", type: "checkbox" },
+        { name: "label", type: "text", admin: { description: 'A short bracketed line over the title, for example "[Build]". Optional.' } },
+        { name: "text", type: "textarea", admin: { description: "One line under the title naming what this path holds. Optional." } },
         { name: "cta", type: "text", required: true },
         { name: "href", type: "text", required: true },
         surfaceField(),

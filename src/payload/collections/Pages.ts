@@ -73,7 +73,7 @@ import { ThreadBand } from "../blocks/ThreadBand";
 import { VolunteerHero } from "../blocks/VolunteerHero";
 import { VolunteerWays } from "../blocks/VolunteerWays";
 import { anchorField, localizeCopy, siteField, slugField } from "../fields";
-import { THIS_SITE, revalidate } from "../sites";
+import { revalidateHooks } from "../sites";
 
 const BLOCKS = [Hero, NextUp, ProgramList, CardGrid, EventList, Statement, ImpactStats, MediaSplit, LogoWall, AudienceColumns, SignupSentence,
   EventsHero, SessionList, EventArchive, EmailSignup,
@@ -106,14 +106,7 @@ export const Pages: CollectionConfig = {
   indexes: [{ fields: ["site", "slug"], unique: true }],
   access: { read: readPublishedOrOwnSite, readVersions: readVersionsOwnSite, create: createOwnSite, update: writeOwnSite, delete: writeOwnSite },
   versions: { drafts: true },
-  hooks: {
-    afterChange: [
-      async ({ doc }) => {
-        if (doc.site !== THIS_SITE || doc._status !== "published") return;
-        await revalidate([doc.slug === "home" ? "" : `/${doc.slug}`]);
-      },
-    ],
-  },
+  hooks: revalidateHooks((doc) => [doc.slug === "home" ? "" : `/${doc.slug}`]),
   fields: localizeCopy([
     { name: "title", type: "text", required: true },
     siteField("The site this page is published on. Its brand comes with it."),

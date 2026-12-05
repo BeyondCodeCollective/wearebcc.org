@@ -390,6 +390,14 @@
           "primaryKey": false,
           "notNull": false
         },
+        "surface": {
+          "name": "surface",
+          "type": "enum_pages_blocks_hero_surface",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'paper'"
+        },
         "anchor": {
           "name": "anchor",
           "type": "varchar",
@@ -503,6 +511,12 @@
       "name": "pages_blocks_hero_locales",
       "schema": "",
       "columns": {
+        "eyebrow": {
+          "name": "eyebrow",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
         "lede": {
           "name": "lede",
           "type": "varchar",
@@ -1950,6 +1964,18 @@
       "name": "pages_blocks_card_grid_cards_locales",
       "schema": "",
       "columns": {
+        "label": {
+          "name": "label",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "text": {
+          "name": "text",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
         "cta": {
           "name": "cta",
           "type": "varchar",
@@ -36206,6 +36232,14 @@
           "primaryKey": false,
           "notNull": false
         },
+        "surface": {
+          "name": "surface",
+          "type": "enum__pages_v_blocks_hero_surface",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false,
+          "default": "'paper'"
+        },
         "anchor": {
           "name": "anchor",
           "type": "varchar",
@@ -36325,6 +36359,12 @@
       "name": "_pages_v_blocks_hero_locales",
       "schema": "",
       "columns": {
+        "eyebrow": {
+          "name": "eyebrow",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
         "lede": {
           "name": "lede",
           "type": "varchar",
@@ -37814,6 +37854,18 @@
       "name": "_pages_v_blocks_card_grid_cards_locales",
       "schema": "",
       "columns": {
+        "label": {
+          "name": "label",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "text": {
+          "name": "text",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
         "cta": {
           "name": "cta",
           "type": "varchar",
@@ -80194,6 +80246,16 @@
         "es"
       ]
     },
+    "public.enum_pages_blocks_hero_surface": {
+      "name": "enum_pages_blocks_hero_surface",
+      "schema": "public",
+      "values": [
+        "paper",
+        "paper-warm",
+        "peach",
+        "lemon"
+      ]
+    },
     "public.enum_pages_blocks_card_grid_cards_surface": {
       "name": "enum_pages_blocks_card_grid_cards_surface",
       "schema": "public",
@@ -80203,6 +80265,7 @@
         "ink",
         "navy",
         "cobalt",
+        "dark-cobalt",
         "lemon",
         "forest",
         "crimson",
@@ -80218,6 +80281,7 @@
         "ink",
         "navy",
         "cobalt",
+        "dark-cobalt",
         "lemon",
         "forest",
         "crimson",
@@ -80276,6 +80340,7 @@
         "ink",
         "navy",
         "cobalt",
+        "dark-cobalt",
         "lemon",
         "forest",
         "crimson",
@@ -80385,6 +80450,7 @@
         "ink",
         "navy",
         "cobalt",
+        "dark-cobalt",
         "lemon",
         "forest",
         "crimson",
@@ -80400,6 +80466,7 @@
         "ink",
         "navy",
         "cobalt",
+        "dark-cobalt",
         "lemon",
         "forest",
         "crimson",
@@ -80415,6 +80482,7 @@
         "ink",
         "navy",
         "cobalt",
+        "dark-cobalt",
         "lemon",
         "forest",
         "crimson",
@@ -80437,6 +80505,16 @@
         "published"
       ]
     },
+    "public.enum__pages_v_blocks_hero_surface": {
+      "name": "enum__pages_v_blocks_hero_surface",
+      "schema": "public",
+      "values": [
+        "paper",
+        "paper-warm",
+        "peach",
+        "lemon"
+      ]
+    },
     "public.enum__pages_v_blocks_card_grid_cards_surface": {
       "name": "enum__pages_v_blocks_card_grid_cards_surface",
       "schema": "public",
@@ -80446,6 +80524,7 @@
         "ink",
         "navy",
         "cobalt",
+        "dark-cobalt",
         "lemon",
         "forest",
         "crimson",
@@ -80461,6 +80540,7 @@
         "ink",
         "navy",
         "cobalt",
+        "dark-cobalt",
         "lemon",
         "forest",
         "crimson",
@@ -80519,6 +80599,7 @@
         "ink",
         "navy",
         "cobalt",
+        "dark-cobalt",
         "lemon",
         "forest",
         "crimson",
@@ -80628,6 +80709,7 @@
         "ink",
         "navy",
         "cobalt",
+        "dark-cobalt",
         "lemon",
         "forest",
         "crimson",
@@ -80643,6 +80725,7 @@
         "ink",
         "navy",
         "cobalt",
+        "dark-cobalt",
         "lemon",
         "forest",
         "crimson",
@@ -80658,6 +80741,7 @@
         "ink",
         "navy",
         "cobalt",
+        "dark-cobalt",
         "lemon",
         "forest",
         "crimson",
@@ -80888,6 +80972,6 @@
     "tables": {},
     "columns": {}
   },
-  "id": "2a3f9f27-26c7-4b87-966f-6a30253d00ad",
+  "id": "27b6bea0-ef34-4bc8-87de-d2832ed131ff",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

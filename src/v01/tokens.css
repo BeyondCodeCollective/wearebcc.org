@@ -285,6 +285,7 @@
 .v01 [data-surface="ink"],
 .v01 [data-surface="navy"],
 .v01 [data-surface="cobalt"],
+.v01 [data-surface="dark-cobalt"],
 .v01 [data-surface="forest"],
 .v01 [data-surface="crimson"] {
   --surface-fg: var(--fg-inverse);
@@ -308,6 +309,12 @@
 
 .v01 [data-surface="cobalt"] {
   --surface-bg: var(--bg-cobalt);
+  --surface-fg3: var(--fg-inverse);
+}
+
+/* The brand's shadowed cobalt, for fields that sit beside cobalt. */
+.v01 [data-surface="dark-cobalt"] {
+  --surface-bg: var(--bg-dark-cobalt);
   --surface-fg3: var(--fg-inverse);
 }
 
