@@ -9,6 +9,7 @@ import * as migration_20261203_032800_about_page from './20261203_032800_about_p
 import * as migration_20261203_034949_pages_into_cms from './20261203_034949_pages_into_cms';
 import * as migration_20261204_031022_roles_and_generic_blocks from './20261204_031022_roles_and_generic_blocks';
 import * as migration_20261204_033911_restore_blob_object_key from './20261204_033911_restore_blob_object_key';
+import * as migration_20261204_035909_comp_fields from './20261204_035909_comp_fields';
 
 export const migrations = [
   {
@@ -64,6 +65,11 @@ export const migrations = [
   {
     up: migration_20261204_033911_restore_blob_object_key.up,
     down: migration_20261204_033911_restore_blob_object_key.down,
-    name: '20261204_033911_restore_blob_object_key'
+    name: '20261204_033911_restore_blob_object_key',
+  },
+  {
+    up: migration_20261204_035909_comp_fields.up,
+    down: migration_20261204_035909_comp_fields.down,
+    name: '20261204_035909_comp_fields'
   },
 ];

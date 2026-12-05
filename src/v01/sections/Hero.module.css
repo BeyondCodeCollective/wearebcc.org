@@ -1,3 +1,8 @@
+.eyebrow {
+  margin-bottom: var(--space-4);
+  color: var(--surface-fg2);
+}
+
 .headline {
   font-size: var(--text-hero);
   line-height: var(--leading-hero);
