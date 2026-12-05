@@ -11,6 +11,7 @@ import * as migration_20261204_031022_roles_and_generic_blocks from './20261204_
 import * as migration_20261204_033911_restore_blob_object_key from './20261204_033911_restore_blob_object_key';
 import * as migration_20261204_035909_comp_fields from './20261204_035909_comp_fields';
 import * as migration_20261204_040115_site_defaults_per_editor from './20261204_040115_site_defaults_per_editor';
+import * as migration_20261205_225011_legal_contact_links_pages from './20261205_225011_legal_contact_links_pages';
 
 export const migrations = [
   {
@@ -76,6 +77,11 @@ export const migrations = [
   {
     up: migration_20261204_040115_site_defaults_per_editor.up,
     down: migration_20261204_040115_site_defaults_per_editor.down,
-    name: '20261204_040115_site_defaults_per_editor'
+    name: '20261204_040115_site_defaults_per_editor',
+  },
+  {
+    up: migration_20261205_225011_legal_contact_links_pages.up,
+    down: migration_20261205_225011_legal_contact_links_pages.down,
+    name: '20261205_225011_legal_contact_links_pages'
   },
 ];

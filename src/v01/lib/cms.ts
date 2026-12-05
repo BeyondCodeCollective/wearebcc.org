@@ -80,6 +80,8 @@ import type {
   FaqBlock,
   GlanceBlock,
   RichTextBlock,
+  LegalDocBlock,
+  LinkCardBlock,
   ThreadBandBlock,
 } from "@/payload-types";
 import { LOCALES, THIS_SITE, type Locale } from "@/payload/sites";
@@ -141,6 +143,8 @@ import type {
 import type { FaqContent } from "../sections/beyondShared/Faq";
 import type { BeyondTheGameGlanceContent } from "../content/beyondTheGame.types";
 import type { ClosingCtaContent } from "../sections/generic/ClosingCta";
+import type { LinkCardContent } from "@/components/link-card";
+import type { LegalDocContent } from "../sections/generic/LegalDoc";
 import type { RichTextContent } from "../sections/generic/RichText";
 import type { ThreadBandContent } from "../sections/generic/ThreadBand";
 import { home } from "../content/home";
@@ -1159,6 +1163,28 @@ export function richTextFromCms(block: RichTextBlock): RichTextContent {
   };
 }
 
+export function legalDocFromCms(block: LegalDocBlock): LegalDocContent {
+  return {
+    label: opt(block.label),
+    title: block.title,
+    updated: opt(block.updated),
+    items: block.items.map((row) => ({ kind: row.kind, text: row.text })),
+  };
+}
+
+export function linkCardFromCms(block: LinkCardBlock): LinkCardContent {
+  return {
+    headline: block.headline,
+    lede: block.lede,
+    questions: opt(block.questions),
+    email: block.email,
+    links: block.links.map((row) => ({ label: row.label, blurb: row.blurb, href: row.href })),
+    qr: { title: block.qrTitle, body: block.qrBody, alt: block.qrAlt, image: block.qrImage, href: block.qrHref },
+    donate: { label: block.donateLabel, href: block.donateHref },
+    footer: block.footer,
+  };
+}
+
 export function threadBandFromCms(block: ThreadBandBlock): ThreadBandContent {
   return { colors: block.colors.map((row) => row.color) };
 }
@@ -1356,6 +1382,10 @@ function toSection(block: PageBlock, events: Event[]): SectionBlock | undefined 
       return { type: "richText", key, id, content: richTextFromCms(block) };
     case "threadBand":
       return { type: "threadBand", key, id, content: threadBandFromCms(block) };
+    case "legalDoc":
+      return { type: "legalDoc", key, id, content: legalDocFromCms(block) };
+    case "linkCard":
+      return { type: "linkCard", key, id, content: linkCardFromCms(block) };
     default:
       return undefined;
   }

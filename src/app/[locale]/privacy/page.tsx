@@ -3,6 +3,7 @@ import { Footer } from "@/components/footer";
 import { NewsletterProvider } from "@/components/newsletter-modal";
 import type { Metadata } from "next";
 import { pageAlternates } from "@/lib/seo";
+import { cmsPage } from "@/v01/i18n/page";
 
 export async function generateMetadata({
   params,
@@ -18,7 +19,20 @@ export async function generateMetadata({
   };
 }
 
-export default function PrivacyNoticePage() {
+/**
+ * English is the CMS page with slug privacy when there is one (the legalDoc block, in the v0.1 frame).
+ * With no database, no such page, or in Spanish, this file copy is served as before.
+ */
+export default async function PrivacyNoticePage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (locale !== "es") {
+    const cms = await cmsPage("privacy", "en");
+    if (cms) return cms;
+  }
+  return <PrivacyNoticeFile />;
+}
+
+function PrivacyNoticeFile() {
   return (
     <NewsletterProvider>
       <Nav />

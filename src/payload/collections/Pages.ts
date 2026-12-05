@@ -69,6 +69,8 @@ import { Glance } from "../blocks/Glance";
 import { Faq } from "../blocks/Faq";
 import { ClosingCta } from "../blocks/ClosingCta";
 import { RichText } from "../blocks/RichText";
+import { LegalDoc } from "../blocks/LegalDoc";
+import { LinkCard } from "../blocks/LinkCard";
 import { ThreadBand } from "../blocks/ThreadBand";
 import { VolunteerHero } from "../blocks/VolunteerHero";
 import { VolunteerWays } from "../blocks/VolunteerWays";
@@ -89,7 +91,9 @@ const BLOCKS = [Hero, NextUp, ProgramList, CardGrid, EventList, Statement, Impac
   SignupBreadcrumb, SignupForm, SignupSteps, SignupTiles,
   VolunteerHero, VolunteerWays, VolunteerClosing,
   // Generic blocks any page can use; they match GFX1000's glance, faq, cta, richtext and threadband.
-  Glance, Faq, ClosingCta, RichText, ThreadBand];
+  Glance, Faq, ClosingCta, RichText, ThreadBand,
+  // A long legal text (Privacy Notice, Terms of Use).
+  LegalDoc, LinkCard];
 
 /**
  * A page is a slug and an ordered list of blocks, served at /en/<slug> and /es/<slug>
