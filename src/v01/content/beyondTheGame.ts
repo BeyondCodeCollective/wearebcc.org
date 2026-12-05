@@ -38,9 +38,8 @@ export const beyondTheGame: BeyondTheGamePageContent = {
       { label: "Pace", value: "Part-time" },
       {
         label: "Next cohort",
-        value: "February 2026",
-        // Month only in the design. Unconfirmed: shown until the first day of that month is over.
-        when: { startsAt: "2026-02-01T00:00:00-05:00", timeZone: "America/New_York", timeTbd: true },
+        // The design's February 2026 has passed. No date until the team confirms one (2026-12-05).
+        value: "Dates to be announced",
       },
     ],
   },
