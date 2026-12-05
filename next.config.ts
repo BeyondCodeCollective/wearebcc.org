@@ -91,17 +91,6 @@ const nextConfig: NextConfig = {
         destination: "/en/about#team",
         permanent: true,
       },
-      // Volunteer page removed for launch (Mica, Dec 1): volunteering is a row on Contact.
-      {
-        source: "/:locale(en|es)/volunteer",
-        destination: "/:locale/contact",
-        permanent: true,
-      },
-      {
-        source: "/volunteer",
-        destination: "/en/contact",
-        permanent: true,
-      },
       {
         source: "/:locale/the-forge",
         destination: "/:locale/beyond-code-centers",
