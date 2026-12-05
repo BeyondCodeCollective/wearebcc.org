@@ -1,23 +1,16 @@
 import type { CollectionConfig } from "payload";
-import { readPublishedOrOwnSite, createOwnSite, writeOwnSite } from "../access";
+import { readPublishedOrOwnSite, readVersionsOwnSite, createOwnSite, writeOwnSite } from "../access";
 import { imageFields, linkField, localizeCopy, siteField, slugField } from "../fields";
-import { THIS_SITE, revalidate } from "../sites";
+import { revalidateHooks } from "../sites";
 
 /** One program: the CMS side of Program in src/v01/content/types.ts, plus its line in the Programs menu. */
 export const Programs: CollectionConfig = {
   slug: "programs",
   admin: { useAsTitle: "title", defaultColumns: ["title", "site", "slug"] },
-  access: { read: readPublishedOrOwnSite, create: createOwnSite, update: writeOwnSite, delete: writeOwnSite },
+  access: { read: readPublishedOrOwnSite, readVersions: readVersionsOwnSite, create: createOwnSite, update: writeOwnSite, delete: writeOwnSite },
   indexes: [{ fields: ["site", "slug"], unique: true }],
   versions: { drafts: true },
-  hooks: {
-    afterChange: [
-      async ({ doc }) => {
-        if (doc.site !== THIS_SITE || doc._status !== "published") return;
-        await revalidate([""]);
-      },
-    ],
-  },
+  hooks: revalidateHooks(),
   fields: localizeCopy([
     siteField(),
     slugField("For example beyond-ready."),

@@ -1,7 +1,7 @@
 import type { CollectionConfig } from "payload";
-import { readPublishedOrOwnSite, createOwnSite, writeOwnSite } from "../access";
+import { readPublishedOrOwnSite, readVersionsOwnSite, createOwnSite, writeOwnSite } from "../access";
 import { imageFields, linkField, localizeCopy, siteField, timedFields } from "../fields";
-import { THIS_SITE, revalidate } from "../sites";
+import { revalidateHooks } from "../sites";
 
 /** What the filter chips match on. The chips themselves are in src/v01/content/home.ts. */
 export const EVENT_TAGS = ["virtual", "in-person", "linkedin-live", "open", "invite-only"];
@@ -14,17 +14,10 @@ export const Events: CollectionConfig = {
   slug: "events",
   admin: { useAsTitle: "title", defaultColumns: ["title", "startsAt", "site", "eventId"] },
   defaultSort: "startsAt",
-  access: { read: readPublishedOrOwnSite, create: createOwnSite, update: writeOwnSite, delete: writeOwnSite },
+  access: { read: readPublishedOrOwnSite, readVersions: readVersionsOwnSite, create: createOwnSite, update: writeOwnSite, delete: writeOwnSite },
   indexes: [{ fields: ["site", "eventId"], unique: true }],
   versions: { drafts: true },
-  hooks: {
-    afterChange: [
-      async ({ doc }) => {
-        if (doc.site !== THIS_SITE || doc._status !== "published") return;
-        await revalidate(["", "/events"]);
-      },
-    ],
-  },
+  hooks: revalidateHooks(),
   fields: localizeCopy([
     siteField(),
     {

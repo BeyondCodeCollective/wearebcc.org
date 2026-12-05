@@ -27,12 +27,16 @@ export function Paths({ content, id }: Props) {
                 />
               )}
               <span className={cx(s.text, !card.image && s.bare)}>
-                <span className={cx(p.display, s.title, card.titleHighlight && s.titleHighlight)}>
-                  {card.title.map((line) => (
-                    <span key={line} className={s.line}>
-                      {line}{" "}
-                    </span>
-                  ))}
+                <span className={s.head}>
+                  {card.label ? <span className={cx(p.mono, s.label)}>{card.label}</span> : null}
+                  <span className={cx(p.display, s.title, card.titleHighlight && s.titleHighlight)}>
+                    {card.title.map((line) => (
+                      <span key={line} className={s.line}>
+                        {line}{" "}
+                      </span>
+                    ))}
+                  </span>
+                  {card.text ? <span className={s.body}>{card.text}</span> : null}
                 </span>
                 <span className={cx(p.mono, s.cta)}>
                   {card.cta}

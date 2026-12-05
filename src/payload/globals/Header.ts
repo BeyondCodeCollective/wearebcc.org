@@ -1,7 +1,7 @@
 import type { GlobalConfig } from "payload";
 import { adminOnly } from "../access";
 import { linkField, localizeCopy } from "../fields";
-import { revalidate } from "../sites";
+import { revalidateAll } from "../sites";
 
 /**
  * The header on every v0.1 page: the CMS side of HeaderContent. What depends on
@@ -10,7 +10,7 @@ import { revalidate } from "../sites";
 export const Header: GlobalConfig = {
   slug: "header",
   access: { read: () => true, update: adminOnly },
-  hooks: { afterChange: [async () => revalidate([""]) ] },
+  hooks: { afterChange: [async () => revalidateAll()] },
   fields: localizeCopy([
     { name: "strip", type: "array", admin: { description: "The lines in the top strip." }, fields: [{ name: "text", type: "text", required: true }] },
     { name: "logo", type: "upload", relationTo: "media", required: true },

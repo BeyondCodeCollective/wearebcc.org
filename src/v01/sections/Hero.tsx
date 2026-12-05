@@ -12,7 +12,8 @@ type Props = { content: HeroContent; id?: string };
 /** Page opener: the one h1, a short pitch, the quick email sign-up and a photo. */
 export function Hero({ content, id }: Props) {
   return (
-    <Section id={id} pad="sm">
+    <Section id={id} surface={content.surface} pad="sm">
+      {content.eyebrow ? <p className={cx(p.mono, s.eyebrow)}>{content.eyebrow}</p> : null}
       <h1 className={cx(p.display, s.headline)}>
         {content.headline.map((line) => (
           <span key={line.text} className={cx(s.line, line.highlight && s.highlight)}>

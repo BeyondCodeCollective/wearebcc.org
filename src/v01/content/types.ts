@@ -6,6 +6,7 @@ export type Surface =
   | "ink"
   | "navy"
   | "cobalt"
+  | "dark-cobalt"
   | "lemon"
   | "forest"
   | "crimson"
@@ -87,6 +88,10 @@ export type SubscribeConfig = { endpoint: string; source: string };
 export type FormMessages = { success: string; successBody: string; error: string };
 
 export type HeroContent = {
+  /** A short bracketed line over the headline, for example "[Free for everyone]". */
+  eyebrow?: string;
+  /** Light grounds only: the ink button and photo shade are drawn for them. Paper when unset. */
+  surface?: Extract<Surface, "paper" | "paper-warm" | "peach" | "lemon">;
   headline: { text: string; highlight?: boolean }[];
   lede: string;
   form: {
@@ -134,6 +139,10 @@ export type PathCard = {
   title: string[];
   /** Sets the headline in the surface highlight color. */
   titleHighlight?: boolean;
+  /** A short bracketed line over the title, for example "[Build]". */
+  label?: string;
+  /** One line under the title naming what the path holds. */
+  text?: string;
   cta: string;
   href: string;
   surface: Surface;

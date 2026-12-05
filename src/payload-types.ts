@@ -258,6 +258,10 @@ export interface Page {
  */
 export interface HeroBlock {
   /**
+   * A short bracketed line over the headline, for example "[Free for everyone]". Optional.
+   */
+  eyebrow?: string | null;
+  /**
    * One row per line. Highlight paints a line in the brand highlight colour.
    */
   headline: {
@@ -281,6 +285,10 @@ export interface HeroBlock {
    * CSS object-position, for example center 40%.
    */
   imagePosition?: string | null;
+  /**
+   * Light grounds only: the ink button and the photo shade are drawn for them.
+   */
+  surface?: ('paper' | 'paper-warm' | 'peach' | 'lemon') | null;
   /**
    * The section's id for links like /en#events. Leave empty for the usual one.
    */
@@ -307,6 +315,7 @@ export interface Media {
    * Leave empty only for a decorative image.
    */
   alt?: string | null;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -472,9 +481,18 @@ export interface CardGridBlock {
       id?: string | null;
     }[];
     titleHighlight?: boolean | null;
+    /**
+     * A short bracketed line over the title, for example "[Build]". Optional.
+     */
+    label?: string | null;
+    /**
+     * One line under the title naming what this path holds. Optional.
+     */
+    text?: string | null;
     cta: string;
     href: string;
-    surface: 'paper' | 'paper-warm' | 'ink' | 'navy' | 'cobalt' | 'lemon' | 'forest' | 'crimson' | 'peach';
+    surface:
+      'paper' | 'paper-warm' | 'ink' | 'navy' | 'cobalt' | 'dark-cobalt' | 'lemon' | 'forest' | 'crimson' | 'peach';
     image?: (number | null) | Media;
     /**
      * CSS object-position, for example center 40%.
@@ -1022,7 +1040,8 @@ export interface WhatWeDoBlock {
   }[];
   lede: string;
   cards: {
-    surface: 'paper' | 'paper-warm' | 'ink' | 'navy' | 'cobalt' | 'lemon' | 'forest' | 'crimson' | 'peach';
+    surface:
+      'paper' | 'paper-warm' | 'ink' | 'navy' | 'cobalt' | 'dark-cobalt' | 'lemon' | 'forest' | 'crimson' | 'peach';
     image?: (number | null) | Media;
     /**
      * CSS object-position, for example center 40%.
@@ -1803,7 +1822,8 @@ export interface BtmWaysBlock {
     line: string;
     id?: string | null;
   }[];
-  surface: 'paper' | 'paper-warm' | 'ink' | 'navy' | 'cobalt' | 'lemon' | 'forest' | 'crimson' | 'peach';
+  surface:
+    'paper' | 'paper-warm' | 'ink' | 'navy' | 'cobalt' | 'dark-cobalt' | 'lemon' | 'forest' | 'crimson' | 'peach';
   items: {
     title: string;
     body: string;
@@ -2859,7 +2879,8 @@ export interface VolunteerWaysBlock {
     line: string;
     id?: string | null;
   }[];
-  surface: 'paper' | 'paper-warm' | 'ink' | 'navy' | 'cobalt' | 'lemon' | 'forest' | 'crimson' | 'peach';
+  surface:
+    'paper' | 'paper-warm' | 'ink' | 'navy' | 'cobalt' | 'dark-cobalt' | 'lemon' | 'forest' | 'crimson' | 'peach';
   items: {
     kind: 'text' | 'link';
     title: string;
@@ -2963,7 +2984,8 @@ export interface ClosingCtaBlock {
     label: string;
     href: string;
   };
-  surface: 'paper' | 'paper-warm' | 'ink' | 'navy' | 'cobalt' | 'lemon' | 'forest' | 'crimson' | 'peach';
+  surface:
+    'paper' | 'paper-warm' | 'ink' | 'navy' | 'cobalt' | 'dark-cobalt' | 'lemon' | 'forest' | 'crimson' | 'peach';
   /**
    * The section's id for links like /en#events. Leave empty for the usual one.
    */
@@ -2986,7 +3008,8 @@ export interface RichTextBlock {
     text: string;
     id?: string | null;
   }[];
-  surface: 'paper' | 'paper-warm' | 'ink' | 'navy' | 'cobalt' | 'lemon' | 'forest' | 'crimson' | 'peach';
+  surface:
+    'paper' | 'paper-warm' | 'ink' | 'navy' | 'cobalt' | 'dark-cobalt' | 'lemon' | 'forest' | 'crimson' | 'peach';
   /**
    * The section's id for links like /en#events. Leave empty for the usual one.
    */
@@ -3328,6 +3351,7 @@ export interface PagesSelect<T extends boolean = true> {
  * via the `definition` "HeroBlock_select".
  */
 export interface HeroBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
   headline?:
     | T
     | {
@@ -3352,6 +3376,7 @@ export interface HeroBlockSelect<T extends boolean = true> {
       };
   image?: T;
   imagePosition?: T;
+  surface?: T;
   anchor?: T;
   id?: T;
   blockName?: T;
@@ -3446,6 +3471,8 @@ export interface CardGridBlockSelect<T extends boolean = true> {
               id?: T;
             };
         titleHighlight?: T;
+        label?: T;
+        text?: T;
         cta?: T;
         href?: T;
         surface?: T;
@@ -5619,6 +5646,7 @@ export interface MediaSelect<T extends boolean = true> {
   brand?: T;
   source?: T;
   alt?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
