@@ -67,6 +67,18 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // No standalone Programs page: the site's Programs links go to the Home
+      // programs section (routes.homePrograms), so old and guessed URLs land there.
+      {
+        source: "/:locale(en|es)/programs",
+        destination: "/:locale#programs",
+        permanent: true,
+      },
+      {
+        source: "/programs",
+        destination: "/en#programs",
+        permanent: true,
+      },
       {
         source: "/:locale/the-forge",
         destination: "/:locale/beyond-code-centers",
