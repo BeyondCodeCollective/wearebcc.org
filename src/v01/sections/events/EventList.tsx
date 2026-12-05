@@ -49,7 +49,7 @@ export function EventList({ content, sessions, now, id = "list" }: Props) {
         ))}
       </div>
       <FilterSelect
-        label="Show"
+        label={content.filters[0]?.label === "All" ? "Show" : "Mostrar"}
         options={content.filters}
         value={filter}
         onChange={setFilter}

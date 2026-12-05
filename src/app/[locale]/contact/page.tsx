@@ -1,22 +1,22 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { SITE_URL } from "@/lib/seo";
-
-export const metadata: Metadata = {
-  title: "Contact | Beyond Code Collective",
-  description: "Call or write to Beyond Code Collective: learners, partners, donors, press and volunteers.",
-  // English only for now, so the canonical has no Spanish alternate.
-  alternates: { canonical: `${SITE_URL}/en/contact` },
-};
+import { langOf, metaFor } from "@/v01/i18n/page";
 
 type Props = { params: Promise<{ locale: string }> };
 
-export default async function Page({ params }: Props) {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
+  return metaFor(
+    langOf(locale),
+    "/contact",
+    "Contact | Beyond Code Collective",
+    "Call or write to Beyond Code Collective: learners, partners, donors, press and volunteers.",
+  );
+}
 
-  // v0.1: this page exists in English only. Spanish readers go to the closest Spanish page.
-  if (locale !== "en") redirect("/es");
+export default async function Page({ params }: Props) {
+  const lang = langOf((await params).locale);
 
-  // The contact form is the one on Hire & partner. This page only forwards there.
-  redirect("/en/partners#contact");
+  // The contact form is the one on Hire & partner. This page only forwards there, in the same language.
+  redirect(`/${lang}/partners#contact`);
 }

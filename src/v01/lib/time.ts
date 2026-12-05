@@ -18,10 +18,11 @@ export function isUpcoming(item: Timed, now: number): boolean {
  * Weekday and date for an event row, for example { eyebrow: "Wed", value: "Dec 2" }.
  * Fixed locale and an explicit time zone, so server and browser always agree.
  */
-export function dayLabel(item: Timed): { eyebrow: string; value: string } {
+export function dayLabel(item: Timed, lang: "en" | "es" = "en"): { eyebrow: string; value: string } {
   const date = new Date(item.startsAt);
-  const eyebrow = new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: item.timeZone }).format(date);
-  const value = new Intl.DateTimeFormat("en-US", {
+  const locale = lang === "es" ? "es-419" : "en-US";
+  const eyebrow = new Intl.DateTimeFormat(locale, { weekday: "short", timeZone: item.timeZone }).format(date).replace(/\.$/, "");
+  const value = new Intl.DateTimeFormat(locale, {
     month: "short",
     day: "numeric",
     timeZone: item.timeZone,

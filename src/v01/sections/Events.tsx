@@ -54,7 +54,7 @@ export function Events({ content, id, now }: Props) {
           ))}
         </div>
         <FilterSelect
-          label="Show"
+          label={content.filters[0]?.label === "All" ? "Show" : "Mostrar"}
           options={content.filters}
           value={filter}
           onChange={setFilter}

@@ -37,7 +37,8 @@ export default function middleware(request: NextRequest) {
   // The six month impact report is shared as /impact-report: the site page that
   // frames the static report (/impact-report.html) in the site header and footer.
   if (bare === "/impact-report") {
-    return NextResponse.rewrite(new URL("/en/impact-report", request.url));
+    const spanish = /^\/es(?=\/|$)/.test(request.nextUrl.pathname);
+    return NextResponse.rewrite(new URL(spanish ? "/es/impact-report" : "/en/impact-report", request.url));
   }
   // The Beyond Code Collective overview deck, public at /beyond-code-overview.
   // Kept out of search with a noindex tag in the file itself.
