@@ -1,4 +1,5 @@
 import type { Block, Field } from "payload";
+import { adminOnlyField } from "./access";
 import { SITES } from "./sites";
 
 /**
@@ -22,6 +23,8 @@ export const siteField = (description = "The site this is published on."): Field
   required: true,
   defaultValue: "bcc",
   options: SITES,
+  // An editor can't move a document to a site they don't hold; writeOwnSite only checks the document as it was.
+  access: { update: adminOnlyField },
   admin: { position: "sidebar", description },
 });
 

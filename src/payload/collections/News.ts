@@ -1,7 +1,7 @@
 import type { CollectionConfig } from "payload";
 import { readPublishedOrOwnSite, createOwnSite, writeOwnSite } from "../access";
 import { imageFields, localizeCopy, siteField, slugField } from "../fields";
-import { THIS_SITE, revalidate } from "../sites";
+import { revalidateHooks } from "../sites";
 
 /**
  * One post: the CMS side of NewsPost in src/lib/news.ts. A draft keeps the post off
@@ -15,14 +15,7 @@ export const News: CollectionConfig = {
   access: { read: readPublishedOrOwnSite, create: createOwnSite, update: writeOwnSite, delete: writeOwnSite },
   indexes: [{ fields: ["site", "slug"], unique: true }],
   versions: { drafts: true },
-  hooks: {
-    afterChange: [
-      async ({ doc }) => {
-        if (doc.site !== THIS_SITE || doc._status !== "published") return;
-        await revalidate(["/news", `/news/${doc.slug}`]);
-      },
-    ],
-  },
+  hooks: revalidateHooks((doc) => ["/news", `/news/${doc.slug}`]),
   fields: localizeCopy([
     siteField(),
     slugField("The path after /news/."),
