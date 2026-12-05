@@ -87,6 +87,17 @@ rm /tmp/preview.env
 
 `PAYLOAD_SECRET` is a sensitive variable that Vercel won't pull, so the seed uses the one in `.env.local`. To confirm the seed worked, check that the preview's `/en` HTML contains `/api/cms/media/file` URLs.
 
+### Resetting the local CMS database
+
+When the local Payload database drifts from the files (migrations that exist only in the database, a page that is only in code), rebuild it from scratch. The script drops the database, recreates it, runs every migration in `src/payload/migrations` and runs the seed, which covers all 13 pages (home, events, about, beyond-code-centers, beyond-the-game, beyond-the-music, code-along, donate, field-ready, impact-report, partners, sign-up, volunteer).
+
+```bash
+sh scripts/reset-local-cms.sh                      # postgres://localhost:5432/wearebcc_payload
+sh scripts/reset-local-cms.sh postgres://localhost:5432/some_other_db
+```
+
+The script reads the host from the URL before it runs anything and exits unless it is `localhost` or `127.0.0.1`. It ignores `PAYLOAD_DATABASE_URL` and `PAYLOAD_READ_WRITE_TOKEN` (uploads go to `media/` on local disk). It never touches a preview or production database. Anything that changes those, such as running migrations or seeding, is done by Fonz.
+
 ### Importing a GFX comp as a draft
 
 `src/payload/import-comp.ts` turns a GFX1000 home spec into a draft of a Pages document, so the published page is untouched until someone publishes it in the admin. It maps all 12 GFX block types onto their Payload blocks (cta becomes closingCta, cards cardGrid, and so on) and skips what has no place yet, listing it. Photos and logos are uploaded once each to the Media collection and swapped for media IDs. Image paths resolve against the spec's folder, then `web/comps`, as `build_web.py` does. A file already in Media (matched by its `gfx:<path>` source tag, then by filename on the same brand) is reused, so re-runs do not upload again. A missing file is warned about and that field is left empty. With `PAYLOAD_READ_WRITE_TOKEN` set the files go to Vercel Blob; without it they land on local disk in `media/` (gitignored), so a production import needs the token. English only.
