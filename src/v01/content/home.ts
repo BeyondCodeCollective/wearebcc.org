@@ -177,8 +177,8 @@ export const home: HomeContent = {
       },
       {
         id: "beyond-ready-lab-2026-12-14",
-        title: "Beyond Ready Lab",
-        description: "A live online lab for Beyond Ready. [Topic to confirm]",
+        title: "Field Ready Lab",
+        description: "A live online lab for Field Ready. [Topic to confirm]",
         startsAt: "2026-12-14T12:00:00-05:00",
         timeZone: EASTERN,
         tags: ["virtual"],
@@ -209,7 +209,7 @@ export const home: HomeContent = {
       },
       {
         id: "beyond-ready-2027-01",
-        title: "Beyond Ready",
+        title: "Field Ready",
         description: "An 8-week course that teaches people in any role to work with AI.",
         // The design says only "Starts Jan". Shown until January ends.
         startsAt: "2027-01-01T00:00:00-05:00",
@@ -241,7 +241,7 @@ export const home: HomeContent = {
     },
     programs: [
       {
-        title: "Beyond Ready",
+        title: "Field Ready",
         description: "An 8-week course that teaches people in any role to work with AI.",
         tags: [{ label: "[18+]" }, { label: "[8 weeks]" }, { label: "[Free]" }, { label: "[Starts Jan]" }],
         cta: { label: "Join the waitlist", href: to.beyondReady },
@@ -356,7 +356,7 @@ export const home: HomeContent = {
       {
         label: "[WORKFORCE BOARDS AND EMPLOYERS]",
         title: "PARTNER",
-        body: "We adapt Beyond Ready to your company, your community, and your goals. Collaborate with us to shape it around your work, and run it alongside your existing programs.",
+        body: "We adapt Field Ready to your company, your community, and your goals. Collaborate with us to shape it around your work, and run it alongside your existing programs.",
         cta: { label: "Partner with us", href: to.partner },
         image: {
           src: `${IMG}/partner.jpg`,

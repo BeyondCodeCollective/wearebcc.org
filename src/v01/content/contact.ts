@@ -49,8 +49,8 @@ export const contact: SimplePageContent = {
         {
           kind: "link",
           title: "Volunteers",
-          body: "Mentors, instructors and event support sign up through the volunteer portal.",
-          link: { label: "Volunteer", href: routes.volunteer },
+          body: "Mentors, instructors and event support: write to us and say how you would like to help.",
+          link: { label: "Offer to volunteer", href: "mailto:info@wearebcc.org?subject=Volunteer" },
         },
       ],
     },

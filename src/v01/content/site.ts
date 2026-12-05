@@ -85,7 +85,7 @@ export function siteHeader(opts: HeaderOptions = {}): HeaderContent {
         label: "Programs",
         href: routes.homePrograms,
         children: [
-          { title: "Beyond Ready", description: "8 weeks to work with AI in any role", href: routes.beyondReady },
+          { title: "Field Ready", description: "8 weeks to work with AI in any role", href: routes.beyondReady },
           { title: "Beyond Centers", description: "Learn in person, every generation", href: routes.centers },
           { title: "Beyond the Game", description: "For athletes moving into tech", href: routes.beyondTheGame },
           { title: "Beyond the Music", description: "For artists and music professionals", href: routes.beyondTheMusic },
@@ -102,7 +102,6 @@ export function siteHeader(opts: HeaderOptions = {}): HeaderContent {
           { title: "Team", description: "The people behind Beyond Code", href: routes.team },
           { title: "Impact", description: "Results so far", href: routes.impactReport },
           { title: "News", description: "Stories, updates and press", href: routes.news },
-          { title: "Volunteer", description: "Mentor, teach or help at an event", href: routes.volunteer },
           { title: "Contact", description: "Phone, email and mailing address", href: routes.contact },
         ],
       },
@@ -121,7 +120,6 @@ export function siteHeader(opts: HeaderOptions = {}): HeaderContent {
     // NOT IN DESIGN: phone visitors could not find these behind Menu (reruns, 2026-11-25 and 2026-11-27).
     quickLinks: [
       { label: "Donate", href: routes.donate },
-      { label: "Volunteer", href: routes.volunteer },
       { label: "News", href: routes.news },
       { label: "Contact", href: routes.contact },
     ],
@@ -159,8 +157,7 @@ export function siteFooter(opts: FooterOptions = {}): FooterContent {
         links: [
           { label: "Donate", href: routes.donate },
           { label: "Hire & partner", href: routes.partner },
-          { label: "Volunteer", href: routes.volunteer },
-          { label: "Contact us", href: routes.contact },
+              { label: "Contact us", href: routes.contact },
         ],
       },
       {

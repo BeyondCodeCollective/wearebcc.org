@@ -24,10 +24,10 @@ const beyondReadyFacts: EventFact[] =
 const programs: Record<string, Entry> = {
   "beyond-ready": {
     headline: "Join the waitlist.",
-    choice: "join the Beyond Ready waitlist",
+    choice: "join the Field Ready waitlist",
     context: {
       label: "You’re joining the waitlist for",
-      title: "Beyond Ready",
+      title: "Field Ready",
       facts: beyondReadyFacts,
       note: "Add your name and email and we will write to you when the January cohort opens.",
     },

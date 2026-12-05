@@ -25,7 +25,7 @@ const PAGES = [
 
 // v0.1 pages that exist, or are indexable, in English only. Spanish has no
 // version of the first four, and Spanish /partners is still the gated preview.
-const ENGLISH_ONLY_PAGES = ["/events", "/about", "/sign-up", "/partners", "/volunteer", "/contact", "/beyond-the-music"];
+const ENGLISH_ONLY_PAGES = ["/events", "/about", "/sign-up", "/partners", "/contact", "/beyond-the-music"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // The CMS's published posts, or the messages' when it has none. Drafts stay out.

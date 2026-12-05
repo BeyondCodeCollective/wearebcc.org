@@ -15,7 +15,7 @@ export const beyondReady: BeyondReadyPageContent = {
         { label: "Home", href: routes.home },
         { label: "Programs", href: routes.homePrograms },
       ],
-      current: "Beyond Ready",
+      current: "Field Ready",
     },
     cover: {
       brand: "Beyond Code Collective",
@@ -145,14 +145,14 @@ export const beyondReady: BeyondReadyPageContent = {
     items: [
       {
         question: "What does it cost?",
-        answer: "Nothing. Beyond Ready is free to learners, supported by our partners and funders.",
+        answer: "Nothing. Field Ready is free to learners, supported by our partners and funders.",
         open: true,
       },
       // NOT IN DESIGN: these three answers. The first is Mica's wording (2026-11-23), the second
       // restates facts from this page; the certificate was confirmed by Fonz on 2026-11-23.
       {
         question: "Do I need a tech background?",
-        answer: "No. Beyond Ready is built for any role. You’ll create a capstone around real work, whether that’s a task from your current job or a project that shows the skills for a job you want. We start from wherever you are.",
+        answer: "No. Field Ready is built for any role. You’ll create a capstone around real work, whether that’s a task from your current job or a project that shows the skills for a job you want. We start from wherever you are.",
       },
       {
         question: "How much time does it take?",
@@ -160,7 +160,7 @@ export const beyondReady: BeyondReadyPageContent = {
       },
       {
         question: "Do I get a certificate?",
-        answer: "Yes. Finish the eight weeks and you earn a Beyond Ready certificate of completion.",
+        answer: "Yes. Finish the eight weeks and you earn a Field Ready certificate of completion.",
       },
     ],
   },
@@ -173,7 +173,7 @@ export const beyondReady: BeyondReadyPageContent = {
       cta: { label: "Join the waitlist", href: signupFor("beyond-ready") },
     },
     bring: {
-      headline: "BRING BEYOND READY TO YOUR PEOPLE.",
+      headline: "BRING FIELD READY TO YOUR PEOPLE.",
       items: [
         {
           title: "Employers",
