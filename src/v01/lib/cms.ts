@@ -1531,7 +1531,11 @@ const loadNews = cache(async (locale: Locale, includeDrafts: boolean): Promise<N
         : null,
     ]);
     if (!published.docs.length) return null;
-    let docs = [...published.docs, ...(drafts?.docs ?? [])];
+    // A published post with unsaved edits also comes back as a draft. Keep only the published
+    // copy, so the draft can never shadow its live slug and turn the article into a 404.
+    const live = new Set(published.docs.flatMap((doc) => [`id:${doc.id}`, `slug:${doc.slug}`]));
+    const newDrafts = (drafts?.docs ?? []).filter((doc) => !live.has(`id:${doc.id}`) && !live.has(`slug:${doc.slug}`));
+    let docs = [...published.docs, ...newDrafts];
     // A post is in a language other than English once its title is filled in there, as a page is.
     if (locale !== "en") {
       const titled = await payload.find({
