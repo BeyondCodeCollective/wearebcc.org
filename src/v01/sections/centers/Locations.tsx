@@ -1,5 +1,6 @@
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import type { CentersLocationsContent } from "../../content/centers.types";
+import { routes } from "../../content/site";
 import { cx } from "../../lib/cx";
 import p from "../../ui/primitives.module.css";
 import { Section } from "../../ui/Section";
@@ -36,6 +37,12 @@ export function Locations({ content }: Props) {
           ),
         )}
       </p>
+      {/* Mica, 2026-12-01: a button to the events page at the bottom of the city list. Fixed here so
+          the CMS block needs no new field. */}
+      <a href={routes.events} className={cx(p.button, p.cream, p.lg, s.eventsCta)}>
+        See upcoming events
+        <ArrowRight weight="bold" aria-hidden="true" />
+      </a>
     </Section>
   );
 }

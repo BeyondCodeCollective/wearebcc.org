@@ -1,6 +1,6 @@
 import type { PartnerPageContent } from "./partner.types";
 import { stickers } from "./stickers";
-import { routes, siteFooter, siteHeader } from "./site";
+import { routes, signupFor, siteFooter, siteHeader } from "./site";
 
 const IMG = "/images/v01";
 
@@ -112,8 +112,8 @@ export const partner: PartnerPageContent = {
         key: "volunteer",
         label: "A volunteer or mentor",
         head: "Give an hour.",
-        body: "Mentor a learner, speak to a cohort, or help at a live session. The volunteer page shows the open roles and where to sign up.",
-        cta: { label: "See how to volunteer", href: routes.volunteer },
+        body: "Mentor a learner, speak to a cohort, or help at a live session. Tell us how you want to help and we will follow up by email.",
+        cta: { label: "Sign up to volunteer", href: signupFor("volunteer") },
         image: { src: `${IMG}/wwd-career.jpg`, alt: "", position: "center 30%" },
       },
     ],

@@ -157,7 +157,7 @@ export function siteFooter(opts: FooterOptions = {}): FooterContent {
         links: [
           { label: "Donate", href: routes.donate },
           { label: "Hire & partner", href: routes.partner },
-              { label: "Contact us", href: routes.contact },
+          { label: "Contact us", href: routes.contact },
         ],
       },
       {

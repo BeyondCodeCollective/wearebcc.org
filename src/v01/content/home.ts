@@ -267,7 +267,7 @@ export const home: HomeContent = {
       {
         title: "Beyond Centers",
         description: "Hands-on learning in person. Atlanta, New York, Los Angeles and more.",
-        tags: [{ label: "[All ages]" }, { label: "[National]" }, { label: "[Atlanta]" }, { label: "[LA soon]" }, { label: "[NY soon]" }],
+        tags: [{ label: "[All ages]" }, { label: "[National]" }],
         cta: { label: "See the Centers", href: to.centers },
         image: {
           src: `${IMG}/smiling-group.jpg`,

@@ -1,5 +1,5 @@
 import type { SimplePageContent } from "./simple.types";
-import { contactFacts, routes, siteFooter, siteHeader } from "./site";
+import { contactFacts, routes, signupFor, siteFooter, siteHeader } from "./site";
 
 /**
  * Contact, v0.1. NOT IN DESIGN: "Contact us" opened the employer form, and the
@@ -49,8 +49,8 @@ export const contact: SimplePageContent = {
         {
           kind: "link",
           title: "Volunteers",
-          body: "Mentors, instructors and event support: write to us and say how you would like to help.",
-          link: { label: "Offer to volunteer", href: "mailto:info@wearebcc.org?subject=Volunteer" },
+          body: "Mentors, instructors and event support: choose “volunteer” on the sign-up form.",
+          link: { label: "Volunteer", href: signupFor("volunteer") },
         },
       ],
     },

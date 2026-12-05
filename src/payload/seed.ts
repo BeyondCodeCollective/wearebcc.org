@@ -1183,11 +1183,6 @@ console.log(`Seeded the bcc about page: ${aboutLayout.map((block) => block.block
       ...(await img("sticker", form.sticker)),
     },
     {
-      blockType: "signupSteps" as const,
-      headline: signupFile.next.headline,
-      steps: signupFile.next.steps.map((step) => ({ title: step.title, body: step.body })),
-    },
-    {
       blockType: "signupTiles" as const,
       tiles: signupFile.tiles.map((tile) => ({
         lines: tile.lines.map((line) => ({ line })),
