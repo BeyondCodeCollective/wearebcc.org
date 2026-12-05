@@ -45,6 +45,8 @@ import type {
 } from "./beyondTheGame.types";
 import type { FaqContent } from "../sections/beyondShared/Faq";
 import type { ClosingCtaContent } from "../sections/generic/ClosingCta";
+import type { LinkCardContent } from "@/components/link-card";
+import type { LegalDocContent } from "../sections/generic/LegalDoc";
 import type { RichTextContent } from "../sections/generic/RichText";
 import type { ThreadBandContent } from "../sections/generic/ThreadBand";
 import type { WaysContent } from "./donate.types";
@@ -169,7 +171,9 @@ export type SectionBlock =
   | Section<"faq", FaqContent>
   | Section<"closingCta", ClosingCtaContent>
   | Section<"richText", RichTextContent>
-  | Section<"threadBand", ThreadBandContent>;
+  | Section<"threadBand", ThreadBandContent>
+  | Section<"legalDoc", LegalDocContent>
+  | Section<"linkCard", LinkCardContent>;
 
 /** A page made of blocks: the chrome and its sections in order. */
 export type BlocksPageContent = PageChrome & { blocks: SectionBlock[] };

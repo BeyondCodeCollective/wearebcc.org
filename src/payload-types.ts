@@ -246,6 +246,8 @@ export interface Page {
         | ClosingCtaBlock
         | RichTextBlock
         | ThreadBandBlock
+        | LegalDocBlock
+        | LinkCardBlock
       )[]
     | null;
   updatedAt: string;
@@ -315,7 +317,6 @@ export interface Media {
    * Leave empty only for a decorative image.
    */
   alt?: string | null;
-  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -3037,6 +3038,73 @@ export interface ThreadBandBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LegalDocBlock".
+ */
+export interface LegalDocBlock {
+  label?: string | null;
+  title: string;
+  /**
+   * For example Last Updated: October 2026.
+   */
+  updated?: string | null;
+  items: {
+    kind: 'heading' | 'subheading' | 'paragraph' | 'bullet';
+    text: string;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'legalDoc';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LinkCardBlock".
+ */
+export interface LinkCardBlock {
+  headline: string;
+  lede: string;
+  /**
+   * The line before the email, for example Questions?
+   */
+  questions?: string | null;
+  email: string;
+  /**
+   * Use absolute URLs: the card is scanned from someone else's phone.
+   */
+  links: {
+    label: string;
+    blurb: string;
+    href: string;
+    id?: string | null;
+  }[];
+  qrTitle: string;
+  qrBody: string;
+  qrAlt: string;
+  /**
+   * Path of the QR image under public/.
+   */
+  qrImage: string;
+  /**
+   * Where tapping the QR tile goes.
+   */
+  qrHref: string;
+  donateLabel: string;
+  donateHref: string;
+  footer: string;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'linkCard';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "news".
  */
 export interface News {
@@ -3341,6 +3409,8 @@ export interface PagesSelect<T extends boolean = true> {
         closingCta?: T | ClosingCtaBlockSelect<T>;
         richText?: T | RichTextBlockSelect<T>;
         threadBand?: T | ThreadBandBlockSelect<T>;
+        legalDoc?: T | LegalDocBlockSelect<T>;
+        linkCard?: T | LinkCardBlockSelect<T>;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -5501,6 +5571,54 @@ export interface ThreadBandBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LegalDocBlock_select".
+ */
+export interface LegalDocBlockSelect<T extends boolean = true> {
+  label?: T;
+  title?: T;
+  updated?: T;
+  items?:
+    | T
+    | {
+        kind?: T;
+        text?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LinkCardBlock_select".
+ */
+export interface LinkCardBlockSelect<T extends boolean = true> {
+  headline?: T;
+  lede?: T;
+  questions?: T;
+  email?: T;
+  links?:
+    | T
+    | {
+        label?: T;
+        blurb?: T;
+        href?: T;
+        id?: T;
+      };
+  qrTitle?: T;
+  qrBody?: T;
+  qrAlt?: T;
+  qrImage?: T;
+  qrHref?: T;
+  donateLabel?: T;
+  donateHref?: T;
+  footer?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "events_select".
  */
 export interface EventsSelect<T extends boolean = true> {
@@ -5646,7 +5764,6 @@ export interface MediaSelect<T extends boolean = true> {
   brand?: T;
   source?: T;
   alt?: T;
-  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;

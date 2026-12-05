@@ -6,6 +6,7 @@
  * (news.items in src/messages, Spanish layered on where es has the post). Programs are English only.
  * Also the Events page (src/v01/content/events.ts) as the bcc site's events, with its past events,
  * and the About page (src/v01/content/about.ts) as the bcc site's about.
+ * The Privacy Notice, Terms of Use, Contact and Links pages come from src/v01/content/legal.ts, contact.ts and the links block below.
  * Run: npx payload run src/payload/seed.ts. Safe to re-run: it updates in place.
  */
 import path from "path";
@@ -1250,4 +1251,102 @@ console.log(`Seeded the bcc about page: ${aboutLayout.map((block) => block.block
   console.log(`Seeded the bcc volunteer page: ${layout.map((block) => block.blockType).join(", ")}`);
 }
 // --- end page: volunteer ---
+
+// --- pages: privacy, terms, contact, links ---
+{
+  const { privacy, terms } = await import("../v01/content/legal");
+  const { contact } = await import("../v01/content/contact");
+  const { SITE } = await import("../lib/constants");
+  const upsertPage = async (data: { slug: string; title: string; layout: ({ blockType: string } & Record<string, unknown>)[] } & Record<string, unknown>) => {
+    const where = { site: { equals: "bcc" }, slug: { equals: data.slug } };
+    const existing = await payload.find({ collection: "pages", where, limit: 1 });
+    const full = { site: "bcc" as const, _status: "published" as const, ...data };
+    if (existing.docs[0]) await payload.update({ collection: "pages", id: existing.docs[0].id, data: full as never });
+    else await payload.create({ collection: "pages", data: full as never });
+    console.log(`Seeded the bcc ${data.slug} page: ${data.layout.map((block) => block.blockType).join(", ")}`);
+  };
+
+  for (const [slug, doc, description] of [
+    ["privacy", privacy, "Beyond Code Collective Privacy Notice. Learn how we collect, use, and protect your personal information."],
+    ["terms", terms, "Beyond Code Collective Terms of Use. Read our terms governing use of our websites and services."],
+  ] as const) {
+    await upsertPage({
+      title: doc.title.replace(/\b(\w)(\w*)/g, (_, first: string, rest: string) => first + rest.toLowerCase()),
+      description,
+      slug,
+      layout: [{ blockType: "legalDoc", label: doc.label, title: doc.title, updated: doc.updated, items: doc.items }],
+    });
+  }
+
+  // Contact: the same blocks as Volunteer. /en/contact still redirects to /en/partners#contact, so this page is stored but not shown.
+  await upsertPage({
+    title: "Contact",
+    description: "Call or write to Beyond Code Collective: learners, partners, donors, press and volunteers.",
+    slug: "contact",
+    navCurrent: "/about",
+    layout: [
+      {
+        blockType: "volunteerHero",
+        breadcrumbLabel: contact.hero.breadcrumb.ariaLabel,
+        homeLabel: contact.hero.breadcrumb.home.label,
+        homeHref: contact.hero.breadcrumb.home.href,
+        current: contact.hero.breadcrumb.current,
+        headline: contact.hero.headline.map((line) => ({ line })),
+        lede: contact.hero.lede,
+        actions: (contact.actions ?? []).map((action) => ({ label: action.label, href: action.href, external: Boolean(action.external), variant: action.variant })),
+      },
+      ...contact.sections.map((section, index) => ({
+        blockType: "volunteerWays",
+        anchor: section.id,
+        headline: section.headline.map((line) => ({ line })),
+        surface: (section as { surface?: string }).surface ?? (index % 2 === 0 ? "paper-warm" : "paper"),
+        items: section.items.flatMap((item) =>
+          item.kind === "details"
+            ? []
+            : [
+                {
+                  kind: item.kind,
+                  title: item.title,
+                  body: item.body,
+                  ...(item.kind === "link" ? { link: { label: item.link.label, href: item.link.href, external: Boolean(item.link.external) } } : {}),
+                },
+              ],
+        ),
+      })),
+      { blockType: "volunteerClosing", headline: contact.closing.headline, cta: { label: contact.closing.cta.label, href: contact.closing.cta.href } },
+    ],
+  });
+
+  // Links: the card alone, with no site chrome (src/app/[locale]/links renders just the linkCard block).
+  await upsertPage({
+    title: "Where to start",
+    description: "Catalyst, BCC Academy, Beyond The Game and Beyond Anything, in one place.",
+    slug: "links",
+    layout: [
+      {
+        blockType: "linkCard",
+        headline: "Where to start",
+        lede: "Four programs and the platform behind them. Explore whichever one fits.",
+        questions: "Questions?",
+        email: "partnerships@wearebcc.org",
+        links: [
+          { label: "Catalyst", blurb: "Our workforce program. From skill to career, for adult learners.", href: "https://www.wearebcc.org/en/catalyst?src=links" },
+          { label: "BCC Academy", blurb: "The learning platform. Live cohorts, taught by real instructors.", href: "https://bccacademy.io?src=links" },
+          { label: "Beyond The Game", blurb: "Tech careers for athletes, on and off the field.", href: "https://www.wearebcc.org/beyond-the-game-deck?src=links" },
+          { label: "Beyond Anything", blurb: "The project, and where it is going next.", href: "https://beyondanything.org?src=links" },
+          { label: "For Employers", blurb: "Hire from the cohort, or help shape what we teach.", href: "https://www.wearebcc.org/en/catalyst?src=links#employers" },
+        ],
+        qrTitle: "Scan to share",
+        qrBody: "Point a camera here, or tap to open it full screen.",
+        qrAlt: "QR code linking to this page",
+        qrImage: "/images/links/qr.png",
+        qrHref: "/en/links/share",
+        donateLabel: "Support this work",
+        donateHref: `${SITE.donateUrl}?src=links`,
+        footer: "wearebcc.org",
+      },
+    ],
+  });
+}
+// --- end pages: privacy, terms, contact, links ---
 process.exit(0);

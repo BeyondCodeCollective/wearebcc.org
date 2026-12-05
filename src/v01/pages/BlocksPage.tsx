@@ -38,6 +38,8 @@ import { Apply as BtgApply } from "../sections/beyondTheGame/Apply";
 import { Glance as BtgGlance } from "../sections/beyondTheGame/Glance";
 import { ClosingCta } from "../sections/generic/ClosingCta";
 import { RichText } from "../sections/generic/RichText";
+import { LinkCard } from "@/components/link-card";
+import { LegalDoc } from "../sections/generic/LegalDoc";
 import { ThreadBand } from "../sections/generic/ThreadBand";
 import { Hero as BtgHero } from "../sections/beyondTheGame/Hero";
 import { Path as BtgPath } from "../sections/beyondTheGame/Path";
@@ -256,6 +258,10 @@ function Section({ block }: { block: SectionBlock }) {
       return <RichText id={block.id} content={block.content} />;
     case "threadBand":
       return <ThreadBand content={block.content} />;
+    case "legalDoc":
+      return <LegalDoc id={block.id} content={block.content} />;
+    case "linkCard":
+      return <LinkCard content={block.content} />;
   }
 }
 

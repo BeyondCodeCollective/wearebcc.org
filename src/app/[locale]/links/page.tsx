@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { Logo } from "@/components/ui/logo";
+import { LinkCard } from "@/components/link-card";
 import { SITE } from "@/lib/constants";
+import { loadPage } from "@/v01/lib/cms";
 
 /**
  * The card someone gets handed at an event.
@@ -90,7 +92,20 @@ const LINKS: LinkItem[] = [
   },
 ];
 
-export default function LinksPage() {
+/**
+ * The card is the CMS page with slug links (its linkCard block, on its own with no site chrome).
+ * With no database or no such page, the file copy below is served as before.
+ */
+export default async function LinksPage({ params }: { params: Promise<{ locale: string }> }) {
+  if ((await params).locale !== "es") {
+    const page = await loadPage("links", "en");
+    const card = typeof page === "object" ? page.blocks.find((block) => block.type === "linkCard") : undefined;
+    if (card?.type === "linkCard") return <LinkCard content={card.content} />;
+  }
+  return <LinksFile />;
+}
+
+function LinksFile() {
   return (
     <main className="flex min-h-[100dvh] flex-col items-center bg-cobalt px-6 py-14">
       <div className="w-full max-w-md">
