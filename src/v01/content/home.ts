@@ -217,7 +217,7 @@ export const home: HomeContent = {
         timeZone: EASTERN,
         dateLabel: { eyebrow: "Starts", value: "Jan" },
         tags: [],
-        meta: ["[8 weeks]", "[Free]", "[Any role]"],
+        meta: ["[8 weeks]", "[Free]", "[18+]"],
         facts: [
           { label: "Starts", value: "January. Exact date to be confirmed." },
           { label: "Length", value: "8 weeks" },

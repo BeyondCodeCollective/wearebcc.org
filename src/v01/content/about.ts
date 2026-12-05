@@ -8,8 +8,6 @@ const IMG = "/images/v01";
  * About, v0.1. Every word and link on the page lives here.
  * Copy is taken exactly from docs/design/v0-1/S-About-yep3.dc.html.
  *
- * Copy kept as the design has it, for the team to confirm:
- * - "Linda Ackha-Mensah" may be a misspelling of "Ackah" (her LinkedIn URL says ackah).
  */
 export const about: AboutPageContent = {
   header: siteHeader({ current: "About" }),
@@ -47,7 +45,7 @@ export const about: AboutPageContent = {
       alt: "Cristina Mancini speaking at a Beyond Code event",
       position: "center 30%",
     },
-    // Mica picked option 1 of the three quotes sent 2026-12-02 (Rolling Out interview).
+    // Option 1 of the three quotes from the Rolling Out interview. Approved by Cristina.
     quote: "“Getting a seat at the table is not enough, and it's never been enough.”",
     name: "Cristina Mancini",
     role: "Founder & CEO",
@@ -176,9 +174,18 @@ export const about: AboutPageContent = {
       role: "FINANCE & OPERATIONS",
       href: "https://www.linkedin.com/in/chrisfogelman/",
       linkLabel: "Chris Fogelman on LinkedIn",
-      image: { src: `${IMG}/team-chris.jpg`, alt: "Chris Fogelman", position: "center 25%" },
+      image: { src: `${IMG}/team-chris.jpg`, alt: "Chris Fogelman", position: "center 20%" },
       tone: "crimson",
       tilt: -2,
+    },
+    {
+      name: "Lindsay Scola",
+      role: "BCC TEAM",
+      href: routes.contact,
+      linkLabel: "Contact Lindsay Scola",
+      image: { src: `${IMG}/team-lindsay.jpg`, alt: "Lindsay Scola", position: "center 20%" },
+      tone: "lemon",
+      tilt: 1.5,
     },
     {
       name: "Fonz Morris",
@@ -226,11 +233,11 @@ export const about: AboutPageContent = {
       tilt: 1.5,
     },
     {
-      name: "Linda Ackha-Mensah",
+      name: "Linda Ackah-Mensah",
       role: "Ecosystem Fellow",
       href: "https://www.linkedin.com/in/linda-ackah-mensah/",
-      linkLabel: "Linda Ackha-Mensah on LinkedIn",
-      image: { src: `${IMG}/team-linda.jpg`, alt: "Linda Ackha-Mensah", position: "center 20%" },
+      linkLabel: "Linda Ackah-Mensah on LinkedIn",
+      image: { src: `${IMG}/team-linda.jpg`, alt: "Linda Ackah-Mensah", position: "center 20%" },
       tone: "peach-warm",
       tilt: -1.5,
     },
