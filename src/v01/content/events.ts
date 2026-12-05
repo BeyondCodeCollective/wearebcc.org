@@ -93,7 +93,7 @@ const sessions: SessionEvent[] = [
     description: "Eight weeks to learn to work with AI in the job you already have.",
     // The design says only "Starts Jan".
     dateLabel: { eyebrow: "Starts", value: "Jan" },
-    meta: ["[8 weeks]", "[Any role]"],
+    meta: ["[8 weeks]", "[18+]"],
     image: { src: `${IMG}/field-ready.jpg`, alt: "", position: "center 25%" },
     flyer: {
       tone: "cobalt",
