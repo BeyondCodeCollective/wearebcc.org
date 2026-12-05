@@ -107,9 +107,11 @@ Vercel (hosting + analytics)
 | Variable | Purpose | Required |
 |----------|---------|----------|
 | `ANTHROPIC_API_KEY` | Powers the quiz AI career guide chat | Yes |
-| `RESEND_API_KEY` | Email audience management + transactional email | Yes |
-| `RESEND_AUDIENCE_ID` | Resend audience ID to add quiz/newsletter contacts to | Yes |
-| `RESEND_FROM_EMAIL` | From address for results emails (e.g. `BCC Career Quiz <quiz@wearebcc.org>`) | Recommended (falls back to `onboarding@resend.dev`) |
+| `RESEND_API_KEY` | Transactional email (quiz results). Key from the BCC Resend account | Yes |
+| `RESEND_FROM_EMAIL` | From address for results emails, on the verified mail.bccacademy.io domain (e.g. `BCC Career Quiz <quiz@mail.bccacademy.io>`) | Yes |
+| `CONTACT_NOTIFY_RESEND_KEY` | Key for contact and partner alerts, same BCC Resend account | Recommended (falls back to `RESEND_API_KEY`) |
+| `CONTACT_NOTIFY_FROM` | Alert sender, e.g. `BCC Site <noreply@mail.bccacademy.io>` | Yes, for alerts |
+| `CONTACT_NOTIFY_TO` | Comma-separated alert recipients | Yes, for alerts |
 
 ---
 
