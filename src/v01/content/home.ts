@@ -217,7 +217,7 @@ export const home: HomeContent = {
         timeZone: EASTERN,
         dateLabel: { eyebrow: "Starts", value: "Jan" },
         tags: [],
-        meta: ["[8 weeks]", "[Free]", "[Any role]"],
+        meta: ["[8 weeks]", "[Free]", "[18+]"],
         facts: [
           { label: "Starts", value: "January. Exact date to be confirmed." },
           { label: "Length", value: "8 weeks" },
@@ -279,7 +279,7 @@ export const home: HomeContent = {
       {
         title: "Code Along Beyond",
         description: "A free coding academy on YouTube. Real projects, built step by step.",
-        tags: [{ label: "[Everyone]" }, { label: "[On YouTube]" }, { label: "[Free]" }],
+        tags: [{ label: "[All ages]" }, { label: "[On YouTube]" }, { label: "[Free]" }],
         cta: { label: "Watch Code Along", href: to.codeAlong },
         image: {
           src: `${IMG}/ca-hero-still.jpg`,

@@ -79,6 +79,18 @@ const nextConfig: NextConfig = {
         destination: "/en#programs",
         permanent: true,
       },
+      // The old Team page is a leftover from the previous site (old nav, old quote). The new team
+      // lives on About, so English visitors and old links land there.
+      {
+        source: "/en/team",
+        destination: "/en/about#team",
+        permanent: true,
+      },
+      {
+        source: "/team",
+        destination: "/en/about#team",
+        permanent: true,
+      },
       {
         source: "/:locale/the-forge",
         destination: "/:locale/beyond-code-centers",

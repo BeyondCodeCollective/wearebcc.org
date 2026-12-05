@@ -20,7 +20,7 @@ export const beyondReady: BeyondReadyPageContent = {
     cover: {
       brand: "Beyond Code Collective",
       cohort: "Cohort 01",
-      title: ["Beyond", "Ready"],
+      title: ["Field", "Ready"],
       facts: [
         { label: "Length", value: "8 weeks" },
         { label: "Time", value: "3+ hrs / week" },

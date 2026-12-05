@@ -479,7 +479,7 @@ else await payload.create({ collection: "pages", data });
 console.log(`Seeded ${programRows.length} programs, ${enPosts.length} posts (${spanish} with Spanish), the header, footer, ${eventIds.length} events and the bcc home: ${layout.map((block) => block.blockType).join(", ")}`);
 // The Events page: its past events, then its sections in the order of src/v01/pages/Events.
 // The board and the list pick Home's events in the file's order, which is not date order
-// (Beyond Ready starts in January but is listed last).
+// (Field Ready starts in January but is listed last).
 const pastIds: number[] = [];
 for (const event of eventsPage.archive.events) pastIds.push(await seedPastEvent(event));
 const { hero: eventsHero, list, archive, neverMiss } = eventsPage;
