@@ -54,15 +54,7 @@ export const signup: SignupPageContent = {
     sticker: { src: "/images/v01/stickers/arrows.png", alt: "" },
   },
 
-  next: {
-    headline: "Then what?",
-    steps: [
-      { title: "You get a welcome", body: "One click in your inbox confirms it." },
-      { title: "We match you", body: "Programs that fit what you told us." },
-      { title: "You show up", body: "An invite to the next session near you." },
-    ],
-  },
-
+  // "Then what?" removed 2026-12-04: Mica, our systems don't yet send a welcome or match people to programs.
   tiles: [
     {
       lines: ["Here for", "your team?"],

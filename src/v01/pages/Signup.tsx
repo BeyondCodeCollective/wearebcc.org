@@ -13,7 +13,7 @@ export function SignupPage({ content }: Props) {
     <PageShell header={content.header} footer={content.footer}>
       <Breadcrumb {...content.breadcrumb} />
       <Signup content={content.form} heading="h1" />
-      <NextSteps headline={content.next.headline} steps={content.next.steps} />
+      {content.next && <NextSteps headline={content.next.headline} steps={content.next.steps} />}
       <Tiles tiles={content.tiles} />
     </PageShell>
   );

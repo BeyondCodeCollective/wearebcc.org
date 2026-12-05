@@ -36,8 +36,8 @@ export const beyondTheMusic: SimplePageContent = {
         {
           kind: "link",
           title: "What you learn",
-          body: "Learners take Beyond Ready, our applied AI program, along with modules tailored to the music industry.",
-          link: { label: "See Beyond Ready", href: routes.beyondReady },
+          body: "Learners take Field Ready, our applied AI program, along with modules tailored to the music industry.",
+          link: { label: "See Field Ready", href: routes.beyondReady },
         },
         {
           kind: "text",

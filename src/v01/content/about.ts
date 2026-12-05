@@ -79,7 +79,7 @@ export const about: AboutPageContent = {
         number: "[ 02 ]",
         body: "Clear paths from curiosity to a career.",
         links: [
-          { label: "Beyond Ready", href: routes.beyondReady },
+          { label: "Field Ready", href: routes.beyondReady },
           { label: "Beyond Centers", href: routes.centers },
         ],
       },

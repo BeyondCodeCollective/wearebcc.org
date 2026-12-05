@@ -1,6 +1,6 @@
 import type { PartnerPageContent } from "./partner.types";
 import { stickers } from "./stickers";
-import { routes, siteFooter, siteHeader } from "./site";
+import { routes, signupFor, siteFooter, siteHeader } from "./site";
 
 const IMG = "/images/v01";
 
@@ -65,8 +65,8 @@ export const partner: PartnerPageContent = {
       {
         key: "team",
         label: "UPSKILLING A TEAM",
-        head: "Build a Beyond Ready for your team.",
-        body: "Bring Beyond Ready to your own staff, so your team can learn to build and work with AI in their roles using your company's context.",
+        head: "Build a Field Ready for your team.",
+        body: "Bring Field Ready to your own staff, so your team can learn to build and work with AI in their roles using your company's context.",
         cta: { label: "Talk to us about your team", href: "#contact" },
         image: { src: `${IMG}/partner.jpg`, alt: "", position: "center 30%" },
       },
@@ -74,7 +74,7 @@ export const partner: PartnerPageContent = {
         key: "board",
         label: "A WORKFORCE AGENCY",
         head: "Localize it for your region.",
-        body: "Adapt Beyond Ready to your learners and your local labor market, and run it alongside us. Together we can explore registered apprenticeships, from AI to cybersecurity, and build toward your state’s workforce requirements.",
+        body: "Adapt Field Ready to your learners and your local labor market, and run it alongside us. Together we can explore registered apprenticeships, from AI to cybersecurity, and build toward your state’s workforce requirements.",
         cta: { label: "Talk to us", href: "#contact" },
         image: {
           src: `${IMG}/partner-agency.jpg`,
@@ -112,8 +112,8 @@ export const partner: PartnerPageContent = {
         key: "volunteer",
         label: "A volunteer or mentor",
         head: "Give an hour.",
-        body: "Mentor a learner, speak to a cohort, or help at a live session. The volunteer page shows the open roles and where to sign up.",
-        cta: { label: "See how to volunteer", href: routes.volunteer },
+        body: "Mentor a learner, speak to a cohort, or help at a live session. Tell us how you want to help and we will follow up by email.",
+        cta: { label: "Sign up to volunteer", href: signupFor("volunteer") },
         image: { src: `${IMG}/wwd-career.jpg`, alt: "", position: "center 30%" },
       },
     ],

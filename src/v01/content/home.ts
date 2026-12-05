@@ -120,7 +120,6 @@ export const home: HomeContent = {
       { id: "in-person", label: "In person" },
       { id: "linkedin-live", label: "Streamed on LinkedIn" },
       { id: "open", label: "Open to the public" },
-      { id: "invite-only", label: "Invite only" },
     ],
     // DATES NOT CONFIRMED. Where the design gives no time, timeTbd keeps the
     // event up until the end of its day. An event hides itself once it starts.
@@ -178,8 +177,8 @@ export const home: HomeContent = {
       },
       {
         id: "beyond-ready-lab-2026-12-14",
-        title: "Beyond Ready Lab",
-        description: "A live online lab for Beyond Ready. [Topic to confirm]",
+        title: "Field Ready Lab",
+        description: "A live online lab for Field Ready. [Topic to confirm]",
         startsAt: "2026-12-14T12:00:00-05:00",
         timeZone: EASTERN,
         tags: ["virtual"],
@@ -210,7 +209,7 @@ export const home: HomeContent = {
       },
       {
         id: "beyond-ready-2027-01",
-        title: "Beyond Ready",
+        title: "Field Ready",
         description: "An 8-week course that teaches people in any role to work with AI.",
         // The design says only "Starts Jan". Shown until January ends.
         startsAt: "2027-01-01T00:00:00-05:00",
@@ -242,9 +241,9 @@ export const home: HomeContent = {
     },
     programs: [
       {
-        title: "Beyond Ready",
+        title: "Field Ready",
         description: "An 8-week course that teaches people in any role to work with AI.",
-        tags: [{ label: "[Any role]" }, { label: "[8 weeks]" }, { label: "[Free]" }, { label: "[Starts Jan]" }],
+        tags: [{ label: "[18+]" }, { label: "[8 weeks]" }, { label: "[Free]" }, { label: "[Starts Jan]" }],
         cta: { label: "Join the waitlist", href: to.beyondReady },
         image: {
           src: `${IMG}/field-ready.jpg`,
@@ -256,7 +255,7 @@ export const home: HomeContent = {
         title: "Beyond Labs",
         description: "Live online workshops, one topic per session.",
         tags: [
-          { label: "[Everyone]" },
+          { label: "[18+]" },
           { label: "[1 session]" },
           // Nov 19 has passed, so this tag hides itself.
           { label: "[Next: Nov 19]", hideAfter: "2026-11-20T00:00:00-05:00" },
@@ -268,7 +267,7 @@ export const home: HomeContent = {
       {
         title: "Beyond Centers",
         description: "Hands-on learning in person. Atlanta, New York, Los Angeles and more.",
-        tags: [{ label: "[Atlanta]" }, { label: "[LA soon]" }, { label: "[NY soon]" }],
+        tags: [{ label: "[All ages]" }, { label: "[National]" }],
         cta: { label: "See the Centers", href: to.centers },
         image: {
           src: `${IMG}/smiling-group.jpg`,
@@ -357,7 +356,7 @@ export const home: HomeContent = {
       {
         label: "[WORKFORCE BOARDS AND EMPLOYERS]",
         title: "PARTNER",
-        body: "We adapt Beyond Ready to your company, your community, and your goals. Collaborate with us to shape it around your work, and run it alongside your existing programs.",
+        body: "We adapt Field Ready to your company, your community, and your goals. Collaborate with us to shape it around your work, and run it alongside your existing programs.",
         cta: { label: "Partner with us", href: to.partner },
         image: {
           src: `${IMG}/partner.jpg`,
