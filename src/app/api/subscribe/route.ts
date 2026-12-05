@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const mailchimp = require("@mailchimp/mailchimp_marketing");
 import crypto from "crypto";
+import { englishChoice } from "@/v01/i18n/segment";
 import { sql } from "@vercel/postgres";
 import { ensureTables } from "@/lib/db";
 import { screen } from "@/lib/moderation";
@@ -204,7 +205,7 @@ export async function POST(request: NextRequest) {
   const short = (v: unknown) => (typeof v === "string" ? v.trim().slice(0, 80) : "");
   const details = [
     short(city) && `City: ${short(city)}`,
-    short(language) && `Language: ${short(language)}`,
+    short(englishChoice(language)) && `Language: ${short(englishChoice(language))}`,
   ]
     .filter(Boolean)
     .join(". ");
@@ -214,7 +215,7 @@ export async function POST(request: NextRequest) {
     message: storedMessage,
     firstName: typeof firstName === "string" ? firstName : "",
     company: typeof company === "string" ? company : "",
-    segment: typeof segment === "string" ? segment : "",
+    segment: typeof segment === "string" ? englishChoice(segment) : "",
   });
 
   const lead: Lead = {
@@ -222,7 +223,7 @@ export async function POST(request: NextRequest) {
     firstName: typeof firstName === "string" ? firstName.trim() : "",
     phone: typeof phone === "string" && phone.trim() ? formatPhoneE164(phone.trim()) : "",
     company: typeof company === "string" ? company.trim() : "",
-    segment: typeof segment === "string" ? segment : "",
+    segment: typeof segment === "string" ? englishChoice(segment) : "",
     source,
     // Digits only, capped at 10 so ZIP+4 fits and nothing else does.
     zip: typeof zip === "string" ? zip.replace(/\D/g, "").slice(0, 10) : "",
