@@ -6,6 +6,7 @@
  * (news.items in src/messages, Spanish layered on where es has the post). Programs are English only.
  * Also the Events page (src/v01/content/events.ts) as the bcc site's events, with its past events,
  * and the About page (src/v01/content/about.ts) as the bcc site's about.
+ * The Team and Catalyst pages (legacy pages, one block each) come from the next-intl messages and src/lib/constants.ts.
  * The Privacy Notice, Terms of Use, Contact and Links pages come from src/v01/content/legal.ts, contact.ts and the links block below.
  * Run: npx payload run src/payload/seed.ts. Safe to re-run: it updates in place.
  */
@@ -1349,4 +1350,51 @@ console.log(`Seeded the bcc about page: ${aboutLayout.map((block) => block.block
   });
 }
 // --- end pages: privacy, terms, contact, links ---
+
+// --- pages: team, catalyst ---
+// The legacy team and catalyst pages as their own blocks. The file copy (src/messages plus constants) is the source.
+{
+  const fs = await import("fs");
+  const { teamPageFileContent, catalystPageFileContent } = await import("../lib/legacy-content");
+  const read = (name: string) => JSON.parse(fs.readFileSync(path.join(process.cwd(), "src/messages/en", name), "utf8"));
+  const messages = { ...read("common.json"), ...read("landing.json") };
+  const upsertPage = async (data: { slug: string; title: string; layout: ({ blockType: string } & Record<string, unknown>)[] } & Record<string, unknown>) => {
+    const where = { site: { equals: "bcc" }, slug: { equals: data.slug } };
+    const existing = await payload.find({ collection: "pages", where, limit: 1 });
+    const full = { site: "bcc" as const, _status: "published" as const, ...data };
+    if (existing.docs[0]) await payload.update({ collection: "pages", id: existing.docs[0].id, data: full as never });
+    else await payload.create({ collection: "pages", data: full as never });
+    console.log(`Seeded the bcc ${data.slug} page: ${data.layout.map((block) => block.blockType).join(", ")}`);
+  };
+  const values = (list: readonly string[] | undefined) => (list ?? []).map((value) => ({ value }));
+
+  const team = teamPageFileContent(messages);
+  await upsertPage({
+    title: "Cristina Mancini & Team",
+    description: "Meet Cristina Mancini, Founder & CEO of Beyond Code Collective (BCC), and the leadership team building intergenerational opportunity in tech.",
+    slug: "team",
+    layout: [{ blockType: "teamPage", ...team }],
+  });
+
+  const catalyst = catalystPageFileContent(messages);
+  await upsertPage({
+    title: "Catalyst: From Skill to Career",
+    description: "Catalyst is an 8–12 week, cohort-based workforce program for adult learners ready to move into tech.",
+    slug: "catalyst",
+    layout: [
+      {
+        blockType: "catalystPage",
+        ...catalyst,
+        tracks: { ...catalyst.tracks, items: catalyst.tracks.items.map((item) => ({ ...item, tags: values(item.tags) })) },
+        workshops: {
+          ...catalyst.workshops,
+          cards: catalyst.workshops.cards.map((card) => ({ ...card, dates: values(card.dates) })),
+        },
+        verticals: { ...catalyst.verticals, items: values(catalyst.verticals.items) },
+        signup: { ...catalyst.signup, interestOptions: values(catalyst.signup.interestOptions) },
+      },
+    ],
+  });
+}
+// --- end pages: team, catalyst ---
 process.exit(0);

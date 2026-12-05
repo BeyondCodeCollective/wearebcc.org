@@ -82,9 +82,12 @@ import type {
   RichTextBlock,
   LegalDocBlock,
   LinkCardBlock,
+  TeamPageBlock,
+  CatalystPageBlock,
   ThreadBandBlock,
 } from "@/payload-types";
 import { LOCALES, THIS_SITE, type Locale } from "@/payload/sites";
+import type { CatalystPageContent, TeamPageContent } from "@/lib/legacy-content";
 import { codeAlong } from "../content/codeAlong";
 import type {
   AboutShowContent,
@@ -1602,4 +1605,73 @@ export async function newsPosts(
   { includeDrafts = false }: { includeDrafts?: boolean } = {},
 ): Promise<NewsPost[]> {
   return (await loadNews(locale, includeDrafts)) ?? normalizeNews(fallback, { includeDrafts });
+}
+/** Rows of {value} (how the CMS stores a list of plain wordRows) back as the strings. */
+const wordRows = (rows: { value: string }[] | null | undefined): string[] => (rows ?? []).map((row) => row.value);
+
+function teamPageFromCms(block: TeamPageBlock): TeamPageContent {
+  return {
+    back: block.back,
+    hero: { ...block.hero },
+    founder: { ...block.founder, press: (block.founder.press ?? []).map((row) => ({ name: row.name, href: row.href })) },
+    leaders: (block.leaders ?? []).map((row) => ({ name: row.name, role: row.role, image: row.image, bio: row.bio })),
+    edQuote: { ...block.edQuote },
+    council: { ...block.council, members: (block.council.members ?? []).map((row) => ({ name: row.name, org: row.org, image: row.image })) },
+    founderQuote: { ...block.founderQuote },
+    mission: { ...block.mission, pillars: (block.mission.pillars ?? []).map((row) => ({ label: row.label, title: row.title, description: row.description })) },
+  };
+}
+
+function catalystPageFromCms(block: CatalystPageBlock): CatalystPageContent {
+  const rows = <T, R>(list: T[] | null | undefined, map: (row: T) => R): R[] => (list ?? []).map(map);
+  return {
+    hero: { ...block.hero },
+    stats: rows(block.stats, (row) => ({ stat: row.stat, label: row.label })),
+    gap: { ...block.gap },
+    program: { ...block.program, cells: rows(block.program.cells, (row) => ({ title: row.title, text: row.text })) },
+    tracks: { ...block.tracks, items: rows(block.tracks.items, (row) => ({ title: row.title, text: row.text, tags: wordRows(row.tags) })) },
+    workshops: {
+      ...block.workshops,
+      cards: rows(block.workshops.cards, (row) => ({
+        badge: row.badge,
+        title: row.title,
+        lead: row.lead || undefined,
+        text: row.text,
+        stat: row.stat || undefined,
+        statSource: row.statSource || undefined,
+        dates: row.dates?.length ? wordRows(row.dates) : undefined,
+        cta: row.cta,
+        href: row.href,
+        facilitator: row.facilitator?.name
+          ? { name: row.facilitator.name, role: row.facilitator.role || undefined, bio: row.facilitator.bio ?? "", photo: row.facilitator.photo ?? "" }
+          : undefined,
+      })),
+    },
+    verticals: { ...block.verticals, items: wordRows(block.verticals.items) },
+    stories: { ...block.stories, items: rows(block.stories.items, (row) => ({ quote: row.quote, name: row.name, role: row.role, image: row.image || undefined })) },
+    signup: { ...block.signup, interestOptions: wordRows(block.signup.interestOptions) },
+    why: { ...block.why },
+    employers: { ...block.employers, cards: rows(block.employers.cards, (row) => ({ title1: row.title1, title2: row.title2, text: row.text, cta: row.cta, prefill: row.prefill || undefined })) },
+  };
+}
+
+/**
+ * The content of a legacy page (team, catalyst) from the English CMS page with this slug, shaped for its view.
+ * Undefined when there is no database, no published page, or no such block on it: the route then serves its file copy.
+ */
+export async function loadLegacyContent(slug: "team", type: "teamPage"): Promise<TeamPageContent | undefined>;
+export async function loadLegacyContent(slug: "catalyst", type: "catalystPage"): Promise<CatalystPageContent | undefined>;
+export async function loadLegacyContent(slug: string, type: "teamPage" | "catalystPage"): Promise<TeamPageContent | CatalystPageContent | undefined> {
+  try {
+    const payload = await cms();
+    if (!payload) return undefined;
+    const where = { site: { equals: THIS_SITE }, slug: { equals: slug }, _status: { equals: "published" } };
+    const { docs } = await payload.find({ collection: "pages", where, locale: "en", depth: 0, limit: 1 });
+    const block = (docs[0]?.layout ?? []).find((row) => row.blockType === type);
+    if (block?.blockType === "teamPage") return teamPageFromCms(block);
+    if (block?.blockType === "catalystPage") return catalystPageFromCms(block);
+  } catch (error) {
+    console.warn(`Payload unavailable, /${slug} falls back to the file content`, error);
+  }
+  return undefined;
 }

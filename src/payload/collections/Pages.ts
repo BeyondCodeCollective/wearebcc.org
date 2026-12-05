@@ -71,6 +71,8 @@ import { ClosingCta } from "../blocks/ClosingCta";
 import { RichText } from "../blocks/RichText";
 import { LegalDoc } from "../blocks/LegalDoc";
 import { LinkCard } from "../blocks/LinkCard";
+import { TeamPage } from "../blocks/TeamPage";
+import { CatalystPage } from "../blocks/CatalystPage";
 import { ThreadBand } from "../blocks/ThreadBand";
 import { VolunteerHero } from "../blocks/VolunteerHero";
 import { VolunteerWays } from "../blocks/VolunteerWays";
@@ -93,7 +95,9 @@ const BLOCKS = [Hero, NextUp, ProgramList, CardGrid, EventList, Statement, Impac
   // Generic blocks any page can use; they match GFX1000's glance, faq, cta, richtext and threadband.
   Glance, Faq, ClosingCta, RichText, ThreadBand,
   // A long legal text (Privacy Notice, Terms of Use).
-  LegalDoc, LinkCard];
+  LegalDoc, LinkCard,
+  // Whole legacy pages that keep their own nav and footer (team, catalyst).
+  TeamPage, CatalystPage];
 
 /**
  * A page is a slug and an ordered list of blocks, served at /en/<slug> and /es/<slug>
