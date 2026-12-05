@@ -120,7 +120,6 @@ export const home: HomeContent = {
       { id: "in-person", label: "In person" },
       { id: "linkedin-live", label: "Streamed on LinkedIn" },
       { id: "open", label: "Open to the public" },
-      { id: "invite-only", label: "Invite only" },
     ],
     // DATES NOT CONFIRMED. Where the design gives no time, timeTbd keeps the
     // event up until the end of its day. An event hides itself once it starts.
