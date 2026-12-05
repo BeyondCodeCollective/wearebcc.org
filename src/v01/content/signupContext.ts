@@ -32,6 +32,20 @@ const programs: Record<string, Entry> = {
       note: "Add your name and email and we will write to you when the January cohort opens.",
     },
   },
+  "beyond-the-game": {
+    headline: "Get on the list.",
+    choice: "hear about the next Beyond the Game cohort",
+    context: {
+      label: "You’re asking about",
+      title: "Beyond the Game",
+      facts: [
+        { label: "For", value: "Athletes moving into tech" },
+        { label: "Starts", value: "Next cohort dates to be announced" },
+        { label: "Cost", value: "Free" },
+      ],
+      note: "Add your name and email and we will write to you when the next cohort opens.",
+    },
+  },
   "beyond-the-music": {
     headline: "Get on the list.",
     choice: "hear about the next Beyond the Music cohort",
