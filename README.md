@@ -64,9 +64,11 @@ Open [http://localhost:3000](http://localhost:3000) to view the site.
 | Variable | Purpose |
 |----------|---------|
 | `ANTHROPIC_API_KEY` | Powers the AI career guide chat |
-| `RESEND_API_KEY` | Email delivery and audience management |
-| `RESEND_AUDIENCE_ID` | Resend audience for quiz and newsletter contacts |
-| `RESEND_FROM_EMAIL` | From address for results emails |
+| `RESEND_API_KEY` | Quiz results email. Key from the BCC Resend account (mail.bccacademy.io verified) |
+| `RESEND_FROM_EMAIL` | From address for results emails, on mail.bccacademy.io (e.g. `BCC Career Quiz <quiz@mail.bccacademy.io>`) |
+| `CONTACT_NOTIFY_RESEND_KEY` | Key for contact and partner alerts, same BCC Resend account (falls back to `RESEND_API_KEY`) |
+| `CONTACT_NOTIFY_FROM` | Sender for alerts, on mail.bccacademy.io (e.g. `BCC Site <noreply@mail.bccacademy.io>`) |
+| `CONTACT_NOTIFY_TO` | Comma-separated alert recipients |
 
 ### Seeding the CMS on a preview
 

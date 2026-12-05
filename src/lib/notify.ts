@@ -60,12 +60,10 @@ export async function notifyInquiry(lead: Inquiry, subscriberId: number | null) 
     );
     return;
   }
-  // Own key on purpose. This site's RESEND_API_KEY belongs to an account whose
-  // only verified domain is in.pulsepro.work, and its plan allows exactly one,
-  // so it cannot send as wearebcc.org. Notifications therefore go out through
-  // the LXP's Resend account, which already has mail.bccacademy.io verified.
-  // Keeping it in a separate variable means the existing key and the quiz path
-  // that uses it are left untouched.
+  // Both keys now belong to the BCC Resend account (the same one the LXP uses),
+  // which has mail.bccacademy.io verified, so CONTACT_NOTIFY_FROM must be a
+  // mail.bccacademy.io address. CONTACT_NOTIFY_RESEND_KEY stays a separate
+  // variable so the alert key can be rotated without touching the quiz path.
   const apiKey = process.env.CONTACT_NOTIFY_RESEND_KEY || process.env.RESEND_API_KEY;
   if (!apiKey) {
     console.error(
