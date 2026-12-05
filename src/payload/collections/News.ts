@@ -1,6 +1,7 @@
 import type { CollectionConfig } from "payload";
 import { readPublishedOrOwnSite, readVersionsOwnSite, createOwnSite, writeOwnSite } from "../access";
 import { imageFields, localizeCopy, siteField, slugField } from "../fields";
+import { previewUrl } from "../preview";
 import { revalidateHooks } from "../sites";
 
 /**
@@ -10,11 +11,11 @@ import { revalidateHooks } from "../sites";
 export const News: CollectionConfig = {
   slug: "news",
   labels: { singular: "Post", plural: "News" },
-  admin: { useAsTitle: "title", defaultColumns: ["title", "date", "category", "site"] },
+  admin: { useAsTitle: "title", defaultColumns: ["title", "date", "category", "site"], livePreview: { url: ({ data, locale }) => previewUrl("news", data, locale?.code) }, preview: (data, { locale }) => previewUrl("news", data, locale) },
   defaultSort: "-date",
   access: { read: readPublishedOrOwnSite, readVersions: readVersionsOwnSite, create: createOwnSite, update: writeOwnSite, delete: writeOwnSite },
   indexes: [{ fields: ["site", "slug"], unique: true }],
-  versions: { drafts: true },
+  versions: { drafts: { autosave: { interval: 375 } } },
   hooks: revalidateHooks((doc) => ["/news", `/news/${doc.slug}`]),
   fields: localizeCopy([
     siteField(),

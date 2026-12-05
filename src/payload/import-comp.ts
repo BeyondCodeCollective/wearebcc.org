@@ -269,7 +269,7 @@ for (const [src, { file, alt }] of images) {
   } else {
     uploads.push(src);
     if (!dryRun && payload) {
-      const doc = await payload.create({ collection: "media", data: { brand: site, source: `gfx:${src}`, alt } as never, filePath: file });
+      const doc = await payload.create({ collection: "media", data: { brand: site, source: `gfx:${src}`, alt, _status: "published" } as never, filePath: file });
       ids.set(src, doc.id);
     }
   }

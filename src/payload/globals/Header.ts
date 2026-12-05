@@ -1,5 +1,5 @@
 import type { GlobalConfig } from "payload";
-import { adminOnly } from "../access";
+import { adminOnly, readPublishedOrSignedIn } from "../access";
 import { linkField, localizeCopy } from "../fields";
 import { revalidateAll } from "../sites";
 
@@ -9,7 +9,8 @@ import { revalidateAll } from "../sites";
  */
 export const Header: GlobalConfig = {
   slug: "header",
-  access: { read: () => true, update: adminOnly },
+  access: { read: readPublishedOrSignedIn, readVersions: adminOnly, update: adminOnly },
+  versions: { drafts: true },
   hooks: { afterChange: [async () => revalidateAll()] },
   fields: localizeCopy([
     { name: "strip", type: "array", admin: { description: "The lines in the top strip." }, fields: [{ name: "text", type: "text", required: true }] },

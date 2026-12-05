@@ -77,6 +77,7 @@ import { ThreadBand } from "../blocks/ThreadBand";
 import { VolunteerHero } from "../blocks/VolunteerHero";
 import { VolunteerWays } from "../blocks/VolunteerWays";
 import { anchorField, localizeCopy, siteField, slugField } from "../fields";
+import { previewUrl } from "../preview";
 import { revalidateHooks } from "../sites";
 
 const BLOCKS = [Hero, NextUp, ProgramList, CardGrid, EventList, Statement, ImpactStats, MediaSplit, LogoWall, AudienceColumns, SignupSentence,
@@ -110,10 +111,11 @@ const BLOCKS = [Hero, NextUp, ProgramList, CardGrid, EventList, Statement, Impac
  */
 export const Pages: CollectionConfig = {
   slug: "pages",
-  admin: { useAsTitle: "title", defaultColumns: ["title", "site", "slug", "updatedAt"] },
+  admin: { useAsTitle: "title", defaultColumns: ["title", "site", "slug", "updatedAt"], livePreview: { url: ({ data, locale }) => previewUrl("pages", data, locale?.code) }, preview: (data, { locale }) => previewUrl("pages", data, locale) },
   indexes: [{ fields: ["site", "slug"], unique: true }],
   access: { read: readPublishedOrOwnSite, readVersions: readVersionsOwnSite, create: createOwnSite, update: writeOwnSite, delete: writeOwnSite },
-  versions: { drafts: true },
+  // Autosave keeps a draft current while someone types, which is what the live preview reads.
+  versions: { drafts: { autosave: { interval: 375 } } },
   hooks: revalidateHooks((doc) => [doc.slug === "home" ? "" : `/${doc.slug}`]),
   fields: localizeCopy([
     { name: "title", type: "text", required: true },
