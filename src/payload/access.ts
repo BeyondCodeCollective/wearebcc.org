@@ -41,6 +41,9 @@ export const readPublishedOrOwnSite: Access = ({ req }) => {
   return onOwnSites(req);
 };
 
+/** The public reads published documents; any signed-in user reads everything. For documents with no site of their own (media, header, footer). */
+export const readPublishedOrSignedIn: Access = ({ req }) => (req.user ? true : { _status: { equals: "published" } });
+
 /** Version history and drafts: admins everywhere, editors on their own sites. */
 export const readVersionsOwnSite: Access = ({ req }) => {
   if (isAdmin(req)) return true;

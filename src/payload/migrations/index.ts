@@ -13,6 +13,7 @@ import * as migration_20261204_035909_comp_fields from './20261204_035909_comp_f
 import * as migration_20261204_040115_site_defaults_per_editor from './20261204_040115_site_defaults_per_editor';
 import * as migration_20261205_225011_legal_contact_links_pages from './20261205_225011_legal_contact_links_pages';
 import * as migration_20261205_225945_team_catalyst_pages from './20261205_225945_team_catalyst_pages';
+import * as migration_20261205_233359_live_preview_drafts from './20261205_233359_live_preview_drafts';
 
 export const migrations = [
   {
@@ -88,6 +89,11 @@ export const migrations = [
   {
     up: migration_20261205_225945_team_catalyst_pages.up,
     down: migration_20261205_225945_team_catalyst_pages.down,
-    name: '20261205_225945_team_catalyst_pages'
+    name: '20261205_225945_team_catalyst_pages',
+  },
+  {
+    up: migration_20261205_233359_live_preview_drafts.up,
+    down: migration_20261205_233359_live_preview_drafts.down,
+    name: '20261205_233359_live_preview_drafts'
   },
 ];

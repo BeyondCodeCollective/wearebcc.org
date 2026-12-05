@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Space_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages } from "next-intl/server";
@@ -11,6 +12,7 @@ import { ContactProvider } from "@/components/contact-modal";
 import "../globals.css";
 import { AnalyticsListener } from "@/components/analytics-listener";
 import { AnnouncementBanner } from "@/components/announcement-banner";
+import { LivePreviewListener } from "@/components/live-preview-listener";
 
 const spaceMono = Space_Mono({
   variable: "--font-space-mono",
@@ -102,6 +104,8 @@ export default async function LocaleLayout({
   // returned a 500 instead of a 404, which crawlers and site reviews read as a broken site.
   if (!hasLocale(routing.locales, locale)) notFound();
   const messages = await getMessages();
+  // Only the editor's preview (draft mode) listens for saves from the admin.
+  const previewing = (await draftMode()).isEnabled;
 
   // next-intl serializes every message into the client payload, so a draft
   // post would ship its full text to the browser on any page that loads the
@@ -159,6 +163,7 @@ export default async function LocaleLayout({
         />
       </head>
       <body>
+        {previewing && <LivePreviewListener />}
         <noscript>
           <iframe
             src="https://www.googletagmanager.com/ns.html?id=GTM-NKQG6SRG"

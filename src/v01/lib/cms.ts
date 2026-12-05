@@ -1,5 +1,6 @@
 import config from "@payload-config";
 import { getPayload, type Payload } from "payload";
+import { draftMode } from "next/headers";
 import { cache } from "react";
 import { normalizeNews, type NewsPost } from "@/lib/news";
 import type {
@@ -209,7 +210,8 @@ function timed(block: { startsAt: string; timeZone: string; timeTbd?: boolean | 
 
 /** A Payload upload as the ImageRef the v0.1 sections take. */
 function image(media: number | Media | null | undefined, position?: string | null): ImageRef | undefined {
-  if (!media || typeof media === "number" || !media.url) return undefined;  return { src: media.url, alt: media.alt ?? "", position: position ?? undefined };
+  if (!media || typeof media === "number" || !media.url) return undefined;
+  return { src: media.url, alt: media.alt ?? "", position: position ?? undefined };
 }
 
 /** The form's endpoint and messages are code, so they come from the file content. */export function heroFromCms(block: HeroBlock, base: HeroContent): HeroContent {  return {
@@ -1410,6 +1412,23 @@ function withFooterLinks(footer: FooterContent, links: Page["footerLinks"]): Foo
   };
 }
 
+/** True inside the editor's preview: the page, header, footer and posts then show their latest draft. */
+async function previewing(): Promise<boolean> {
+  try {
+    return (await draftMode()).isEnabled;
+  } catch {
+    // Outside a request (the seed script, a build step) there is no draft mode.
+    return false;
+  }
+}
+
+/** A global read as a draft can hold its logo as a bare id; swap in the Media document so the chrome can use its file. */
+async function withLogo<T extends { logo?: number | Media | null }>(payload: Payload, global: T | undefined, preview: boolean): Promise<T | undefined> {
+  if (!global || typeof global.logo !== "number") return global;
+  const logo = await payload.findByID({ collection: "media", id: global.logo, depth: 0, context: { preview } }).catch(() => null);
+  return logo ? { ...global, logo } : global;
+}
+
 /** The CMS, or null when this build has no database. */
 async function cms(): Promise<Payload | null> {
   if (!process.env.DATABASE_URI && !process.env.PAYLOAD_DATABASE_URL) return null;
@@ -1452,21 +1471,33 @@ export async function loadPage(slug: string, locale: Locale): Promise<LoadedPage
     return "offline";
   }
   if (!payload) return "offline";
-  try {    const where = { site: { equals: THIS_SITE }, slug: { equals: slug }, _status: { equals: "published" } };
-    const titles = await payload.find({ collection: "pages", where, locale: "all", depth: 0, limit: 1, select: { title: true } });
+  try {
+    const preview = await previewing();
+    // The preview reads each document's latest draft. context.preview lets draft uploads keep their address.
+    const read = { draft: preview, context: { preview } };
+    const where = { site: { equals: THIS_SITE }, slug: { equals: slug }, ...(preview ? {} : { _status: { equals: "published" as const } }) };
+    const titles = await payload.find({ collection: "pages", where, locale: "all", depth: 0, limit: 1, select: { title: true }, ...read });
     const title = titles.docs[0]?.title as unknown as Partial<Record<Locale, string | null>> | undefined;
     if (!title) return "missing";
-    const locales = LOCALES.filter((code) => title[code]);
+    // The preview shows the language being edited even before its title is filled in.
+    const locales = LOCALES.filter((code) => title[code] || (preview && code === locale));
     if (!locales.includes(locale)) return "missing";
 
     const [{ docs }, header, footer] = await Promise.all([
-      payload.find({ collection: "pages", where, locale, fallbackLocale: "en", depth: 2, limit: 1 }),
-      payload.findGlobal({ slug: "header", locale, fallbackLocale: "en", depth: 1 }),
-      payload.findGlobal({ slug: "footer", locale, fallbackLocale: "en", depth: 1 }),    ]);
+      payload.find({ collection: "pages", where, locale, fallbackLocale: "en", depth: 2, limit: 1, ...read }),
+      payload.findGlobal({ slug: "header", locale, fallbackLocale: "en", depth: 1, ...read }),
+      payload.findGlobal({ slug: "footer", locale, fallbackLocale: "en", depth: 1, ...read }),
+    ]);
+    // A header or footer that was never published has no live copy: the page keeps the file chrome until someone publishes it.
+    const live = <T extends { _status?: string | null }>(global: T) => (preview || global._status !== "draft" ? global : undefined);
+        // A draft read of a global can leave its logo as a bare id, so fetch the file when that happens.
+    const liveHeader = await withLogo(payload, live(header), preview);
+    const liveFooter = await withLogo(payload, live(footer), preview);
     const page = docs[0];
     if (!page) return "missing";
 
-    const blocks = await Promise.all(      (page.layout ?? []).map(async (block) =>
+    const blocks = await Promise.all(
+      (page.layout ?? []).map(async (block) =>
         toSection(block, PICKS_EVENTS.has(block.blockType) && "events" in block ? await eventsFor(payload, block, locale) : []),
       ),
     );
@@ -1477,8 +1508,8 @@ export async function loadPage(slug: string, locale: Locale): Promise<LoadedPage
       description: opt(page.description),
       locales,
       // Until the globals are filled in, the chrome comes from src/v01/content/site.ts.
-      header: headerFromCms(header, place) ?? { ...siteHeader({ homeHref: path ? undefined : "#top" }), languages: languages(place) },
-      footer: withFooterLinks(footerFromCms(footer) ?? siteFooter(), page.footerLinks),
+      header: (liveHeader && headerFromCms(liveHeader, place)) ?? { ...siteHeader({ homeHref: path ? undefined : "#top" }), languages: languages(place) },
+      footer: withFooterLinks((liveFooter && footerFromCms(liveFooter)) || siteFooter(), page.footerLinks),
       blocks: blocks.filter((block): block is SectionBlock => Boolean(block)),
     };
   } catch (error) {
@@ -1493,6 +1524,7 @@ export async function loadPage(slug: string, locale: Locale): Promise<LoadedPage
  */
 function mediaPath(media: number | Media | null | undefined): { src: string; alt: string } | undefined {
   if (!media || typeof media === "number") return undefined;
+  if (media._status === "draft" && !media.url) return undefined;
   const fromRepo = media.source && media.filename && media.source.split("/").pop() === media.filename;
   const src = fromRepo ? media.source : media.url;
   return src ? { src, alt: media.alt ?? "" } : undefined;
@@ -1556,10 +1588,11 @@ export function newsPostFromCms(doc: News): NewsPost {
  * draft). Outside English, only posts with a title in that language. Null when the CMS is offline or has no published post here yet, so the caller
  * keeps the posts in the messages. Cached per request: the article's page and layout share it.
  */
-const loadNews = cache(async (locale: Locale, includeDrafts: boolean): Promise<NewsPost[] | null> => {
+const loadNews = cache(async (locale: Locale, includeDrafts: boolean, preview = false): Promise<NewsPost[] | null> => {
   try {
     const payload = await cms();
     if (!payload) return null;
+    if (preview) return loadNewsPreview(payload, locale);
     const query = { collection: "news" as const, locale, fallbackLocale: "en" as const, depth: 1, limit: 500, sort: "-date" };
     const [published, drafts] = await Promise.all([
       payload.find({ ...query, where: { site: { equals: THIS_SITE }, _status: { equals: "published" } } }),
@@ -1595,6 +1628,23 @@ const loadNews = cache(async (locale: Locale, includeDrafts: boolean): Promise<N
   }
 });
 
+/** The editor's preview of the news pages: every post of this site as its latest draft, with its draft flag cleared so the article resolves. */
+async function loadNewsPreview(payload: Payload, locale: Locale): Promise<NewsPost[] | null> {
+  const found = await payload.find({
+    collection: "news",
+    where: { site: { equals: THIS_SITE } },
+    locale,
+    fallbackLocale: "en",
+    draft: true,
+    context: { preview: true },
+    depth: 1,
+    limit: 500,
+    sort: "-date",
+  });
+  if (!found.docs.length) return null;
+  return normalizeNews(found.docs.map((doc) => newsPostFromCms({ ...doc, _status: "published" })));
+}
+
 /**
  * The posts the news pages show: the CMS's when it has any, the messages' news.items
  * otherwise. Drafts only with includeDrafts, as normalizeNews.
@@ -1604,7 +1654,8 @@ export async function newsPosts(
   fallback: unknown,
   { includeDrafts = false }: { includeDrafts?: boolean } = {},
 ): Promise<NewsPost[]> {
-  return (await loadNews(locale, includeDrafts)) ?? normalizeNews(fallback, { includeDrafts });
+  const preview = await previewing();
+  return (await loadNews(locale, includeDrafts || preview, preview)) ?? normalizeNews(fallback, { includeDrafts });
 }
 /** Rows of {value} (how the CMS stores a list of plain wordRows) back as the strings. */
 const wordRows = (rows: { value: string }[] | null | undefined): string[] => (rows ?? []).map((row) => row.value);

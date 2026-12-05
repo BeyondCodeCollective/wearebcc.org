@@ -64,7 +64,8 @@ async function mediaOnce(ref?: { src: string; alt: string }) {
   }
   const created = await payload.create({
     collection: "media",
-    data: { alt: ref.alt, brand: "bcc", source: ref.src },
+    // A new upload is a draft; the seed's photos are live.
+    data: { alt: ref.alt, brand: "bcc", source: ref.src, _status: "published" as const },
     filePath: path.join(PUBLIC, ref.src),
   });
   return created.id;
@@ -157,6 +158,7 @@ const footer = siteFooter();
 await payload.updateGlobal({
   slug: "header",
   data: {
+    _status: "published" as const,
     strip: header.strip.map((text) => ({ text })),
     logo: (await media({ src: header.logo.src, alt: footer.logo.alt })) as number,
     homeLabel: header.homeLabel,
@@ -173,6 +175,7 @@ await payload.updateGlobal({
 await payload.updateGlobal({
   slug: "footer",
   data: {
+    _status: "published" as const,
     logo: (await media(footer.logo)) as number,
     tagline: footer.tagline,
     navLabel: footer.navLabel,
