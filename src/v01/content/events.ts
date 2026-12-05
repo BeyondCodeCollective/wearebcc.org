@@ -64,16 +64,16 @@ const sessions: SessionEvent[] = [
   {
     id: "beyond-ready-lab-2026-12-14",
     ...timing("beyond-ready-lab-2026-12-14"),
-    title: "Beyond Ready Lab",
+    title: "Field Ready Lab",
     // The design's list row has a typo ("progrmam"), corrected here.
     description:
-      "A live online lab for learners really to gain applied AI skills and learn about the Beyond Ready program.",
+      "A live online lab for learners really to gain applied AI skills and learn about the Field Ready program.",
     meta: ["[Virtual]", "[12:00 PM ET]"],
     image: { src: `${IMG}/field-ready.jpg`, alt: "", position: "center 25%" },
     flyer: {
       tone: "crimson",
       tilt: -2,
-      text: "A live online lab for Beyond Ready. [Topic to confirm]",
+      text: "A live online lab for Field Ready. [Topic to confirm]",
       hidden: "Flyer text still carries the design note [Topic to confirm].",
     },
   },
@@ -89,7 +89,7 @@ const sessions: SessionEvent[] = [
   {
     id: "beyond-ready-2027-01",
     ...timing("beyond-ready-2027-01"),
-    title: "Beyond Ready",
+    title: "Field Ready",
     description: "Eight weeks to learn to work with AI in the job you already have.",
     // The design says only "Starts Jan".
     dateLabel: { eyebrow: "Starts", value: "Jan" },

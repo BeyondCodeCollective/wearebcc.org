@@ -35,8 +35,9 @@ export const centers: CentersPageContent = {
         name: "Atlanta",
         status: "open",
         statusLabel: "Open",
+        // Copy from Jihan, sent by Mica 2026-12-01.
         detail:
-          "Hosted at North Star AI Labs, inside Georgia Tech’s Advanced Technology Development Center (ATDC). We are confirming this season’s days, hours and street address. Tell us you want to come and we will send them.",
+          "Our Atlanta Beyond Center offers programming for all ages, from AI fundamentals for career shifters to game design for families. We support learners of all ages to create and experiment with technology.",
         link: { label: "Get Atlanta dates", href: "#join" },
       },
       {

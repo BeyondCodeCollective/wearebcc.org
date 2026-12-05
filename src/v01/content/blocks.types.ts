@@ -160,7 +160,7 @@ export type SectionBlock =
   | Section<"partnerContact", PartnerPageContent["contact"]>
   | Section<"signupBreadcrumb", SignupPageContent["breadcrumb"]>
   | Section<"signupForm", SignupContent>
-  | Section<"signupSteps", SignupPageContent["next"]>
+  | Section<"signupSteps", NonNullable<SignupPageContent["next"]>>
   | Section<"signupTiles", { tiles: SignupPageContent["tiles"] }>
   | Section<"volunteerHero", Pick<SimplePageContent, "hero" | "actions">>
   | Section<"volunteerWays", WaysContent & { surface: Surface }>

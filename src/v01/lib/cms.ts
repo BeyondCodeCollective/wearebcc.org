@@ -931,7 +931,7 @@ export function signupFormFromCms(block: SignupFormBlock, base: SignupContent): 
   };
 }
 
-export function signupStepsFromCms(block: SignupStepsBlock): SignupPageContent["next"] {
+export function signupStepsFromCms(block: SignupStepsBlock): NonNullable<SignupPageContent["next"]> {
   return { headline: block.headline, steps: block.steps.map((row) => ({ title: row.title, body: row.body })) };
 }
 

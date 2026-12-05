@@ -1,7 +1,7 @@
 import { DONATE_CAMPAIGN } from "@/lib/constants";
 import type { DonatePageContent } from "./donate.types";
 import { stickers } from "./stickers";
-import { articleRoute, routes, siteFooter, siteHeader } from "./site";
+import { articleRoute, routes, signupFor, siteFooter, siteHeader } from "./site";
 
 const IMG = "/images/v01";
 
@@ -78,7 +78,7 @@ export const donate: DonatePageContent = {
         kind: "link",
         title: "Volunteer",
         body: "Tell us how you want to help. We follow up by email.",
-        link: { label: "Volunteer", href: routes.volunteer },
+        link: { label: "Volunteer", href: signupFor("volunteer") },
       },
       {
         kind: "details",

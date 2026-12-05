@@ -5,7 +5,7 @@ export type SignupPageContent = PageChrome & {
   breadcrumb: { home: LinkRef; current: string; ariaLabel: string };
   /** The sentence form. Same shape as the one on Home. */
   form: SignupContent;
-  next: {
+  next?: {
     headline: string;
     steps: { title: string; body: string }[];
   };
