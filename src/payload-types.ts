@@ -248,6 +248,8 @@ export interface Page {
         | ThreadBandBlock
         | LegalDocBlock
         | LinkCardBlock
+        | TeamPageBlock
+        | CatalystPageBlock
       )[]
     | null;
   updatedAt: string;
@@ -3105,6 +3107,288 @@ export interface LinkCardBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TeamPageBlock".
+ */
+export interface TeamPageBlock {
+  /**
+   * The link in the page footer that goes home.
+   */
+  back: string;
+  hero: {
+    label: string;
+    headline1: string;
+    /**
+     * Shown in cobalt under the first line.
+     */
+    headline2: string;
+    description: string;
+  };
+  founder: {
+    label: string;
+    name: string;
+    /**
+     * Used in the photo's alt text, for example Founder & CEO.
+     */
+    role: string;
+    /**
+     * The line under the name.
+     */
+    title: string;
+    image: string;
+    bio: string;
+    quote: string;
+    quoteAttribution: string;
+    asSeenOn: string;
+    press?:
+      | {
+          name: string;
+          href: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  leaders?:
+    | {
+        name: string;
+        role: string;
+        image: string;
+        bio: string;
+        id?: string | null;
+      }[]
+    | null;
+  edQuote: {
+    quote: string;
+    name: string;
+    title: string;
+  };
+  council: {
+    label: string;
+    headline1: string;
+    headline2: string;
+    description: string;
+    /**
+     * The first four fill the top row, the rest the centered bottom row.
+     */
+    members?:
+      | {
+          name: string;
+          org: string;
+          image: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  founderQuote: {
+    quote: string;
+    name: string;
+    title: string;
+  };
+  mission: {
+    label: string;
+    headline1: string;
+    headline2: string;
+    /**
+     * Three pillars, shown with a brain, a lightbulb and a briefcase icon in that order.
+     */
+    pillars?:
+      | {
+          label: string;
+          title: string;
+          description: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'teamPage';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CatalystPageBlock".
+ */
+export interface CatalystPageBlock {
+  hero: {
+    wordmarkTop: string;
+    wordmark: string;
+    headline1: string;
+    /**
+     * Shown in electric green.
+     */
+    headline2: string;
+    body: string;
+    ctaPrimary: string;
+    ctaSecondary: string;
+  };
+  stats?:
+    | {
+        stat: string;
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  gap: {
+    label: string;
+    headline1: string;
+    headline2: string;
+    body: string;
+    imageAlt: string;
+    bridge: string;
+  };
+  program: {
+    label: string;
+    headline: string;
+    cells?:
+      | {
+          title: string;
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  tracks: {
+    label: string;
+    headline: string;
+    items?:
+      | {
+          title: string;
+          text: string;
+          tags?:
+            | {
+                value: string;
+                id?: string | null;
+              }[]
+            | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  workshops: {
+    label: string;
+    headline1: string;
+    headline2: string;
+    body: string;
+    cards?:
+      | {
+          badge: string;
+          title: string;
+          lead?: string | null;
+          text: string;
+          stat?: string | null;
+          statSource?: string | null;
+          dates?:
+            | {
+                value: string;
+                id?: string | null;
+              }[]
+            | null;
+          cta: string;
+          href: string;
+          /**
+           * Leave the name empty for a card with no facilitator.
+           */
+          facilitator?: {
+            name?: string | null;
+            role?: string | null;
+            bio?: string | null;
+            /**
+             * A repo path under public/.
+             */
+            photo?: string | null;
+          };
+          id?: string | null;
+        }[]
+      | null;
+  };
+  verticals: {
+    label: string;
+    headline1: string;
+    headline2: string;
+    items?:
+      | {
+          value: string;
+          id?: string | null;
+        }[]
+      | null;
+    caption: string;
+  };
+  stories: {
+    label: string;
+    headline1: string;
+    headline2: string;
+    items?:
+      | {
+          quote: string;
+          name: string;
+          role: string;
+          /**
+           * A repo path under public/. Optional.
+           */
+          image?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  signup: {
+    label: string;
+    headline: string;
+    body: string;
+    firstName: string;
+    email: string;
+    zip: string;
+    interestLabel: string;
+    /**
+     * The first option is the one selected at first.
+     */
+    interestOptions?:
+      | {
+          value: string;
+          id?: string | null;
+        }[]
+      | null;
+    submit: string;
+    success: string;
+    successBody: string;
+    error: string;
+  };
+  why: {
+    label: string;
+    quote: string;
+    author: string;
+    authorRole: string;
+  };
+  employers: {
+    label: string;
+    headline: string;
+    body: string;
+    cards?:
+      | {
+          title1: string;
+          title2: string;
+          text: string;
+          cta: string;
+          /**
+           * The message the contact form opens with.
+           */
+          prefill?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'catalystPage';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "news".
  */
 export interface News {
@@ -3411,6 +3695,8 @@ export interface PagesSelect<T extends boolean = true> {
         threadBand?: T | ThreadBandBlockSelect<T>;
         legalDoc?: T | LegalDocBlockSelect<T>;
         linkCard?: T | LinkCardBlockSelect<T>;
+        teamPage?: T | TeamPageBlockSelect<T>;
+        catalystPage?: T | CatalystPageBlockSelect<T>;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -5613,6 +5899,278 @@ export interface LinkCardBlockSelect<T extends boolean = true> {
   donateLabel?: T;
   donateHref?: T;
   footer?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TeamPageBlock_select".
+ */
+export interface TeamPageBlockSelect<T extends boolean = true> {
+  back?: T;
+  hero?:
+    | T
+    | {
+        label?: T;
+        headline1?: T;
+        headline2?: T;
+        description?: T;
+      };
+  founder?:
+    | T
+    | {
+        label?: T;
+        name?: T;
+        role?: T;
+        title?: T;
+        image?: T;
+        bio?: T;
+        quote?: T;
+        quoteAttribution?: T;
+        asSeenOn?: T;
+        press?:
+          | T
+          | {
+              name?: T;
+              href?: T;
+              id?: T;
+            };
+      };
+  leaders?:
+    | T
+    | {
+        name?: T;
+        role?: T;
+        image?: T;
+        bio?: T;
+        id?: T;
+      };
+  edQuote?:
+    | T
+    | {
+        quote?: T;
+        name?: T;
+        title?: T;
+      };
+  council?:
+    | T
+    | {
+        label?: T;
+        headline1?: T;
+        headline2?: T;
+        description?: T;
+        members?:
+          | T
+          | {
+              name?: T;
+              org?: T;
+              image?: T;
+              id?: T;
+            };
+      };
+  founderQuote?:
+    | T
+    | {
+        quote?: T;
+        name?: T;
+        title?: T;
+      };
+  mission?:
+    | T
+    | {
+        label?: T;
+        headline1?: T;
+        headline2?: T;
+        pillars?:
+          | T
+          | {
+              label?: T;
+              title?: T;
+              description?: T;
+              id?: T;
+            };
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CatalystPageBlock_select".
+ */
+export interface CatalystPageBlockSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        wordmarkTop?: T;
+        wordmark?: T;
+        headline1?: T;
+        headline2?: T;
+        body?: T;
+        ctaPrimary?: T;
+        ctaSecondary?: T;
+      };
+  stats?:
+    | T
+    | {
+        stat?: T;
+        label?: T;
+        id?: T;
+      };
+  gap?:
+    | T
+    | {
+        label?: T;
+        headline1?: T;
+        headline2?: T;
+        body?: T;
+        imageAlt?: T;
+        bridge?: T;
+      };
+  program?:
+    | T
+    | {
+        label?: T;
+        headline?: T;
+        cells?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              id?: T;
+            };
+      };
+  tracks?:
+    | T
+    | {
+        label?: T;
+        headline?: T;
+        items?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              tags?:
+                | T
+                | {
+                    value?: T;
+                    id?: T;
+                  };
+              id?: T;
+            };
+      };
+  workshops?:
+    | T
+    | {
+        label?: T;
+        headline1?: T;
+        headline2?: T;
+        body?: T;
+        cards?:
+          | T
+          | {
+              badge?: T;
+              title?: T;
+              lead?: T;
+              text?: T;
+              stat?: T;
+              statSource?: T;
+              dates?:
+                | T
+                | {
+                    value?: T;
+                    id?: T;
+                  };
+              cta?: T;
+              href?: T;
+              facilitator?:
+                | T
+                | {
+                    name?: T;
+                    role?: T;
+                    bio?: T;
+                    photo?: T;
+                  };
+              id?: T;
+            };
+      };
+  verticals?:
+    | T
+    | {
+        label?: T;
+        headline1?: T;
+        headline2?: T;
+        items?:
+          | T
+          | {
+              value?: T;
+              id?: T;
+            };
+        caption?: T;
+      };
+  stories?:
+    | T
+    | {
+        label?: T;
+        headline1?: T;
+        headline2?: T;
+        items?:
+          | T
+          | {
+              quote?: T;
+              name?: T;
+              role?: T;
+              image?: T;
+              id?: T;
+            };
+      };
+  signup?:
+    | T
+    | {
+        label?: T;
+        headline?: T;
+        body?: T;
+        firstName?: T;
+        email?: T;
+        zip?: T;
+        interestLabel?: T;
+        interestOptions?:
+          | T
+          | {
+              value?: T;
+              id?: T;
+            };
+        submit?: T;
+        success?: T;
+        successBody?: T;
+        error?: T;
+      };
+  why?:
+    | T
+    | {
+        label?: T;
+        quote?: T;
+        author?: T;
+        authorRole?: T;
+      };
+  employers?:
+    | T
+    | {
+        label?: T;
+        headline?: T;
+        body?: T;
+        cards?:
+          | T
+          | {
+              title1?: T;
+              title2?: T;
+              text?: T;
+              cta?: T;
+              prefill?: T;
+              id?: T;
+            };
+      };
   anchor?: T;
   id?: T;
   blockName?: T;
