@@ -1,5 +1,5 @@
 import type { CollectionConfig } from "payload";
-import { readPublishedOrOwnSite, createOwnSite, writeOwnSite } from "../access";
+import { readPublishedOrOwnSite, readVersionsOwnSite, createOwnSite, writeOwnSite } from "../access";
 import { imageFields, linkField, localizeCopy, siteField, timedFields } from "../fields";
 import { revalidateHooks } from "../sites";
 
@@ -14,7 +14,7 @@ export const Events: CollectionConfig = {
   slug: "events",
   admin: { useAsTitle: "title", defaultColumns: ["title", "startsAt", "site", "eventId"] },
   defaultSort: "startsAt",
-  access: { read: readPublishedOrOwnSite, create: createOwnSite, update: writeOwnSite, delete: writeOwnSite },
+  access: { read: readPublishedOrOwnSite, readVersions: readVersionsOwnSite, create: createOwnSite, update: writeOwnSite, delete: writeOwnSite },
   indexes: [{ fields: ["site", "eventId"], unique: true }],
   versions: { drafts: true },
   hooks: revalidateHooks(),

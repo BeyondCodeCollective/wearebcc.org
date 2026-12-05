@@ -99,6 +99,20 @@ npx payload run src/payload/import-comp.ts -- /path/to/spec_B.json --slug home
 
 The default spec is `spec_A.json` in the GFX1000 repo. The write goes to whatever `DATABASE_URI` points at, so try it on a scratch database first. Re-running updates the same draft.
 
+### Trying the per-site editor scope locally
+
+Both sites share one CMS. An editor account lists its sites (bcc, bgc or both) and works only on documents with one of those sites: it can't read, edit, delete or create the other site's pages, events, programs or news, see their version history, or move a document to a site it doesn't have. Admins see everything. A new document goes on the editor's first site. To try it against a local database:
+
+```bash
+npx payload migrate
+# One bgc editor (bgc-editor@example.com) and a bgc home draft; prints the password
+npx payload run src/payload/seed-bgc.ts
+# 14 checks through the Local API with access rules on; exits 1 on a failure
+npx payload run src/payload/check-site-scope.ts
+```
+
+Then sign in at /cms as the bgc editor: Pages lists only the bgc home. `seed-bgc.ts` refuses any database that isn't on localhost.
+
 ## Project Documentation
 
 For a comprehensive guide to the brand system, voice rules, quiz logic, course mappings, safety measures, and infrastructure — see **[BCC.md](./BCC.md)**.

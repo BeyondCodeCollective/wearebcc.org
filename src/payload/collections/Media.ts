@@ -1,6 +1,6 @@
 import type { CollectionConfig } from "payload";
 import { adminOnly, adminOnlyField, createOwnBrand, writeOwnBrand } from "../access";
-import { SITES } from "../sites";
+import { SITES, defaultSite, type Site } from "../sites";
 
 /** Photos. Stored in the CMS Blob store when PAYLOAD_READ_WRITE_TOKEN is set, on local disk otherwise. */
 export const Media: CollectionConfig = {
@@ -13,7 +13,7 @@ export const Media: CollectionConfig = {
       name: "brand",
       type: "select",
       required: true,
-      defaultValue: "bcc",
+      defaultValue: ({ user }: { user?: { sites?: Site[] | null } | null }) => defaultSite(user),
       options: [...SITES, { label: "Both", value: "shared" }],
       // An editor can't hand a file to a site they don't hold; writeOwnBrand only checks the file as it was.
       access: { update: adminOnlyField },

@@ -9,6 +9,9 @@ export type Site = "bcc" | "bgc";
 /** The site this Next app serves. Its pages, events, programs and news are the ones it reads. */
 export const THIS_SITE: Site = "bcc";
 
+/** Where a new document goes when nobody picks: an editor's first site, else this app's site. */
+export const defaultSite = (user?: { sites?: Site[] | null } | null): Site => user?.sites?.[0] ?? THIS_SITE;
+
 /** The languages the CMS holds. English is the default and the fallback. */
 export const LOCALES = ["en", "es"] as const;
 export type Locale = (typeof LOCALES)[number];

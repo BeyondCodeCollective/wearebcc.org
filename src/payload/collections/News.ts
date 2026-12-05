@@ -1,5 +1,5 @@
 import type { CollectionConfig } from "payload";
-import { readPublishedOrOwnSite, createOwnSite, writeOwnSite } from "../access";
+import { readPublishedOrOwnSite, readVersionsOwnSite, createOwnSite, writeOwnSite } from "../access";
 import { imageFields, localizeCopy, siteField, slugField } from "../fields";
 import { revalidateHooks } from "../sites";
 
@@ -12,7 +12,7 @@ export const News: CollectionConfig = {
   labels: { singular: "Post", plural: "News" },
   admin: { useAsTitle: "title", defaultColumns: ["title", "date", "category", "site"] },
   defaultSort: "-date",
-  access: { read: readPublishedOrOwnSite, create: createOwnSite, update: writeOwnSite, delete: writeOwnSite },
+  access: { read: readPublishedOrOwnSite, readVersions: readVersionsOwnSite, create: createOwnSite, update: writeOwnSite, delete: writeOwnSite },
   indexes: [{ fields: ["site", "slug"], unique: true }],
   versions: { drafts: true },
   hooks: revalidateHooks((doc) => ["/news", `/news/${doc.slug}`]),

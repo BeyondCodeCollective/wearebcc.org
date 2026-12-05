@@ -1,5 +1,5 @@
 import type { CollectionConfig } from "payload";
-import { readPublishedOrOwnSite, createOwnSite, writeOwnSite } from "../access";
+import { readPublishedOrOwnSite, readVersionsOwnSite, createOwnSite, writeOwnSite } from "../access";
 import { BeyondReadyHero } from "../blocks/BeyondReadyHero";
 import { BeyondReadyRoles } from "../blocks/BeyondReadyRoles";
 import { BeyondReadySkills } from "../blocks/BeyondReadySkills";
@@ -104,7 +104,7 @@ export const Pages: CollectionConfig = {
   slug: "pages",
   admin: { useAsTitle: "title", defaultColumns: ["title", "site", "slug", "updatedAt"] },
   indexes: [{ fields: ["site", "slug"], unique: true }],
-  access: { read: readPublishedOrOwnSite, create: createOwnSite, update: writeOwnSite, delete: writeOwnSite },
+  access: { read: readPublishedOrOwnSite, readVersions: readVersionsOwnSite, create: createOwnSite, update: writeOwnSite, delete: writeOwnSite },
   versions: { drafts: true },
   hooks: revalidateHooks((doc) => [doc.slug === "home" ? "" : `/${doc.slug}`]),
   fields: localizeCopy([
