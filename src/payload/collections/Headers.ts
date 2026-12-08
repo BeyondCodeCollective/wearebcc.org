@@ -1,18 +1,21 @@
-import type { GlobalConfig } from "payload";
-import { adminOnly, readPublishedOrSignedIn } from "../access";
-import { linkField, localizeCopy } from "../fields";
-import { revalidateAll } from "../sites";
+import type { CollectionConfig } from "payload";
+import { readPublishedOrOwnSite, readVersionsOwnSite, createOwnSite, writeOwnSite } from "../access";
+import { linkField, localizeCopy, siteField } from "../fields";
+import { revalidateHooks } from "../sites";
 
 /**
- * The header on every v0.1 page: the CMS side of HeaderContent. What depends on
+ * The header on every v0.1 page: the CMS side of HeaderContent, one document per site. What depends on
  * the page (the current nav item, where the logo and language switch go) is set in code.
  */
-export const Header: GlobalConfig = {
-  slug: "header",
-  access: { read: readPublishedOrSignedIn, readVersions: adminOnly, update: adminOnly },
+export const Headers: CollectionConfig = {
+  slug: "headers",
+  admin: { useAsTitle: "site", defaultColumns: ["site", "updatedAt"] },
+  indexes: [{ fields: ["site"], unique: true }],
+  access: { read: readPublishedOrOwnSite, readVersions: readVersionsOwnSite, create: createOwnSite, update: writeOwnSite, delete: writeOwnSite },
   versions: { drafts: true },
-  hooks: { afterChange: [async () => revalidateAll()] },
+  hooks: revalidateHooks(),
   fields: localizeCopy([
+    siteField("The site this header belongs to. There is one per site."),
     { name: "strip", type: "array", admin: { description: "The lines in the top strip." }, fields: [{ name: "text", type: "text", required: true }] },
     { name: "logo", type: "upload", relationTo: "media", required: true },
     { name: "homeLabel", type: "text", required: true, admin: { description: "What a screen reader says for the logo link." } },

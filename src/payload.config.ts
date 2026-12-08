@@ -11,8 +11,8 @@ import { News } from "./payload/collections/News";
 import { Pages } from "./payload/collections/Pages";
 import { Programs } from "./payload/collections/Programs";
 import { Users } from "./payload/collections/Users";
-import { Footer } from "./payload/globals/Footer";
-import { Header } from "./payload/globals/Header";
+import { Footers } from "./payload/collections/Footers";
+import { Headers } from "./payload/collections/Headers";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -33,8 +33,7 @@ export default buildConfig({
       importMapFile: path.resolve(dirname, "app/(payload)/cms/importMap.js"),
     },
   },
-  collections: [Pages, Events, Programs, News, Media, Users],
-  globals: [Header, Footer],
+  collections: [Pages, Events, Programs, News, Media, Users, Headers, Footers],
   // Every copy field holds English and Spanish (see localizeCopy). An empty Spanish field shows the English.
   localization: {
     locales: [

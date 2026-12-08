@@ -1564,14 +1564,17 @@ export async function loadPage(slug: string, locale: Locale, site: Site = THIS_S
     const locales = LOCALES.filter((code) => title[code] || (preview && code === locale));
     if (!locales.includes(locale)) return "missing";
 
-    const [{ docs }, header, footer] = await Promise.all([
+    const chrome = { where: { site: { equals: site } }, locale, fallbackLocale: "en" as const, depth: 1, limit: 1, ...read };
+    const [{ docs }, headers, footers] = await Promise.all([
       payload.find({ collection: "pages", where, locale, fallbackLocale: "en", depth: 2, limit: 1, ...read }),
-      payload.findGlobal({ slug: "header", locale, fallbackLocale: "en", depth: 1, ...read }),
-      payload.findGlobal({ slug: "footer", locale, fallbackLocale: "en", depth: 1, ...read }),
+      payload.find({ collection: "headers", ...chrome }),
+      payload.find({ collection: "footers", ...chrome }),
     ]);
-    // A header or footer that was never published has no live copy: the page keeps the file chrome until someone publishes it.
-    const live = <T extends { _status?: string | null }>(global: T) => (preview || global._status !== "draft" ? global : undefined);
-        // A draft read of a global can leave its logo as a bare id, so fetch the file when that happens.
+    const header = headers.docs[0];
+    const footer = footers.docs[0];
+    // A header or footer that was never published (or does not exist for this site) has no live copy: the page keeps the file chrome until someone publishes it.
+    const live = <T extends { _status?: string | null }>(doc: T | undefined) => (doc && (preview || doc._status !== "draft") ? doc : undefined);
+        // A draft read can leave its logo as a bare id, so fetch the file when that happens.
     const liveHeader = await withLogo(payload, live(header), preview);
     const liveFooter = await withLogo(payload, live(footer), preview);
     const page = docs[0];
@@ -1588,7 +1591,7 @@ export async function loadPage(slug: string, locale: Locale, site: Site = THIS_S
       title: page.title,
       description: opt(page.description),
       locales,
-      // Until the globals are filled in, the chrome comes from src/v01/content/site.ts.
+      // Until the site's header and footer are filled in, the chrome comes from src/v01/content/site.ts.
       header: (liveHeader && headerFromCms(liveHeader, place)) ?? { ...siteHeader({ homeHref: path ? undefined : "#top" }), languages: languages(place) },
       footer: withFooterLinks((liveFooter && footerFromCms(liveFooter)) || siteFooter(), page.footerLinks),
       blocks: blocks.filter((block): block is SectionBlock => Boolean(block)),

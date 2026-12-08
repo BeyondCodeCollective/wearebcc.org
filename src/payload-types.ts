@@ -73,6 +73,8 @@ export interface Config {
     news: News;
     media: Media;
     users: User;
+    headers: Header;
+    footers: Footer;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -86,6 +88,8 @@ export interface Config {
     news: NewsSelect<false> | NewsSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    headers: HeadersSelect<false> | HeadersSelect<true>;
+    footers: FootersSelect<false> | FootersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -95,14 +99,8 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: ('false' | 'none' | 'null') | false | null | ('en' | 'es') | ('en' | 'es')[];
-  globals: {
-    header: Header;
-    footer: Footer;
-  };
-  globalsSelect: {
-    header: HeaderSelect<false> | HeaderSelect<true>;
-    footer: FooterSelect<false> | FooterSelect<true>;
-  };
+  globals: {};
+  globalsSelect: {};
   locale: 'en' | 'es';
   widgets: {
     collections: CollectionsWidget;
@@ -3694,6 +3692,137 @@ export interface User {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "headers".
+ */
+export interface Header {
+  id: number;
+  /**
+   * The site this header belongs to. There is one per site.
+   */
+  site: 'bcc' | 'bgc';
+  /**
+   * The lines in the top strip.
+   */
+  strip?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  logo: number | Media;
+  /**
+   * What a screen reader says for the logo link.
+   */
+  homeLabel: string;
+  navLabel: string;
+  menuLabel: string;
+  nav?:
+    | {
+        label: string;
+        href: string;
+        /**
+         * The items in this menu. Leave empty for a plain link.
+         */
+        children?:
+          | {
+              title: string;
+              description: string;
+              href: string;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  cta: {
+    label: string;
+    href: string;
+  };
+  donate: {
+    label: string;
+    href: string;
+  };
+  /**
+   * The line beside Donate in the yellow bar.
+   */
+  campaign: string;
+  languagesLabel: string;
+  /**
+   * Shown first in the open phone menu.
+   */
+  quickLinks?:
+    | {
+        label: string;
+        href: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footers".
+ */
+export interface Footer {
+  id: number;
+  /**
+   * The site this footer belongs to. There is one per site.
+   */
+  site: 'bcc' | 'bgc';
+  /**
+   * Its alt text comes from the Media item.
+   */
+  logo: number | Media;
+  tagline: string;
+  navLabel: string;
+  columns?:
+    | {
+        title: string;
+        links?:
+          | {
+              label: string;
+              href: string;
+              /**
+               * Leaves the site.
+               */
+              external?: boolean | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  contact: {
+    title: string;
+    phone: {
+      label: string;
+      href: string;
+    };
+    email: {
+      label: string;
+      href: string;
+    };
+    address?:
+      | {
+          line: string;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  legal?:
+    | {
+        line: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -3739,6 +3868,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'users';
         value: number | User;
+      } | null)
+    | ({
+        relationTo: 'headers';
+        value: number | Header;
+      } | null)
+    | ({
+        relationTo: 'footers';
+        value: number | Footer;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -6692,172 +6829,10 @@ export interface UsersSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "payload-kv_select".
+ * via the `definition` "headers_select".
  */
-export interface PayloadKvSelect<T extends boolean = true> {
-  key?: T;
-  data?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "payload-locked-documents_select".
- */
-export interface PayloadLockedDocumentsSelect<T extends boolean = true> {
-  document?: T;
-  globalSlug?: T;
-  user?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "payload-preferences_select".
- */
-export interface PayloadPreferencesSelect<T extends boolean = true> {
-  user?: T;
-  key?: T;
-  value?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "payload-migrations_select".
- */
-export interface PayloadMigrationsSelect<T extends boolean = true> {
-  name?: T;
-  batch?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "header".
- */
-export interface Header {
-  id: number;
-  /**
-   * The lines in the top strip.
-   */
-  strip?:
-    | {
-        text: string;
-        id?: string | null;
-      }[]
-    | null;
-  logo: number | Media;
-  /**
-   * What a screen reader says for the logo link.
-   */
-  homeLabel: string;
-  navLabel: string;
-  menuLabel: string;
-  nav?:
-    | {
-        label: string;
-        href: string;
-        /**
-         * The items in this menu. Leave empty for a plain link.
-         */
-        children?:
-          | {
-              title: string;
-              description: string;
-              href: string;
-              id?: string | null;
-            }[]
-          | null;
-        id?: string | null;
-      }[]
-    | null;
-  cta: {
-    label: string;
-    href: string;
-  };
-  donate: {
-    label: string;
-    href: string;
-  };
-  /**
-   * The line beside Donate in the yellow bar.
-   */
-  campaign: string;
-  languagesLabel: string;
-  /**
-   * Shown first in the open phone menu.
-   */
-  quickLinks?:
-    | {
-        label: string;
-        href: string;
-        id?: string | null;
-      }[]
-    | null;
-  _status?: ('draft' | 'published') | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "footer".
- */
-export interface Footer {
-  id: number;
-  /**
-   * Its alt text comes from the Media item.
-   */
-  logo: number | Media;
-  tagline: string;
-  navLabel: string;
-  columns?:
-    | {
-        title: string;
-        links?:
-          | {
-              label: string;
-              href: string;
-              /**
-               * Leaves the site.
-               */
-              external?: boolean | null;
-              id?: string | null;
-            }[]
-          | null;
-        id?: string | null;
-      }[]
-    | null;
-  contact: {
-    title: string;
-    phone: {
-      label: string;
-      href: string;
-    };
-    email: {
-      label: string;
-      href: string;
-    };
-    address?:
-      | {
-          line: string;
-          id?: string | null;
-        }[]
-      | null;
-  };
-  legal?:
-    | {
-        line: string;
-        id?: string | null;
-      }[]
-    | null;
-  _status?: ('draft' | 'published') | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "header_select".
- */
-export interface HeaderSelect<T extends boolean = true> {
+export interface HeadersSelect<T extends boolean = true> {
+  site?: T;
   strip?:
     | T
     | {
@@ -6904,16 +6879,16 @@ export interface HeaderSelect<T extends boolean = true> {
         href?: T;
         id?: T;
       };
-  _status?: T;
   updatedAt?: T;
   createdAt?: T;
-  globalType?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "footer_select".
+ * via the `definition` "footers_select".
  */
-export interface FooterSelect<T extends boolean = true> {
+export interface FootersSelect<T extends boolean = true> {
+  site?: T;
   logo?: T;
   tagline?: T;
   navLabel?: T;
@@ -6960,10 +6935,49 @@ export interface FooterSelect<T extends boolean = true> {
         line?: T;
         id?: T;
       };
-  _status?: T;
   updatedAt?: T;
   createdAt?: T;
-  globalType?: T;
+  _status?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-kv_select".
+ */
+export interface PayloadKvSelect<T extends boolean = true> {
+  key?: T;
+  data?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-locked-documents_select".
+ */
+export interface PayloadLockedDocumentsSelect<T extends boolean = true> {
+  document?: T;
+  globalSlug?: T;
+  user?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-preferences_select".
+ */
+export interface PayloadPreferencesSelect<T extends boolean = true> {
+  user?: T;
+  key?: T;
+  value?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-migrations_select".
+ */
+export interface PayloadMigrationsSelect<T extends boolean = true> {
+  name?: T;
+  batch?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
