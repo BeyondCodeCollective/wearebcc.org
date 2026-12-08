@@ -1,0 +1,32 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { BlocksPage } from "@/v01/pages/BlocksPage";
+import { loadPage } from "@/v01/lib/cms";
+
+type Props = { params: Promise<{ slug?: string[] }> };
+
+/**
+ * Any published page of the bgc site by slug: / is its home, /about-us is the page with slug
+ * about-us. English only. The middleware rewrites every wearebgc.org request here; the bcc host
+ * never reaches this route.
+ */
+async function load(params: Props["params"]) {
+  const { slug } = await params;
+  const path = (slug ?? []).join("/") || "home";
+  // Home is served at "/"; the slug itself is not a second address for it.
+  if (slug?.join("/") === "home") return undefined;
+  const page = await loadPage(path, "en", "bgc");
+  return typeof page === "object" ? page : undefined;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const page = await load(params);
+  if (!page) return {};
+  return { title: page.title === "Black Girls Code" ? page.title : `${page.title} | Black Girls Code`, description: page.description };
+}
+
+export default async function BgcPage({ params }: Props) {
+  const page = await load(params);
+  if (!page) notFound();
+  return <BlocksPage content={page} />;
+}

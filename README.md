@@ -112,6 +112,15 @@ npx payload run src/payload/import-comp.ts -- /path/to/spec_B.json --slug home
 
 The default spec is `spec_A.json` in the GFX1000 repo. The write goes to whatever `DATABASE_URI` points at, so try it on a scratch database first. Re-running updates the same draft.
 
+### Which site a host serves
+
+The middleware picks the site from the host (`src/lib/site-host.ts`). `wearebgc.org` and `www.wearebgc.org` serve bgc; `wearebcc.org` and `www.wearebcc.org` serve bcc, and neither can be overridden. bgc pages are English only, with no `/en` prefix: `/` is the bgc page with slug `home`, `/about-us` the one with slug `about-us`. They are rewritten to the route tree under `src/app/(bgc)/bgc`, which has its own document, so nothing of the bcc site (its GTM container, banner, Spanish) loads there. A bcc-only path such as `/en/volunteer` on a bgc host is looked up as a bgc page and returns 404, and `/bgc/...` on a bcc host returns 404.
+
+To try bgc without DNS:
+
+- Locally, open `http://bgc.localhost:3000` (any host starting `bgc.` serves bgc).
+- On a localhost or Vercel preview host, add `?site=bgc` to any URL once. It sets a `bcc-site` cookie for that browser; `?site=bcc` clears it. The CMS admin's live preview uses the same cookie, so open the page once with `?site=bgc` before previewing a bgc page.
+
 ### Trying the per-site editor scope locally
 
 Both sites share one CMS. An editor account lists its sites (bcc, bgc or both) and works only on documents with one of those sites: it can't read, edit, delete or create the other site's pages, events, programs or news, see their version history, or move a document to a site it doesn't have. Admins see everything. A new document goes on the editor's first site. To try it against a local database:

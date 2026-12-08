@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
+import { SITE_COOKIE, isProductionHost, siteFromHost } from "./lib/site-host";
 
 const intlMiddleware = createMiddleware(routing);
 
@@ -12,7 +13,36 @@ const INNOVATE_IT_DECK = "/decks/innovate-it-github-projects.html";
 // there is no second check behind this, and no gate page fronting it.
 const UNGATED_DECKS = new Set([BTG_DECK, INNOVATE_IT_DECK]);
 
+/** The bgc site (wearebgc.org). Its pages live under /bgc, in English only with no locale prefix. */
+function bgcRequest(request: NextRequest) {
+  const { pathname, search } = request.nextUrl;
+  // Rewritten, not redirected: the address bar keeps the clean path. A bgc visitor never
+  // reaches a bcc route, so /en/volunteer on this host is looked up as a bgc page and 404s.
+  const url = new URL(`/bgc${pathname === "/" ? "" : pathname}${search}`, request.url);
+  return NextResponse.rewrite(url);
+}
+
 export default function middleware(request: NextRequest) {
+  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
+  // ?site=bgc on a preview or local host switches this browser to the bgc site; ?site=bcc switches back.
+  // Production hosts ignore it. The cookie is a convenience, never a gate: nothing is private on either site.
+  const asked = request.nextUrl.searchParams.get("site");
+  const switching = !isProductionHost(host ?? "") && (asked === "bgc" || asked === "bcc");
+  const site = siteFromHost(host, switching ? asked : request.cookies.get(SITE_COOKIE)?.value);
+  if (site === "bgc" || (switching && asked === "bgc")) {
+    const response = bgcRequest(request);
+    if (switching) response.cookies.set(SITE_COOKIE, "bgc", { path: "/", sameSite: "lax" });
+    return response;
+  }
+  // The bgc route tree is not a bcc page: /bgc and /bgc/... are only reachable through the rewrite above.
+  if (/^\/bgc(?=\/|$)/.test(request.nextUrl.pathname)) {
+    return NextResponse.rewrite(new URL("/en/not-found", request.url));
+  }
+  if (switching && asked === "bcc") {
+    const response = NextResponse.redirect(new URL(request.nextUrl.pathname, request.url));
+    response.cookies.delete(SITE_COOKIE);
+    return response;
+  }
   // The Beyond the Game deck is shared as /beyond-the-game-deck. Rewritten, not
   // redirected, so the clean path is what stays in the address bar. Handled here
   // rather than in next.config because middleware runs before config rewrites,

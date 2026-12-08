@@ -19,18 +19,15 @@ export const defaultSite = (user?: { sites?: Site[] | null } | null): Site => us
 export const LOCALES = ["en", "es"] as const;
 export type Locale = (typeof LOCALES)[number];
 
-/**
- * Where a page of a site lives in the Next route tree. wearebcc.org serves /<locale>/<path>.
- * The bgc tree arrives with host routing (#235), which owns this mapping: until then the
- * bgc branch is a placeholder, and revalidating a path that does not exist is harmless.
- */
-const sitePath = (site: Site, locale: Locale, path: string) => (site === "bgc" ? `/bgc/${locale}${path}` : `/${locale}${path}`);
+/** Where a page of a site lives in the Next route tree: /<locale>/<path> for bcc, /bgc/<path> for bgc (English only, see the middleware). */
+const sitePaths = (site: Site, path: string): string[] =>
+  site === "bgc" ? [`/bgc${path}`] : LOCALES.map((locale) => `/${locale}${path}`);
 
 /** Rebuild the given paths of a site in both languages. Outside Next (the seed script) there is nothing to rebuild. */
 export async function revalidate(paths: string[], site: Site = THIS_SITE) {
   try {
     const { revalidatePath } = await import("next/cache");
-    for (const locale of LOCALES) for (const path of paths) revalidatePath(sitePath(site, locale, path));
+    for (const path of paths) for (const target of sitePaths(site, path)) revalidatePath(target);
   } catch {}
 }
 
@@ -38,7 +35,7 @@ export async function revalidate(paths: string[], site: Site = THIS_SITE) {
 export async function revalidateAll(site: Site = THIS_SITE) {
   try {
     const { revalidatePath } = await import("next/cache");
-    revalidatePath(site === "bgc" ? "/bgc/[locale]" : "/[locale]", "layout");
+    revalidatePath(site === "bgc" ? "/bgc" : "/[locale]", "layout");
   } catch {}
 }
 
