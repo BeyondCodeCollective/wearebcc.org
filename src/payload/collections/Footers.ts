@@ -1,15 +1,18 @@
-import type { GlobalConfig } from "payload";
-import { adminOnly, readPublishedOrSignedIn } from "../access";
-import { linkField, localizeCopy } from "../fields";
-import { revalidateAll } from "../sites";
+import type { CollectionConfig } from "payload";
+import { readPublishedOrOwnSite, readVersionsOwnSite, createOwnSite, writeOwnSite } from "../access";
+import { linkField, localizeCopy, siteField } from "../fields";
+import { revalidateHooks } from "../sites";
 
-/** The footer on every v0.1 page: the CMS side of FooterContent. */
-export const Footer: GlobalConfig = {
-  slug: "footer",
-  access: { read: readPublishedOrSignedIn, readVersions: adminOnly, update: adminOnly },
+/** The footer on every v0.1 page: the CMS side of FooterContent, one document per site. */
+export const Footers: CollectionConfig = {
+  slug: "footers",
+  admin: { useAsTitle: "site", defaultColumns: ["site", "updatedAt"] },
+  indexes: [{ fields: ["site"], unique: true }],
+  access: { read: readPublishedOrOwnSite, readVersions: readVersionsOwnSite, create: createOwnSite, update: writeOwnSite, delete: writeOwnSite },
   versions: { drafts: true },
-  hooks: { afterChange: [async () => revalidateAll()] },
+  hooks: revalidateHooks(),
   fields: localizeCopy([
+    siteField("The site this footer belongs to. There is one per site."),
     { name: "logo", type: "upload", relationTo: "media", required: true, admin: { description: "Its alt text comes from the Media item." } },
     { name: "tagline", type: "text", required: true },
     { name: "navLabel", type: "text", required: true },
