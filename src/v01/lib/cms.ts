@@ -87,7 +87,7 @@ import type {
   CatalystPageBlock,
   ThreadBandBlock,
 } from "@/payload-types";
-import { LOCALES, THIS_SITE, type Locale } from "@/payload/sites";
+import { LOCALES, THIS_SITE, type Locale, type Site } from "@/payload/sites";
 import type { CatalystPageContent, TeamPageContent } from "@/lib/legacy-content";
 import { codeAlong } from "../content/codeAlong";
 import type {
@@ -1439,12 +1439,12 @@ async function cms(): Promise<Payload | null> {
  * The events an event list shows: the ones it picked, in its order, or every
  * published event on this site, soonest first. Past events hide themselves in the section.
  */
-async function eventsFor(payload: Payload, block: { events?: (number | Event)[] | null }, locale: Locale): Promise<Event[]> {
+async function eventsFor(payload: Payload, block: { events?: (number | Event)[] | null }, locale: Locale, site: Site): Promise<Event[]> {
   const picked = (block.events ?? []).filter((event): event is Event => typeof event === "object" && published(event));
   if (block.events?.length) return picked;
   const { docs } = await payload.find({
     collection: "events",
-    where: { site: { equals: THIS_SITE }, _status: { equals: "published" } },
+    where: { site: { equals: site }, _status: { equals: "published" } },
     sort: "startsAt",
     locale,
     fallbackLocale: "en",
@@ -1462,7 +1462,7 @@ export type LoadedPage = BlocksPageContent & { title: string; description?: stri
  * once its Spanish title is filled in). "offline" when the database is unset or down, so the caller
  * can fall back to the file content.
  */
-export async function loadPage(slug: string, locale: Locale): Promise<LoadedPage | "missing" | "offline"> {
+export async function loadPage(slug: string, locale: Locale, site: Site = THIS_SITE): Promise<LoadedPage | "missing" | "offline"> {
   let payload: Payload | null;
   try {
     payload = await cms();
@@ -1475,7 +1475,7 @@ export async function loadPage(slug: string, locale: Locale): Promise<LoadedPage
     const preview = await previewing();
     // The preview reads each document's latest draft. context.preview lets draft uploads keep their address.
     const read = { draft: preview, context: { preview } };
-    const where = { site: { equals: THIS_SITE }, slug: { equals: slug }, ...(preview ? {} : { _status: { equals: "published" as const } }) };
+    const where = { site: { equals: site }, slug: { equals: slug }, ...(preview ? {} : { _status: { equals: "published" as const } }) };
     const titles = await payload.find({ collection: "pages", where, locale: "all", depth: 0, limit: 1, select: { title: true }, ...read });
     const title = titles.docs[0]?.title as unknown as Partial<Record<Locale, string | null>> | undefined;
     if (!title) return "missing";
@@ -1498,7 +1498,7 @@ export async function loadPage(slug: string, locale: Locale): Promise<LoadedPage
 
     const blocks = await Promise.all(
       (page.layout ?? []).map(async (block) =>
-        toSection(block, PICKS_EVENTS.has(block.blockType) && "events" in block ? await eventsFor(payload, block, locale) : []),
+        toSection(block, PICKS_EVENTS.has(block.blockType) && "events" in block ? await eventsFor(payload, block, locale, site) : []),
       ),
     );
     const path = slug === "home" ? "" : `/${slug}`;
@@ -1588,16 +1588,16 @@ export function newsPostFromCms(doc: News): NewsPost {
  * draft). Outside English, only posts with a title in that language. Null when the CMS is offline or has no published post here yet, so the caller
  * keeps the posts in the messages. Cached per request: the article's page and layout share it.
  */
-const loadNews = cache(async (locale: Locale, includeDrafts: boolean, preview = false): Promise<NewsPost[] | null> => {
+const loadNews = cache(async (locale: Locale, includeDrafts: boolean, preview = false, site: Site = THIS_SITE): Promise<NewsPost[] | null> => {
   try {
     const payload = await cms();
     if (!payload) return null;
-    if (preview) return loadNewsPreview(payload, locale);
+    if (preview) return loadNewsPreview(payload, locale, site);
     const query = { collection: "news" as const, locale, fallbackLocale: "en" as const, depth: 1, limit: 500, sort: "-date" };
     const [published, drafts] = await Promise.all([
-      payload.find({ ...query, where: { site: { equals: THIS_SITE }, _status: { equals: "published" } } }),
+      payload.find({ ...query, where: { site: { equals: site }, _status: { equals: "published" } } }),
       includeDrafts
-        ? payload.find({ ...query, draft: true, where: { site: { equals: THIS_SITE }, _status: { equals: "draft" } } })
+        ? payload.find({ ...query, draft: true, where: { site: { equals: site }, _status: { equals: "draft" } } })
         : null,
     ]);
     if (!published.docs.length) return null;
@@ -1610,7 +1610,7 @@ const loadNews = cache(async (locale: Locale, includeDrafts: boolean, preview = 
     if (locale !== "en") {
       const titled = await payload.find({
         collection: "news",
-        where: { site: { equals: THIS_SITE } },
+        where: { site: { equals: site } },
         locale,
         fallbackLocale: false,
         draft: includeDrafts,
@@ -1629,10 +1629,10 @@ const loadNews = cache(async (locale: Locale, includeDrafts: boolean, preview = 
 });
 
 /** The editor's preview of the news pages: every post of this site as its latest draft, with its draft flag cleared so the article resolves. */
-async function loadNewsPreview(payload: Payload, locale: Locale): Promise<NewsPost[] | null> {
+async function loadNewsPreview(payload: Payload, locale: Locale, site: Site): Promise<NewsPost[] | null> {
   const found = await payload.find({
     collection: "news",
-    where: { site: { equals: THIS_SITE } },
+    where: { site: { equals: site } },
     locale,
     fallbackLocale: "en",
     draft: true,
@@ -1652,10 +1652,10 @@ async function loadNewsPreview(payload: Payload, locale: Locale): Promise<NewsPo
 export async function newsPosts(
   locale: Locale,
   fallback: unknown,
-  { includeDrafts = false }: { includeDrafts?: boolean } = {},
+  { includeDrafts = false, site = THIS_SITE }: { includeDrafts?: boolean; site?: Site } = {},
 ): Promise<NewsPost[]> {
   const preview = await previewing();
-  return (await loadNews(locale, includeDrafts || preview, preview)) ?? normalizeNews(fallback, { includeDrafts });
+  return (await loadNews(locale, includeDrafts || preview, preview, site)) ?? normalizeNews(fallback, { includeDrafts });
 }
 /** Rows of {value} (how the CMS stores a list of plain wordRows) back as the strings. */
 const wordRows = (rows: { value: string }[] | null | undefined): string[] => (rows ?? []).map((row) => row.value);
@@ -1710,13 +1710,13 @@ function catalystPageFromCms(block: CatalystPageBlock): CatalystPageContent {
  * The content of a legacy page (team, catalyst) from the English CMS page with this slug, shaped for its view.
  * Undefined when there is no database, no published page, or no such block on it: the route then serves its file copy.
  */
-export async function loadLegacyContent(slug: "team", type: "teamPage"): Promise<TeamPageContent | undefined>;
-export async function loadLegacyContent(slug: "catalyst", type: "catalystPage"): Promise<CatalystPageContent | undefined>;
-export async function loadLegacyContent(slug: string, type: "teamPage" | "catalystPage"): Promise<TeamPageContent | CatalystPageContent | undefined> {
+export async function loadLegacyContent(slug: "team", type: "teamPage", site?: Site): Promise<TeamPageContent | undefined>;
+export async function loadLegacyContent(slug: "catalyst", type: "catalystPage", site?: Site): Promise<CatalystPageContent | undefined>;
+export async function loadLegacyContent(slug: string, type: "teamPage" | "catalystPage", site: Site = THIS_SITE): Promise<TeamPageContent | CatalystPageContent | undefined> {
   try {
     const payload = await cms();
     if (!payload) return undefined;
-    const where = { site: { equals: THIS_SITE }, slug: { equals: slug }, _status: { equals: "published" } };
+    const where = { site: { equals: site }, slug: { equals: slug }, _status: { equals: "published" } };
     const { docs } = await payload.find({ collection: "pages", where, locale: "en", depth: 0, limit: 1 });
     const block = (docs[0]?.layout ?? []).find((row) => row.blockType === type);
     if (block?.blockType === "teamPage") return teamPageFromCms(block);
