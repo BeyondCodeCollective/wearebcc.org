@@ -3,17 +3,18 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { LivePreviewListener } from "@/components/live-preview-listener";
 import "../../globals.css";
+import "@/v01/theme-bgc.css";
 
 /**
  * The root layout of wearebgc.org: its own document, so nothing of the bcc site (its Google Tag
  * Manager container, organization data, announcement banner, Spanish) leaks onto the bgc host.
- * Chrome and theme come with #236 and #237.
+ * Its theme is src/v01/theme-bgc.css, applied by the site-bgc class on <body className="site-bgc">. Chrome came with #236.
  */
 export default async function BgcLayout({ children }: { children: React.ReactNode }) {
   const previewing = (await draftMode()).isEnabled;
   return (
     <html lang="en">
-      <body>
+      <body className="site-bgc">
         {previewing && <LivePreviewListener />}
         {children}
         <Analytics />
