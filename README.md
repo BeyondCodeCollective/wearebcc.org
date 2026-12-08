@@ -118,7 +118,8 @@ Both sites share one CMS. An editor account lists its sites (bcc, bgc or both) a
 
 ```bash
 npx payload migrate
-# One bgc editor (bgc-editor@example.com) and a bgc home draft; prints the password
+# One bgc editor (bgc-editor@example.com) and a bgc home draft; prints the password.
+# On an empty database it first makes local-admin@example.com, since the first account is always an admin
 npx payload run src/payload/seed-bgc.ts
 # 14 checks through the Local API with access rules on; exits 1 on a failure
 npx payload run src/payload/check-site-scope.ts
