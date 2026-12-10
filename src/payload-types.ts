@@ -230,6 +230,11 @@ export interface Page {
         | BeyondReadyFaqBlock
         | BeyondReadyJoinBlock
         | ImpactReportFrameBlock
+        | ImpactHeroBlock
+        | ImpactNetworkBlock
+        | ImpactStoriesBlock
+        | ImpactQuotesBlock
+        | ImpactPartnersBlock
         | PartnerHeroBlock
         | PartnerCompanyBlock
         | PartnerWhoBlock
@@ -1219,6 +1224,10 @@ export interface ReportBlock {
     href?: string | null;
     external?: boolean | null;
   };
+  /**
+   * Adds a blank line between the paragraphs.
+   */
+  spaced?: boolean | null;
   sticker?: (number | null) | Media;
   /**
    * The section's id for links like /en#events. Leave empty for the usual one.
@@ -2551,6 +2560,185 @@ export interface ImpactReportFrameBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ImpactHeroBlock".
+ */
+export interface ImpactHeroBlock {
+  /**
+   * The breadcrumb's first item.
+   */
+  homeLabel: string;
+  homeHref: string;
+  /**
+   * The last breadcrumb item: this page.
+   */
+  current: string;
+  /**
+   * One row per line of the h1.
+   */
+  headline: {
+    text: string;
+    /**
+     * Shown in the accent color.
+     */
+    accent?: boolean | null;
+    id?: string | null;
+  }[];
+  lede: string;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'impactHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ImpactNetworkBlock".
+ */
+export interface ImpactNetworkBlock {
+  /**
+   * Read out for the diagram as a whole.
+   */
+  ariaLabel: string;
+  hub: {
+    value: string;
+    label: string;
+  };
+  passed: {
+    value: string;
+    label: string;
+  };
+  reach: {
+    value: string;
+    label: string;
+  };
+  /**
+   * Exactly three, in order: hub, passed on, reach.
+   */
+  captions: {
+    title: string;
+    body: string;
+    tone: 'cobalt' | 'forest' | 'ink';
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'impactNetwork';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ImpactStoriesBlock".
+ */
+export interface ImpactStoriesBlock {
+  /**
+   * One row per line of the h2.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  lede: string;
+  stories: {
+    surface:
+      'paper' | 'paper-warm' | 'ink' | 'navy' | 'cobalt' | 'dark-cobalt' | 'lemon' | 'forest' | 'crimson' | 'peach';
+    image?: (number | null) | Media;
+    /**
+     * CSS object-position, for example center 40%.
+     */
+    imagePosition?: string | null;
+    /**
+     * Which side the photo sits on at desktop widths.
+     */
+    imageSide: 'left' | 'right';
+    meta: string;
+    title: string;
+    body: string;
+    stats?: string | null;
+    link: {
+      label: string;
+      href: string;
+    };
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'impactStories';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ImpactQuotesBlock".
+ */
+export interface ImpactQuotesBlock {
+  /**
+   * Read out by screen readers for the quotes.
+   */
+  groupLabel: string;
+  dotsLabel: string;
+  /**
+   * Builds the label for dot number n, counted from 1.
+   */
+  dotLabel: string;
+  slides: {
+    quote: string;
+    caption: string;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'impactQuotes';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ImpactPartnersBlock".
+ */
+export interface ImpactPartnersBlock {
+  /**
+   * One row per line of the h2.
+   */
+  headline: {
+    line: string;
+    id?: string | null;
+  }[];
+  asideTitle: string;
+  asideNote: string;
+  /**
+   * A logo tile when a logo is chosen, a name tile otherwise.
+   */
+  partners: {
+    logo?: (number | null) | Media;
+    /**
+     * Cap on the logo's height in px.
+     */
+    maxHeight?: number | null;
+    /**
+     * Used when there is no logo.
+     */
+    name?: string | null;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'impactPartners';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "PartnerHeroBlock".
  */
 export interface PartnerHeroBlock {
@@ -3678,6 +3866,11 @@ export interface PagesSelect<T extends boolean = true> {
         beyondReadyFaq?: T | BeyondReadyFaqBlockSelect<T>;
         beyondReadyJoin?: T | BeyondReadyJoinBlockSelect<T>;
         impactReportFrame?: T | ImpactReportFrameBlockSelect<T>;
+        impactHero?: T | ImpactHeroBlockSelect<T>;
+        impactNetwork?: T | ImpactNetworkBlockSelect<T>;
+        impactStories?: T | ImpactStoriesBlockSelect<T>;
+        impactQuotes?: T | ImpactQuotesBlockSelect<T>;
+        impactPartners?: T | ImpactPartnersBlockSelect<T>;
         partnerHero?: T | PartnerHeroBlockSelect<T>;
         partnerCompany?: T | PartnerCompanyBlockSelect<T>;
         partnerWho?: T | PartnerWhoBlockSelect<T>;
@@ -4342,6 +4535,7 @@ export interface ReportBlockSelect<T extends boolean = true> {
         href?: T;
         external?: T;
       };
+  spaced?: T;
   sticker?: T;
   anchor?: T;
   id?: T;
@@ -5439,6 +5633,141 @@ export interface BeyondReadyJoinBlockSelect<T extends boolean = true> {
 export interface ImpactReportFrameBlockSelect<T extends boolean = true> {
   src?: T;
   title?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ImpactHeroBlock_select".
+ */
+export interface ImpactHeroBlockSelect<T extends boolean = true> {
+  homeLabel?: T;
+  homeHref?: T;
+  current?: T;
+  headline?:
+    | T
+    | {
+        text?: T;
+        accent?: T;
+        id?: T;
+      };
+  lede?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ImpactNetworkBlock_select".
+ */
+export interface ImpactNetworkBlockSelect<T extends boolean = true> {
+  ariaLabel?: T;
+  hub?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+      };
+  passed?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+      };
+  reach?:
+    | T
+    | {
+        value?: T;
+        label?: T;
+      };
+  captions?:
+    | T
+    | {
+        title?: T;
+        body?: T;
+        tone?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ImpactStoriesBlock_select".
+ */
+export interface ImpactStoriesBlockSelect<T extends boolean = true> {
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  lede?: T;
+  stories?:
+    | T
+    | {
+        surface?: T;
+        image?: T;
+        imagePosition?: T;
+        imageSide?: T;
+        meta?: T;
+        title?: T;
+        body?: T;
+        stats?: T;
+        link?:
+          | T
+          | {
+              label?: T;
+              href?: T;
+            };
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ImpactQuotesBlock_select".
+ */
+export interface ImpactQuotesBlockSelect<T extends boolean = true> {
+  groupLabel?: T;
+  dotsLabel?: T;
+  dotLabel?: T;
+  slides?:
+    | T
+    | {
+        quote?: T;
+        caption?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ImpactPartnersBlock_select".
+ */
+export interface ImpactPartnersBlockSelect<T extends boolean = true> {
+  headline?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  asideTitle?: T;
+  asideNote?: T;
+  partners?:
+    | T
+    | {
+        logo?: T;
+        maxHeight?: T;
+        name?: T;
+        id?: T;
+      };
   anchor?: T;
   id?: T;
   blockName?: T;

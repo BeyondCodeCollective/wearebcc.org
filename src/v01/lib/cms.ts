@@ -82,6 +82,11 @@ import type {
   GlanceBlock,
   RichTextBlock,
   LegalDocBlock,
+  ImpactHeroBlock,
+  ImpactNetworkBlock,
+  ImpactStoriesBlock,
+  ImpactQuotesBlock,
+  ImpactPartnersBlock,
   LinkCardBlock,
   TeamPageBlock,
   CatalystPageBlock,
@@ -149,6 +154,7 @@ import type { BeyondTheGameGlanceContent } from "../content/beyondTheGame.types"
 import type { ClosingCtaContent } from "../sections/generic/ClosingCta";
 import type { LinkCardContent } from "@/components/link-card";
 import type { LegalDocContent } from "../sections/generic/LegalDoc";
+import type { FreePartnersContent, ImpactHeroContent, NetworkContent, QuotesContent, StoriesContent } from "../content/impact.types";
 import type { RichTextContent } from "../sections/generic/RichText";
 import type { ThreadBandContent } from "../sections/generic/ThreadBand";
 import { home } from "../content/home";
@@ -711,6 +717,7 @@ export function reportFromCms(block: ReportBlock, id: string): ReportContent {
     coverBottom: block.coverBottom,
     headline: block.headline,
     paragraphs: block.paragraphs.map((row) => row.text),
+    spaced: block.spaced || undefined,
     cta,
     also: downloadOf(block.also),
     sticker: stickerOf(block.sticker),
@@ -1168,6 +1175,70 @@ export function richTextFromCms(block: RichTextBlock): RichTextContent {
   };
 }
 
+export function impactHeroFromCms(block: ImpactHeroBlock): ImpactHeroContent {
+  return {
+    breadcrumb: { homeLabel: block.homeLabel, homeHref: block.homeHref, current: block.current },
+    headline: block.headline.map((row) => ({ text: row.text, accent: row.accent || undefined })),
+    lede: block.lede,
+  };
+}
+
+export function impactNetworkFromCms(block: ImpactNetworkBlock): NetworkContent {
+  const [first, second, third] = block.captions.map((caption) => ({ title: caption.title, body: caption.body, tone: caption.tone }));
+  if (!first || !second || !third) throw new Error("The impactNetwork block needs three captions.");
+  return {
+    ariaLabel: block.ariaLabel,
+    hub: { value: block.hub.value, label: block.hub.label },
+    passed: { value: block.passed.value, label: block.passed.label },
+    reach: { value: block.reach.value, label: block.reach.label },
+    captions: [first, second, third],
+  };
+}
+
+export function impactStoriesFromCms(block: ImpactStoriesBlock): StoriesContent {
+  return {
+    headline: block.headline.map(lineOf),
+    lede: block.lede,
+    stories: block.stories.map((story) => {
+      const photo = image(story.image, story.imagePosition);
+      if (!photo) throw new Error("Every impact story needs its photo.");
+      return {
+        surface: story.surface as Surface,
+        image: photo,
+        imageSide: story.imageSide,
+        meta: story.meta,
+        title: story.title,
+        body: story.body,
+        stats: opt(story.stats),
+        link: link(story.link),
+      };
+    }),
+  };
+}
+
+export function impactQuotesFromCms(block: ImpactQuotesBlock): QuotesContent {
+  return {
+    groupLabel: block.groupLabel,
+    dotsLabel: block.dotsLabel,
+    dotLabel: block.dotLabel,
+    slides: block.slides.map((slide) => ({ quote: slide.quote, caption: slide.caption })),
+  };
+}
+
+export function impactPartnersFromCms(block: ImpactPartnersBlock): FreePartnersContent {
+  return {
+    headline: block.headline.map(lineOf),
+    aside: { title: block.asideTitle, note: block.asideNote },
+    partners: block.partners.flatMap((row): FreePartnersContent["partners"] => {
+      const media = row.logo;
+      if (media && typeof media !== "number" && media.url && media.width && media.height) {
+        return [{ logo: { src: media.url, alt: media.alt ?? "", width: media.width, height: media.height, maxHeight: row.maxHeight ?? 44 } }];
+      }
+      return row.name ? [{ name: row.name }] : [];
+    }),
+  };
+}
+
 export function legalDocFromCms(block: LegalDocBlock): LegalDocContent {
   return {
     label: opt(block.label),
@@ -1387,6 +1458,16 @@ function toSection(block: PageBlock, events: Event[]): SectionBlock | undefined 
       return { type: "richText", key, id, content: richTextFromCms(block) };
     case "threadBand":
       return { type: "threadBand", key, id, content: threadBandFromCms(block) };
+    case "impactHero":
+      return { type: "impactHero", key, id, content: impactHeroFromCms(block) };
+    case "impactNetwork":
+      return { type: "impactNetwork", key, id, content: impactNetworkFromCms(block) };
+    case "impactStories":
+      return { type: "impactStories", key, id, content: impactStoriesFromCms(block) };
+    case "impactQuotes":
+      return { type: "impactQuotes", key, id, content: impactQuotesFromCms(block) };
+    case "impactPartners":
+      return { type: "impactPartners", key, id, content: impactPartnersFromCms(block) };
     case "legalDoc":
       return { type: "legalDoc", key, id, content: legalDocFromCms(block) };
     case "linkCard":

@@ -23,6 +23,7 @@ export const Report: Block = {
     { name: "paragraphs", type: "array", required: true, minRows: 1, fields: [{ name: "text", type: "text", required: true }] },
     download("cta", true),
     download("also", false, "A second, shorter download beside the report. Optional."),
+    { name: "spaced", type: "checkbox", admin: { description: "Adds a blank line between the paragraphs." } },
     { name: "sticker", type: "upload", relationTo: "media" },
   ],
 };
