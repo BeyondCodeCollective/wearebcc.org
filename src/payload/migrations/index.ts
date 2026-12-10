@@ -16,6 +16,7 @@ import * as migration_20261205_225945_team_catalyst_pages from './20261205_22594
 import * as migration_20261205_233359_live_preview_drafts from './20261205_233359_live_preview_drafts';
 import * as migration_20261208_184109_impact_page from './20261208_184109_impact_page';
 import * as migration_20261210_201111_header_footer_per_site from './20261210_201111_header_footer_per_site';
+import * as migration_20261210_203727_bgc_home_blocks from './20261210_203727_bgc_home_blocks';
 
 export const migrations = [
   {
@@ -106,6 +107,11 @@ export const migrations = [
   {
     up: migration_20261210_201111_header_footer_per_site.up,
     down: migration_20261210_201111_header_footer_per_site.down,
-    name: '20261210_201111_header_footer_per_site'
+    name: '20261210_201111_header_footer_per_site',
+  },
+  {
+    up: migration_20261210_203727_bgc_home_blocks.up,
+    down: migration_20261210_203727_bgc_home_blocks.down,
+    name: '20261210_203727_bgc_home_blocks'
   },
 ];

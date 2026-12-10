@@ -249,6 +249,9 @@ export interface Page {
         | ClosingCtaBlock
         | RichTextBlock
         | ThreadBandBlock
+        | VideoHeroBlock
+        | StatsBandBlock
+        | NewsTeaserBlock
         | LegalDocBlock
         | LinkCardBlock
         | TeamPageBlock
@@ -3227,6 +3230,79 @@ export interface ThreadBandBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VideoHeroBlock".
+ */
+export interface VideoHeroBlock {
+  headline: string;
+  body: string;
+  cta: {
+    label: string;
+    href: string;
+  };
+  /**
+   * Address of a short, silent MP4 that loops. Keep it small: it is skipped on Data Saver.
+   */
+  videoUrl: string;
+  poster?: (number | null) | Media;
+  /**
+   * CSS object-position, for example center 40%.
+   */
+  posterPosition?: string | null;
+  surface?:
+    | ('paper' | 'paper-warm' | 'ink' | 'navy' | 'cobalt' | 'dark-cobalt' | 'lemon' | 'forest' | 'crimson' | 'peach')
+    | null;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'videoHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StatsBandBlock".
+ */
+export interface StatsBandBlock {
+  headline: string;
+  stats: {
+    value: string;
+    text: string;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'statsBand';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "NewsTeaserBlock".
+ */
+export interface NewsTeaserBlock {
+  headline: string;
+  readLabel: string;
+  viewAll: {
+    label: string;
+    href: string;
+  };
+  /**
+   * How many of the newest posts to show.
+   */
+  count: number;
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'newsTeaser';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "LegalDocBlock".
  */
 export interface LegalDocBlock {
@@ -4024,6 +4100,9 @@ export interface PagesSelect<T extends boolean = true> {
         closingCta?: T | ClosingCtaBlockSelect<T>;
         richText?: T | RichTextBlockSelect<T>;
         threadBand?: T | ThreadBandBlockSelect<T>;
+        videoHero?: T | VideoHeroBlockSelect<T>;
+        statsBand?: T | StatsBandBlockSelect<T>;
+        newsTeaser?: T | NewsTeaserBlockSelect<T>;
         legalDoc?: T | LegalDocBlockSelect<T>;
         linkCard?: T | LinkCardBlockSelect<T>;
         teamPage?: T | TeamPageBlockSelect<T>;
@@ -6318,6 +6397,62 @@ export interface ThreadBandBlockSelect<T extends boolean = true> {
         color?: T;
         id?: T;
       };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "VideoHeroBlock_select".
+ */
+export interface VideoHeroBlockSelect<T extends boolean = true> {
+  headline?: T;
+  body?: T;
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  videoUrl?: T;
+  poster?: T;
+  posterPosition?: T;
+  surface?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StatsBandBlock_select".
+ */
+export interface StatsBandBlockSelect<T extends boolean = true> {
+  headline?: T;
+  stats?:
+    | T
+    | {
+        value?: T;
+        text?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "NewsTeaserBlock_select".
+ */
+export interface NewsTeaserBlockSelect<T extends boolean = true> {
+  headline?: T;
+  readLabel?: T;
+  viewAll?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  count?: T;
   anchor?: T;
   id?: T;
   blockName?: T;
