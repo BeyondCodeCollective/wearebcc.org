@@ -1,0 +1,101 @@
+/*
+ * Black Girls CODE theme for the shared v0.1 blocks.
+ *
+ * It only re-points the variables that src/v01/tokens.css defines, so no block or
+ * component changes. It applies under .site-bgc, which the bgc root layout sets on
+ * <body>; the bcc site never loads this file, so its pages are unchanged.
+ *
+ * Colors: every value below comes from the live wearebgc.org stylesheet, nothing else.
+ * Open question (#237): BGC's two brand PDFs disagree on the primary, #FF9200 vs
+ * #FF9400. The live site ships #FF9200, so that is what --bgc-orange is until BGC
+ * confirms. Change it here, once.
+ *
+ * Spacing, radius and the type scale are inherited: tokens.css already runs on a
+ * 4px/8px rhythm, which is the BGC rhythm too.
+ */
+
+/*
+ * FONTS (#238, blocked): the BGC brand faces are not here yet, so the stacks below
+ * list "BGC Display" and "BGC Sans" first and fall back to system faces. To switch to
+ * the real files, copy them into public/fonts, uncomment the two @font-face blocks and
+ * set the file names. Nothing else changes.
+ *
+ * @font-face {
+ *   font-family: "BGC Display";
+ *   src: url("/fonts/<display-file>") format("woff2");
+ *   font-weight: 400 700;
+ *   font-display: swap;
+ * }
+ * @font-face {
+ *   font-family: "BGC Sans";
+ *   src: url("/fonts/<body-file>") format("woff2");
+ *   font-weight: 400 500;
+ *   font-display: swap;
+ * }
+ */
+
+.site-bgc .v01 {
+  /* BGC palette, as on wearebgc.org. */
+  --bgc-orange: rgb(255 146 0);
+  --bgc-orange-urgent: rgb(255 75 0);
+  --bgc-orange-deep: rgb(140 51 0);
+  --bgc-orange-light: rgb(255 223 193);
+  --bgc-orange-light-deep: rgb(255 208 163);
+  --bgc-orange-tint: rgb(255 245 235);
+  --bgc-yellow: rgb(255 239 0);
+  --bgc-lilac: rgb(172 156 242);
+  --bgc-teal: rgb(0 240 165);
+  --bgc-teal-deep: rgb(0 99 72);
+  --bgc-pink: rgb(255 105 193);
+  --bgc-black: rgb(0 0 0);
+
+  /* The BCC brand names the blocks already read, pointed at the BGC palette. */
+  --bcc-cobalt: var(--bgc-orange);
+  --bcc-cobalt-tint: color-mix(in srgb, var(--bgc-orange) 82%, white);
+  --bcc-dark-cobalt: var(--bgc-orange-deep);
+  --bcc-sky: var(--bgc-lilac);
+  --bcc-sky-muted: color-mix(in srgb, var(--bgc-lilac) 70%, white);
+  --bcc-lemon: var(--bgc-yellow);
+  --bcc-lemon-soft: color-mix(in srgb, var(--bgc-yellow) 45%, white);
+  --bcc-lemon-deep: color-mix(in srgb, var(--bgc-yellow) 88%, black);
+  --bcc-forest: var(--bgc-teal-deep);
+  --bcc-forest-deep: color-mix(in srgb, var(--bgc-teal-deep) 70%, black);
+  --bcc-crimson: var(--bgc-orange-deep);
+  --bcc-orange: var(--bgc-orange-urgent);
+  --bcc-peach: var(--bgc-orange-light);
+  --bcc-peach-soft: var(--bgc-orange-light-deep);
+  --bcc-peach-warm: var(--bgc-orange-light-deep);
+  --bcc-mint: color-mix(in srgb, var(--bgc-teal) 14%, white);
+  --bcc-navy: var(--bgc-black);
+  --bcc-cream-warm: var(--bgc-orange-tint);
+
+  /* Accent text on a light ground: urgent orange, the one orange that holds 3:1 for display type. */
+  --fg-accent: var(--bgc-orange-urgent);
+
+  /* Type: fallbacks until the brand faces arrive (see FONTS above). */
+  --font-display: "BGC Display", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-sans: "BGC Sans", "Helvetica Neue", Arial, system-ui, sans-serif;
+}
+
+/* Focus rings on light grounds were cobalt; orange would not show, so they go black. */
+.site-bgc .v01 [data-surface="paper"],
+.site-bgc .v01 [data-surface="paper-warm"],
+.site-bgc .v01 [data-surface="peach"] {
+  --focus-ring: var(--bgc-black);
+}
+
+/*
+ * Text on Essential Orange is black: white on it is 2.2:1 and fails. The accent
+ * on this ground is black too (the brand's black fiber under orange type, in reverse).
+ */
+.site-bgc .v01 [data-surface="cobalt"] {
+  --surface-fg: var(--bgc-black);
+  --surface-fg2: var(--bgc-black);
+  --surface-fg3: var(--bgc-black);
+  --surface-rule: var(--bgc-black);
+  --surface-rule-soft: color-mix(in srgb, var(--bgc-black) 40%, transparent);
+  --surface-highlight: var(--bgc-black);
+  --surface-link-hover: var(--bgc-black);
+  --focus-ring: var(--bgc-black);
+  --surface-hover-opacity: 0.72;
+}
