@@ -125,6 +125,12 @@ npx payload run src/payload/seed-bgc.ts
 npx payload run src/payload/check-site-scope.ts
 ```
 
+`src/payload/check-site-reads.ts` checks that page reads and cache rebuilds are per site (7 rebuild rules, 3 reads; it makes and removes one throwaway bgc page, localhost only):
+
+```bash
+npx payload run src/payload/check-site-reads.ts
+```
+
 Then sign in at /cms as the bgc editor: Pages lists only the bgc home. `seed-bgc.ts` refuses any database that isn't on localhost.
 
 ## Project Documentation

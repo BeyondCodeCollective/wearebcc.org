@@ -6,8 +6,11 @@ export const SITES = [
 
 export type Site = "bcc" | "bgc";
 
-/** The site this Next app serves. Its pages, events, programs and news are the ones it reads. */
+/** The site a request is for when nothing says otherwise: wearebcc.org. Loaders and hooks take a site argument that defaults to this. */
 export const THIS_SITE: Site = "bcc";
+
+/** True for a value that names a site this CMS publishes to. */
+export const isSite = (value: unknown): value is Site => SITES.some((site) => site.value === value);
 
 /** Where a new document goes when nobody picks: an editor's first site, else this app's site. */
 export const defaultSite = (user?: { sites?: Site[] | null } | null): Site => user?.sites?.[0] ?? THIS_SITE;
@@ -16,50 +19,71 @@ export const defaultSite = (user?: { sites?: Site[] | null } | null): Site => us
 export const LOCALES = ["en", "es"] as const;
 export type Locale = (typeof LOCALES)[number];
 
-/** Rebuild the given paths in both languages. Outside Next (the seed script) there is nothing to rebuild. */
-export async function revalidate(paths: string[]) {
+/**
+ * Where a page of a site lives in the Next route tree. wearebcc.org serves /<locale>/<path>.
+ * The bgc tree arrives with host routing (#235), which owns this mapping: until then the
+ * bgc branch is a placeholder, and revalidating a path that does not exist is harmless.
+ */
+const sitePath = (site: Site, locale: Locale, path: string) => (site === "bgc" ? `/bgc/${locale}${path}` : `/${locale}${path}`);
+
+/** Rebuild the given paths of a site in both languages. Outside Next (the seed script) there is nothing to rebuild. */
+export async function revalidate(paths: string[], site: Site = THIS_SITE) {
   try {
     const { revalidatePath } = await import("next/cache");
-    for (const locale of LOCALES) for (const path of paths) revalidatePath(`/${locale}${path}`);
+    for (const locale of LOCALES) for (const path of paths) revalidatePath(sitePath(site, locale, path));
   } catch {}
 }
 
-/** Rebuild every page in both languages: for things that render on many pages, and for removals. */
-export async function revalidateAll() {
+/** Rebuild every page of a site in both languages: for things that render on many pages, and for removals. Never touches another site's pages. */
+export async function revalidateAll(site: Site = THIS_SITE) {
   try {
     const { revalidatePath } = await import("next/cache");
-    revalidatePath("/[locale]", "layout");
+    revalidatePath(site === "bgc" ? "/bgc/[locale]" : "/[locale]", "layout");
   } catch {}
 }
 
 type SiteDoc = { site?: string | null; _status?: string | null; slug?: string | null };
 
-/** Live on this site: published, and on the site this app serves. */
-const live = (doc?: SiteDoc | null): doc is SiteDoc => !!doc && doc.site === THIS_SITE && doc._status === "published";
+/** Live on its site: published, and on a site this CMS knows. */
+const live = (doc?: SiteDoc | null): doc is SiteDoc & { site: Site } => !!doc && isSite(doc.site) && doc._status === "published";
+
+export type Rebuild = { site: Site; paths?: string[] };
+
+/** What a change must rebuild: a list of `{ site, paths }` (no paths means every page of the site). Pure, so it can be checked without Next. */
+export function rebuildsFor(doc: SiteDoc, previousDoc: SiteDoc | null | undefined, pathsOf?: (doc: SiteDoc) => string[]): Rebuild[] {
+  const out: Rebuild[] = [];
+  // The site it left, when a live document moved: its lists lose the document.
+  if (live(previousDoc) && previousDoc.site !== doc.site) out.push({ site: previousDoc.site });
+  if (live(doc)) {
+    if (!pathsOf) return [...out, { site: doc.site }];
+    const paths = pathsOf(doc);
+    if (live(previousDoc) && previousDoc.site === doc.site && previousDoc.slug !== doc.slug) paths.push(...pathsOf(previousDoc));
+    return [...out, { site: doc.site, paths }];
+  }
+  if (live(previousDoc) && previousDoc.site === doc.site) out.push({ site: previousDoc.site });
+  return out;
+}
+
+const run = (rebuilds: Rebuild[]) => Promise.all(rebuilds.map((r) => (r.paths ? revalidate(r.paths, r.site) : revalidateAll(r.site))));
 
 /**
- * afterChange and afterDelete hooks that keep this site's cached pages in step with the CMS.
+ * afterChange and afterDelete hooks that keep a site's cached pages in step with the CMS.
+ * Each document rebuilds its own site only: a bgc publish never touches bcc pages, and the reverse.
  * With `pathsOf`, a publish rebuilds those paths, plus the old ones when the slug changed.
- * Without it, a publish rebuilds every page (the document shows up on many of them).
- * Unpublishing, moving a document off this site, or deleting it rebuilds every page,
- * since lists anywhere may have shown it. A draft save after a publish looks the same as
- * an unpublish here, so it rebuilds too: harmless, the published content is unchanged.
+ * Without it, a publish rebuilds every page of that site (the document shows up on many of them).
+ * Unpublishing, moving a document to another site, or deleting it rebuilds every page of the
+ * site it was on, since lists anywhere may have shown it. A draft save after a publish looks the
+ * same as an unpublish here, so it rebuilds too: harmless, the published content is unchanged.
  */
 export const revalidateHooks = (pathsOf?: (doc: SiteDoc) => string[]) => ({
   afterChange: [
     async ({ doc, previousDoc }: { doc: SiteDoc; previousDoc?: SiteDoc | null }) => {
-      if (live(doc)) {
-        if (!pathsOf) return revalidateAll();
-        const paths = pathsOf(doc);
-        if (live(previousDoc) && previousDoc.slug !== doc.slug) paths.push(...pathsOf(previousDoc));
-        return revalidate(paths);
-      }
-      if (live(previousDoc)) return revalidateAll();
+      await run(rebuildsFor(doc, previousDoc, pathsOf));
     },
   ],
   afterDelete: [
     async ({ doc }: { doc?: SiteDoc | null }) => {
-      if (doc?.site === THIS_SITE) await revalidateAll();
+      if (doc && isSite(doc.site)) await revalidateAll(doc.site);
     },
   ],
 });
