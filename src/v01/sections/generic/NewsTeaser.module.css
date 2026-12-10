@@ -1,0 +1,52 @@
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.headline {
+  font-size: var(--text-h2, clamp(32px, 5vw, 56px));
+  line-height: 0.95;
+}
+
+.list {
+  display: grid;
+  gap: var(--space-6);
+  margin-top: var(--space-7);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  color: inherit;
+  text-decoration: none;
+}
+
+.card:hover .title {
+  text-decoration: underline;
+}
+
+.photo {
+  aspect-ratio: 16 / 9;
+}
+
+.title {
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.read {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+@media (min-width: 900px) {
+  .list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
