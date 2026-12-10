@@ -998,6 +998,8 @@ type Place = {
   path: string;
   /** The languages this page exists in. */
   locales: Locale[];
+  /** The site the page belongs to. bgc is English only, with no language switch and no /en prefix. */
+  site?: Site;
   /** The nav item this page sits under, as its English label ("Programs") or its path after the locale ("/about"). */
   navCurrent?: string;
 };
@@ -1056,6 +1058,7 @@ export function donateQuestionsFromCms(block: DonateQuestionsBlock): DonatePageC
 
 /** The language switch: this page in the other language when it has one, that language's Home otherwise. */
 function languages(place: Place): HeaderContent["languages"] {
+  if (place.site === "bgc") return [];
   return LOCALES.map((locale) =>
     locale === place.locale
       ? { code: locale.toUpperCase(), lang: locale, href: "#top", current: true }
@@ -1071,12 +1074,12 @@ function languages(place: Place): HeaderContent["languages"] {
 export function headerFromCms(header: Header, place: Place): HeaderContent | undefined {
   const logo = header.logo;
   if (!logo || typeof logo === "number" || !logo.url || !logo.width || !logo.height) return undefined;
-  const here = `/${place.locale}${place.path}`;
+  const here = place.site === "bgc" ? place.path : `/${place.locale}${place.path}`;
   return {
     strip: (header.strip ?? []).map((row) => row.text),
     logo: { src: logo.url, width: logo.width, height: logo.height },
     homeLabel: header.homeLabel,
-    homeHref: place.path ? `/${place.locale}` : "#top",
+    homeHref: place.path ? (place.site === "bgc" ? "/" : `/${place.locale}`) : "#top",
     navLabel: header.navLabel,
     menuLabel: header.menuLabel,
     nav: (header.nav ?? []).map((item) => ({
@@ -1586,7 +1589,7 @@ export async function loadPage(slug: string, locale: Locale, site: Site = THIS_S
       ),
     );
     const path = slug === "home" ? "" : `/${slug}`;
-    const place = { locale, path, locales, navCurrent: opt(page.navCurrent), parent: NAV_PARENT[slug] };
+    const place = { locale, path, locales, site, navCurrent: opt(page.navCurrent), parent: NAV_PARENT[slug] };
     return {
       title: page.title,
       description: opt(page.description),
