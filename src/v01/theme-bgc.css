@@ -49,6 +49,10 @@
   --bgc-pink: rgb(255 105 193);
   --bgc-black: rgb(0 0 0);
 
+  /* The stacked logo is a tall mark: taller in the header, smaller in the footer than the wide bcc wordmark. */
+  --header-logo-h: clamp(40px, 8vw, 56px);
+  --footer-logo-w: 120px;
+
   /* The BCC brand names the blocks already read, pointed at the BGC palette. */
   --bcc-cobalt: var(--bgc-orange);
   --bcc-cobalt-tint: color-mix(in srgb, var(--bgc-orange) 82%, white);
