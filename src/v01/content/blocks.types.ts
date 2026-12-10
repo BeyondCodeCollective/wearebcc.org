@@ -71,6 +71,7 @@ import type {
   BeyondReadyWhyContent,
 } from "./beyondReady.types";
 import type { ImpactReportContent } from "./impactReport";
+import type { FreePartnersContent, ImpactHeroContent, NetworkContent, QuotesContent, StoriesContent } from "./impact.types";
 import type { PartnerPageContent } from "./partner.types";
 import type { SignupPageContent } from "./signup.types";
 import type { ArchiveContent, EventListContent, EventsHeroContent, NeverMissContent, SessionEvent } from "./events.types";
@@ -156,6 +157,11 @@ export type SectionBlock =
   | Section<"beyondReadyFaq", FaqContent>
   | Section<"beyondReadyJoin", BeyondReadyJoinContent>
   | Section<"impactReportFrame", ImpactReportContent["report"]>
+  | Section<"impactHero", ImpactHeroContent>
+  | Section<"impactNetwork", NetworkContent>
+  | Section<"impactStories", StoriesContent>
+  | Section<"impactQuotes", QuotesContent>
+  | Section<"impactPartners", FreePartnersContent>
   | Section<"partnerHero", PartnerPageContent["hero"]>
   | Section<"partnerCompany", PartnerPageContent["company"]>
   | Section<"partnerWho", PartnerPageContent["who"]>

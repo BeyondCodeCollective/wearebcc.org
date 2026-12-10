@@ -70,6 +70,7 @@ import { Faq } from "../blocks/Faq";
 import { ClosingCta } from "../blocks/ClosingCta";
 import { RichText } from "../blocks/RichText";
 import { LegalDoc } from "../blocks/LegalDoc";
+import { IMPACT_BLOCKS } from "../blocks/Impact";
 import { LinkCard } from "../blocks/LinkCard";
 import { TeamPage } from "../blocks/TeamPage";
 import { CatalystPage } from "../blocks/CatalystPage";
@@ -90,6 +91,7 @@ const BLOCKS = [Hero, NextUp, ProgramList, CardGrid, EventList, Statement, Impac
   DonateGive, DonateStatement, DonateFilm, DonateWays, DonateQuestions,
   BeyondReadyHero, BeyondReadyRoles, BeyondReadySkills, BeyondReadyWeek, BeyondReadyWhy, BeyondReadyFaq, BeyondReadyJoin,
   ImpactReportFrame,
+  ...IMPACT_BLOCKS,
   PartnerHero, PartnerCompany, PartnerWho, PartnerContact,
   SignupBreadcrumb, SignupForm, SignupSteps, SignupTiles,
   VolunteerHero, VolunteerWays, VolunteerClosing,

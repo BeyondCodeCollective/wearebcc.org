@@ -12,6 +12,12 @@ import { Council } from "../sections/about/Council";
 import { Founder } from "../sections/about/Founder";
 import { Hero as AboutHero } from "../sections/about/Hero";
 import { Report } from "../sections/about/Report";
+import { FreePartners as ImpactPartners } from "../sections/impact/FreePartners";
+import { Hero as ImpactHero } from "../sections/impact/Hero";
+import { Network as ImpactNetwork } from "../sections/impact/Network";
+import { Quotes as ImpactQuotes } from "../sections/impact/Quotes";
+import { Stories as ImpactStories } from "../sections/impact/Stories";
+import impactStyles from "./Impact.module.css";
 import { Team } from "../sections/about/Team";
 import { WhatWeDo } from "../sections/about/WhatWeDo";
 import { WhyHere } from "../sections/about/WhyHere";
@@ -226,6 +232,16 @@ function Section({ block }: { block: SectionBlock }) {
       return <BeyondReadyJoin id={block.id} content={block.content} />;
     case "impactReportFrame":
       return <ReportFrame content={block.content} />;
+    case "impactHero":
+      return <ImpactHero content={block.content} />;
+    case "impactNetwork":
+      return <ImpactNetwork content={block.content} />;
+    case "impactStories":
+      return <ImpactStories content={block.content} />;
+    case "impactQuotes":
+      return <ImpactQuotes content={block.content} />;
+    case "impactPartners":
+      return <ImpactPartners content={block.content} />;
     case "partnerHero":
       return <PartnerHero content={block.content} />;
     case "partnerCompany":
@@ -278,7 +294,9 @@ export function BlocksPage({ content }: { content: BlocksPageContent }) {
           ? br.page
           : has((type) => type === "partnerHero")
             ? partnerStyles.page
-            : undefined;
+            : has((type) => type === "impactHero")
+              ? impactStyles.page
+              : undefined;
   return (
     <PageShell header={content.header} footer={content.footer} className={pageClass}>
       {content.blocks.map((block) => (

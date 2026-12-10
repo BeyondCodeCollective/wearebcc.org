@@ -1100,6 +1100,86 @@ console.log(`Seeded the bcc about page: ${aboutLayout.map((block) => block.block
   console.log("Seeded the bcc impact-report page: impactReportFrame");
 }
 // --- end page: impact-report ---
+// --- page: impact ---
+{
+  const { impact } = await import("../v01/content/impact");
+  const { hero, network, stories, quotes, report: impactReportSection, partners } = impact;
+  const impactLayout = [
+    {
+      blockType: "impactHero" as const,
+      homeLabel: hero.breadcrumb.homeLabel,
+      homeHref: hero.breadcrumb.homeHref,
+      current: hero.breadcrumb.current,
+      headline: hero.headline.map((line) => ({ text: line.text, accent: Boolean(line.accent) })),
+      lede: hero.lede,
+    },
+    {
+      blockType: "impactNetwork" as const,
+      ariaLabel: network.ariaLabel,
+      hub: network.hub,
+      passed: network.passed,
+      reach: network.reach,
+      captions: network.captions.map((caption) => ({ title: caption.title, body: caption.body, tone: caption.tone })),
+    },
+    {
+      blockType: "impactStories" as const,
+      headline: stories.headline.map((line) => ({ line })),
+      lede: stories.lede,
+      stories: await Promise.all(
+        stories.stories.map(async (story) => ({
+          surface: story.surface,
+          ...(await img("image", story.image)),
+          imageSide: story.imageSide,
+          meta: story.meta,
+          title: story.title,
+          body: story.body,
+          stats: story.stats,
+          link: link(story.link),
+        })),
+      ),
+    },
+    {
+      blockType: "impactQuotes" as const,
+      groupLabel: quotes.groupLabel,
+      dotsLabel: quotes.dotsLabel,
+      dotLabel: quotes.dotLabel,
+      slides: quotes.slides.map((slide) => ({ quote: slide.quote, caption: slide.caption })),
+    },
+    {
+      blockType: "report" as const,
+      anchor: impactReportSection.id,
+      coverTop: impactReportSection.coverTop,
+      coverTitle: impactReportSection.coverTitle.map((line) => ({ line })),
+      coverBottom: impactReportSection.coverBottom,
+      headline: impactReportSection.headline,
+      paragraphs: impactReportSection.paragraphs.map((text) => ({ text })),
+      spaced: Boolean(impactReportSection.spaced),
+      cta: download(impactReportSection.cta),
+      also: downloadIf(impactReportSection.also),
+      sticker: await optional(impactReportSection.sticker),
+    },
+    {
+      blockType: "impactPartners" as const,
+      headline: partners.headline.map((line) => ({ line })),
+      asideTitle: partners.aside.title,
+      asideNote: partners.aside.note,
+      partners: await Promise.all(
+        partners.partners.map(async (partner) =>
+          "logo" in partner
+            ? { logo: (await media(partner.logo)) as number, maxHeight: partner.logo.maxHeight }
+            : { name: partner.name },
+        ),
+      ),
+    },
+  ];
+  // Impact is hidden for now: /en/impact redirects to the impact report, so this page is stored but not shown.
+  const data = { title: "Impact", site: "bcc" as const, slug: "impact", navCurrent: "Impact", layout: impactLayout, _status: "published" as const };
+  const found = await payload.find({ collection: "pages", where: { site: { equals: "bcc" }, slug: { equals: "impact" } }, limit: 1 });
+  if (found.docs[0]) await payload.update({ collection: "pages", id: found.docs[0].id, data });
+  else await payload.create({ collection: "pages", data });
+  console.log(`Seeded the bcc impact page: ${impactLayout.map((block) => block.blockType).join(", ")}`);
+}
+// --- end page: impact ---
 // --- page: partners ---
 {
   const { partner } = await import("../v01/content/partner");
