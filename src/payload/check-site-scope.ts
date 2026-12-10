@@ -1,7 +1,7 @@
 /**
  * Checks that site scoping holds, through the Local API with access rules on.
  * Run src/payload/seed-bgc.ts first. Run: npx payload run src/payload/check-site-scope.ts
- * Writes only one throwaway bgc page, and deletes it. Exits 1 if any check fails.
+ * Writes one throwaway bgc page, header and footer, and deletes them. Exits 1 if any check fails.
  */
 import { getPayload, type PayloadRequest } from "payload";
 import config from "../payload.config";
@@ -49,6 +49,28 @@ check("bgc editor can't delete the bcc home", await throws(() => payload.delete(
 const temp = await payload.create({ collection: "pages", data: { title: "Scope check", slug: "scope-check-tmp" }, draft: true, ...as(bgc) });
 check("a bgc editor's new page lands on bgc", temp.site === "bgc");
 check("bgc editor can delete their own page", !(await throws(() => payload.delete({ collection: "pages", id: temp.id, ...as(bgc) }))));
+
+// Header and footer: one document per site, each editor limited to their own.
+for (const collection of ["headers", "footers"] as const) {
+  const label = collection.slice(0, -1);
+  const list = (user: User | null) => payload.find({ collection, limit: 50, draft: true, ...as(user) });
+  const bccDoc = (await payload.find({ collection, where: { site: { equals: "bcc" } }, limit: 1, draft: true })).docs[0];
+  if (!bccDoc) throw new Error(`No bcc ${label}: run seed.ts first.`);
+  const mine = await payload.create({ collection, data: { site: "bgc" } as never, draft: true, ...as(bgc) });
+  check(`bgc editor's new ${label} lands on bgc`, mine.site === "bgc");
+  check(`bgc editor lists only bgc ${collection}`, (await list(bgc)).docs.length > 0 && (await list(bgc)).docs.every((d) => d.site === "bgc"));
+  check(`bgc editor can't read the bcc ${label} by id`, await throws(() => payload.findByID({ collection, id: bccDoc.id, draft: true, ...as(bgc) })));
+  check(`bgc editor can edit the bgc ${label}`, !(await throws(() => payload.update({ collection, id: mine.id, data: {}, draft: true, ...as(bgc) }))));
+  check(`bgc editor can't edit the bcc ${label}`, await throws(() => payload.update({ collection, id: bccDoc.id, data: {}, draft: true, ...as(bgc) })));
+  check(`bgc editor can't move the bgc ${label} to bcc`, await throws(() => payload.update({ collection, id: mine.id, data: { site: "bcc" } as never, draft: true, ...as(bgc) })));
+  check(`bgc editor can't create a bcc ${label}`, await throws(() => payload.create({ collection, data: { site: "bcc" } as never, draft: true, ...as(bgc) })));
+  check(`a site can't have two ${collection}`, await throws(() => payload.create({ collection, data: { site: "bgc" } as never, draft: true, ...as(bgc) })));
+  check(`bcc editor can't edit the bgc ${label}`, await throws(() => payload.update({ collection, id: mine.id, data: {}, draft: true, ...as(bcc) })));
+  check(`the public can't read the bgc ${label} draft`, !(await list(null)).docs.some((d) => d.id === mine.id));
+  check(`admin sees both ${collection}`, new Set((await list(admin)).docs.map((d) => d.site)).size === 2);
+  check(`bgc editor can't delete the bcc ${label}`, await throws(() => payload.delete({ collection, id: bccDoc.id, ...as(bgc) })));
+  check(`bgc editor can delete their ${label}`, !(await throws(() => payload.delete({ collection, id: mine.id, ...as(bgc) }))));
+}
 
 for (const [name, ok] of results) console.log(`${ok ? "PASS" : "FAIL"}  ${name}`);
 const failed = results.filter(([, ok]) => !ok).length;

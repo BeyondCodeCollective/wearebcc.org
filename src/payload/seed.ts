@@ -155,9 +155,16 @@ async function seedEvent(event: (typeof home.events.events)[number]) {
 
 const header = siteHeader();
 const footer = siteFooter();
-await payload.updateGlobal({
-  slug: "header",
-  data: {
+/** Each site has one header and one footer; this seed fills the bcc ones. */
+async function upsertChrome(collection: "headers" | "footers", data: Record<string, unknown>) {
+  const existing = await payload.find({ collection, where: { site: { equals: "bcc" } }, limit: 1, depth: 0 });
+  const withSite = { ...data, site: "bcc" as const };
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  if (existing.docs[0]) await payload.update({ collection, id: existing.docs[0].id, data: withSite as any });
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  else await payload.create({ collection, data: withSite as any });
+}
+await upsertChrome("headers", {
     _status: "published" as const,
     strip: header.strip.map((text) => ({ text })),
     logo: (await media({ src: header.logo.src, alt: footer.logo.alt })) as number,
@@ -170,11 +177,8 @@ await payload.updateGlobal({
     campaign: header.campaign,
     languagesLabel: header.languagesLabel,
     quickLinks: (header.quickLinks ?? []).map(link),
-  },
 });
-await payload.updateGlobal({
-  slug: "footer",
-  data: {
+await upsertChrome("footers", {
     _status: "published" as const,
     logo: (await media(footer.logo)) as number,
     tagline: footer.tagline,
@@ -190,7 +194,6 @@ await payload.updateGlobal({
       address: footer.contact.address.map((line) => ({ line })),
     },
     legal: footer.legal.map((line) => ({ line })),
-  },
 });
 
 const eventIds: number[] = [];

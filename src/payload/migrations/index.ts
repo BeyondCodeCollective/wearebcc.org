@@ -15,6 +15,7 @@ import * as migration_20261205_225011_legal_contact_links_pages from './20261205
 import * as migration_20261205_225945_team_catalyst_pages from './20261205_225945_team_catalyst_pages';
 import * as migration_20261205_233359_live_preview_drafts from './20261205_233359_live_preview_drafts';
 import * as migration_20261208_184109_impact_page from './20261208_184109_impact_page';
+import * as migration_20261210_201111_header_footer_per_site from './20261210_201111_header_footer_per_site';
 
 export const migrations = [
   {
@@ -100,6 +101,11 @@ export const migrations = [
   {
     up: migration_20261208_184109_impact_page.up,
     down: migration_20261208_184109_impact_page.down,
-    name: '20261208_184109_impact_page'
+    name: '20261208_184109_impact_page',
+  },
+  {
+    up: migration_20261210_201111_header_footer_per_site.up,
+    down: migration_20261210_201111_header_footer_per_site.down,
+    name: '20261210_201111_header_footer_per_site'
   },
 ];
