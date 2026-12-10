@@ -12,6 +12,8 @@ type User = NonNullable<PayloadRequest["user"]>;
 
 const bgcUser = (await payload.find({ collection: "users", where: { email: { equals: BGC_EDITOR_EMAIL } }, limit: 1 })).docs[0];
 if (!bgcUser) throw new Error("No bgc editor. Run src/payload/seed-bgc.ts first.");
+// An editor that is really an admin (the first account on an empty database is made one) passes nothing here.
+if (bgcUser.role !== "editor") throw new Error(`${BGC_EDITOR_EMAIL} is ${bgcUser.role}, not an editor: re-run seed-bgc.ts.`);
 const bgc = { ...bgcUser, collection: "users" } as User;
 const bcc = { id: -1, email: "bcc-check@example.com", role: "editor", sites: ["bcc"], collection: "users" } as unknown as User;
 const admin = { id: -2, email: "admin-check@example.com", role: "admin", sites: [], collection: "users" } as unknown as User;
