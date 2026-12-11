@@ -93,6 +93,7 @@ import type {
   ThreadBandBlock,
 } from "@/payload-types";
 import { LOCALES, THIS_SITE, type Locale, type Site } from "@/payload/sites";
+import { fetchLxpEvents, learnEventsUrl, learnHref, signInUrl, type LxpEvent } from "@/lib/lxp-events";
 import type { CatalystPageContent, TeamPageContent } from "@/lib/legacy-content";
 import { codeAlong } from "../content/codeAlong";
 import type {
@@ -450,6 +451,62 @@ export function centersJoinFromCms(block: CentersJoinBlock, base: CentersJoinCon
 
 export function centersBringFromCms(block: CentersBringBlock): CentersBringContent {
   return { headline: block.headline, cta: link(block.cta) };
+}
+
+const LXP_TAGS: Record<string, EventTag[]> = { virtual: ["virtual"], online: ["virtual"], in_person: ["in-person"], "in-person": ["in-person"], hybrid: ["virtual", "in-person"] };
+
+/** "Wed, Dec 16, 12:00 PM EST": the start in the event's own time zone, fixed locale so server and browser agree. */
+function whenLabel(event: LxpEvent): string {
+  const at = new Date(event.starts_at);
+  const day = new Intl.DateTimeFormat("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: event.timezone }).format(at);
+  const time = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", timeZoneName: "short", timeZone: event.timezone }).format(at);
+  return `${day}, ${time}`;
+}
+
+function audienceLabel(event: LxpEvent): string | undefined {
+  const { age_min: min, age_max: max } = event;
+  if (min != null && max != null) return `Ages ${min} to ${max}`;
+  if (min != null) return `Ages ${min}+`;
+  if (max != null) return `Ages up to ${max}`;
+  return undefined;
+}
+
+/** An event from the LXP feed as the homepage list takes it. Its one button is the LXP's register_url. */
+export function eventFromLxp(event: LxpEvent): HomeEvent {
+  const format = (event.format ?? "").toLowerCase();
+  const audience = audienceLabel(event);
+  return {
+    id: event.slug,
+    title: event.title,
+    description: event.description,
+    startsAt: event.starts_at,
+    timeZone: event.timezone,
+    tags: LXP_TAGS[format] ?? [],
+    meta: [],
+    facts: [
+      { label: "When", value: whenLabel(event) },
+      { label: "Where", value: event.location ?? (format.includes("person") ? "In person" : "Online") },
+      ...(audience ? [{ label: "For", value: audience }] : []),
+    ],
+    image: event.cover_image_url ? { src: event.cover_image_url, alt: "", position: "center" } : undefined,
+    signup: { label: "Register", href: event.register_url },
+  };
+}
+
+/**
+ * The homepage list from the LXP feed. The chips the feed can answer (format) stay; the others
+ * (LinkedIn, open to the public) have no source there. The calendar link goes to the LXP's events page.
+ */
+export function eventsFromLxp(block: EventListBlock, base: EventsContent, events: LxpEvent[], site: Site): EventsContent {
+  return {
+    headline: block.headline,
+    note: block.note,
+    filterLabel: block.filterLabel,
+    filters: base.filters.filter((filter) => filter.id === "all" || filter.id === "virtual" || filter.id === "in-person"),
+    events: events.map(eventFromLxp),
+    empty: { text: block.empty.text, reset: block.empty.reset },
+    calendar: { label: block.calendar.label, href: learnEventsUrl(site) },
+  };
 }
 
 /** The filter chips match on tags, so they come from the file content. The events come resolved, in order. */
@@ -1299,20 +1356,21 @@ const ANCHORS: Partial<Record<PageBlock["blockType"], string>> = {
 type PageBlock = NonNullable<Page["layout"]>[number];
 
 /** Payload's block as the section it renders. Parts that are code (form endpoints, filter chips) come from Home's file content. */
-function toSection(block: PageBlock, events: Event[]): SectionBlock | undefined {
+function toSection(block: PageBlock, events: Event[], feed: LxpEvent[], site: Site): SectionBlock | undefined {
   const key = block.id ?? block.blockType;
   const id = opt(block.anchor) ?? ANCHORS[block.blockType];
   switch (block.blockType) {
     case "hero":
       return { type: "hero", key, id, content: heroFromCms(block, home.hero) };
     case "nextUp":
-      return { type: "nextUp", key, id, content: nextUpFromCms(block) };
+      const nextUp = nextUpFromCms(block);
+      return { type: "nextUp", key, id, content: { ...nextUp, cta: { ...nextUp.cta, href: learnHref(nextUp.cta.href, site) } } };
     case "programList":
       return { type: "programs", key, id, content: programsFromCms(block) };
     case "cardGrid":
       return { type: "paths", key, id, content: pathsFromCms(block) };
     case "eventList":
-      return { type: "events", key, id, content: eventsFromCms(block, home.events, events) };
+      return { type: "events", key, id, content: eventsFromLxp(block, home.events, feed, site) };
     case "statement":
       return { type: "about", key, id, content: aboutFromCms(block) };    case "impactStats":
       return { type: "impact", key, id, content: impactFromCms(block) };
@@ -1535,6 +1593,51 @@ async function eventsFor(payload: Payload, block: { events?: (number | Event)[] 
   return docs;
 }
 
+/**
+ * The header as the LXP-first sites show it: the Events item goes straight to the LXP's events
+ * page, and Sign in is added, set here per site because the header collection has no field for it.
+ */
+function toLearnHeader(header: HeaderContent, site: Site): HeaderContent {
+  const go = (item: LinkRef): LinkRef => ({ ...item, href: learnHref(item.href, site) });
+  return {
+    ...header,
+    nav: header.nav.map((item) => ({
+      ...item,
+      href: learnHref(item.href, site),
+      ...(item.children ? { children: item.children.map((child) => ({ ...child, href: learnHref(child.href, site) })) } : {}),
+    })),
+    quickLinks: header.quickLinks?.map(go),
+    signIn: { label: "Sign in", href: signInUrl(site) },
+  };
+}
+
+function toLearnFooter(footer: FooterContent, site: Site): FooterContent {
+  return { ...footer, columns: footer.columns.map((column) => ({ ...column, links: column.links.map((item) => ({ ...item, href: learnHref(item.href, site) })) })) };
+}
+
+/**
+ * The Field Ready waitlist button goes to its entry in the LXP feed (register_url), found by program or
+ * slug. With no such entry yet it keeps its current target.
+ * TODO(LXP): confirm the Field Ready slug the feed will use; this matches "field-ready" and "beyond-ready".
+ */
+function withFieldReadyLink(section: SectionBlock, feed: LxpEvent[]): SectionBlock {
+  if (section.type !== "programs") return section;
+  const entry = feed.find((event) => /^(field|beyond)-ready/.test(event.program ?? event.slug));
+  if (!entry) return section;
+  const content = section.content;
+  return {
+    ...section,
+    content: {
+      ...content,
+      programs: content.programs.map((program) =>
+        /waitlist/i.test(program.cta.label) && /(field|beyond)-ready/.test(program.cta.href)
+          ? { ...program, cta: { ...program.cta, href: entry.register_url } }
+          : program,
+      ),
+    },
+  } as SectionBlock;
+}
+
 export type LoadedPage = BlocksPageContent & { title: string; description?: string; locales: Locale[] };
 
 /**
@@ -1580,11 +1683,16 @@ export async function loadPage(slug: string, locale: Locale, site: Site = THIS_S
     const page = docs[0];
     if (!page) return "missing";
 
-    const blocks = await Promise.all(
-      (page.layout ?? []).map(async (block) =>
-        toSection(block, PICKS_EVENTS.has(block.blockType) && "events" in block ? await eventsFor(payload, block, locale, site) : []),
-      ),
-    );
+    // The homepage list and the Field Ready waitlist link read the LXP feed, once per page.
+    const wantsFeed = (page.layout ?? []).some((block) => block.blockType === "eventList" || block.blockType === "programList");
+    const feed = wantsFeed ? (await fetchLxpEvents({ brand: site, when: "upcoming", limit: 12 })).events : [];
+    const blocks = (
+      await Promise.all(
+        (page.layout ?? []).map(async (block) =>
+          toSection(block, PICKS_EVENTS.has(block.blockType) && "events" in block && block.blockType !== "eventList" ? await eventsFor(payload, block, locale, site) : [], feed, site),
+        ),
+      )
+    ).map((section) => (section ? withFieldReadyLink(section, feed) : section));
     const path = slug === "home" ? "" : `/${slug}`;
     const place = { locale, path, locales, navCurrent: opt(page.navCurrent), parent: NAV_PARENT[slug] };
     return {
@@ -1592,8 +1700,8 @@ export async function loadPage(slug: string, locale: Locale, site: Site = THIS_S
       description: opt(page.description),
       locales,
       // Until the site's header and footer are filled in, the chrome comes from src/v01/content/site.ts.
-      header: (liveHeader && headerFromCms(liveHeader, place)) ?? { ...siteHeader({ homeHref: path ? undefined : "#top" }), languages: languages(place) },
-      footer: withFooterLinks((liveFooter && footerFromCms(liveFooter)) || siteFooter(), page.footerLinks),
+      header: toLearnHeader((liveHeader && headerFromCms(liveHeader, place)) ?? { ...siteHeader({ homeHref: path ? undefined : "#top" }), languages: languages(place) }, site),
+      footer: toLearnFooter(withFooterLinks((liveFooter && footerFromCms(liveFooter)) || siteFooter(), page.footerLinks), site),
       blocks: blocks.filter((block): block is SectionBlock => Boolean(block)),
     };
   } catch (error) {

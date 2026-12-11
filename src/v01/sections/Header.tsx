@@ -122,6 +122,11 @@ export function Header({ content }: Props) {
               </span>
             ))}
           </div>
+          {content.signIn && (
+            <a href={content.signIn.href} className={cx(p.mono, s.signIn)}>
+              {content.signIn.label}
+            </a>
+          )}
           <a href={content.cta.href} className={cx(p.button, p.ink, s.cta)}>
             {content.cta.label}
           </a>
@@ -130,7 +135,7 @@ export function Header({ content }: Props) {
               label={content.menuLabel}
               navLabel={content.navLabel}
               nav={content.nav}
-              quickLinks={content.quickLinks}
+              quickLinks={content.signIn ? [content.signIn, ...(content.quickLinks ?? [])] : content.quickLinks}
             />
           </div>
         </div>

@@ -1,0 +1,68 @@
+import assert from "node:assert/strict";
+import { beforeEach, describe, it } from "node:test";
+import { fetchLxpEvents, forgetLastGood, parsePayload } from "./lxp-events.ts";
+
+const item = (over: Record<string, unknown> = {}) => ({
+  slug: "lab",
+  title: "Beyond Lab",
+  description: "A live workshop.",
+  starts_at: "2026-12-20T17:00:00.000Z",
+  timezone: "America/New_York",
+  register_url: "https://learn.wearebcc.org/events/lab/register",
+  ...over,
+});
+
+const json = (body: unknown, status = 200) => async () => new Response(JSON.stringify(body), { status });
+
+describe("fetchLxpEvents", () => {
+  beforeEach(forgetLastGood);
+
+  it("returns parsed events and asks the feed for the brand", async () => {
+    let asked = "";
+    const result = await fetchLxpEvents({
+      brand: "bgc",
+      when: "upcoming",
+      fetcher: (async (url: string) => {
+        asked = url;
+        return new Response(JSON.stringify({ events: [item()] }));
+      }) as unknown as typeof fetch,
+    });
+    assert.equal(result.ok, true);
+    assert.equal(result.events[0].slug, "lab");
+    assert.match(asked, /\/api\/public\/events\?brand=bgc&when=upcoming&limit=50$/);
+  });
+
+  it("builds a learn-host register_url when the feed gives none or a non-https one", () => {
+    const [none, apex] = parsePayload([item({ register_url: undefined }), item({ slug: "b", register_url: "http://bccacademy.io/x" })], "bgc")!;
+    assert.equal(none.register_url, "https://learn.wearebgc.org/events/lab/register");
+    assert.equal(apex.register_url, "https://learn.wearebgc.org/events/b/register");
+  });
+
+  it("falls back to an empty list on a timeout", async () => {
+    const result = await fetchLxpEvents({
+      brand: "bcc",
+      when: "upcoming",
+      fetcher: (async () => {
+        throw new DOMException("The operation timed out.", "TimeoutError");
+      }) as unknown as typeof fetch,
+    });
+    assert.deepEqual(result, { events: [], ok: false });
+  });
+
+  it("keeps the last good copy when the feed then fails", async () => {
+    await fetchLxpEvents({ brand: "bcc", when: "upcoming", fetcher: json([item()]) as unknown as typeof fetch });
+    const result = await fetchLxpEvents({ brand: "bcc", when: "upcoming", fetcher: json({}, 503) as unknown as typeof fetch });
+    assert.equal(result.ok, false);
+    assert.equal(result.events.length, 1);
+  });
+
+  it("treats a payload with no events list as a failure", async () => {
+    const result = await fetchLxpEvents({ brand: "bcc", when: "past", fetcher: json({ error: "nope" }) as unknown as typeof fetch });
+    assert.deepEqual(result, { events: [], ok: false });
+  });
+
+  it("drops items missing a title, slug or a real date and keeps the rest", () => {
+    const events = parsePayload([item(), item({ title: "" }), item({ slug: null }), item({ starts_at: "soon" }), "junk", null], "bcc")!;
+    assert.equal(events.length, 1);
+  });
+});
