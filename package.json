@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "sh scripts/build.sh",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --test src/lib/lxp-events.test.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.74.0",
