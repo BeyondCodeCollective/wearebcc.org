@@ -59,6 +59,11 @@ export default function middleware(request: NextRequest) {
   if (bare === "/join") {
     return NextResponse.rewrite(new URL("/join/index.html", request.url));
   }
+  // Board Q4 page (static, public/board-q4). Redirected to the file, not
+  // rewritten: its images use relative paths, which only resolve from /board-q4/.
+  if (bare === "/board-q4") {
+    return NextResponse.redirect(new URL("/board-q4/index.html", request.url));
+  }
   if (bare === "/ig") {
     return NextResponse.redirect(
       new URL("/join?utm_source=instagram&utm_medium=social&utm_campaign=linkinbio", request.url),
