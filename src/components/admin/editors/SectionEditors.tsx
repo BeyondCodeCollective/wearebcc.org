@@ -190,7 +190,7 @@ export function ResourcesEditor({ value, onChange }: { value: V; onChange: OnCha
         label="Resource Items"
         keys={[
           { key: "onePager", displayName: "BCC One-Pager" },
-          { key: "forgeOverview", displayName: "The Forge Overview" },
+          { key: "forgeOverview", displayName: "Beyond Centers Overview" },
         ]}
         fields={[
           { key: "title", label: "Title", type: "string" },
