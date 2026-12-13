@@ -52,6 +52,8 @@ import type { ThreadBandContent } from "../sections/generic/ThreadBand";
 import type { VideoHeroContent } from "../sections/generic/VideoHero";
 import type { StatsBandContent } from "../sections/generic/StatsBand";
 import type { NewsTeaserContent } from "../sections/generic/NewsTeaser";
+import type { ProgramFinderContent } from "../sections/generic/ProgramFinder";
+import type { CityMapContent } from "../sections/generic/CityMap";
 import type { WaysContent } from "./donate.types";
 import type { SimplePageContent } from "./simple.types";
 import type {
@@ -184,6 +186,8 @@ export type SectionBlock =
   | Section<"videoHero", VideoHeroContent>
   | Section<"statsBand", StatsBandContent>
   | Section<"newsTeaser", NewsTeaserContent>
+  | Section<"programFinder", ProgramFinderContent>
+  | Section<"cityMap", CityMapContent>
   | Section<"legalDoc", LegalDocContent>
   | Section<"linkCard", LinkCardContent>;
 

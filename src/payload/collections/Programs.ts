@@ -11,7 +11,8 @@ export const Programs: CollectionConfig = {
   indexes: [{ fields: ["site", "slug"], unique: true }],
   versions: { drafts: true },
   hooks: revalidateHooks(),
-  fields: localizeCopy([
+  fields: [
+    ...localizeCopy([
     siteField(),
     slugField("For example beyond-ready."),
     { name: "title", type: "text", required: true },
@@ -27,5 +28,18 @@ export const Programs: CollectionConfig = {
     },
     linkField("cta"),
     ...imageFields("image"),
-  ]),
+    ]),
+    // Shared across languages: the program finder filters on these.
+    { name: "city", type: "text", admin: { description: "The city the program runs in, for example Atlanta. Leave empty for a program offered everywhere or online." } },
+    {
+      name: "ageGroup",
+      type: "select",
+      options: [
+        { label: "Inspire (ages 7-13)", value: "inspire" },
+        { label: "Educate (ages 14-18)", value: "educate" },
+        { label: "Launch (ages 18+)", value: "launch" },
+      ],
+      admin: { description: "Which age group the program serves, for the program finder." },
+    },
+  ],
 };

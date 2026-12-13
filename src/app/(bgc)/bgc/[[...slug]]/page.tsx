@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { BlocksPage } from "@/v01/pages/BlocksPage";
 import { loadPage } from "@/v01/lib/cms";
 
 type Props = { params: Promise<{ slug?: string[] }> };
+
+/** The live wearebgc.org sends these two to its home page, so they have no page here either. */
+const HOME_REDIRECTS = new Set(["ai-hive", "culture-coded"]);
 
 /**
  * Any published page of the bgc site by slug: / is its home, /about-us is the page with slug
@@ -15,6 +18,7 @@ async function load(params: Props["params"]) {
   const path = (slug ?? []).join("/") || "home";
   // Home is served at "/"; the slug itself is not a second address for it.
   if (slug?.join("/") === "home") return undefined;
+  if (HOME_REDIRECTS.has(path)) redirect("/");
   const page = await loadPage(path, "en", "bgc");
   return typeof page === "object" ? page : undefined;
 }

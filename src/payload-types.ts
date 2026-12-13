@@ -252,6 +252,8 @@ export interface Page {
         | VideoHeroBlock
         | StatsBandBlock
         | NewsTeaserBlock
+        | ProgramFinderBlock
+        | CityMapBlock
         | LegalDocBlock
         | LinkCardBlock
         | TeamPageBlock
@@ -472,6 +474,14 @@ export interface Program {
    * CSS object-position, for example center 40%.
    */
   imagePosition?: string | null;
+  /**
+   * The city the program runs in, for example Atlanta. Leave empty for a program offered everywhere or online.
+   */
+  city?: string | null;
+  /**
+   * Which age group the program serves, for the program finder.
+   */
+  ageGroup?: ('inspire' | 'educate' | 'launch') | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -3304,6 +3314,76 @@ export interface NewsTeaserBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProgramFinderBlock".
+ */
+export interface ProgramFinderBlock {
+  headline: string;
+  lede?: string | null;
+  locationLabel: string;
+  allCitiesLabel: string;
+  ageLabel: string;
+  allAgesLabel: string;
+  /**
+   * Said before the count, for example "Programs: 3".
+   */
+  resultsLabel: string;
+  clearLabel: string;
+  emptyTitle: string;
+  emptyBody: string;
+  /**
+   * Optional button under the empty state.
+   */
+  emptyCta?: {
+    label?: string | null;
+    href?: string | null;
+  };
+  /**
+   * The age group choices, in order. Each program picks one of these.
+   */
+  ageGroups: {
+    key: 'inspire' | 'educate' | 'launch';
+    label: string;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'programFinder';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CityMapBlock".
+ */
+export interface CityMapBlock {
+  headline: string;
+  lede?: string | null;
+  image: number | Media;
+  cities: {
+    name: string;
+    description: string;
+    /**
+     * Pin position from the left of the picture, 0 to 100.
+     */
+    x: number;
+    /**
+     * Pin position from the top of the picture, 0 to 100.
+     */
+    y: number;
+    id?: string | null;
+  }[];
+  /**
+   * The section's id for links like /en#events. Leave empty for the usual one.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'cityMap';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "LegalDocBlock".
  */
 export interface LegalDocBlock {
@@ -4104,6 +4184,8 @@ export interface PagesSelect<T extends boolean = true> {
         videoHero?: T | VideoHeroBlockSelect<T>;
         statsBand?: T | StatsBandBlockSelect<T>;
         newsTeaser?: T | NewsTeaserBlockSelect<T>;
+        programFinder?: T | ProgramFinderBlockSelect<T>;
+        cityMap?: T | CityMapBlockSelect<T>;
         legalDoc?: T | LegalDocBlockSelect<T>;
         linkCard?: T | LinkCardBlockSelect<T>;
         teamPage?: T | TeamPageBlockSelect<T>;
@@ -6460,6 +6542,59 @@ export interface NewsTeaserBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProgramFinderBlock_select".
+ */
+export interface ProgramFinderBlockSelect<T extends boolean = true> {
+  headline?: T;
+  lede?: T;
+  locationLabel?: T;
+  allCitiesLabel?: T;
+  ageLabel?: T;
+  allAgesLabel?: T;
+  resultsLabel?: T;
+  clearLabel?: T;
+  emptyTitle?: T;
+  emptyBody?: T;
+  emptyCta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  ageGroups?:
+    | T
+    | {
+        key?: T;
+        label?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CityMapBlock_select".
+ */
+export interface CityMapBlockSelect<T extends boolean = true> {
+  headline?: T;
+  lede?: T;
+  image?: T;
+  cities?:
+    | T
+    | {
+        name?: T;
+        description?: T;
+        x?: T;
+        y?: T;
+        id?: T;
+      };
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "LegalDocBlock_select".
  */
 export interface LegalDocBlockSelect<T extends boolean = true> {
@@ -6871,6 +7006,8 @@ export interface ProgramsSelect<T extends boolean = true> {
       };
   image?: T;
   imagePosition?: T;
+  city?: T;
+  ageGroup?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
