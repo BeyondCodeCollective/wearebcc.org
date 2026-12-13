@@ -62,6 +62,6 @@ export function buildNews(posts: NewsPost[]): NewsPageContent {
         error: "Something went wrong. Please try again.",
       },
     },
-    posts: posts.map(postCard),
+    posts: posts.map((post) => postCard(post)),
   };
 }

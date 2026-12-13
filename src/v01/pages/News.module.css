@@ -2,3 +2,8 @@
 .page {
   --news-feature: clamp(4rem, 9vw, 9rem);
 }
+
+/* The bgc news page: its headlines are whole sentences, so the featured one is set smaller. */
+.pageBgc {
+  --news-feature: clamp(2.5rem, 5.2vw, 5.25rem);
+}
