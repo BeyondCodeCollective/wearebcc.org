@@ -69,16 +69,23 @@
   color: var(--fg1);
 }
 
-/* Doubled with .aside so it beats Sticker.module.css, which sets position: absolute at equal weight and wins on bundle order. */
-.aside .sticker {
-  position: static;
-  align-self: flex-end;
-  width: 72px;
-  margin-bottom: calc(var(--space-3) * -1);
+/* The badge rides just after the first headline line ("ONE ROOM."), where the line below is always wider and
+   the lede is out of reach. Below 600px it hangs a little lower, past the short second line. From 600px it is sized
+   to the line height so it never drops onto the line below. Beats Sticker.module.css (position: absolute) on weight. */
+.first {
+  position: relative;
+  width: fit-content;
 }
 
-@media (min-width: 900px) {
-  .aside .sticker {
-    width: clamp(96px, 8vw, 120px);
+.first .sticker {
+  position: absolute;
+  top: 0;
+  left: calc(100% + var(--space-2));
+  width: 64px;
+}
+
+@media (min-width: 600px) {
+  .first .sticker {
+    width: calc(clamp(4rem, 10vw, 9.75rem) * 0.8);
   }
 }
