@@ -17,7 +17,7 @@ export function ArticlePage({ content }: Props) {
       <ReadingProgress />
       <Hero breadcrumb={content.breadcrumb} post={content.post} sticker={content.sticker} />
       <Body post={content.post} share={content.share} />
-      {content.video ? <VideoCard content={content.video} /> : <ClosingCard content={content.closing} />}
+      {content.video ? <VideoCard content={content.video} /> : content.closing ? <ClosingCard content={content.closing} /> : null}
       <KeepReading content={content.more} />
     </PageShell>
   );

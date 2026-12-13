@@ -83,6 +83,6 @@ export function buildArticle(post: NewsPost, others: NewsPost[]): ArticlePageCon
       cta: { label: "See upcoming events", href: routes.events },
       image: { src: "/images/v01/street-group.jpg", alt: "" },
     },
-    more: { headline: "Keep reading.", posts: others.slice(0, 3).map(postCard) },
+    more: { headline: "Keep reading.", posts: others.slice(0, 3).map((other) => postCard(other)) },
   };
 }

@@ -6,7 +6,7 @@ import p from "../../ui/primitives.module.css";
 import { Section } from "../../ui/Section";
 import s from "./ClosingCard.module.css";
 
-type Props = { content: ArticlePageContent["closing"] };
+type Props = { content: NonNullable<ArticlePageContent["closing"]> };
 
 /** A forest card that sends readers to Events. Without a photo the copy takes the whole card. */
 export function ClosingCard({ content }: Props) {

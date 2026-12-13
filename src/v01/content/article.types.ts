@@ -32,7 +32,8 @@ export type ArticlePageContent = PageChrome & {
     play: { label: string; ariaLabel: string };
     cta: { label: string; href: string };
   };
-  closing: {
+  /** The sign-off card. Left out where the site has no sign-off of its own. */
+  closing?: {
     headline: string[];
     body: string;
     cta: { label: string; href: string };
