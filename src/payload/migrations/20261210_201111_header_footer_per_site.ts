@@ -2,36 +2,36 @@ import { MigrateUpArgs, MigrateDownArgs, sql } from '@payloadcms/db-postgres'
 
 export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   await db.execute(sql`
-   CREATE TYPE "public"."enum_headers_site" AS ENUM('bcc', 'bgc');
-  CREATE TYPE "public"."enum_headers_status" AS ENUM('draft', 'published');
-  CREATE TYPE "public"."enum__headers_v_version_site" AS ENUM('bcc', 'bgc');
-  CREATE TYPE "public"."enum__headers_v_version_status" AS ENUM('draft', 'published');
-  CREATE TYPE "public"."enum__headers_v_published_locale" AS ENUM('en', 'es');
-  CREATE TYPE "public"."enum_footers_site" AS ENUM('bcc', 'bgc');
-  CREATE TYPE "public"."enum_footers_status" AS ENUM('draft', 'published');
-  CREATE TYPE "public"."enum__footers_v_version_site" AS ENUM('bcc', 'bgc');
-  CREATE TYPE "public"."enum__footers_v_version_status" AS ENUM('draft', 'published');
-  CREATE TYPE "public"."enum__footers_v_published_locale" AS ENUM('en', 'es');
-  CREATE TABLE "headers_strip" (
+   DO $$ BEGIN CREATE TYPE "public"."enum_headers_site" AS ENUM('bcc', 'bgc'); EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN CREATE TYPE "public"."enum_headers_status" AS ENUM('draft', 'published'); EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN CREATE TYPE "public"."enum__headers_v_version_site" AS ENUM('bcc', 'bgc'); EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN CREATE TYPE "public"."enum__headers_v_version_status" AS ENUM('draft', 'published'); EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN CREATE TYPE "public"."enum__headers_v_published_locale" AS ENUM('en', 'es'); EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN CREATE TYPE "public"."enum_footers_site" AS ENUM('bcc', 'bgc'); EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN CREATE TYPE "public"."enum_footers_status" AS ENUM('draft', 'published'); EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN CREATE TYPE "public"."enum__footers_v_version_site" AS ENUM('bcc', 'bgc'); EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN CREATE TYPE "public"."enum__footers_v_version_status" AS ENUM('draft', 'published'); EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN CREATE TYPE "public"."enum__footers_v_published_locale" AS ENUM('en', 'es'); EXCEPTION WHEN duplicate_object THEN null; END $$;
+  CREATE TABLE IF NOT EXISTS "headers_strip" (
   	"_order" integer NOT NULL,
   	"_parent_id" integer NOT NULL,
   	"id" varchar PRIMARY KEY NOT NULL
   );
   
-  CREATE TABLE "headers_strip_locales" (
+  CREATE TABLE IF NOT EXISTS "headers_strip_locales" (
   	"text" varchar,
   	"id" serial PRIMARY KEY NOT NULL,
   	"_locale" "_locales" NOT NULL,
   	"_parent_id" varchar NOT NULL
   );
   
-  CREATE TABLE "headers_nav_children" (
+  CREATE TABLE IF NOT EXISTS "headers_nav_children" (
   	"_order" integer NOT NULL,
   	"_parent_id" varchar NOT NULL,
   	"id" varchar PRIMARY KEY NOT NULL
   );
   
-  CREATE TABLE "headers_nav_children_locales" (
+  CREATE TABLE IF NOT EXISTS "headers_nav_children_locales" (
   	"title" varchar,
   	"description" varchar,
   	"href" varchar,
@@ -40,13 +40,13 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"_parent_id" varchar NOT NULL
   );
   
-  CREATE TABLE "headers_nav" (
+  CREATE TABLE IF NOT EXISTS "headers_nav" (
   	"_order" integer NOT NULL,
   	"_parent_id" integer NOT NULL,
   	"id" varchar PRIMARY KEY NOT NULL
   );
   
-  CREATE TABLE "headers_nav_locales" (
+  CREATE TABLE IF NOT EXISTS "headers_nav_locales" (
   	"label" varchar,
   	"href" varchar,
   	"id" serial PRIMARY KEY NOT NULL,
@@ -54,13 +54,13 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"_parent_id" varchar NOT NULL
   );
   
-  CREATE TABLE "headers_quick_links" (
+  CREATE TABLE IF NOT EXISTS "headers_quick_links" (
   	"_order" integer NOT NULL,
   	"_parent_id" integer NOT NULL,
   	"id" varchar PRIMARY KEY NOT NULL
   );
   
-  CREATE TABLE "headers_quick_links_locales" (
+  CREATE TABLE IF NOT EXISTS "headers_quick_links_locales" (
   	"label" varchar,
   	"href" varchar,
   	"id" serial PRIMARY KEY NOT NULL,
@@ -68,7 +68,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"_parent_id" varchar NOT NULL
   );
   
-  CREATE TABLE "headers" (
+  CREATE TABLE IF NOT EXISTS "headers" (
   	"id" serial PRIMARY KEY NOT NULL,
   	"site" "enum_headers_site",
   	"logo_id" integer,
@@ -77,7 +77,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"_status" "enum_headers_status" DEFAULT 'draft'
   );
   
-  CREATE TABLE "headers_locales" (
+  CREATE TABLE IF NOT EXISTS "headers_locales" (
   	"home_label" varchar,
   	"nav_label" varchar,
   	"menu_label" varchar,
@@ -92,28 +92,28 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"_parent_id" integer NOT NULL
   );
   
-  CREATE TABLE "_headers_v_version_strip" (
+  CREATE TABLE IF NOT EXISTS "_headers_v_version_strip" (
   	"_order" integer NOT NULL,
   	"_parent_id" integer NOT NULL,
   	"id" serial PRIMARY KEY NOT NULL,
   	"_uuid" varchar
   );
   
-  CREATE TABLE "_headers_v_version_strip_locales" (
+  CREATE TABLE IF NOT EXISTS "_headers_v_version_strip_locales" (
   	"text" varchar,
   	"id" serial PRIMARY KEY NOT NULL,
   	"_locale" "_locales" NOT NULL,
   	"_parent_id" integer NOT NULL
   );
   
-  CREATE TABLE "_headers_v_version_nav_children" (
+  CREATE TABLE IF NOT EXISTS "_headers_v_version_nav_children" (
   	"_order" integer NOT NULL,
   	"_parent_id" integer NOT NULL,
   	"id" serial PRIMARY KEY NOT NULL,
   	"_uuid" varchar
   );
   
-  CREATE TABLE "_headers_v_version_nav_children_locales" (
+  CREATE TABLE IF NOT EXISTS "_headers_v_version_nav_children_locales" (
   	"title" varchar,
   	"description" varchar,
   	"href" varchar,
@@ -122,14 +122,14 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"_parent_id" integer NOT NULL
   );
   
-  CREATE TABLE "_headers_v_version_nav" (
+  CREATE TABLE IF NOT EXISTS "_headers_v_version_nav" (
   	"_order" integer NOT NULL,
   	"_parent_id" integer NOT NULL,
   	"id" serial PRIMARY KEY NOT NULL,
   	"_uuid" varchar
   );
   
-  CREATE TABLE "_headers_v_version_nav_locales" (
+  CREATE TABLE IF NOT EXISTS "_headers_v_version_nav_locales" (
   	"label" varchar,
   	"href" varchar,
   	"id" serial PRIMARY KEY NOT NULL,
@@ -137,14 +137,14 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"_parent_id" integer NOT NULL
   );
   
-  CREATE TABLE "_headers_v_version_quick_links" (
+  CREATE TABLE IF NOT EXISTS "_headers_v_version_quick_links" (
   	"_order" integer NOT NULL,
   	"_parent_id" integer NOT NULL,
   	"id" serial PRIMARY KEY NOT NULL,
   	"_uuid" varchar
   );
   
-  CREATE TABLE "_headers_v_version_quick_links_locales" (
+  CREATE TABLE IF NOT EXISTS "_headers_v_version_quick_links_locales" (
   	"label" varchar,
   	"href" varchar,
   	"id" serial PRIMARY KEY NOT NULL,
@@ -152,7 +152,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"_parent_id" integer NOT NULL
   );
   
-  CREATE TABLE "_headers_v" (
+  CREATE TABLE IF NOT EXISTS "_headers_v" (
   	"id" serial PRIMARY KEY NOT NULL,
   	"parent_id" integer,
   	"version_site" "enum__headers_v_version_site",
@@ -167,7 +167,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"latest" boolean
   );
   
-  CREATE TABLE "_headers_v_locales" (
+  CREATE TABLE IF NOT EXISTS "_headers_v_locales" (
   	"version_home_label" varchar,
   	"version_nav_label" varchar,
   	"version_menu_label" varchar,
@@ -182,14 +182,14 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"_parent_id" integer NOT NULL
   );
   
-  CREATE TABLE "footers_columns_links" (
+  CREATE TABLE IF NOT EXISTS "footers_columns_links" (
   	"_order" integer NOT NULL,
   	"_parent_id" varchar NOT NULL,
   	"id" varchar PRIMARY KEY NOT NULL,
   	"external" boolean
   );
   
-  CREATE TABLE "footers_columns_links_locales" (
+  CREATE TABLE IF NOT EXISTS "footers_columns_links_locales" (
   	"label" varchar,
   	"href" varchar,
   	"id" serial PRIMARY KEY NOT NULL,
@@ -197,46 +197,46 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"_parent_id" varchar NOT NULL
   );
   
-  CREATE TABLE "footers_columns" (
+  CREATE TABLE IF NOT EXISTS "footers_columns" (
   	"_order" integer NOT NULL,
   	"_parent_id" integer NOT NULL,
   	"id" varchar PRIMARY KEY NOT NULL
   );
   
-  CREATE TABLE "footers_columns_locales" (
+  CREATE TABLE IF NOT EXISTS "footers_columns_locales" (
   	"title" varchar,
   	"id" serial PRIMARY KEY NOT NULL,
   	"_locale" "_locales" NOT NULL,
   	"_parent_id" varchar NOT NULL
   );
   
-  CREATE TABLE "footers_contact_address" (
+  CREATE TABLE IF NOT EXISTS "footers_contact_address" (
   	"_order" integer NOT NULL,
   	"_parent_id" integer NOT NULL,
   	"id" varchar PRIMARY KEY NOT NULL
   );
   
-  CREATE TABLE "footers_contact_address_locales" (
+  CREATE TABLE IF NOT EXISTS "footers_contact_address_locales" (
   	"line" varchar,
   	"id" serial PRIMARY KEY NOT NULL,
   	"_locale" "_locales" NOT NULL,
   	"_parent_id" varchar NOT NULL
   );
   
-  CREATE TABLE "footers_legal" (
+  CREATE TABLE IF NOT EXISTS "footers_legal" (
   	"_order" integer NOT NULL,
   	"_parent_id" integer NOT NULL,
   	"id" varchar PRIMARY KEY NOT NULL
   );
   
-  CREATE TABLE "footers_legal_locales" (
+  CREATE TABLE IF NOT EXISTS "footers_legal_locales" (
   	"line" varchar,
   	"id" serial PRIMARY KEY NOT NULL,
   	"_locale" "_locales" NOT NULL,
   	"_parent_id" varchar NOT NULL
   );
   
-  CREATE TABLE "footers" (
+  CREATE TABLE IF NOT EXISTS "footers" (
   	"id" serial PRIMARY KEY NOT NULL,
   	"site" "enum_footers_site",
   	"logo_id" integer,
@@ -245,7 +245,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"_status" "enum_footers_status" DEFAULT 'draft'
   );
   
-  CREATE TABLE "footers_locales" (
+  CREATE TABLE IF NOT EXISTS "footers_locales" (
   	"tagline" varchar,
   	"nav_label" varchar,
   	"contact_title" varchar,
@@ -258,7 +258,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"_parent_id" integer NOT NULL
   );
   
-  CREATE TABLE "_footers_v_version_columns_links" (
+  CREATE TABLE IF NOT EXISTS "_footers_v_version_columns_links" (
   	"_order" integer NOT NULL,
   	"_parent_id" integer NOT NULL,
   	"id" serial PRIMARY KEY NOT NULL,
@@ -266,7 +266,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"_uuid" varchar
   );
   
-  CREATE TABLE "_footers_v_version_columns_links_locales" (
+  CREATE TABLE IF NOT EXISTS "_footers_v_version_columns_links_locales" (
   	"label" varchar,
   	"href" varchar,
   	"id" serial PRIMARY KEY NOT NULL,
@@ -274,49 +274,49 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"_parent_id" integer NOT NULL
   );
   
-  CREATE TABLE "_footers_v_version_columns" (
+  CREATE TABLE IF NOT EXISTS "_footers_v_version_columns" (
   	"_order" integer NOT NULL,
   	"_parent_id" integer NOT NULL,
   	"id" serial PRIMARY KEY NOT NULL,
   	"_uuid" varchar
   );
   
-  CREATE TABLE "_footers_v_version_columns_locales" (
+  CREATE TABLE IF NOT EXISTS "_footers_v_version_columns_locales" (
   	"title" varchar,
   	"id" serial PRIMARY KEY NOT NULL,
   	"_locale" "_locales" NOT NULL,
   	"_parent_id" integer NOT NULL
   );
   
-  CREATE TABLE "_footers_v_version_contact_address" (
+  CREATE TABLE IF NOT EXISTS "_footers_v_version_contact_address" (
   	"_order" integer NOT NULL,
   	"_parent_id" integer NOT NULL,
   	"id" serial PRIMARY KEY NOT NULL,
   	"_uuid" varchar
   );
   
-  CREATE TABLE "_footers_v_version_contact_address_locales" (
+  CREATE TABLE IF NOT EXISTS "_footers_v_version_contact_address_locales" (
   	"line" varchar,
   	"id" serial PRIMARY KEY NOT NULL,
   	"_locale" "_locales" NOT NULL,
   	"_parent_id" integer NOT NULL
   );
   
-  CREATE TABLE "_footers_v_version_legal" (
+  CREATE TABLE IF NOT EXISTS "_footers_v_version_legal" (
   	"_order" integer NOT NULL,
   	"_parent_id" integer NOT NULL,
   	"id" serial PRIMARY KEY NOT NULL,
   	"_uuid" varchar
   );
   
-  CREATE TABLE "_footers_v_version_legal_locales" (
+  CREATE TABLE IF NOT EXISTS "_footers_v_version_legal_locales" (
   	"line" varchar,
   	"id" serial PRIMARY KEY NOT NULL,
   	"_locale" "_locales" NOT NULL,
   	"_parent_id" integer NOT NULL
   );
   
-  CREATE TABLE "_footers_v" (
+  CREATE TABLE IF NOT EXISTS "_footers_v" (
   	"id" serial PRIMARY KEY NOT NULL,
   	"parent_id" integer,
   	"version_site" "enum__footers_v_version_site",
@@ -331,7 +331,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"latest" boolean
   );
   
-  CREATE TABLE "_footers_v_locales" (
+  CREATE TABLE IF NOT EXISTS "_footers_v_locales" (
   	"version_tagline" varchar,
   	"version_nav_label" varchar,
   	"version_contact_title" varchar,
@@ -344,158 +344,158 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	"_parent_id" integer NOT NULL
   );
   
-  ALTER TABLE "payload_locked_documents_rels" ADD COLUMN "headers_id" integer;
-  ALTER TABLE "payload_locked_documents_rels" ADD COLUMN "footers_id" integer;
-  ALTER TABLE "headers_strip" ADD CONSTRAINT "headers_strip_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."headers"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "headers_strip_locales" ADD CONSTRAINT "headers_strip_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."headers_strip"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "headers_nav_children" ADD CONSTRAINT "headers_nav_children_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."headers_nav"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "headers_nav_children_locales" ADD CONSTRAINT "headers_nav_children_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."headers_nav_children"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "headers_nav" ADD CONSTRAINT "headers_nav_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."headers"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "headers_nav_locales" ADD CONSTRAINT "headers_nav_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."headers_nav"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "headers_quick_links" ADD CONSTRAINT "headers_quick_links_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."headers"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "headers_quick_links_locales" ADD CONSTRAINT "headers_quick_links_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."headers_quick_links"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "headers" ADD CONSTRAINT "headers_logo_id_media_id_fk" FOREIGN KEY ("logo_id") REFERENCES "public"."media"("id") ON DELETE set null ON UPDATE no action;
-  ALTER TABLE "headers_locales" ADD CONSTRAINT "headers_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."headers"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "_headers_v_version_strip" ADD CONSTRAINT "_headers_v_version_strip_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_headers_v"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "_headers_v_version_strip_locales" ADD CONSTRAINT "_headers_v_version_strip_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_headers_v_version_strip"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "_headers_v_version_nav_children" ADD CONSTRAINT "_headers_v_version_nav_children_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_headers_v_version_nav"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "_headers_v_version_nav_children_locales" ADD CONSTRAINT "_headers_v_version_nav_children_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_headers_v_version_nav_children"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "_headers_v_version_nav" ADD CONSTRAINT "_headers_v_version_nav_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_headers_v"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "_headers_v_version_nav_locales" ADD CONSTRAINT "_headers_v_version_nav_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_headers_v_version_nav"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "_headers_v_version_quick_links" ADD CONSTRAINT "_headers_v_version_quick_links_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_headers_v"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "_headers_v_version_quick_links_locales" ADD CONSTRAINT "_headers_v_version_quick_links_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_headers_v_version_quick_links"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "_headers_v" ADD CONSTRAINT "_headers_v_parent_id_headers_id_fk" FOREIGN KEY ("parent_id") REFERENCES "public"."headers"("id") ON DELETE set null ON UPDATE no action;
-  ALTER TABLE "_headers_v" ADD CONSTRAINT "_headers_v_version_logo_id_media_id_fk" FOREIGN KEY ("version_logo_id") REFERENCES "public"."media"("id") ON DELETE set null ON UPDATE no action;
-  ALTER TABLE "_headers_v_locales" ADD CONSTRAINT "_headers_v_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_headers_v"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "footers_columns_links" ADD CONSTRAINT "footers_columns_links_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."footers_columns"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "footers_columns_links_locales" ADD CONSTRAINT "footers_columns_links_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."footers_columns_links"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "footers_columns" ADD CONSTRAINT "footers_columns_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."footers"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "footers_columns_locales" ADD CONSTRAINT "footers_columns_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."footers_columns"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "footers_contact_address" ADD CONSTRAINT "footers_contact_address_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."footers"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "footers_contact_address_locales" ADD CONSTRAINT "footers_contact_address_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."footers_contact_address"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "footers_legal" ADD CONSTRAINT "footers_legal_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."footers"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "footers_legal_locales" ADD CONSTRAINT "footers_legal_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."footers_legal"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "footers" ADD CONSTRAINT "footers_logo_id_media_id_fk" FOREIGN KEY ("logo_id") REFERENCES "public"."media"("id") ON DELETE set null ON UPDATE no action;
-  ALTER TABLE "footers_locales" ADD CONSTRAINT "footers_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."footers"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "_footers_v_version_columns_links" ADD CONSTRAINT "_footers_v_version_columns_links_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_footers_v_version_columns"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "_footers_v_version_columns_links_locales" ADD CONSTRAINT "_footers_v_version_columns_links_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_footers_v_version_columns_links"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "_footers_v_version_columns" ADD CONSTRAINT "_footers_v_version_columns_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_footers_v"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "_footers_v_version_columns_locales" ADD CONSTRAINT "_footers_v_version_columns_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_footers_v_version_columns"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "_footers_v_version_contact_address" ADD CONSTRAINT "_footers_v_version_contact_address_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_footers_v"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "_footers_v_version_contact_address_locales" ADD CONSTRAINT "_footers_v_version_contact_address_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_footers_v_version_contact_address"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "_footers_v_version_legal" ADD CONSTRAINT "_footers_v_version_legal_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_footers_v"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "_footers_v_version_legal_locales" ADD CONSTRAINT "_footers_v_version_legal_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_footers_v_version_legal"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "_footers_v" ADD CONSTRAINT "_footers_v_parent_id_footers_id_fk" FOREIGN KEY ("parent_id") REFERENCES "public"."footers"("id") ON DELETE set null ON UPDATE no action;
-  ALTER TABLE "_footers_v" ADD CONSTRAINT "_footers_v_version_logo_id_media_id_fk" FOREIGN KEY ("version_logo_id") REFERENCES "public"."media"("id") ON DELETE set null ON UPDATE no action;
-  ALTER TABLE "_footers_v_locales" ADD CONSTRAINT "_footers_v_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_footers_v"("id") ON DELETE cascade ON UPDATE no action;
-  CREATE INDEX "headers_strip_order_idx" ON "headers_strip" USING btree ("_order");
-  CREATE INDEX "headers_strip_parent_id_idx" ON "headers_strip" USING btree ("_parent_id");
-  CREATE UNIQUE INDEX "headers_strip_locales_locale_parent_id_unique" ON "headers_strip_locales" USING btree ("_locale","_parent_id");
-  CREATE INDEX "headers_strip_locales_parent_id_idx" ON "headers_strip_locales" USING btree ("_parent_id");
-  CREATE INDEX "headers_nav_children_order_idx" ON "headers_nav_children" USING btree ("_order");
-  CREATE INDEX "headers_nav_children_parent_id_idx" ON "headers_nav_children" USING btree ("_parent_id");
-  CREATE UNIQUE INDEX "headers_nav_children_locales_locale_parent_id_unique" ON "headers_nav_children_locales" USING btree ("_locale","_parent_id");
-  CREATE INDEX "headers_nav_children_locales_parent_id_idx" ON "headers_nav_children_locales" USING btree ("_parent_id");
-  CREATE INDEX "headers_nav_order_idx" ON "headers_nav" USING btree ("_order");
-  CREATE INDEX "headers_nav_parent_id_idx" ON "headers_nav" USING btree ("_parent_id");
-  CREATE UNIQUE INDEX "headers_nav_locales_locale_parent_id_unique" ON "headers_nav_locales" USING btree ("_locale","_parent_id");
-  CREATE INDEX "headers_nav_locales_parent_id_idx" ON "headers_nav_locales" USING btree ("_parent_id");
-  CREATE INDEX "headers_quick_links_order_idx" ON "headers_quick_links" USING btree ("_order");
-  CREATE INDEX "headers_quick_links_parent_id_idx" ON "headers_quick_links" USING btree ("_parent_id");
-  CREATE UNIQUE INDEX "headers_quick_links_locales_locale_parent_id_unique" ON "headers_quick_links_locales" USING btree ("_locale","_parent_id");
-  CREATE INDEX "headers_quick_links_locales_parent_id_idx" ON "headers_quick_links_locales" USING btree ("_parent_id");
-  CREATE INDEX "headers_logo_idx" ON "headers" USING btree ("logo_id");
-  CREATE INDEX "headers_updated_at_idx" ON "headers" USING btree ("updated_at");
-  CREATE INDEX "headers_created_at_idx" ON "headers" USING btree ("created_at");
-  CREATE INDEX "headers__status_idx" ON "headers" USING btree ("_status");
-  CREATE UNIQUE INDEX "site_idx" ON "headers" USING btree ("site");
-  CREATE UNIQUE INDEX "headers_locales_locale_parent_id_unique" ON "headers_locales" USING btree ("_locale","_parent_id");
-  CREATE INDEX "headers_locales_parent_id_idx" ON "headers_locales" USING btree ("_parent_id");
-  CREATE INDEX "_headers_v_version_strip_order_idx" ON "_headers_v_version_strip" USING btree ("_order");
-  CREATE INDEX "_headers_v_version_strip_parent_id_idx" ON "_headers_v_version_strip" USING btree ("_parent_id");
-  CREATE UNIQUE INDEX "_headers_v_version_strip_locales_locale_parent_id_unique" ON "_headers_v_version_strip_locales" USING btree ("_locale","_parent_id");
-  CREATE INDEX "_headers_v_version_strip_locales_parent_id_idx" ON "_headers_v_version_strip_locales" USING btree ("_parent_id");
-  CREATE INDEX "_headers_v_version_nav_children_order_idx" ON "_headers_v_version_nav_children" USING btree ("_order");
-  CREATE INDEX "_headers_v_version_nav_children_parent_id_idx" ON "_headers_v_version_nav_children" USING btree ("_parent_id");
-  CREATE UNIQUE INDEX "_headers_v_version_nav_children_locales_locale_parent_id_uni" ON "_headers_v_version_nav_children_locales" USING btree ("_locale","_parent_id");
-  CREATE INDEX "_headers_v_version_nav_children_locales_parent_id_idx" ON "_headers_v_version_nav_children_locales" USING btree ("_parent_id");
-  CREATE INDEX "_headers_v_version_nav_order_idx" ON "_headers_v_version_nav" USING btree ("_order");
-  CREATE INDEX "_headers_v_version_nav_parent_id_idx" ON "_headers_v_version_nav" USING btree ("_parent_id");
-  CREATE UNIQUE INDEX "_headers_v_version_nav_locales_locale_parent_id_unique" ON "_headers_v_version_nav_locales" USING btree ("_locale","_parent_id");
-  CREATE INDEX "_headers_v_version_nav_locales_parent_id_idx" ON "_headers_v_version_nav_locales" USING btree ("_parent_id");
-  CREATE INDEX "_headers_v_version_quick_links_order_idx" ON "_headers_v_version_quick_links" USING btree ("_order");
-  CREATE INDEX "_headers_v_version_quick_links_parent_id_idx" ON "_headers_v_version_quick_links" USING btree ("_parent_id");
-  CREATE UNIQUE INDEX "_headers_v_version_quick_links_locales_locale_parent_id_uniq" ON "_headers_v_version_quick_links_locales" USING btree ("_locale","_parent_id");
-  CREATE INDEX "_headers_v_version_quick_links_locales_parent_id_idx" ON "_headers_v_version_quick_links_locales" USING btree ("_parent_id");
-  CREATE INDEX "_headers_v_parent_idx" ON "_headers_v" USING btree ("parent_id");
-  CREATE INDEX "_headers_v_version_version_logo_idx" ON "_headers_v" USING btree ("version_logo_id");
-  CREATE INDEX "_headers_v_version_version_updated_at_idx" ON "_headers_v" USING btree ("version_updated_at");
-  CREATE INDEX "_headers_v_version_version_created_at_idx" ON "_headers_v" USING btree ("version_created_at");
-  CREATE INDEX "_headers_v_version_version__status_idx" ON "_headers_v" USING btree ("version__status");
-  CREATE INDEX "_headers_v_created_at_idx" ON "_headers_v" USING btree ("created_at");
-  CREATE INDEX "_headers_v_updated_at_idx" ON "_headers_v" USING btree ("updated_at");
-  CREATE INDEX "_headers_v_snapshot_idx" ON "_headers_v" USING btree ("snapshot");
-  CREATE INDEX "_headers_v_published_locale_idx" ON "_headers_v" USING btree ("published_locale");
-  CREATE INDEX "_headers_v_latest_idx" ON "_headers_v" USING btree ("latest");
-  CREATE INDEX "version_site_idx" ON "_headers_v" USING btree ("version_site");
-  CREATE UNIQUE INDEX "_headers_v_locales_locale_parent_id_unique" ON "_headers_v_locales" USING btree ("_locale","_parent_id");
-  CREATE INDEX "_headers_v_locales_parent_id_idx" ON "_headers_v_locales" USING btree ("_parent_id");
-  CREATE INDEX "footers_columns_links_order_idx" ON "footers_columns_links" USING btree ("_order");
-  CREATE INDEX "footers_columns_links_parent_id_idx" ON "footers_columns_links" USING btree ("_parent_id");
-  CREATE UNIQUE INDEX "footers_columns_links_locales_locale_parent_id_unique" ON "footers_columns_links_locales" USING btree ("_locale","_parent_id");
-  CREATE INDEX "footers_columns_links_locales_parent_id_idx" ON "footers_columns_links_locales" USING btree ("_parent_id");
-  CREATE INDEX "footers_columns_order_idx" ON "footers_columns" USING btree ("_order");
-  CREATE INDEX "footers_columns_parent_id_idx" ON "footers_columns" USING btree ("_parent_id");
-  CREATE UNIQUE INDEX "footers_columns_locales_locale_parent_id_unique" ON "footers_columns_locales" USING btree ("_locale","_parent_id");
-  CREATE INDEX "footers_columns_locales_parent_id_idx" ON "footers_columns_locales" USING btree ("_parent_id");
-  CREATE INDEX "footers_contact_address_order_idx" ON "footers_contact_address" USING btree ("_order");
-  CREATE INDEX "footers_contact_address_parent_id_idx" ON "footers_contact_address" USING btree ("_parent_id");
-  CREATE UNIQUE INDEX "footers_contact_address_locales_locale_parent_id_unique" ON "footers_contact_address_locales" USING btree ("_locale","_parent_id");
-  CREATE INDEX "footers_contact_address_locales_parent_id_idx" ON "footers_contact_address_locales" USING btree ("_parent_id");
-  CREATE INDEX "footers_legal_order_idx" ON "footers_legal" USING btree ("_order");
-  CREATE INDEX "footers_legal_parent_id_idx" ON "footers_legal" USING btree ("_parent_id");
-  CREATE UNIQUE INDEX "footers_legal_locales_locale_parent_id_unique" ON "footers_legal_locales" USING btree ("_locale","_parent_id");
-  CREATE INDEX "footers_legal_locales_parent_id_idx" ON "footers_legal_locales" USING btree ("_parent_id");
-  CREATE INDEX "footers_logo_idx" ON "footers" USING btree ("logo_id");
-  CREATE INDEX "footers_updated_at_idx" ON "footers" USING btree ("updated_at");
-  CREATE INDEX "footers_created_at_idx" ON "footers" USING btree ("created_at");
-  CREATE INDEX "footers__status_idx" ON "footers" USING btree ("_status");
-  CREATE UNIQUE INDEX "site_1_idx" ON "footers" USING btree ("site");
-  CREATE UNIQUE INDEX "footers_locales_locale_parent_id_unique" ON "footers_locales" USING btree ("_locale","_parent_id");
-  CREATE INDEX "footers_locales_parent_id_idx" ON "footers_locales" USING btree ("_parent_id");
-  CREATE INDEX "_footers_v_version_columns_links_order_idx" ON "_footers_v_version_columns_links" USING btree ("_order");
-  CREATE INDEX "_footers_v_version_columns_links_parent_id_idx" ON "_footers_v_version_columns_links" USING btree ("_parent_id");
-  CREATE UNIQUE INDEX "_footers_v_version_columns_links_locales_locale_parent_id_un" ON "_footers_v_version_columns_links_locales" USING btree ("_locale","_parent_id");
-  CREATE INDEX "_footers_v_version_columns_links_locales_parent_id_idx" ON "_footers_v_version_columns_links_locales" USING btree ("_parent_id");
-  CREATE INDEX "_footers_v_version_columns_order_idx" ON "_footers_v_version_columns" USING btree ("_order");
-  CREATE INDEX "_footers_v_version_columns_parent_id_idx" ON "_footers_v_version_columns" USING btree ("_parent_id");
-  CREATE UNIQUE INDEX "_footers_v_version_columns_locales_locale_parent_id_unique" ON "_footers_v_version_columns_locales" USING btree ("_locale","_parent_id");
-  CREATE INDEX "_footers_v_version_columns_locales_parent_id_idx" ON "_footers_v_version_columns_locales" USING btree ("_parent_id");
-  CREATE INDEX "_footers_v_version_contact_address_order_idx" ON "_footers_v_version_contact_address" USING btree ("_order");
-  CREATE INDEX "_footers_v_version_contact_address_parent_id_idx" ON "_footers_v_version_contact_address" USING btree ("_parent_id");
-  CREATE UNIQUE INDEX "_footers_v_version_contact_address_locales_locale_parent_id_" ON "_footers_v_version_contact_address_locales" USING btree ("_locale","_parent_id");
-  CREATE INDEX "_footers_v_version_contact_address_locales_parent_id_idx" ON "_footers_v_version_contact_address_locales" USING btree ("_parent_id");
-  CREATE INDEX "_footers_v_version_legal_order_idx" ON "_footers_v_version_legal" USING btree ("_order");
-  CREATE INDEX "_footers_v_version_legal_parent_id_idx" ON "_footers_v_version_legal" USING btree ("_parent_id");
-  CREATE UNIQUE INDEX "_footers_v_version_legal_locales_locale_parent_id_unique" ON "_footers_v_version_legal_locales" USING btree ("_locale","_parent_id");
-  CREATE INDEX "_footers_v_version_legal_locales_parent_id_idx" ON "_footers_v_version_legal_locales" USING btree ("_parent_id");
-  CREATE INDEX "_footers_v_parent_idx" ON "_footers_v" USING btree ("parent_id");
-  CREATE INDEX "_footers_v_version_version_logo_idx" ON "_footers_v" USING btree ("version_logo_id");
-  CREATE INDEX "_footers_v_version_version_updated_at_idx" ON "_footers_v" USING btree ("version_updated_at");
-  CREATE INDEX "_footers_v_version_version_created_at_idx" ON "_footers_v" USING btree ("version_created_at");
-  CREATE INDEX "_footers_v_version_version__status_idx" ON "_footers_v" USING btree ("version__status");
-  CREATE INDEX "_footers_v_created_at_idx" ON "_footers_v" USING btree ("created_at");
-  CREATE INDEX "_footers_v_updated_at_idx" ON "_footers_v" USING btree ("updated_at");
-  CREATE INDEX "_footers_v_snapshot_idx" ON "_footers_v" USING btree ("snapshot");
-  CREATE INDEX "_footers_v_published_locale_idx" ON "_footers_v" USING btree ("published_locale");
-  CREATE INDEX "_footers_v_latest_idx" ON "_footers_v" USING btree ("latest");
-  CREATE INDEX "version_site_1_idx" ON "_footers_v" USING btree ("version_site");
-  CREATE UNIQUE INDEX "_footers_v_locales_locale_parent_id_unique" ON "_footers_v_locales" USING btree ("_locale","_parent_id");
-  CREATE INDEX "_footers_v_locales_parent_id_idx" ON "_footers_v_locales" USING btree ("_parent_id");
-  ALTER TABLE "payload_locked_documents_rels" ADD CONSTRAINT "payload_locked_documents_rels_headers_fk" FOREIGN KEY ("headers_id") REFERENCES "public"."headers"("id") ON DELETE cascade ON UPDATE no action;
-  ALTER TABLE "payload_locked_documents_rels" ADD CONSTRAINT "payload_locked_documents_rels_footers_fk" FOREIGN KEY ("footers_id") REFERENCES "public"."footers"("id") ON DELETE cascade ON UPDATE no action;
-  CREATE INDEX "payload_locked_documents_rels_headers_id_idx" ON "payload_locked_documents_rels" USING btree ("headers_id");
-  CREATE INDEX "payload_locked_documents_rels_footers_id_idx" ON "payload_locked_documents_rels" USING btree ("footers_id");
+  ALTER TABLE "payload_locked_documents_rels" ADD COLUMN IF NOT EXISTS "headers_id" integer;
+  ALTER TABLE "payload_locked_documents_rels" ADD COLUMN IF NOT EXISTS "footers_id" integer;
+  DO $$ BEGIN ALTER TABLE "headers_strip" ADD CONSTRAINT "headers_strip_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."headers"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "headers_strip_locales" ADD CONSTRAINT "headers_strip_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."headers_strip"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "headers_nav_children" ADD CONSTRAINT "headers_nav_children_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."headers_nav"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "headers_nav_children_locales" ADD CONSTRAINT "headers_nav_children_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."headers_nav_children"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "headers_nav" ADD CONSTRAINT "headers_nav_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."headers"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "headers_nav_locales" ADD CONSTRAINT "headers_nav_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."headers_nav"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "headers_quick_links" ADD CONSTRAINT "headers_quick_links_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."headers"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "headers_quick_links_locales" ADD CONSTRAINT "headers_quick_links_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."headers_quick_links"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "headers" ADD CONSTRAINT "headers_logo_id_media_id_fk" FOREIGN KEY ("logo_id") REFERENCES "public"."media"("id") ON DELETE set null ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "headers_locales" ADD CONSTRAINT "headers_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."headers"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "_headers_v_version_strip" ADD CONSTRAINT "_headers_v_version_strip_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_headers_v"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "_headers_v_version_strip_locales" ADD CONSTRAINT "_headers_v_version_strip_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_headers_v_version_strip"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "_headers_v_version_nav_children" ADD CONSTRAINT "_headers_v_version_nav_children_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_headers_v_version_nav"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "_headers_v_version_nav_children_locales" ADD CONSTRAINT "_headers_v_version_nav_children_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_headers_v_version_nav_children"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "_headers_v_version_nav" ADD CONSTRAINT "_headers_v_version_nav_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_headers_v"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "_headers_v_version_nav_locales" ADD CONSTRAINT "_headers_v_version_nav_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_headers_v_version_nav"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "_headers_v_version_quick_links" ADD CONSTRAINT "_headers_v_version_quick_links_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_headers_v"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "_headers_v_version_quick_links_locales" ADD CONSTRAINT "_headers_v_version_quick_links_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_headers_v_version_quick_links"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "_headers_v" ADD CONSTRAINT "_headers_v_parent_id_headers_id_fk" FOREIGN KEY ("parent_id") REFERENCES "public"."headers"("id") ON DELETE set null ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "_headers_v" ADD CONSTRAINT "_headers_v_version_logo_id_media_id_fk" FOREIGN KEY ("version_logo_id") REFERENCES "public"."media"("id") ON DELETE set null ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "_headers_v_locales" ADD CONSTRAINT "_headers_v_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_headers_v"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "footers_columns_links" ADD CONSTRAINT "footers_columns_links_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."footers_columns"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "footers_columns_links_locales" ADD CONSTRAINT "footers_columns_links_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."footers_columns_links"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "footers_columns" ADD CONSTRAINT "footers_columns_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."footers"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "footers_columns_locales" ADD CONSTRAINT "footers_columns_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."footers_columns"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "footers_contact_address" ADD CONSTRAINT "footers_contact_address_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."footers"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "footers_contact_address_locales" ADD CONSTRAINT "footers_contact_address_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."footers_contact_address"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "footers_legal" ADD CONSTRAINT "footers_legal_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."footers"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "footers_legal_locales" ADD CONSTRAINT "footers_legal_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."footers_legal"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "footers" ADD CONSTRAINT "footers_logo_id_media_id_fk" FOREIGN KEY ("logo_id") REFERENCES "public"."media"("id") ON DELETE set null ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "footers_locales" ADD CONSTRAINT "footers_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."footers"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "_footers_v_version_columns_links" ADD CONSTRAINT "_footers_v_version_columns_links_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_footers_v_version_columns"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "_footers_v_version_columns_links_locales" ADD CONSTRAINT "_footers_v_version_columns_links_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_footers_v_version_columns_links"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "_footers_v_version_columns" ADD CONSTRAINT "_footers_v_version_columns_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_footers_v"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "_footers_v_version_columns_locales" ADD CONSTRAINT "_footers_v_version_columns_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_footers_v_version_columns"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "_footers_v_version_contact_address" ADD CONSTRAINT "_footers_v_version_contact_address_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_footers_v"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "_footers_v_version_contact_address_locales" ADD CONSTRAINT "_footers_v_version_contact_address_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_footers_v_version_contact_address"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "_footers_v_version_legal" ADD CONSTRAINT "_footers_v_version_legal_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_footers_v"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "_footers_v_version_legal_locales" ADD CONSTRAINT "_footers_v_version_legal_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_footers_v_version_legal"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "_footers_v" ADD CONSTRAINT "_footers_v_parent_id_footers_id_fk" FOREIGN KEY ("parent_id") REFERENCES "public"."footers"("id") ON DELETE set null ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "_footers_v" ADD CONSTRAINT "_footers_v_version_logo_id_media_id_fk" FOREIGN KEY ("version_logo_id") REFERENCES "public"."media"("id") ON DELETE set null ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "_footers_v_locales" ADD CONSTRAINT "_footers_v_locales_parent_id_fk" FOREIGN KEY ("_parent_id") REFERENCES "public"."_footers_v"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  CREATE INDEX IF NOT EXISTS "headers_strip_order_idx" ON "headers_strip" USING btree ("_order");
+  CREATE INDEX IF NOT EXISTS "headers_strip_parent_id_idx" ON "headers_strip" USING btree ("_parent_id");
+  CREATE UNIQUE INDEX IF NOT EXISTS "headers_strip_locales_locale_parent_id_unique" ON "headers_strip_locales" USING btree ("_locale","_parent_id");
+  CREATE INDEX IF NOT EXISTS "headers_strip_locales_parent_id_idx" ON "headers_strip_locales" USING btree ("_parent_id");
+  CREATE INDEX IF NOT EXISTS "headers_nav_children_order_idx" ON "headers_nav_children" USING btree ("_order");
+  CREATE INDEX IF NOT EXISTS "headers_nav_children_parent_id_idx" ON "headers_nav_children" USING btree ("_parent_id");
+  CREATE UNIQUE INDEX IF NOT EXISTS "headers_nav_children_locales_locale_parent_id_unique" ON "headers_nav_children_locales" USING btree ("_locale","_parent_id");
+  CREATE INDEX IF NOT EXISTS "headers_nav_children_locales_parent_id_idx" ON "headers_nav_children_locales" USING btree ("_parent_id");
+  CREATE INDEX IF NOT EXISTS "headers_nav_order_idx" ON "headers_nav" USING btree ("_order");
+  CREATE INDEX IF NOT EXISTS "headers_nav_parent_id_idx" ON "headers_nav" USING btree ("_parent_id");
+  CREATE UNIQUE INDEX IF NOT EXISTS "headers_nav_locales_locale_parent_id_unique" ON "headers_nav_locales" USING btree ("_locale","_parent_id");
+  CREATE INDEX IF NOT EXISTS "headers_nav_locales_parent_id_idx" ON "headers_nav_locales" USING btree ("_parent_id");
+  CREATE INDEX IF NOT EXISTS "headers_quick_links_order_idx" ON "headers_quick_links" USING btree ("_order");
+  CREATE INDEX IF NOT EXISTS "headers_quick_links_parent_id_idx" ON "headers_quick_links" USING btree ("_parent_id");
+  CREATE UNIQUE INDEX IF NOT EXISTS "headers_quick_links_locales_locale_parent_id_unique" ON "headers_quick_links_locales" USING btree ("_locale","_parent_id");
+  CREATE INDEX IF NOT EXISTS "headers_quick_links_locales_parent_id_idx" ON "headers_quick_links_locales" USING btree ("_parent_id");
+  CREATE INDEX IF NOT EXISTS "headers_logo_idx" ON "headers" USING btree ("logo_id");
+  CREATE INDEX IF NOT EXISTS "headers_updated_at_idx" ON "headers" USING btree ("updated_at");
+  CREATE INDEX IF NOT EXISTS "headers_created_at_idx" ON "headers" USING btree ("created_at");
+  CREATE INDEX IF NOT EXISTS "headers__status_idx" ON "headers" USING btree ("_status");
+  CREATE UNIQUE INDEX IF NOT EXISTS "site_idx" ON "headers" USING btree ("site");
+  CREATE UNIQUE INDEX IF NOT EXISTS "headers_locales_locale_parent_id_unique" ON "headers_locales" USING btree ("_locale","_parent_id");
+  CREATE INDEX IF NOT EXISTS "headers_locales_parent_id_idx" ON "headers_locales" USING btree ("_parent_id");
+  CREATE INDEX IF NOT EXISTS "_headers_v_version_strip_order_idx" ON "_headers_v_version_strip" USING btree ("_order");
+  CREATE INDEX IF NOT EXISTS "_headers_v_version_strip_parent_id_idx" ON "_headers_v_version_strip" USING btree ("_parent_id");
+  CREATE UNIQUE INDEX IF NOT EXISTS "_headers_v_version_strip_locales_locale_parent_id_unique" ON "_headers_v_version_strip_locales" USING btree ("_locale","_parent_id");
+  CREATE INDEX IF NOT EXISTS "_headers_v_version_strip_locales_parent_id_idx" ON "_headers_v_version_strip_locales" USING btree ("_parent_id");
+  CREATE INDEX IF NOT EXISTS "_headers_v_version_nav_children_order_idx" ON "_headers_v_version_nav_children" USING btree ("_order");
+  CREATE INDEX IF NOT EXISTS "_headers_v_version_nav_children_parent_id_idx" ON "_headers_v_version_nav_children" USING btree ("_parent_id");
+  CREATE UNIQUE INDEX IF NOT EXISTS "_headers_v_version_nav_children_locales_locale_parent_id_uni" ON "_headers_v_version_nav_children_locales" USING btree ("_locale","_parent_id");
+  CREATE INDEX IF NOT EXISTS "_headers_v_version_nav_children_locales_parent_id_idx" ON "_headers_v_version_nav_children_locales" USING btree ("_parent_id");
+  CREATE INDEX IF NOT EXISTS "_headers_v_version_nav_order_idx" ON "_headers_v_version_nav" USING btree ("_order");
+  CREATE INDEX IF NOT EXISTS "_headers_v_version_nav_parent_id_idx" ON "_headers_v_version_nav" USING btree ("_parent_id");
+  CREATE UNIQUE INDEX IF NOT EXISTS "_headers_v_version_nav_locales_locale_parent_id_unique" ON "_headers_v_version_nav_locales" USING btree ("_locale","_parent_id");
+  CREATE INDEX IF NOT EXISTS "_headers_v_version_nav_locales_parent_id_idx" ON "_headers_v_version_nav_locales" USING btree ("_parent_id");
+  CREATE INDEX IF NOT EXISTS "_headers_v_version_quick_links_order_idx" ON "_headers_v_version_quick_links" USING btree ("_order");
+  CREATE INDEX IF NOT EXISTS "_headers_v_version_quick_links_parent_id_idx" ON "_headers_v_version_quick_links" USING btree ("_parent_id");
+  CREATE UNIQUE INDEX IF NOT EXISTS "_headers_v_version_quick_links_locales_locale_parent_id_uniq" ON "_headers_v_version_quick_links_locales" USING btree ("_locale","_parent_id");
+  CREATE INDEX IF NOT EXISTS "_headers_v_version_quick_links_locales_parent_id_idx" ON "_headers_v_version_quick_links_locales" USING btree ("_parent_id");
+  CREATE INDEX IF NOT EXISTS "_headers_v_parent_idx" ON "_headers_v" USING btree ("parent_id");
+  CREATE INDEX IF NOT EXISTS "_headers_v_version_version_logo_idx" ON "_headers_v" USING btree ("version_logo_id");
+  CREATE INDEX IF NOT EXISTS "_headers_v_version_version_updated_at_idx" ON "_headers_v" USING btree ("version_updated_at");
+  CREATE INDEX IF NOT EXISTS "_headers_v_version_version_created_at_idx" ON "_headers_v" USING btree ("version_created_at");
+  CREATE INDEX IF NOT EXISTS "_headers_v_version_version__status_idx" ON "_headers_v" USING btree ("version__status");
+  CREATE INDEX IF NOT EXISTS "_headers_v_created_at_idx" ON "_headers_v" USING btree ("created_at");
+  CREATE INDEX IF NOT EXISTS "_headers_v_updated_at_idx" ON "_headers_v" USING btree ("updated_at");
+  CREATE INDEX IF NOT EXISTS "_headers_v_snapshot_idx" ON "_headers_v" USING btree ("snapshot");
+  CREATE INDEX IF NOT EXISTS "_headers_v_published_locale_idx" ON "_headers_v" USING btree ("published_locale");
+  CREATE INDEX IF NOT EXISTS "_headers_v_latest_idx" ON "_headers_v" USING btree ("latest");
+  CREATE INDEX IF NOT EXISTS "version_site_idx" ON "_headers_v" USING btree ("version_site");
+  CREATE UNIQUE INDEX IF NOT EXISTS "_headers_v_locales_locale_parent_id_unique" ON "_headers_v_locales" USING btree ("_locale","_parent_id");
+  CREATE INDEX IF NOT EXISTS "_headers_v_locales_parent_id_idx" ON "_headers_v_locales" USING btree ("_parent_id");
+  CREATE INDEX IF NOT EXISTS "footers_columns_links_order_idx" ON "footers_columns_links" USING btree ("_order");
+  CREATE INDEX IF NOT EXISTS "footers_columns_links_parent_id_idx" ON "footers_columns_links" USING btree ("_parent_id");
+  CREATE UNIQUE INDEX IF NOT EXISTS "footers_columns_links_locales_locale_parent_id_unique" ON "footers_columns_links_locales" USING btree ("_locale","_parent_id");
+  CREATE INDEX IF NOT EXISTS "footers_columns_links_locales_parent_id_idx" ON "footers_columns_links_locales" USING btree ("_parent_id");
+  CREATE INDEX IF NOT EXISTS "footers_columns_order_idx" ON "footers_columns" USING btree ("_order");
+  CREATE INDEX IF NOT EXISTS "footers_columns_parent_id_idx" ON "footers_columns" USING btree ("_parent_id");
+  CREATE UNIQUE INDEX IF NOT EXISTS "footers_columns_locales_locale_parent_id_unique" ON "footers_columns_locales" USING btree ("_locale","_parent_id");
+  CREATE INDEX IF NOT EXISTS "footers_columns_locales_parent_id_idx" ON "footers_columns_locales" USING btree ("_parent_id");
+  CREATE INDEX IF NOT EXISTS "footers_contact_address_order_idx" ON "footers_contact_address" USING btree ("_order");
+  CREATE INDEX IF NOT EXISTS "footers_contact_address_parent_id_idx" ON "footers_contact_address" USING btree ("_parent_id");
+  CREATE UNIQUE INDEX IF NOT EXISTS "footers_contact_address_locales_locale_parent_id_unique" ON "footers_contact_address_locales" USING btree ("_locale","_parent_id");
+  CREATE INDEX IF NOT EXISTS "footers_contact_address_locales_parent_id_idx" ON "footers_contact_address_locales" USING btree ("_parent_id");
+  CREATE INDEX IF NOT EXISTS "footers_legal_order_idx" ON "footers_legal" USING btree ("_order");
+  CREATE INDEX IF NOT EXISTS "footers_legal_parent_id_idx" ON "footers_legal" USING btree ("_parent_id");
+  CREATE UNIQUE INDEX IF NOT EXISTS "footers_legal_locales_locale_parent_id_unique" ON "footers_legal_locales" USING btree ("_locale","_parent_id");
+  CREATE INDEX IF NOT EXISTS "footers_legal_locales_parent_id_idx" ON "footers_legal_locales" USING btree ("_parent_id");
+  CREATE INDEX IF NOT EXISTS "footers_logo_idx" ON "footers" USING btree ("logo_id");
+  CREATE INDEX IF NOT EXISTS "footers_updated_at_idx" ON "footers" USING btree ("updated_at");
+  CREATE INDEX IF NOT EXISTS "footers_created_at_idx" ON "footers" USING btree ("created_at");
+  CREATE INDEX IF NOT EXISTS "footers__status_idx" ON "footers" USING btree ("_status");
+  CREATE UNIQUE INDEX IF NOT EXISTS "site_1_idx" ON "footers" USING btree ("site");
+  CREATE UNIQUE INDEX IF NOT EXISTS "footers_locales_locale_parent_id_unique" ON "footers_locales" USING btree ("_locale","_parent_id");
+  CREATE INDEX IF NOT EXISTS "footers_locales_parent_id_idx" ON "footers_locales" USING btree ("_parent_id");
+  CREATE INDEX IF NOT EXISTS "_footers_v_version_columns_links_order_idx" ON "_footers_v_version_columns_links" USING btree ("_order");
+  CREATE INDEX IF NOT EXISTS "_footers_v_version_columns_links_parent_id_idx" ON "_footers_v_version_columns_links" USING btree ("_parent_id");
+  CREATE UNIQUE INDEX IF NOT EXISTS "_footers_v_version_columns_links_locales_locale_parent_id_un" ON "_footers_v_version_columns_links_locales" USING btree ("_locale","_parent_id");
+  CREATE INDEX IF NOT EXISTS "_footers_v_version_columns_links_locales_parent_id_idx" ON "_footers_v_version_columns_links_locales" USING btree ("_parent_id");
+  CREATE INDEX IF NOT EXISTS "_footers_v_version_columns_order_idx" ON "_footers_v_version_columns" USING btree ("_order");
+  CREATE INDEX IF NOT EXISTS "_footers_v_version_columns_parent_id_idx" ON "_footers_v_version_columns" USING btree ("_parent_id");
+  CREATE UNIQUE INDEX IF NOT EXISTS "_footers_v_version_columns_locales_locale_parent_id_unique" ON "_footers_v_version_columns_locales" USING btree ("_locale","_parent_id");
+  CREATE INDEX IF NOT EXISTS "_footers_v_version_columns_locales_parent_id_idx" ON "_footers_v_version_columns_locales" USING btree ("_parent_id");
+  CREATE INDEX IF NOT EXISTS "_footers_v_version_contact_address_order_idx" ON "_footers_v_version_contact_address" USING btree ("_order");
+  CREATE INDEX IF NOT EXISTS "_footers_v_version_contact_address_parent_id_idx" ON "_footers_v_version_contact_address" USING btree ("_parent_id");
+  CREATE UNIQUE INDEX IF NOT EXISTS "_footers_v_version_contact_address_locales_locale_parent_id_" ON "_footers_v_version_contact_address_locales" USING btree ("_locale","_parent_id");
+  CREATE INDEX IF NOT EXISTS "_footers_v_version_contact_address_locales_parent_id_idx" ON "_footers_v_version_contact_address_locales" USING btree ("_parent_id");
+  CREATE INDEX IF NOT EXISTS "_footers_v_version_legal_order_idx" ON "_footers_v_version_legal" USING btree ("_order");
+  CREATE INDEX IF NOT EXISTS "_footers_v_version_legal_parent_id_idx" ON "_footers_v_version_legal" USING btree ("_parent_id");
+  CREATE UNIQUE INDEX IF NOT EXISTS "_footers_v_version_legal_locales_locale_parent_id_unique" ON "_footers_v_version_legal_locales" USING btree ("_locale","_parent_id");
+  CREATE INDEX IF NOT EXISTS "_footers_v_version_legal_locales_parent_id_idx" ON "_footers_v_version_legal_locales" USING btree ("_parent_id");
+  CREATE INDEX IF NOT EXISTS "_footers_v_parent_idx" ON "_footers_v" USING btree ("parent_id");
+  CREATE INDEX IF NOT EXISTS "_footers_v_version_version_logo_idx" ON "_footers_v" USING btree ("version_logo_id");
+  CREATE INDEX IF NOT EXISTS "_footers_v_version_version_updated_at_idx" ON "_footers_v" USING btree ("version_updated_at");
+  CREATE INDEX IF NOT EXISTS "_footers_v_version_version_created_at_idx" ON "_footers_v" USING btree ("version_created_at");
+  CREATE INDEX IF NOT EXISTS "_footers_v_version_version__status_idx" ON "_footers_v" USING btree ("version__status");
+  CREATE INDEX IF NOT EXISTS "_footers_v_created_at_idx" ON "_footers_v" USING btree ("created_at");
+  CREATE INDEX IF NOT EXISTS "_footers_v_updated_at_idx" ON "_footers_v" USING btree ("updated_at");
+  CREATE INDEX IF NOT EXISTS "_footers_v_snapshot_idx" ON "_footers_v" USING btree ("snapshot");
+  CREATE INDEX IF NOT EXISTS "_footers_v_published_locale_idx" ON "_footers_v" USING btree ("published_locale");
+  CREATE INDEX IF NOT EXISTS "_footers_v_latest_idx" ON "_footers_v" USING btree ("latest");
+  CREATE INDEX IF NOT EXISTS "version_site_1_idx" ON "_footers_v" USING btree ("version_site");
+  CREATE UNIQUE INDEX IF NOT EXISTS "_footers_v_locales_locale_parent_id_unique" ON "_footers_v_locales" USING btree ("_locale","_parent_id");
+  CREATE INDEX IF NOT EXISTS "_footers_v_locales_parent_id_idx" ON "_footers_v_locales" USING btree ("_parent_id");
+  DO $$ BEGIN ALTER TABLE "payload_locked_documents_rels" ADD CONSTRAINT "payload_locked_documents_rels_headers_fk" FOREIGN KEY ("headers_id") REFERENCES "public"."headers"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  DO $$ BEGIN ALTER TABLE "payload_locked_documents_rels" ADD CONSTRAINT "payload_locked_documents_rels_footers_fk" FOREIGN KEY ("footers_id") REFERENCES "public"."footers"("id") ON DELETE cascade ON UPDATE no action; EXCEPTION WHEN duplicate_object THEN null; END $$;
+  CREATE INDEX IF NOT EXISTS "payload_locked_documents_rels_headers_id_idx" ON "payload_locked_documents_rels" USING btree ("headers_id");
+  CREATE INDEX IF NOT EXISTS "payload_locked_documents_rels_footers_id_idx" ON "payload_locked_documents_rels" USING btree ("footers_id");
   -- Move the existing bcc header and footer into the new per-site collections.
   -- Rows are moved, not recreated: ids, locales, nested rows, logo relations and
   -- drafts/versions keep their values. The old global tables are left in place.
@@ -505,6 +505,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
     cols text;
     sel text;
     newt text;
+    has_rows boolean;
   BEGIN
     FOR r IN
       SELECT c.relname AS old FROM pg_class c
@@ -517,6 +518,9 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
     LOOP
       newt := replace(replace(r.old, 'header', 'headers'), 'footer', 'footers');
       IF to_regclass('public.' || quote_ident(newt)) IS NULL THEN CONTINUE; END IF;
+      -- Idempotent: if the new table already holds rows, the move already happened.
+      EXECUTE format('SELECT EXISTS (SELECT 1 FROM %I)', newt) INTO has_rows;
+      IF has_rows THEN CONTINUE; END IF;
       SELECT string_agg(quote_ident(a.attname), ', ' ORDER BY a.attnum),
              string_agg(quote_ident(a.attname) || '::text::' || format_type(a.atttypid, a.atttypmod), ', ' ORDER BY a.attnum)
         INTO cols, sel
