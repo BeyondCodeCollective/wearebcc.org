@@ -52,7 +52,7 @@ export const INITIATIVES = [
     contact: "partnerships@wearebcc.org",
   },
   {
-    title: "The Forge",
+    title: "Beyond Centers",
     description:
       "Place-based hubs blending tech education, workforce development, and community engagement for learners of all ages — from K-12 to adults looking to upskill or pivot into tech careers.",
     contact: "partnerships@wearebcc.org",
@@ -117,7 +117,7 @@ export const RESOURCES = [
     href: "/resources/Beyond-Code-Collective-One-Pager.pdf",
   },
   {
-    title: "The Forge Overview",
+    title: "Beyond Centers Overview",
     description:
       "Details on our place-based tech hubs blending education, workforce development, and community engagement.",
     type: "LINK" as const,
@@ -141,7 +141,7 @@ export const TEAM_LEADERSHIP = [
   },
   {
     name: "Jihan Johnston-McGlotten",
-    role: "Managing Director, The Forge",
+    role: "Managing Director, Beyond Centers",
     bio: "jihanJohnstonMcGlotten",
     image: "/images/council/jihan-johnston-mcglotten-v2.png",
   },

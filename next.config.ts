@@ -92,6 +92,16 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: "/:locale/news/the-forge-announcement",
+        destination: "/:locale/news/beyond-centers-announcement",
+        permanent: true,
+      },
+      {
+        source: "/:locale/news/the-forge-atl-opening",
+        destination: "/:locale/news/beyond-centers-atl-opening",
+        permanent: true,
+      },
+      {
         source: "/:locale/the-forge",
         destination: "/:locale/beyond-code-centers",
         permanent: true,
