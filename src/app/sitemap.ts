@@ -11,7 +11,6 @@ const LOCALES = ["en", "es"] as const;
 // it is then told to drop. Gated pages and app surfaces stay out too.
 const PAGES = [
   "",
-  "/team",
   "/catalyst",
   "/donate",
   "/news",
@@ -22,6 +21,9 @@ const PAGES = [
   "/privacy",
   "/terms",
 ];
+
+// English /team redirects to /en/about#team (next.config.ts), so only the Spanish page is listed.
+const SPANISH_ONLY_PAGES = ["/team"];
 
 // v0.1 pages that exist, or are indexable, in English only. Spanish has no
 // version of the first four, and Spanish /partners is still the gated preview.
@@ -39,12 +41,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
+  const spanishOnly = SPANISH_ONLY_PAGES.map((path) => ({
+    url: `${BASE}/es${path}`,
+    lastModified: new Date(),
+    changeFrequency: "weekly" as const,
+    priority: 0.9,
+  }));
+
   const bothLocales = paths.flatMap((path) =>
     LOCALES.map((locale) => ({
       url: `${BASE}/${locale}${path}`,
       lastModified: new Date(),
       changeFrequency: path.startsWith("/news") ? ("monthly" as const) : ("weekly" as const),
-      priority: path === "" ? 1 : path === "/team" || path === "/platform" ? 0.9 : 0.7,
+      priority: path === "" ? 1 : path === "/platform" ? 0.9 : 0.7,
       alternates: {
         languages: Object.fromEntries(
           LOCALES.map((l) => [l, `${BASE}/${l}${path}`]),
@@ -53,5 +62,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   );
 
-  return [...bothLocales, ...englishOnly];
+  return [...bothLocales, ...spanishOnly, ...englishOnly];
 }

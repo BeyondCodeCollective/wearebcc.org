@@ -37,8 +37,8 @@ export async function generateMetadata({
       google: "_IH1JCySoi50kYTQvWLwwXaiCCt9BWRcLd4i2IGVKpM",
     },
     title: isEs
-      ? "Beyond Code Collective — El Futuro De La Tecnología Comienza Aquí"
-      : "Beyond Code Collective — The Future Of Tech Starts Here",
+      ? "Beyond Code Collective: El Futuro De La Tecnología Comienza Aquí"
+      : "Beyond Code Collective: The Future Of Tech Starts Here",
     description: isEs
       ? "Beyond Code Collective ofrece recursos impulsados por personas para un mundo impulsado por la tecnología. Construyendo oportunidad intergeneracional en las tecnologías de hoy y mañana."
       : "Beyond Code Collective provides human-powered resources for a tech-driven world. Building intergenerational opportunity in the technologies of today and tomorrow.",
@@ -61,8 +61,8 @@ export async function generateMetadata({
         ],
     openGraph: {
       title: isEs
-        ? "Beyond Code Collective — El Futuro De La Tecnología Comienza Aquí"
-        : "Beyond Code Collective — The Future Of Tech Starts Here",
+        ? "Beyond Code Collective: El Futuro De La Tecnología Comienza Aquí"
+        : "Beyond Code Collective: The Future Of Tech Starts Here",
       description: isEs
         ? "Beyond Code Collective ofrece recursos impulsados por personas para un mundo impulsado por la tecnología."
         : "Beyond Code Collective provides human-powered resources for a tech-driven world.",
@@ -81,8 +81,8 @@ export async function generateMetadata({
     twitter: {
       card: "summary_large_image",
       title: isEs
-        ? "Beyond Code Collective — El Futuro De La Tecnología Comienza Aquí"
-        : "Beyond Code Collective — The Future Of Tech Starts Here",
+        ? "Beyond Code Collective: El Futuro De La Tecnología Comienza Aquí"
+        : "Beyond Code Collective: The Future Of Tech Starts Here",
       description: isEs
         ? "Beyond Code Collective ofrece recursos impulsados por personas para un mundo impulsado por la tecnología."
         : "Beyond Code Collective provides human-powered resources for a tech-driven world.",

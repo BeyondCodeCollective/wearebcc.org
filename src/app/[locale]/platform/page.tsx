@@ -46,7 +46,7 @@ export default function PlatformDeck() {
     <div className="flex h-screen flex-col bg-charcoal">
       <iframe
         src="/decks/platform.html"
-        title="Beyond Code Collective — Platform section"
+        title="Beyond Code Collective: Platform section"
         className="h-full w-full flex-1 border-0"
       />
     </div>

@@ -111,6 +111,13 @@ const nextConfig: NextConfig = {
         destination: "/beyond-code-centers",
         permanent: true,
       },
+      // The contact form lives on Hire & partner, so this address is a permanent move. Impact and
+      // Volunteer redirect in their page files instead: both are hidden for now, not gone.
+      {
+        source: "/:locale(en|es)/contact",
+        destination: "/:locale/partners#contact",
+        permanent: true,
+      },
       {
         source: "/:locale/after-the-game",
         destination: "/:locale/beyond-the-game",

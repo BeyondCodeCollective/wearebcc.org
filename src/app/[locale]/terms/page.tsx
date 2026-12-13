@@ -11,10 +11,12 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
+  const es = locale === "es";
   return {
-  title: "Terms of Use — Beyond Code Collective",
-  description:
-    "Beyond Code Collective Terms of Use. Read our terms governing use of our websites and services.",
+  title: `${es ? "Términos de uso" : "Terms of Use"} | Beyond Code Collective`,
+  description: es
+    ? "Términos de uso de Beyond Code Collective. Lee los términos que rigen el uso de nuestros sitios web y servicios."
+    : "Beyond Code Collective Terms of Use. Read our terms governing use of our websites and services.",
     alternates: pageAlternates(locale, "/terms"),
   };
 }

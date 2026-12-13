@@ -36,6 +36,13 @@ export interface NewsPost {
 }
 
 /**
+ * Posts that stay reachable on their own URL but are left out of every list,
+ * "keep reading" row and the sitemap, whether they come from the CMS or the messages.
+ * Shown again only where drafts are (the article route itself).
+ */
+const UNLISTED_SLUGS = new Set(["upcoming-events-summer-2026"]);
+
+/**
  * Normalize the raw `news.items` array from the i18n messages.
  * Drops malformed entries and sorts newest-first by ISO date so the
  * display order is predictable regardless of how staff arrange them in admin.
@@ -51,7 +58,7 @@ export function normalizeNews(
   if (!Array.isArray(raw)) return [];
   return (raw as Partial<NewsPost>[])
     .filter((p): p is NewsPost => !!p && !!p.slug && !!p.title)
-    .filter((p) => includeDrafts || !p.draft)
+    .filter((p) => includeDrafts || (!p.draft && !UNLISTED_SLUGS.has(p.slug)))
     .slice()
     .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 }

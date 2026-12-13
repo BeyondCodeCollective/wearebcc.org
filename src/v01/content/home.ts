@@ -121,7 +121,7 @@ export const home: HomeContent = {
       { id: "linkedin-live", label: "Streamed on LinkedIn" },
       { id: "open", label: "Open to the public" },
     ],
-    // DATES NOT CONFIRMED. Where the design gives no time, timeTbd keeps the
+    // Where the design gives no time, timeTbd keeps the
     // event up until the end of its day. An event hides itself once it starts.
     events: [
       {
@@ -134,8 +134,7 @@ export const home: HomeContent = {
         tags: ["in-person"],
         meta: ["[In person]", "[New York]"],
         facts: [
-          { label: "Time", value: "Start time to be confirmed" },
-          { label: "Where", value: "In person in New York, hosted with Hudson Guild. Address to be confirmed." },
+          { label: "Where", value: "In person in New York, hosted with Hudson Guild." },
           { label: "For", value: "Older adults" },
         ],
         image: { src: `${IMG}/headphones.jpg`, alt: "", position: "center 42%" },
@@ -151,7 +150,6 @@ export const home: HomeContent = {
         tags: ["virtual", "linkedin-live", "open"],
         meta: ["[Streamed on LinkedIn]", "[Virtual]", "[Open to the public]"],
         facts: [
-          { label: "Time", value: "Start time to be confirmed" },
           { label: "Where", value: "Online, streamed live on LinkedIn" },
           { label: "For", value: "Open to the public" },
         ],
@@ -168,28 +166,11 @@ export const home: HomeContent = {
         tags: ["virtual", "open"],
         meta: ["[Virtual]", "[Open to the public]"],
         facts: [
-          { label: "Time", value: "Start time to be confirmed" },
           { label: "Where", value: "Online" },
           { label: "For", value: "Open to the public" },
         ],
         image: { src: `${IMG}/labs.jpg`, alt: "", position: "center 20%" },
         signup: { label: "Save my free seat", href: signupFor("beyond-lab-2026-12-08") },
-      },
-      {
-        id: "beyond-ready-lab-2026-12-14",
-        title: "Field Ready Lab",
-        description: "A live online lab for Field Ready. [Topic to confirm]",
-        startsAt: "2026-12-14T12:00:00-05:00",
-        timeZone: EASTERN,
-        tags: ["virtual"],
-        meta: ["[Virtual]", "[12:00 PM ET]"],
-        facts: [
-          { label: "Time", value: "12:00 PM Eastern" },
-          { label: "Where", value: "Online" },
-        ],
-        image: { src: `${IMG}/field-ready.jpg`, alt: "", position: "center 25%" },
-        signup: { label: "Save my free seat", href: signupFor("beyond-ready-lab-2026-12-14") },
-        hidden: "Description still carries the design note [Topic to confirm].",
       },
       {
         id: "beyond-lab-2027-01-12",
@@ -219,7 +200,7 @@ export const home: HomeContent = {
         tags: [],
         meta: ["[8 weeks]", "[Free]", "[18+]"],
         facts: [
-          { label: "Starts", value: "January. Exact date to be confirmed." },
+          { label: "Starts", value: "January 2027" },
           { label: "Length", value: "8 weeks" },
           { label: "For", value: "People in any role" },
           { label: "Cost", value: "Free" },
@@ -257,8 +238,6 @@ export const home: HomeContent = {
         tags: [
           { label: "[18+]" },
           { label: "[1 session]" },
-          // Nov 19 has passed, so this tag hides itself.
-          { label: "[Next: Nov 19]", hideAfter: "2026-11-20T00:00:00-05:00" },
         ],
         // NOT IN DESIGN: this button left for bccacademy.io without saying so. Labs sessions are listed on Events.
         cta: { label: "See upcoming Labs", href: to.events },

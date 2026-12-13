@@ -18,7 +18,7 @@ import { loadPage } from "@/v01/lib/cms";
  */
 
 const OG_IMAGE = "https://www.wearebcc.org/images/community-og-v2.jpg";
-const TITLE = "Beyond Code Collective — Where to start";
+const TITLE = "Beyond Code Collective: Where to start";
 const DESCRIPTION =
   "Catalyst, BCC Academy, Beyond The Game and Beyond Anything, in one place.";
 

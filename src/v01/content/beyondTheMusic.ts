@@ -47,7 +47,7 @@ export const beyondTheMusic: SimplePageContent = {
         {
           kind: "link",
           title: "Where and when",
-          body: "The first cohort is an Atlanta-based group of music and culture leaders. Dates for the next cohort are still to be announced.",
+          body: "The first cohort is an Atlanta-based group of music and culture leaders. We will share the next cohort dates once they are set.",
           link: { label: "Tell me when it opens", href: signupFor("beyond-the-music") },
         },
       ],

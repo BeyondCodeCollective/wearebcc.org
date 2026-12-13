@@ -6,7 +6,7 @@ const COPY = {
   en: {
     title: "Catalyst: From Skill to Career | Beyond Code Collective",
     description:
-      "Catalyst is an 8–12 week, cohort-based workforce program for adult learners ready to move into tech. No prior background required — bring the drive, we bring the curriculum, community, and employer connections.",
+      "Catalyst is an 8 to 12 week, cohort-based workforce program for adult learners ready to move into tech. No prior background required. Bring the drive, we bring the curriculum, community, and employer connections.",
     ogTitle: "Catalyst: From Skill to Career",
     imageAlt: "A Catalyst cohort session",
   },

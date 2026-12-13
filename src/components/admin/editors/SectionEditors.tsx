@@ -119,7 +119,7 @@ export function StatsEditor({ value, onChange }: { value: V; onChange: OnChange 
         label="Stats"
         items={value.items || []}
         fields={[
-          { key: "value", label: "Value (text — e.g. '77' or 'ALL')" },
+          { key: "value", label: "Value (text, e.g. '77' or 'ALL')" },
           { key: "suffix", label: "Suffix (e.g. '%', '+', 'st')" },
           { key: "label", label: "Label" },
         ]}
@@ -144,7 +144,7 @@ export function InitiativesEditor({ value, onChange }: { value: V; onChange: OnC
       <KeyedGroupEditor
         label="Initiatives"
         keys={[
-          { key: "forge", displayName: "Beyond Code Centers" },
+          { key: "forge", displayName: "Beyond Centers" },
           { key: "catalysts", displayName: "Beyond Code Catalysts" },
           { key: "codeAlong", displayName: "Code Along" },
         ]}
@@ -252,14 +252,14 @@ export function NewsEditor({ value, onChange }: { value: V; onChange: OnChange }
           { key: "title", label: "Title" },
           { key: "category", label: "Category (e.g. Event, Announcement, Press)" },
           { key: "date", label: "Date (YYYY-MM-DD)" },
-          { key: "slug", label: "URL slug (make one up — lowercase-with-dashes, e.g. my-new-article)" },
+          { key: "slug", label: "URL slug (make one up, lowercase-with-dashes, e.g. my-new-article)" },
           { key: "excerpt", label: "Excerpt (short summary for cards)", multiline: true },
           { key: "image", label: "Image", image: true },
           { key: "imageAlt", label: "Image alt text (describe the photo)" },
           { key: "body", label: "Body (leave a blank line between paragraphs)", multiline: true },
-          { key: "linkUrl", label: "External link URL (optional — e.g. a press article)" },
-          { key: "linkLabel", label: "External link label (optional — e.g. Read on CNBC)" },
-          { key: "imagePosition", label: "Image focal point (optional — top, center, bottom)" },
+          { key: "linkUrl", label: "External link URL (optional, e.g. a press article)" },
+          { key: "linkLabel", label: "External link label (optional, e.g. Read on CNBC)" },
+          { key: "imagePosition", label: "Image focal point (optional, top, center, bottom)" },
         ]}
         onChange={(v) => set(value, "items", v, onChange)}
         addLabel="Add Post"
