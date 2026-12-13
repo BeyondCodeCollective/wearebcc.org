@@ -1,9 +1,14 @@
+import type { Metadata } from "next";
 import { draftMode } from "next/headers";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { LivePreviewListener } from "@/components/live-preview-listener";
+import { BGC_URL } from "@/lib/bgc-seo";
 import "../../globals.css";
 import "@/v01/theme-bgc.css";
+
+/** Relative metadata URLs (icons, images) resolve against the bgc host, never the bcc one. */
+export const metadata: Metadata = { metadataBase: new URL(BGC_URL) };
 
 /**
  * The root layout of wearebgc.org: its own document, so nothing of the bcc site (its Google Tag

@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArticlePage } from "@/v01/pages/Article";
 import { buildBgcArticle } from "@/v01/content/bgcNews";
+import { BGC_URL } from "@/lib/bgc-seo";
 import { loadSiteChrome, newsPosts } from "@/v01/lib/cms";
 
 type Props = { params: Promise<{ slug: string }> };
 
-const SITE_URL = "https://www.wearebgc.org";
+const SITE_URL = BGC_URL;
 
 /** A bgc post by its slug, the same address the live site uses. A draft is a 404 here unless the CMS preview is open. */
 async function load(params: Props["params"]) {

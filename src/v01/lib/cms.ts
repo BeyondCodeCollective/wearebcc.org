@@ -1953,6 +1953,20 @@ const loadNews = cache(async (locale: Locale, includeDrafts: boolean, preview = 
   }
 });
 
+/** The slugs of a site's published pages, or null when the CMS is unreachable. A nested page keeps its slash (about-us/faqs). */
+export async function publishedPageSlugs(site: Site): Promise<string[] | null> {
+  try {
+    const payload = await cms();
+    if (!payload) return null;
+    const { docs } = await payload.find({ collection: "pages", where: { site: { equals: site }, _status: { equals: "published" } }, depth: 0, limit: 500, pagination: false, select: { slug: true } });
+    const slugs = docs.map((doc) => doc.slug).filter((slug): slug is string => typeof slug === "string" && slug.length > 0);
+    return slugs.length ? slugs : null;
+  } catch (error) {
+    console.warn("Payload unavailable, the sitemap falls back to the known pages", error);
+    return null;
+  }
+}
+
 /** The editor's preview of the news pages: every post of this site as its latest draft, with its draft flag cleared so the article resolves. */
 async function loadNewsPreview(payload: Payload, locale: Locale, site: Site): Promise<NewsPost[] | null> {
   const found = await payload.find({

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { notFound, redirect } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { BlocksPage } from "@/v01/pages/BlocksPage";
 import { loadPage } from "@/v01/lib/cms";
+import { bgcMeta } from "@/lib/bgc-seo";
 
 type Props = { params: Promise<{ slug?: string[] }> };
 
@@ -18,7 +19,7 @@ async function load(params: Props["params"]) {
   const path = (slug ?? []).join("/") || "home";
   // Home is served at "/"; the slug itself is not a second address for it.
   if (slug?.join("/") === "home") return undefined;
-  if (HOME_REDIRECTS.has(path)) redirect("/");
+  if (HOME_REDIRECTS.has(path)) permanentRedirect("/");
   const page = await loadPage(path, "en", "bgc");
   return typeof page === "object" ? page : undefined;
 }
@@ -26,7 +27,9 @@ async function load(params: Props["params"]) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = await load(params);
   if (!page) return {};
-  return { title: page.title === "Black Girls Code" ? page.title : `${page.title} | Black Girls Code`, description: page.description };
+  const { slug } = await params;
+  const title = page.title === "Black Girls Code" ? page.title : `${page.title} | Black Girls Code`;
+  return { title, description: page.description, ...bgcMeta(slug?.length ? `/${slug.join("/")}` : "", title, page.description) };
 }
 
 export default async function BgcPage({ params }: Props) {
