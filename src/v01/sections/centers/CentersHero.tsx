@@ -9,21 +9,21 @@ import s from "./CentersHero.module.css";
 
 type Props = { content: CentersHeroContent };
 
-/** Page title on forest, with the two ways in. The globe badge sits above the lede, in flow, so it never covers text. */
+/** Page title on forest, with the two ways in. The globe badge rides at the end of the first headline line, so it adds no height and never covers text. */
 export function CentersHero({ content }: Props) {
   return (
     <Section id="top" surface="forest" pad="none" className={s.hero}>
       <Breadcrumb items={content.breadcrumb} />
       <div className={s.head}>
         <h1 className={cx(p.display, s.headline)}>
-          {content.headline.map((line) => (
-            <span key={line.text} className={cx(s.line, line.highlight && s.highlight)}>
+          {content.headline.map((line, i) => (
+            <span key={line.text} className={cx(s.line, line.highlight && s.highlight, i === 0 && s.first)}>
               {line.text}
+              {i === 0 && <Sticker sticker={content.sticker} className={s.sticker} />}
             </span>
           ))}
         </h1>
         <div className={s.aside}>
-          <Sticker sticker={content.sticker} className={s.sticker} />
           <p className={s.lede}>{content.lede}</p>
           <div className={s.actions}>
             <a href={content.primary.href} className={cx(p.button, s.lemon, p.lg)}>
