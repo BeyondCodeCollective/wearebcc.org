@@ -49,6 +49,9 @@ import type { LinkCardContent } from "@/components/link-card";
 import type { LegalDocContent } from "../sections/generic/LegalDoc";
 import type { RichTextContent } from "../sections/generic/RichText";
 import type { ThreadBandContent } from "../sections/generic/ThreadBand";
+import type { VideoHeroContent } from "../sections/generic/VideoHero";
+import type { StatsBandContent } from "../sections/generic/StatsBand";
+import type { NewsTeaserContent } from "../sections/generic/NewsTeaser";
 import type { WaysContent } from "./donate.types";
 import type { SimplePageContent } from "./simple.types";
 import type {
@@ -178,6 +181,9 @@ export type SectionBlock =
   | Section<"closingCta", ClosingCtaContent>
   | Section<"richText", RichTextContent>
   | Section<"threadBand", ThreadBandContent>
+  | Section<"videoHero", VideoHeroContent>
+  | Section<"statsBand", StatsBandContent>
+  | Section<"newsTeaser", NewsTeaserContent>
   | Section<"legalDoc", LegalDocContent>
   | Section<"linkCard", LinkCardContent>;
 

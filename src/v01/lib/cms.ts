@@ -91,6 +91,9 @@ import type {
   TeamPageBlock,
   CatalystPageBlock,
   ThreadBandBlock,
+  VideoHeroBlock,
+  StatsBandBlock,
+  NewsTeaserBlock,
 } from "@/payload-types";
 import { LOCALES, THIS_SITE, type Locale, type Site } from "@/payload/sites";
 import { fetchLxpEvents, learnEventsUrl, learnHref, signInUrl, type LxpEvent } from "@/lib/lxp-events";
@@ -158,6 +161,9 @@ import type { LegalDocContent } from "../sections/generic/LegalDoc";
 import type { FreePartnersContent, ImpactHeroContent, NetworkContent, QuotesContent, StoriesContent } from "../content/impact.types";
 import type { RichTextContent } from "../sections/generic/RichText";
 import type { ThreadBandContent } from "../sections/generic/ThreadBand";
+import type { VideoHeroContent } from "../sections/generic/VideoHero";
+import type { StatsBandContent } from "../sections/generic/StatsBand";
+import type { NewsTeaserContent } from "../sections/generic/NewsTeaser";
 import { home } from "../content/home";
 import {
   btgApplyFromCms,
@@ -1321,6 +1327,30 @@ export function linkCardFromCms(block: LinkCardBlock): LinkCardContent {
   };
 }
 
+export function videoHeroFromCms(block: VideoHeroBlock): VideoHeroContent {
+  return {
+    headline: block.headline,
+    body: block.body,
+    cta: link(block.cta),
+    videoUrl: block.videoUrl,
+    poster: image(block.poster, block.posterPosition),
+    surface: block.surface ?? "ink",
+  };
+}
+
+export function statsBandFromCms(block: StatsBandBlock): StatsBandContent {
+  return { headline: block.headline, stats: block.stats.map((stat) => ({ value: stat.value, text: stat.text })) };
+}
+
+export function newsTeaserFromCms(block: NewsTeaserBlock, posts: News[]): NewsTeaserContent {
+  return {
+    headline: block.headline,
+    readLabel: block.readLabel,
+    viewAll: link(block.viewAll),
+    posts: posts.slice(0, block.count).map((post) => ({ title: post.title, href: `/news/${post.slug}`, image: image(post.image) })),
+  };
+}
+
 export function threadBandFromCms(block: ThreadBandBlock): ThreadBandContent {
   return { colors: block.colors.map((row) => row.color) };
 }
@@ -1359,7 +1389,7 @@ const ANCHORS: Partial<Record<PageBlock["blockType"], string>> = {
 type PageBlock = NonNullable<Page["layout"]>[number];
 
 /** Payload's block as the section it renders. Parts that are code (form endpoints, filter chips) come from Home's file content. */
-function toSection(block: PageBlock, events: Event[], feed: LxpEvent[], site: Site): SectionBlock | undefined {
+function toSection(block: PageBlock, events: Event[], feed: LxpEvent[], site: Site, news: News[] = []): SectionBlock | undefined {
   const key = block.id ?? block.blockType;
   const id = opt(block.anchor) ?? ANCHORS[block.blockType];
   switch (block.blockType) {
@@ -1519,6 +1549,12 @@ function toSection(block: PageBlock, events: Event[], feed: LxpEvent[], site: Si
       return { type: "richText", key, id, content: richTextFromCms(block) };
     case "threadBand":
       return { type: "threadBand", key, id, content: threadBandFromCms(block) };
+    case "videoHero":
+      return { type: "videoHero", key, id, content: videoHeroFromCms(block) };
+    case "statsBand":
+      return { type: "statsBand", key, id, content: statsBandFromCms(block) };
+    case "newsTeaser":
+      return { type: "newsTeaser", key, id, content: newsTeaserFromCms(block, news) };
     case "impactHero":
       return { type: "impactHero", key, id, content: impactHeroFromCms(block) };
     case "impactNetwork":
@@ -1686,13 +1722,28 @@ export async function loadPage(slug: string, locale: Locale, site: Site = THIS_S
     const page = docs[0];
     if (!page) return "missing";
 
+    // Newest posts of this site, read once for every news teaser on the page.
+    const teaserCount = Math.max(0, ...(page.layout ?? []).flatMap((block) => (block.blockType === "newsTeaser" ? [block.count] : [])));
+    const teasers = teaserCount
+      ? (
+          await payload.find({
+            collection: "news",
+            where: { site: { equals: site }, _status: { equals: "published" } },
+            sort: "-date",
+            locale,
+            fallbackLocale: "en",
+            depth: 1,
+            limit: teaserCount,
+          })
+        ).docs
+      : [];
     // The homepage list and the Field Ready waitlist link read the LXP feed, once per page.
     const wantsFeed = (page.layout ?? []).some((block) => block.blockType === "eventList" || block.blockType === "programList");
     const feed = wantsFeed ? (await fetchLxpEvents({ brand: site, when: "upcoming", limit: 12 })).events : [];
     const blocks = (
       await Promise.all(
         (page.layout ?? []).map(async (block) =>
-          toSection(block, PICKS_EVENTS.has(block.blockType) && "events" in block && block.blockType !== "eventList" ? await eventsFor(payload, block, locale, site) : [], feed, site),
+          toSection(block, PICKS_EVENTS.has(block.blockType) && "events" in block && block.blockType !== "eventList" ? await eventsFor(payload, block, locale, site) : [], feed, site, teasers),
         ),
       )
     ).map((section) => (section ? withFieldReadyLink(section, feed) : section));

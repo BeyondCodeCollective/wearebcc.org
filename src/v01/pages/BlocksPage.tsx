@@ -47,6 +47,9 @@ import { RichText } from "../sections/generic/RichText";
 import { LinkCard } from "@/components/link-card";
 import { LegalDoc } from "../sections/generic/LegalDoc";
 import { ThreadBand } from "../sections/generic/ThreadBand";
+import { VideoHero } from "../sections/generic/VideoHero";
+import { StatsBand } from "../sections/generic/StatsBand";
+import { NewsTeaser } from "../sections/generic/NewsTeaser";
 import { Hero as BtgHero } from "../sections/beyondTheGame/Hero";
 import { Path as BtgPath } from "../sections/beyondTheGame/Path";
 import { StagePicker as BtgStages } from "../sections/beyondTheGame/StagePicker";
@@ -274,6 +277,12 @@ function Section({ block }: { block: SectionBlock }) {
       return <RichText id={block.id} content={block.content} />;
     case "threadBand":
       return <ThreadBand content={block.content} />;
+    case "videoHero":
+      return <VideoHero content={block.content} id={block.id} />;
+    case "statsBand":
+      return <StatsBand content={block.content} id={block.id} />;
+    case "newsTeaser":
+      return <NewsTeaser content={block.content} id={block.id} />;
     case "legalDoc":
       return <LegalDoc id={block.id} content={block.content} />;
     case "linkCard":
