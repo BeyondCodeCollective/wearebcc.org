@@ -18,6 +18,8 @@ export type GlanceItem = {
   label: string;
   value: string;
   note?: string;
+  /** Makes the value a link, for example to a section further down the page. */
+  href?: string;
   /** Hides the item once this has started. */
   when?: Timed;
 };
@@ -25,6 +27,31 @@ export type GlanceItem = {
 export type BeyondTheGameGlanceContent = {
   label: string;
   items: GlanceItem[];
+};
+
+export type UpcomingProgram = {
+  key: string;
+  name: string;
+  /** One plain line on what you walk away with. */
+  summary: string;
+  /** Optional second line, for how it runs. */
+  detail?: string;
+  cta: LinkRef;
+};
+
+export type UpcomingGroup = {
+  /** Short quarter label shown on every card, for example "Q1 2027". */
+  quarter: string;
+  /** Spoken name of the group. */
+  label: string;
+  programs: UpcomingProgram[];
+};
+
+export type BeyondTheGameUpcomingContent = {
+  eyebrow: string;
+  headline: string[];
+  intro: string;
+  groups: UpcomingGroup[];
 };
 
 export type TransitionStage = {
@@ -96,6 +123,7 @@ export type BeyondTheGameApplyContent = {
 export type BeyondTheGamePageContent = PageChrome & {
   hero: BeyondTheGameHeroContent;
   glance: BeyondTheGameGlanceContent;
+  upcoming: BeyondTheGameUpcomingContent;
   stages: BeyondTheGameStagesContent;
   path: BeyondTheGamePathContent;
   story: BeyondTheGameStoryContent;

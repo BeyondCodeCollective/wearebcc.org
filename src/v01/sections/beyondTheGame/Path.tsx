@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { BeyondTheGamePathContent } from "../../content/beyondTheGame.types";
 import { cx } from "../../lib/cx";
 import p from "../../ui/primitives.module.css";
@@ -7,7 +8,22 @@ import s from "./Path.module.css";
 
 type Props = { content: BeyondTheGamePathContent; id?: string };
 
-/** The four steps, along a wavy lemon route on wide screens and a numbered list on narrow ones. */
+/** Route nodes sit evenly between x 110 and x 950 of the 1060-wide diagram. */
+const nodeX = (index: number, count: number) => 110 + (count > 1 ? (index * 840) / (count - 1) : 0);
+
+/** The wavy lemon route through every node, alternating its bend above and below the line. */
+function routePath(count: number) {
+  let d = `M${nodeX(0, count)} 120`;
+  for (let i = 1; i < count; i++) {
+    const a = nodeX(i - 1, count);
+    const b = nodeX(i, count);
+    const bend = i % 2 === 1 ? -90 : 90;
+    d += ` C ${a + (b - a) * 0.35} ${120 + bend}, ${a + (b - a) * 0.65} ${120 + bend}, ${b} 120`;
+  }
+  return d;
+}
+
+/** The steps, along a wavy lemon route on wide screens and a numbered list on narrow ones. */
 export function Path({ content, id }: Props) {
   const lastIndex = content.steps.length - 1;
 
@@ -27,9 +43,9 @@ export function Path({ content, id }: Props) {
 
       <div className={s.route}>
         <svg viewBox="0 0 1060 240" role="img" aria-label={content.diagramLabel} className={s.svg}>
-          <path d="M110 120 C 220 30, 290 30, 390 120 S 570 210, 670 120 S 850 30, 950 120" className={s.line} />
+          <path d={routePath(content.steps.length)} className={s.line} />
           {content.steps.map((step, index) => {
-            const x = 110 + index * 280;
+            const x = nodeX(index, content.steps.length);
             const upcoming = index === lastIndex && step.upcoming;
             return (
               <g key={step.kicker}>
@@ -43,7 +59,7 @@ export function Path({ content, id }: Props) {
         </svg>
       </div>
 
-      <ol className={s.steps}>
+      <ol className={s.steps} style={{ "--steps": content.steps.length } as CSSProperties}>
         {content.steps.map((step, index) => (
           <li key={step.kicker} className={cx(s.step, step.upcoming && s.upcoming)}>
             <span className={cx(p.display, s.badge, step.upcoming && s.badgeUpcoming)} aria-hidden="true">
