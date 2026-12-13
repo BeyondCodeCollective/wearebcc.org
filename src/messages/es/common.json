@@ -861,7 +861,8 @@
             "name": "Angel Aviles",
             "role": "Tu Coach",
             "bio": "Actriz, luego estratega de marketing en tecnología, luego coach galardonada. Autora bestseller que ha guiado a miles y creó MASS porque vivió exactamente la brecha en la que hoy te encuentras.",
-            "photo": "/images/catalyst/mass-facilitator.jpg"
+            "photo": "",
+            "photoHidden": "/images/catalyst/mass-facilitator.jpg"
           },
           "href": "https://bccacademy.io/bcc/mass"
         },

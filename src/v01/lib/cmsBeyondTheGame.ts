@@ -125,10 +125,13 @@ export function btgTeamFromCms(block: BtgTeamBlock): BeyondTheGameTeamContent {
   return {
     headline: lines(block.headline),
     intro: block.intro,
-    people: block.people.flatMap((person) => {
-      const photo = image(person.image, person.imagePosition);
-      return photo ? [{ name: person.name, role: person.role, bio: person.bio, image: photo }] : [];
-    }),
+    // A person with no photo still shows, with their initials.
+    people: block.people.map((person) => ({
+      name: person.name,
+      role: person.role,
+      bio: person.bio,
+      image: image(person.image, person.imagePosition),
+    })),
   };
 }
 

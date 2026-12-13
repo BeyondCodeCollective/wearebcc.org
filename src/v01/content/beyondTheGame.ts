@@ -5,6 +5,9 @@ import { routes, signupFor, siteFooter, siteHeader } from "./site";
  * BeyondTheGame, v0.1. Every word and link on the page lives here.
  * Copy is taken exactly from docs/design/v0-1/S-BeyondTheGame-ttzv.dc.html.
  */
+/** Angel Aviles' photo is hidden while the contract question is open. Set to false to bring it back. */
+const ANGEL_PHOTO_HIDDEN = true;
+
 export const beyondTheGame: BeyondTheGamePageContent = {
   header: siteHeader({ current: "Programs", spanishHref: "/es/beyond-the-game" }),
   footer: siteFooter(),
@@ -201,11 +204,15 @@ export const beyondTheGame: BeyondTheGamePageContent = {
         name: "Angel Aviles",
         role: "Mindset coach",
         bio: "Decades of experience supporting athletes and executives to perform their A-game.",
-        image: {
-          src: "/images/v01/angel.jpg",
-          alt: "Angel Aviles, smiling in a white linen shirt",
-          position: "center 0%",
-        },
+        // Photo hidden for now (contract issue). To bring it back, set ANGEL_PHOTO_HIDDEN to false.
+        // The file stays in public/images/v01/angel.jpg.
+        image: ANGEL_PHOTO_HIDDEN
+          ? undefined
+          : {
+              src: "/images/v01/angel.jpg",
+              alt: "Angel Aviles, smiling in a white linen shirt",
+              position: "center 0%",
+            },
       },
     ],
   },

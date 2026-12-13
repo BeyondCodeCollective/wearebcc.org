@@ -7,6 +7,12 @@ import s from "./Team.module.css";
 
 type Props = { content: BeyondTheGameTeamContent; id?: string };
 
+/** First letter of the first and last word of a name. */
+function initialsOf(name: string) {
+  const words = name.split(/\s+/).filter(Boolean);
+  return [words[0], words.length > 1 ? words[words.length - 1] : ""].map((w) => w?.[0] ?? "").join("").toUpperCase();
+}
+
 /** The people leading the program. */
 export function Team({ content, id }: Props) {
   return (
@@ -26,7 +32,14 @@ export function Team({ content, id }: Props) {
         <ul className={s.people}>
           {content.people.map((person) => (
             <li key={person.name} className={s.person}>
-              <Photo image={person.image} sizes="(min-width: 900px) 28vw, 46vw" className={s.photo} />
+              {person.image ? (
+                <Photo image={person.image} sizes="(min-width: 900px) 28vw, 46vw" className={s.photo} />
+              ) : (
+                // No photo: a neutral block with initials, the same square as the photos beside it.
+                <div className={cx(s.photo, s.initials)} aria-hidden="true">
+                  <span className={p.display}>{initialsOf(person.name)}</span>
+                </div>
+              )}
               <span className={cx(p.display, s.name)}>{person.name}</span>
               <span className={s.role}>{person.role}</span>
               <span className={s.bio}>{person.bio}</span>

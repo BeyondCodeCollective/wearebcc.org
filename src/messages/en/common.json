@@ -861,7 +861,8 @@
             "name": "Angel Aviles",
             "role": "Your Coach",
             "bio": "Actress, turned tech marketing strategist, turned award-winning coach. A bestselling author who has coached thousands and built MASS because she has lived the exact gap you're standing in.",
-            "photo": "/images/catalyst/mass-facilitator.jpg"
+            "photo": "",
+            "photoHidden": "/images/catalyst/mass-facilitator.jpg"
           },
           "href": "https://bccacademy.io/bcc/mass"
         },

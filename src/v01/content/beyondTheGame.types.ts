@@ -109,7 +109,8 @@ export type BeyondTheGameStoryContent = {
 export type BeyondTheGameTeamContent = {
   headline: string[];
   intro: string;
-  people: { name: string; role: string; bio: string; image: ImageRef }[];
+  /** A person with no image shows a block with their initials instead. */
+  people: { name: string; role: string; bio: string; image?: ImageRef }[];
 };
 
 export type BeyondTheGameApplyContent = {
