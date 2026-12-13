@@ -84,14 +84,6 @@
   transform: translateY(-2px);
 }
 
-.tag {
-  padding: 4px 10px;
-  border-radius: var(--radius-xs);
-  background: var(--bcc-lemon);
-  color: var(--fg1);
-  font-size: var(--text-mono-xs);
-}
-
 .name {
   margin: 0;
   font-size: clamp(var(--text-32), 3vw, var(--text-40));

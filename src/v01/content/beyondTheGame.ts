@@ -48,7 +48,7 @@ export const beyondTheGame: BeyondTheGamePageContent = {
   upcoming: {
     eyebrow: "Opening in 2027",
     headline: ["What’s", "coming up."],
-    intro: "Programs opening in 2027. Everyone starts with AI Fluency, then picks a Lab. Save your spot and we will write to you when yours opens.",
+    intro: "Programs opening in 2027. Everyone starts with AI Fluency, then picks a Lab. Save your spot now on the apply form below.",
     groups: [
       {
         quarter: "Q1 2027",
@@ -235,7 +235,7 @@ export const beyondTheGame: BeyondTheGamePageContent = {
 
   apply: {
     headline: ["Your next", "chapter."],
-    body: "Add your name and email and we will write to you when your program opens.",
+    body: "Add your name and email to save your spot.",
     aside: {
       title: "Labs start Q1 2027",
       // No exact dates until the team confirms them.

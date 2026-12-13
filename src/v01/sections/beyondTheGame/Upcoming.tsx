@@ -37,7 +37,6 @@ export function Upcoming({ content, id }: Props) {
               const titleId = `upcoming-${program.key}`;
               return (
                 <li key={program.key} className={s.card}>
-                  <span className={cx(p.mono, s.tag)}>{group.quarter}</span>
                   <h3 id={titleId} className={cx(p.display, s.name)}>
                     {program.name}
                   </h3>
