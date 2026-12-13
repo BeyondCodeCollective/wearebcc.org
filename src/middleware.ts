@@ -39,6 +39,11 @@ export default function middleware(request: NextRequest) {
     if (switching) response.cookies.set(SITE_COOKIE, "bgc", { path: "/", sameSite: "lax" });
     return response;
   }
+  // The old Team page is a leftover from the previous site (old nav, old quote). The new team lives on About,
+  // so bcc visitors and old links land there. Done here, not in next.config, so the bgc host can serve its own /team.
+  if (request.nextUrl.pathname === "/team" || request.nextUrl.pathname === "/en/team") {
+    return NextResponse.redirect(new URL("/en/about#team", request.url), 308);
+  }
   // The bgc route tree is not a bcc page: /bgc and /bgc/... are only reachable through the rewrite above.
   if (/^\/bgc(?=\/|$)/.test(request.nextUrl.pathname)) {
     return NextResponse.rewrite(new URL("/en/not-found", request.url));

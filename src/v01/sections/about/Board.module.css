@@ -39,6 +39,7 @@
   }
 
   .name {
-    white-space: nowrap;
+    /* A long name wraps at its spaces instead of running out of its column. */
+    overflow-wrap: break-word;
   }
 }
