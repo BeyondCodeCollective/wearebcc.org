@@ -19,6 +19,10 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "images.unsplash.com",
       },
+      // Event cover images come from the LXP feed, which names them as paths on its own host.
+      { protocol: "https", hostname: "bccacademy.io" },
+      { protocol: "https", hostname: "learn.wearebcc.org" },
+      { protocol: "https", hostname: "learn.wearebgc.org" },
     ],
   },
   async headers() {
