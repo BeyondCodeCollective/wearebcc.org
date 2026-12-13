@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
-import { coverUrl, fetchLxpEvents, forgetLastGood, parsePayload } from "./lxp-events.ts";
+import { coverUrl, fetchLxpEvents, forgetLastGood, learnEventsUrl, learnHost, parsePayload, signInUrl } from "./lxp-events.ts";
 
 const item = (over: Record<string, unknown> = {}) => ({
   slug: "lab",
@@ -34,8 +34,8 @@ describe("fetchLxpEvents", () => {
 
   it("builds a learn-host register_url when the feed gives none or a non-https one", () => {
     const [none, apex] = parsePayload([item({ register_url: undefined }), item({ slug: "b", register_url: "http://bccacademy.io/x" })], "bgc")!;
-    assert.equal(none.register_url, "https://learn.wearebgc.org/events/lab/register");
-    assert.equal(apex.register_url, "https://learn.wearebgc.org/events/b/register");
+    assert.equal(none.register_url, "https://bccacademy.io/events/lab/register");
+    assert.equal(apex.register_url, "https://bccacademy.io/events/b/register");
   });
 
   it("falls back to an empty list on a timeout", async () => {
@@ -76,4 +76,20 @@ describe("coverUrl", () => {
     assert.equal(coverUrl("//evil.example/a.jpg", "https://bccacademy.io"), null);
     assert.equal(coverUrl(null, "https://bccacademy.io"), null);
   });
+});
+
+it("learnHost falls back to bccacademy.io and honours the per-brand env", () => {
+  const prev = { bcc: process.env.LEARN_HOST_BCC, bgc: process.env.LEARN_HOST_BGC };
+  delete process.env.LEARN_HOST_BCC;
+  delete process.env.LEARN_HOST_BGC;
+  assert.equal(learnHost("bcc"), "https://bccacademy.io");
+  assert.equal(learnHost("bgc"), "https://bccacademy.io");
+  process.env.LEARN_HOST_BGC = "https://learn.wearebgc.org/";
+  process.env.LEARN_HOST_BCC = "http://not-https.example";
+  assert.equal(learnHost("bgc"), "https://learn.wearebgc.org");
+  assert.equal(learnHost("bcc"), "https://bccacademy.io");
+  assert.equal(signInUrl("bgc"), "https://learn.wearebgc.org/login");
+  assert.equal(learnEventsUrl("bgc"), "https://learn.wearebgc.org/events");
+  process.env.LEARN_HOST_BCC = prev.bcc ?? "";
+  process.env.LEARN_HOST_BGC = prev.bgc ?? "";
 });

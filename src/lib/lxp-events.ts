@@ -37,16 +37,29 @@ export type EventsWhen = "upcoming" | "past";
 
 export type LxpResult = { events: LxpEvent[]; ok: boolean };
 
-/** The learn host of each brand. Registration and sign-in live there, never on bccacademy.io. */
-export const LEARN_HOST: Record<Brand, string> = {
-  bcc: "https://learn.wearebcc.org",
-  bgc: "https://learn.wearebgc.org",
+/**
+ * The host registration, sign-in and the events calendar live on, per brand. The intended homes are
+ * learn.wearebcc.org and learn.wearebgc.org, but their DNS is not set up yet, so until it is every
+ * link falls back to https://bccacademy.io, which serves the same LXP for both brands (register pages
+ * are keyed by event slug). Going live is an env change, no code: set LEARN_HOST_BCC to
+ * https://learn.wearebcc.org and LEARN_HOST_BGC to https://learn.wearebgc.org.
+ */
+const LEARN_FALLBACK = "https://bccacademy.io";
+
+/** An env value as a bare https origin, or undefined when it is blank or not https. */
+const origin = (value: string | undefined) => {
+  const trimmed = (value ?? "").trim().replace(/\/+$/, "");
+  return /^https:\/\/[^/\s]+$/.test(trimmed) ? trimmed : undefined;
 };
 
-export const signInUrl = (brand: Brand) => `${LEARN_HOST[brand]}/login`;
+/** Read per call, not at import, so a changed env value is picked up without a code change. */
+export const learnHost = (brand: Brand): string =>
+  origin(brand === "bgc" ? process.env.LEARN_HOST_BGC : process.env.LEARN_HOST_BCC) ?? LEARN_FALLBACK;
+
+export const signInUrl = (brand: Brand) => `${learnHost(brand)}/login`;
 
 /** The LXP's own events page. Every "Events" and "See the full calendar" link on the sites goes here. */
-export const learnEventsUrl = (brand: Brand) => `${LEARN_HOST[brand]}/events`;
+export const learnEventsUrl = (brand: Brand) => `${learnHost(brand)}/events`;
 
 /** True for this site's own events page, with or without a locale: /events, /en/events, /es/events. */
 export const isSiteEventsPath = (href: string) => /^\/(?:(?:en|es)\/)?events\/?$/.test(href);
@@ -100,10 +113,10 @@ export function parseEvent(raw: unknown, brand: Brand): LxpEvent | undefined {
   };
 }
 
-/** The feed's register_url when it is an https address, else the brand's learn host. Never the apex. */
+/** The feed's register_url when it is an https address, else the brand's learn host (see learnHost). */
 function registerUrl(given: string | null, slug: string, brand: Brand): string {
   if (given && /^https:\/\//.test(given)) return given;
-  return `${LEARN_HOST[brand]}/events/${encodeURIComponent(slug)}/register`;
+  return `${learnHost(brand)}/events/${encodeURIComponent(slug)}/register`;
 }
 
 /** Items of the response, tolerating a bare array or { events } / { items }. Undefined when it is neither. */
