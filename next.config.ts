@@ -83,18 +83,7 @@ const nextConfig: NextConfig = {
         destination: "/en#programs",
         permanent: true,
       },
-      // The old Team page is a leftover from the previous site (old nav, old quote). The new team
-      // lives on About, so English visitors and old links land there.
-      {
-        source: "/en/team",
-        destination: "/en/about#team",
-        permanent: true,
-      },
-      {
-        source: "/team",
-        destination: "/en/about#team",
-        permanent: true,
-      },
+      // The old bcc Team page moved to About: that redirect lives in src/middleware.ts, because wearebgc.org has a real /team page.
       {
         source: "/:locale/news/the-forge-announcement",
         destination: "/:locale/news/beyond-centers-announcement",

@@ -1,0 +1,102 @@
+{
+ "ceo": {
+  "name": "Cristina Mancini",
+  "role": "Chief Executive Officer",
+  "link": "https://www.linkedin.com/in/crisbmancini",
+  "img": "https://cdn.sanity.io/images/dbbwy5n2/develop/f0b7115e0c1ad2d6873a2563bfff793c4eeae6c8-600x600.png"
+ },
+ "staff": [
+  {
+   "name": "Chris Fogelman",
+   "role": "Vice President of Finance & Tech",
+   "link": "https://www.linkedin.com/in/chrisfogelman/",
+   "img": "https://cdn.sanity.io/images/dbbwy5n2/develop/cbf1a140ba1436b3a381e3be42d5a8c8d3fabda3-600x600.png"
+  },
+  {
+   "name": "Mica Le John",
+   "role": "Vice President of Strategic Partners and Innovation",
+   "link": "https://www.linkedin.com/in/micalejohn",
+   "img": "https://cdn.sanity.io/images/dbbwy5n2/develop/fcc09a5cf8bccaa537df27be7fdf365b35b9ca13-600x600.png"
+  },
+  {
+   "name": "Lauren Idoko",
+   "role": "Vice President of Program Strategy and Impact",
+   "link": "https://www.linkedin.com/in/laurenidoko/",
+   "img": "https://cdn.sanity.io/images/dbbwy5n2/develop/4c209a43e109b258d321600af5edaa4439776498-600x600.png"
+  },
+  {
+   "name": "Rob Robinson",
+   "role": "VP of Student Success",
+   "link": "https://www.linkedin.com/in/robert-robinson-b82a676/",
+   "img": "https://cdn.sanity.io/images/dbbwy5n2/develop/d17e02297f38192c328648b0c3f07df26c24c297-600x600.png"
+  },
+  {
+   "name": "Richard Wilkins",
+   "role": "Programs Manager",
+   "link": "https://www.linkedin.com/in/richardwjr/",
+   "img": "https://cdn.sanity.io/images/dbbwy5n2/develop/065939b4ce61efce7030cdcc5588e46179013e2a-600x600.png"
+  },
+  {
+   "name": "LaCreelin Caton",
+   "role": "Volunteer and Outreach Manager",
+   "link": "https://www.linkedin.com/in/lacreelin-caton-042b10261/",
+   "img": "https://cdn.sanity.io/images/dbbwy5n2/develop/9e0a7641063df98129684f348f1d1cbb51ea9d1b-600x600.png"
+  },
+  {
+   "name": "Jaileen Jaquez",
+   "role": "Program Manager",
+   "link": "https://www.linkedin.com/in/jaileen-jaquez/",
+   "img": "https://cdn.sanity.io/images/dbbwy5n2/develop/0137400fa210068a16a8bdc88dd646985ef95476-600x600.png"
+  },
+  {
+   "name": "Sarah Brea",
+   "role": "Program Manager for Virtual and Code Clubs",
+   "link": "https://www.linkedin.com/in/sarah-brea-286716181/",
+   "img": "https://cdn.sanity.io/images/dbbwy5n2/develop/0315e12720327ca38ca249649f465635468e847f-600x600.png"
+  },
+  {
+   "name": "Koby LeMoine",
+   "role": "Program Manager",
+   "link": "https://www.linkedin.com/in/kobylemoine/",
+   "img": "https://cdn.sanity.io/images/dbbwy5n2/develop/d977afa456e2b86f9b845db8828db152ef9e0d79-600x600.png"
+  },
+  {
+   "name": "Jeannette Firpo",
+   "role": "Program Manager",
+   "link": "https://www.linkedin.com/in/jeannette-firpo/",
+   "img": "https://cdn.sanity.io/images/dbbwy5n2/develop/683284bded7622c593f4e1a65a9987a350705be3-600x600.png"
+  }
+ ],
+ "board": [
+  {
+   "name": "Mashea Ashton",
+   "role": "Founder and Chief Executive Officer of Digital Pioneers Academy",
+   "link": "https://www.linkedin.com/in/mashea-ashton-8b349b23/",
+   "img": "https://cdn.sanity.io/images/dbbwy5n2/develop/e908cfe8d9c18fa4759fd5f11812af408db45e5a-600x600.png"
+  },
+  {
+   "name": "Lisa Serwin",
+   "role": "Corporate Executive and Entrepreneur",
+   "link": "https://www.linkedin.com/in/lisa-serwin-2451a9/",
+   "img": "https://cdn.sanity.io/images/dbbwy5n2/develop/bfbe3d1fc1310c5a30d6528390dcab9d7c0cee9f-600x600.png"
+  },
+  {
+   "name": "John Herbert",
+   "role": "CIO & EVP, Enterprise and Media Technology Fox Corporation",
+   "link": "https://www.linkedin.com/search/results/all/?fetchDeterministicClustersOnly=true&heroEntityKey=urn%3Ali%3Afsd_profile%3AACoAAACBuaIBfSIjCX1cb0r50_D7rbZO4uxXcFA&keywords=john%20herbert&origin=RICH_QUERY_SUGGESTION&position=0&searchId=d88c715a-39b6-4415-8343-d347a6c3813b&sid=L5T&spellCorrectionEnabled=false",
+   "img": "https://cdn.sanity.io/images/dbbwy5n2/develop/d468457949d74c6ba5397ab7ab48a01deb1025f5-600x600.png"
+  },
+  {
+   "name": "Neeracha Taychakhoonavudh",
+   "role": "Neeracha Taychakhoonavudh",
+   "link": "https://www.linkedin.com/in/neeracha/",
+   "img": "https://cdn.sanity.io/images/dbbwy5n2/develop/5cda8251c2414c07555b052943ea9a1320fa0b19-600x600.png"
+  },
+  {
+   "name": "Kurt Braitberg, CFA, CAIA",
+   "role": "Managing Director - Head of Public Markets, Builders Vision",
+   "link": "https://www.linkedin.com/in/kurt-braitberg/",
+   "img": "https://cdn.sanity.io/images/dbbwy5n2/develop/3fba6f3f4434c2d0801fc523f17f507a8dcd2d95-600x600.png"
+  }
+ ]
+}
