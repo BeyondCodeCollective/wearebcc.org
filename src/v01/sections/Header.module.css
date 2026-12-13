@@ -262,6 +262,14 @@
   color: color-mix(in srgb, var(--surface-fg) 58%, transparent);
 }
 
+/* Sign in sits in the phone menu below desktop, so the bar keeps one button. */
+.signIn {
+  display: none;
+  font-size: var(--text-mono);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 /* Below desktop the button runs smaller so the logo is not squeezed. */
 .cta {
   padding-inline: var(--space-3);
@@ -351,6 +359,10 @@
 
   .languages {
     display: flex;
+  }
+
+  .signIn {
+    display: inline;
   }
 
   .actions {
