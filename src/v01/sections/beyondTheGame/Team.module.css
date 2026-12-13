@@ -43,6 +43,17 @@
   margin-bottom: 6px;
 }
 
+.initials {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--surface-rule-soft);
+  background: var(--bg-paper);
+  color: var(--surface-fg3);
+  font-size: clamp(var(--text-display-sm), 9vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
 .name {
   font-size: clamp(var(--text-32), 3.2vw, var(--text-display-sm));
   line-height: 0.9;

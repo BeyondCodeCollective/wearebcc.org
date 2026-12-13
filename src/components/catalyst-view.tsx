@@ -408,13 +408,26 @@ export function CatalystView({ content }: { content: CatalystPageContent }) {
                 </p>
                 {card.facilitator && (
                   <div className="mt-5 flex items-start gap-3 border-t border-true-black/10 pt-5">
-                    <Image
-                      src={card.facilitator.photo}
-                      alt={card.facilitator.name}
-                      width={56}
-                      height={56}
-                      className="h-14 w-14 shrink-0 rounded-full object-cover"
-                    />
+                    {card.facilitator.photo ? (
+                      <Image
+                        src={card.facilitator.photo}
+                        alt={card.facilitator.name}
+                        width={56}
+                        height={56}
+                        className="h-14 w-14 shrink-0 rounded-full object-cover"
+                      />
+                    ) : (
+                      <span
+                        aria-hidden="true"
+                        className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-true-black/5 font-heading text-lg uppercase text-grey-3"
+                      >
+                        {card.facilitator.name
+                          .split(/\s+/)
+                          .filter(Boolean)
+                          .map((w, i, all) => (i === 0 || i === all.length - 1 ? w[0] : ""))
+                          .join("")}
+                      </span>
+                    )}
                     <div>
                       {card.facilitator.role && (
                         <p
