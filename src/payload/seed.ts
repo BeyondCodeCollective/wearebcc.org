@@ -686,7 +686,7 @@ console.log(`Seeded the bcc about page: ${aboutLayout.map((block) => block.block
     { blockType: "centersBring" as const, headline: centers.bring.headline, cta: link(centers.bring.cta) },
   ];
   const data = {
-    title: "Beyond Code Centers",
+    title: "Beyond Centers",
     site: "bcc" as const,
     slug: "beyond-code-centers",
     footerLinks: [],
