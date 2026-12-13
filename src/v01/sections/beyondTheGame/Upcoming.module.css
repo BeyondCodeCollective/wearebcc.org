@@ -1,0 +1,138 @@
+.section {
+  padding-block: var(--section-pad-lg);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-7);
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.eyebrow {
+  font-size: var(--text-mono-sm);
+  color: var(--surface-fg2);
+}
+
+.headline {
+  margin: 0;
+  font-size: var(--text-statement);
+}
+
+.intro {
+  max-width: 26rem;
+  margin: 0;
+  font-size: var(--text-19);
+  line-height: var(--leading-body);
+  color: var(--surface-fg2);
+}
+
+.group {
+  margin-top: var(--space-7);
+}
+
+.groupHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.quarter {
+  flex: none;
+  font-size: var(--text-poster);
+  line-height: 0.9;
+  color: var(--bcc-cobalt);
+}
+
+.rule {
+  flex: 1;
+  height: 0;
+  border-top: 2px solid var(--surface-rule);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: var(--space-3);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 2px solid var(--surface-rule);
+  border-radius: var(--radius-sm);
+  background: var(--bcc-cream);
+  transition: border-color 200ms var(--ease-out), transform 200ms var(--ease-out);
+}
+
+.card:hover,
+.card:focus-within {
+  border-color: var(--bcc-cobalt);
+  transform: translateY(-2px);
+}
+
+.tag {
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
+  background: var(--bcc-lemon);
+  color: var(--fg1);
+  font-size: var(--text-mono-xs);
+}
+
+.name {
+  margin: 0;
+  font-size: clamp(var(--text-32), 3vw, var(--text-40));
+  line-height: 0.95;
+}
+
+.summary {
+  margin: 0;
+  font-size: var(--text-19);
+  line-height: var(--leading-body);
+}
+
+.detail {
+  margin: 0;
+  font-size: var(--text-17);
+  line-height: var(--leading-body);
+  color: var(--surface-fg2);
+}
+
+.cta {
+  margin-top: auto;
+}
+
+.summary + .cta,
+.detail + .cta {
+  margin-top: var(--space-3);
+}
+
+@media (min-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover,
+  .card:focus-within {
+    transform: none;
+  }
+}

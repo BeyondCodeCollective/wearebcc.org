@@ -37,3 +37,9 @@
     padding: 20px 22px;
   }
 }
+
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: var(--rule);
+  text-underline-offset: 6px;
+}
