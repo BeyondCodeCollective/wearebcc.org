@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
-import { coverUrl, fetchLxpEvents, forgetLastGood, learnEventsUrl, learnHost, parsePayload, signInUrl } from "./lxp-events.ts";
+import { coverUrl, learnHref, rehostLearn, fetchLxpEvents, forgetLastGood, learnEventsUrl, learnHost, parsePayload, signInUrl } from "./lxp-events.ts";
 
 const item = (over: Record<string, unknown> = {}) => ({
   slug: "lab",
@@ -92,4 +92,26 @@ it("learnHost falls back to bccacademy.io and honours the per-brand env", () => 
   assert.equal(learnEventsUrl("bgc"), "https://learn.wearebgc.org/events");
   process.env.LEARN_HOST_BCC = prev.bcc ?? "";
   process.env.LEARN_HOST_BGC = prev.bgc ?? "";
+});
+
+describe("learn host rewrite", () => {
+  it("moves feed and CMS learn.* links to learnHost, keeping path and query", () => {
+    delete process.env.LEARN_HOST_BCC;
+    delete process.env.LEARN_HOST_BGC;
+    const [event] = parsePayload([item()], "bcc")!;
+    assert.equal(event.register_url, "https://bccacademy.io/events/lab/register");
+    assert.equal(learnHref("https://learn.wearebgc.org/events/x/register?a=1#b", "bcc"), "https://bccacademy.io/events/x/register?a=1#b");
+    assert.equal(rehostLearn("https://learn.wearebcc.org", "bgc"), "https://bccacademy.io");
+    assert.equal(rehostLearn("https://learn.wearebcc.org.evil.com/x", "bcc"), "https://learn.wearebcc.org.evil.com/x");
+    assert.equal(rehostLearn("https://example.com/x", "bcc"), "https://example.com/x");
+  });
+
+  it("follows the env switch once the learn hosts are live", () => {
+    process.env.LEARN_HOST_BCC = "https://learn.wearebcc.org";
+    try {
+      assert.equal(rehostLearn("https://learn.wearebcc.org/events/x/register", "bcc"), "https://learn.wearebcc.org/events/x/register");
+    } finally {
+      delete process.env.LEARN_HOST_BCC;
+    }
+  });
 });
