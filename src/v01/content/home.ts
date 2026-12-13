@@ -272,7 +272,7 @@ export const home: HomeContent = {
     more: {
       label: "[More ways in]",
       links: [
-        { label: "Beyond Code Dialogues", href: to.events },
+        { label: "Beyond Code Dialogues", href: "https://www.linkedin.com/events/7530749148195889152/", external: true },
         { label: "Beyond the Game", href: to.beyondTheGame },
         { label: "Beyond the Music", href: to.beyondTheMusic },
       ],

@@ -67,7 +67,11 @@ export function Programs({ content, id, now }: Props) {
                     {" / "}
                   </span>
                 )}
-                <a href={link.href} className={s.moreLink}>
+                <a
+                  href={link.href}
+                  className={s.moreLink}
+                  {...(link.external || /^https?:/.test(link.href) ? { target: "_blank", rel: "noopener" } : {})}
+                >
                   {link.label}
                 </a>
               </span>
