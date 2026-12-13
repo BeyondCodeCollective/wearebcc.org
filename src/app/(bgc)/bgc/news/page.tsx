@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { BgcNewsPage } from "@/v01/pages/BgcNews";
+import { bgcMeta } from "@/lib/bgc-seo";
 import { buildBgcNews } from "@/v01/content/bgcNews";
 import { loadSiteChrome, newsPosts } from "@/v01/lib/cms";
 
 export const metadata: Metadata = {
   title: "News | Black Girls Code",
   description: "News, announcements and press from Black Girls Code.",
-  alternates: { canonical: "/news" },
+  ...bgcMeta("/news", "News | Black Girls Code", "News, announcements and press from Black Girls Code."),
 };
 
 /** wearebgc.org/news: the published bgc posts, newest first. Drafts stay out. */
