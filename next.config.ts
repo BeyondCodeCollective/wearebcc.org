@@ -4,6 +4,9 @@ import createNextIntlPlugin from "next-intl/plugin";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
+/** wearebgc.org has its own /programs and /the-forge pages, so the bcc redirects for those skip its host. */
+const BGC_HOST = [{ type: "host" as const, value: "(www\\.)?wearebgc\\.org|bgc\\.localhost.*" }];
+
 const nextConfig: NextConfig = {
   // The /sandbox index lists whatever sits in public/sandbox by reading the
   // filesystem at request time. On Vercel, public/ is served from the CDN but
@@ -82,6 +85,7 @@ const nextConfig: NextConfig = {
         source: "/programs",
         destination: "/en#programs",
         permanent: true,
+        missing: BGC_HOST,
       },
       // The old Team page is a leftover from the previous site (old nav, old quote). The new team
       // lives on About, so English visitors and old links land there.
@@ -114,6 +118,7 @@ const nextConfig: NextConfig = {
         source: "/the-forge",
         destination: "/beyond-code-centers",
         permanent: true,
+        missing: BGC_HOST,
       },
       // The contact form lives on Hire & partner, so this address is a permanent move. Impact and
       // Volunteer redirect in their page files instead: both are hidden for now, not gone.

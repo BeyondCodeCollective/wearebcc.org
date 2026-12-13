@@ -78,6 +78,7 @@ import { ThreadBand } from "../blocks/ThreadBand";
 import { VideoHero } from "../blocks/VideoHero";
 import { StatsBand } from "../blocks/StatsBand";
 import { NewsTeaser } from "../blocks/NewsTeaser";
+import { CityMap, ProgramFinder } from "../blocks/ProgramFinder";
 import { VolunteerHero } from "../blocks/VolunteerHero";
 import { VolunteerWays } from "../blocks/VolunteerWays";
 import { anchorField, localizeCopy, siteField, slugField } from "../fields";
@@ -101,7 +102,7 @@ const BLOCKS = [Hero, NextUp, ProgramList, CardGrid, EventList, Statement, Impac
   // Generic blocks any page can use; they match GFX1000's glance, faq, cta, richtext and threadband.
   Glance, Faq, ClosingCta, RichText, ThreadBand,
   // Blocks first made for the bgc home.
-  VideoHero, StatsBand, NewsTeaser,
+  VideoHero, StatsBand, NewsTeaser, ProgramFinder, CityMap,
   // A long legal text (Privacy Notice, Terms of Use).
   LegalDoc, LinkCard,
   // Whole legacy pages that keep their own nav and footer (team, catalyst).

@@ -94,6 +94,8 @@ import type {
   VideoHeroBlock,
   StatsBandBlock,
   NewsTeaserBlock,
+  ProgramFinderBlock,
+  CityMapBlock,
 } from "@/payload-types";
 import { LOCALES, THIS_SITE, type Locale, type Site } from "@/payload/sites";
 import { fetchLxpEvents, learnEventsUrl, learnHref, signInUrl, type LxpEvent } from "@/lib/lxp-events";
@@ -164,6 +166,8 @@ import type { ThreadBandContent } from "../sections/generic/ThreadBand";
 import type { VideoHeroContent } from "../sections/generic/VideoHero";
 import type { StatsBandContent } from "../sections/generic/StatsBand";
 import type { NewsTeaserContent } from "../sections/generic/NewsTeaser";
+import type { ProgramFinderContent } from "../sections/generic/ProgramFinder";
+import type { CityMapContent } from "../sections/generic/CityMap";
 import { home } from "../content/home";
 import {
   btgApplyFromCms,
@@ -1351,6 +1355,32 @@ export function newsTeaserFromCms(block: NewsTeaserBlock, posts: News[]): NewsTe
   };
 }
 
+/** The finder lists the published Programs of the page's own site; the caller has already scoped them. */
+export function programFinderFromCms(block: ProgramFinderBlock, programs: ProgramDoc[]): ProgramFinderContent {
+  return {
+    headline: block.headline,
+    lede: opt(block.lede),
+    locationLabel: block.locationLabel,
+    allCitiesLabel: block.allCitiesLabel,
+    ageLabel: block.ageLabel,
+    allAgesLabel: block.allAgesLabel,
+    resultsLabel: block.resultsLabel,
+    clearLabel: block.clearLabel,
+    empty: { title: block.emptyTitle, body: block.emptyBody, cta: block.emptyCta?.label && block.emptyCta.href ? link({ label: block.emptyCta.label, href: block.emptyCta.href }) : undefined },
+    ageGroups: block.ageGroups.map((group) => ({ key: group.key, label: group.label })),
+    programs: programs.map((program) => ({ ...programFromCms(program), city: opt(program.city), ageGroup: opt(program.ageGroup) })),
+  };
+}
+
+export function cityMapFromCms(block: CityMapBlock): CityMapContent {
+  return {
+    headline: block.headline,
+    lede: opt(block.lede),
+    image: image(block.image),
+    cities: block.cities.map((city) => ({ name: city.name, description: city.description, x: city.x, y: city.y })),
+  };
+}
+
 export function threadBandFromCms(block: ThreadBandBlock): ThreadBandContent {
   return { colors: block.colors.map((row) => row.color) };
 }
@@ -1389,7 +1419,7 @@ const ANCHORS: Partial<Record<PageBlock["blockType"], string>> = {
 type PageBlock = NonNullable<Page["layout"]>[number];
 
 /** Payload's block as the section it renders. Parts that are code (form endpoints, filter chips) come from Home's file content. */
-function toSection(block: PageBlock, events: Event[], feed: LxpEvent[], site: Site, news: News[] = []): SectionBlock | undefined {
+function toSection(block: PageBlock, events: Event[], feed: LxpEvent[], site: Site, news: News[] = [], sitePrograms: ProgramDoc[] = []): SectionBlock | undefined {
   const key = block.id ?? block.blockType;
   const id = opt(block.anchor) ?? ANCHORS[block.blockType];
   switch (block.blockType) {
@@ -1555,6 +1585,10 @@ function toSection(block: PageBlock, events: Event[], feed: LxpEvent[], site: Si
       return { type: "statsBand", key, id, content: statsBandFromCms(block) };
     case "newsTeaser":
       return { type: "newsTeaser", key, id, content: newsTeaserFromCms(block, news) };
+    case "programFinder":
+      return { type: "programFinder", key, id, content: programFinderFromCms(block, sitePrograms) };
+    case "cityMap":
+      return { type: "cityMap", key, id, content: cityMapFromCms(block) };
     case "impactHero":
       return { type: "impactHero", key, id, content: impactHeroFromCms(block) };
     case "impactNetwork":
@@ -1737,13 +1771,27 @@ export async function loadPage(slug: string, locale: Locale, site: Site = THIS_S
           })
         ).docs
       : [];
+    // Published programs of this site only, read once for every program finder on the page.
+    const sitePrograms = (page.layout ?? []).some((block) => block.blockType === "programFinder")
+      ? (
+          await payload.find({
+            collection: "programs",
+            where: { site: { equals: site }, _status: { equals: "published" } },
+            sort: "createdAt",
+            locale,
+            fallbackLocale: "en",
+            depth: 1,
+            limit: 100,
+          })
+        ).docs
+      : [];
     // The homepage list and the Field Ready waitlist link read the LXP feed, once per page.
     const wantsFeed = (page.layout ?? []).some((block) => block.blockType === "eventList" || block.blockType === "programList");
     const feed = wantsFeed ? (await fetchLxpEvents({ brand: site, when: "upcoming", limit: 12 })).events : [];
     const blocks = (
       await Promise.all(
         (page.layout ?? []).map(async (block) =>
-          toSection(block, PICKS_EVENTS.has(block.blockType) && "events" in block && block.blockType !== "eventList" ? await eventsFor(payload, block, locale, site) : [], feed, site, teasers),
+          toSection(block, PICKS_EVENTS.has(block.blockType) && "events" in block && block.blockType !== "eventList" ? await eventsFor(payload, block, locale, site) : [], feed, site, teasers, sitePrograms),
         ),
       )
     ).map((section) => (section ? withFieldReadyLink(section, feed) : section));

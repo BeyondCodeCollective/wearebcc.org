@@ -50,6 +50,8 @@ import { ThreadBand } from "../sections/generic/ThreadBand";
 import { VideoHero } from "../sections/generic/VideoHero";
 import { StatsBand } from "../sections/generic/StatsBand";
 import { NewsTeaser } from "../sections/generic/NewsTeaser";
+import { ProgramFinder } from "../sections/generic/ProgramFinder";
+import { CityMap } from "../sections/generic/CityMap";
 import { Hero as BtgHero } from "../sections/beyondTheGame/Hero";
 import { Path as BtgPath } from "../sections/beyondTheGame/Path";
 import { StagePicker as BtgStages } from "../sections/beyondTheGame/StagePicker";
@@ -283,6 +285,10 @@ function Section({ block }: { block: SectionBlock }) {
       return <StatsBand content={block.content} id={block.id} />;
     case "newsTeaser":
       return <NewsTeaser content={block.content} id={block.id} />;
+    case "programFinder":
+      return <ProgramFinder content={block.content} id={block.id} />;
+    case "cityMap":
+      return <CityMap content={block.content} id={block.id} />;
     case "legalDoc":
       return <LegalDoc id={block.id} content={block.content} />;
     case "linkCard":
