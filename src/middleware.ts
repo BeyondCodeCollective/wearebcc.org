@@ -17,6 +17,8 @@ const UNGATED_DECKS = new Set([BTG_DECK, INNOVATE_IT_DECK]);
 /** The bgc site (wearebgc.org). Its pages live under /bgc, in English only with no locale prefix. */
 function bgcRequest(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
+  // Merch is sold on the BGC shop, so /merch is a hop out. Only here, in the bgc branch: bcc has no /merch.
+  if (pathname === "/merch" || pathname === "/merch/") return NextResponse.redirect("https://shop.wearebgc.org/", 308);
   // Rewritten, not redirected: the address bar keeps the clean path. A bgc visitor never
   // reaches a bcc route, so /en/volunteer on this host is looked up as a bgc page and 404s.
   const url = new URL(`/bgc${pathname === "/" ? "" : pathname}${search}`, request.url);
