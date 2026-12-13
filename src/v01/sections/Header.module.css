@@ -119,7 +119,8 @@
 .logoImg {
   width: auto;
   max-width: 100%;
-  height: clamp(15px, 4.1vw, 22px);
+  /* A site with a taller mark (bgc's stacked logo) sets --header-logo-h. */
+  height: var(--header-logo-h, clamp(15px, 4.1vw, 22px));
 }
 
 .nav {

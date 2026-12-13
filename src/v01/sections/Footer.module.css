@@ -19,7 +19,7 @@
 }
 
 .logo {
-  width: 200px;
+  width: var(--footer-logo-w, 200px);
   max-width: 100%;
   height: auto;
 }
