@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
-import { fetchLxpEvents, forgetLastGood, parsePayload } from "./lxp-events.ts";
+import { coverUrl, fetchLxpEvents, forgetLastGood, parsePayload } from "./lxp-events.ts";
 
 const item = (over: Record<string, unknown> = {}) => ({
   slug: "lab",
@@ -64,5 +64,16 @@ describe("fetchLxpEvents", () => {
   it("drops items missing a title, slug or a real date and keeps the rest", () => {
     const events = parsePayload([item(), item({ title: "" }), item({ slug: null }), item({ starts_at: "soon" }), "junk", null], "bcc")!;
     assert.equal(events.length, 1);
+  });
+});
+
+describe("coverUrl", () => {
+  it("resolves a feed path against the feed host", () => {
+    assert.equal(coverUrl("/images/events/labs.jpg", "https://bccacademy.io"), "https://bccacademy.io/images/events/labs.jpg");
+  });
+  it("keeps an https address and drops anything else", () => {
+    assert.equal(coverUrl("https://cdn.example.com/a.jpg", "https://bccacademy.io"), "https://cdn.example.com/a.jpg");
+    assert.equal(coverUrl("//evil.example/a.jpg", "https://bccacademy.io"), null);
+    assert.equal(coverUrl(null, "https://bccacademy.io"), null);
   });
 });

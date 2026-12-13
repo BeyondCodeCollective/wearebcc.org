@@ -69,7 +69,8 @@
   color: var(--fg1);
 }
 
-.sticker {
+/* Doubled with .aside so it beats Sticker.module.css, which sets position: absolute at equal weight and wins on bundle order. */
+.aside .sticker {
   position: static;
   align-self: flex-end;
   width: 72px;
@@ -77,7 +78,7 @@
 }
 
 @media (min-width: 900px) {
-  .sticker {
+  .aside .sticker {
     width: clamp(96px, 8vw, 120px);
   }
 }

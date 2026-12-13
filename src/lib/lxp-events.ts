@@ -61,6 +61,14 @@ const REVALIDATE_SECONDS = 60;
 /** Where the feed is read from. Until a brand's learn host is live this stays the apex. */
 export const lxpBase = () => (process.env.LXP_BASE || DEFAULT_BASE).replace(/\/+$/, "");
 
+/** The feed sends cover images as paths on its own host. Resolve them there, never against this site. */
+export function coverUrl(value: string | null, base: string = lxpBase()): string | null {
+  if (!value) return null;
+  if (/^https:\/\//.test(value)) return value;
+  if (value.startsWith("/") && !value.startsWith("//")) return `${base}${value}`;
+  return null;
+}
+
 const text = (value: unknown): string | null => (typeof value === "string" && value.trim() ? value : null);
 const num = (value: unknown): number | null => (typeof value === "number" && Number.isFinite(value) ? value : null);
 
@@ -84,7 +92,7 @@ export function parseEvent(raw: unknown, brand: Brand): LxpEvent | undefined {
     categories: Array.isArray(item.categories) ? item.categories.filter((c): c is string => typeof c === "string") : [],
     age_min: num(item.age_min),
     age_max: num(item.age_max),
-    cover_image_url: text(item.cover_image_url),
+    cover_image_url: coverUrl(text(item.cover_image_url)),
     organizer_name: text(item.organizer_name),
     seats_left: num(item.seats_left),
     program: text(item.program),
