@@ -15,11 +15,11 @@ export function shortDate(iso: string): string {
   return Number.isNaN(d.getTime()) ? iso : dateFormat.format(d);
 }
 
-/** Shapes a real post for the v0.1 pages. */
-export function postCard(post: NewsPost): PostCard {
+/** Shapes a real post for the v0.1 pages. `base` is where its article lives when that is not /en/news (the bgc site: /news). */
+export function postCard(post: NewsPost, base?: string): PostCard {
   return {
     slug: post.slug,
-    href: articleRoute(post.slug),
+    href: base === undefined ? articleRoute(post.slug) : `${base}/${post.slug}`,
     dateTime: post.date,
     dateLabel: shortDate(post.date),
     category: post.category,

@@ -202,6 +202,7 @@ import type {
   ProgramsContent,
   SignupContent,
   SignupSentenceContent,
+  PageChrome,
   StickerRef,
   Surface,
   Timed,
@@ -1677,6 +1678,35 @@ function withFieldReadyLink(section: SectionBlock, feed: LxpEvent[]): SectionBlo
   } as SectionBlock;
 }
 
+/**
+ * A site's header and footer on their own, for routes that are not a Pages document (the bgc news list and
+ * articles). The same chrome loadPage puts on a page: the published globals, or the file chrome until the site has its own.
+ */
+export async function loadSiteChrome(site: Site, path = "/news"): Promise<PageChrome> {
+  const fallback: PageChrome = {
+    header: toLearnHeader({ ...siteHeader(), languages: [] }, site),
+    footer: toLearnFooter(siteFooter(), site),
+  };
+  try {
+    const payload = await cms();
+    if (!payload) return fallback;
+    const preview = await previewing();
+    const chrome = { where: { site: { equals: site } }, locale: "en" as const, fallbackLocale: "en" as const, depth: 1, limit: 1, draft: preview, context: { preview } };
+    const [headers, footers] = await Promise.all([payload.find({ collection: "headers", ...chrome }), payload.find({ collection: "footers", ...chrome })]);
+    const live = <T extends { _status?: string | null }>(doc: T | undefined) => (doc && (preview || doc._status !== "draft") ? doc : undefined);
+    const header = await withLogo(payload, live(headers.docs[0]), preview);
+    const footer = await withLogo(payload, live(footers.docs[0]), preview);
+    const place = { locale: "en" as const, path, locales: ["en" as const], site, navCurrent: "News" };
+    return {
+      header: toLearnHeader((header && headerFromCms(header, place)) ?? fallback.header, site),
+      footer: toLearnFooter((footer && footerFromCms(footer)) || fallback.footer, site),
+    };
+  } catch (error) {
+    console.warn(`Payload unavailable, the ${site} chrome falls back to the file content`, error);
+    return fallback;
+  }
+}
+
 export type LoadedPage = BlocksPageContent & { title: string; description?: string; locales: Locale[] };
 
 /**
@@ -1771,7 +1801,8 @@ export async function loadPage(slug: string, locale: Locale, site: Site = THIS_S
 function mediaPath(media: number | Media | null | undefined): { src: string; alt: string } | undefined {
   if (!media || typeof media === "number") return undefined;
   if (media._status === "draft" && !media.url) return undefined;
-  const fromRepo = media.source && media.filename && media.source.split("/").pop() === media.filename;
+  // Only a public path ("/images/...") is a repo file; a tag like bgc/<file> or live-import:<file> names an upload, served from the CMS.
+  const fromRepo = media.source?.startsWith("/") && media.filename && media.source.split("/").pop() === media.filename;
   const src = fromRepo ? media.source : media.url;
   return src ? { src, alt: media.alt ?? "" } : undefined;
 }
