@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
 import { SITE_COOKIE, isProductionHost, siteFromHost } from "./lib/site-host";
+import { isSiteEventsPath, learnEventsUrl } from "./lib/lxp-events";
 
 const intlMiddleware = createMiddleware(routing);
 
@@ -29,6 +30,10 @@ export default function middleware(request: NextRequest) {
   const asked = request.nextUrl.searchParams.get("site");
   const switching = !isProductionHost(host ?? "") && (asked === "bgc" || asked === "bcc");
   const site = siteFromHost(host, switching ? asked : request.cookies.get(SITE_COOKIE)?.value);
+  // Events live in the LXP: this site has no events page, only a permanent hop to the brand's.
+  if (isSiteEventsPath(request.nextUrl.pathname)) {
+    return NextResponse.redirect(learnEventsUrl(site === "bgc" || (switching && asked === "bgc") ? "bgc" : "bcc"), 308);
+  }
   if (site === "bgc" || (switching && asked === "bgc")) {
     const response = bgcRequest(request);
     if (switching) response.cookies.set(SITE_COOKIE, "bgc", { path: "/", sameSite: "lax" });
@@ -58,6 +63,11 @@ export default function middleware(request: NextRequest) {
   // Instagram link-in-bio landing page (static), shared as /join; /ig is the short link.
   if (bare === "/join") {
     return NextResponse.rewrite(new URL("/join/index.html", request.url));
+  }
+  // Board Q4 page (static, public/board-q4). Redirected to the file, not
+  // rewritten: its images use relative paths, which only resolve from /board-q4/.
+  if (bare === "/board-q4") {
+    return NextResponse.redirect(new URL("/board-q4/index.html", request.url));
   }
   if (bare === "/ig") {
     return NextResponse.redirect(

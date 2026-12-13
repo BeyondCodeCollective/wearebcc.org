@@ -14,7 +14,7 @@ import Image from "next/image";
  */
 
 export const metadata: Metadata = {
-  title: "Scan to see our work — Beyond Code Collective",
+  title: "Scan to see our work | Beyond Code Collective",
   robots: { index: false, follow: false },
 };
 

@@ -25,7 +25,15 @@ export function Glance({ content, now }: Props) {
         {items.map((item) => (
           <li key={item.label} className={s.item}>
             <span className={cx(p.mono, s.label)}>{item.label}</span>
-            <span className={cx(p.display, s.value)}>{item.value}</span>
+            <span className={cx(p.display, s.value)}>
+              {item.href ? (
+                <a href={item.href} className={s.link}>
+                  {item.value}
+                </a>
+              ) : (
+                item.value
+              )}
+            </span>
             {item.note && <span className={cx(p.mono, s.note)}>{item.note}</span>}
           </li>
         ))}

@@ -23,7 +23,7 @@ export const beyondTheGame: BeyondTheGamePageContent = {
       strong: "Beyond the Game",
       rest: " helps athletes move into tech careers when they leave their sport. Free certifications, career coaching, and people who have made the same move.",
     },
-    primary: { label: "Tell me when the next cohort opens", href: signupFor("beyond-the-game") },
+    primary: { label: "See what’s coming up", href: "#upcoming" },
     secondary: { label: "How it works", href: "#path" },
     // The design's two photos are files the design tool could not export, so there is no image yet.
     then: { caption: "Then: the team, the schedule, the work." },
@@ -37,9 +37,55 @@ export const beyondTheGame: BeyondTheGamePageContent = {
       { label: "Length", value: "3 months" },
       { label: "Pace", value: "Part-time" },
       {
-        label: "Next cohort",
-        // The design's February 2026 has passed. No date until the team confirms one (2026-12-05).
-        value: "Dates to be announced",
+        label: "Next up",
+        // No dates until the team confirms them. Quarters come from the roadmap.
+        value: "Q1 2027",
+        href: "#upcoming",
+      },
+    ],
+  },
+
+  upcoming: {
+    eyebrow: "Opening in 2027",
+    headline: ["What’s", "coming up."],
+    intro: "Programs opening in 2027. Everyone starts with AI Fluency, then picks a Lab. Save your spot now on the apply form below.",
+    groups: [
+      {
+        quarter: "Q1 2027",
+        label: "Opening in the first quarter of 2027",
+        programs: [
+          {
+            key: "ai-fluency",
+            name: "AI Fluency",
+            summary: "You know the basics of AI and you get into live office hours.",
+            detail: "A short self-paced course and a quiz, then office hours with our team. Everyone starts here.",
+            cta: { label: "Save my spot", href: "#apply" },
+          },
+          {
+            key: "workflow-automation",
+            name: "AI Workflow Automation Lab",
+            summary: "You build one AI workflow that you can use in your job.",
+            cta: { label: "Save my spot", href: "#apply" },
+          },
+          {
+            key: "business-101",
+            name: "Business 101 Lab",
+            summary: "You leave with a business idea you have tested.",
+            cta: { label: "Save my spot", href: "#apply" },
+          },
+        ],
+      },
+      {
+        quarter: "Q2 2027",
+        label: "Opening in the second quarter of 2027",
+        programs: [
+          {
+            key: "ai-marketing",
+            name: "AI for Marketing Lab",
+            summary: "You make a real post with AI and learn how you did it.",
+            cta: { label: "Save my spot", href: "#apply" },
+          },
+        ],
       },
     ],
   },
@@ -49,21 +95,21 @@ export const beyondTheGame: BeyondTheGamePageContent = {
     intro: "Every athlete leaves the game at a different moment. Pick yours to see where to start.",
     groupLabel: "Where are you in your transition",
     startLabel: "Start with",
-    cta: { label: "Tell me when it opens", href: signupFor("beyond-the-game") },
+    cta: { label: "Save my spot", href: "#apply" },
     stages: [
       {
         key: "competing",
         label: "Still competing",
         head: "Start now, around training.",
-        body: "Part-time sessions fit a training schedule. Begin with one free Beyond Lab, then join a 4-week AI Fundamentals cohort to learn the basics.",
-        start: "A Beyond Lab, then Tech+",
+        body: "Part-time sessions fit a training schedule. Begin with AI Fluency, a short self-paced course, then pick a Lab that fits your week.",
+        start: "AI Fluency, then a Lab",
       },
       {
         key: "finished",
         label: "Just finished",
         head: "Use the structure you’re used to.",
-        body: "The end of a career can leave a gap in your week. A cohort gives you a schedule, a group, and a clear goal while you plan what’s next.",
-        start: "The next cohort, start to finish",
+        body: "The end of a career can leave a gap in your week. A program gives you a schedule, a group, and a clear goal while you plan what’s next.",
+        start: "AI Fluency, then a Lab",
       },
       {
         key: "yearsout",
@@ -76,26 +122,24 @@ export const beyondTheGame: BeyondTheGamePageContent = {
   },
 
   path: {
-    headline: ["One path,", "four steps."],
-    intro: "Start with a single free session. Go as far as you want.",
-    diagramLabel: "Four steps along one path: try it, get the basics, join Field Ready, start your own",
+    headline: ["One path,", "three steps."],
+    intro: "Start with AI Fluency. Go as far as you want.",
+    diagramLabel: "Three steps along one path: learn the basics, build something in a Lab, join Field Ready",
     steps: [
-      { kicker: "Try it", title: "A free Beyond Lab", body: "One 90-minute session to see if tech fits you." },
       {
         kicker: "Get the basics",
-        title: "A 4-week AI Fundamentals cohort",
-        body: "Four weeks to learn the basics, with an instructor beside you.",
+        title: "AI Fluency",
+        body: "A short self-paced course and a quiz, then live office hours. Everyone starts here.",
+      },
+      {
+        kicker: "Build something",
+        title: "Pick a Lab",
+        body: "Make one thing that is yours: an AI workflow, a business idea you have tested, or a marketing post.",
       },
       {
         kicker: "Join Field Ready",
         title: "FIELD READY + MINDSET COACHING",
         body: "Then join Field Ready, an 8-week program that furthers your tech skills, alongside Mindset coaching tailored for your transition from athlete to technologist.",
-      },
-      {
-        kicker: "Start your own",
-        title: "Entrepreneurship track",
-        body: "For athletes who want to build a business. Coming March 2027.",
-        upcoming: true,
       },
     ],
   },
@@ -176,7 +220,7 @@ export const beyondTheGame: BeyondTheGamePageContent = {
       },
       {
         question: "Can I start while I’m still competing?",
-        answer: "Yes. Sessions are part-time and fit around a training schedule. Start with one free Beyond Lab, then join a 4-week AI Fundamentals cohort.",
+        answer: "Yes. Sessions are part-time and fit around a training schedule. Start with AI Fluency, a short self-paced course, then pick a Lab.",
       },
       {
         question: "What does it cost?",
@@ -191,12 +235,12 @@ export const beyondTheGame: BeyondTheGamePageContent = {
 
   apply: {
     headline: ["Your next", "chapter."],
-    body: "Add your name and email and we will write to you when the next cohort opens.",
+    body: "Add your name and email to save your spot.",
     aside: {
-      title: "Next cohort",
-      // The design also has "[Date TBC]" above this line. It is left out until there is a date.
+      title: "Labs start Q1 2027",
+      // No exact dates until the team confirms them.
       meta: "Free · Part-time",
-      cta: { label: "Tell me when it opens", href: signupFor("beyond-the-game") },
+      cta: { label: "Save my spot", href: signupFor("beyond-the-game") },
     },
     sponsor: {
       strong: "Leagues, teams, and athletic departments",

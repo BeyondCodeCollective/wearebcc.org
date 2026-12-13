@@ -40,7 +40,7 @@ export const PILLARS = [
   {
     title: "Adaptive Programming",
     description:
-      "Curriculum that evolves with the industry — adjusting content, delivery, and outcomes to match where learners and employers are headed.",
+      "Curriculum that evolves with the industry, adjusting content, delivery, and outcomes to match where learners and employers are headed.",
   },
 ] as const;
 
@@ -52,9 +52,9 @@ export const INITIATIVES = [
     contact: "partnerships@wearebcc.org",
   },
   {
-    title: "The Forge",
+    title: "Beyond Centers",
     description:
-      "Place-based hubs blending tech education, workforce development, and community engagement for learners of all ages — from K-12 to adults looking to upskill or pivot into tech careers.",
+      "Place-based hubs blending tech education, workforce development, and community engagement for learners of all ages, from K-12 to adults looking to upskill or pivot into tech careers.",
     contact: "partnerships@wearebcc.org",
     quizUrl: "https://bcc-guidance-quiz.vercel.app/",
   },
@@ -112,12 +112,12 @@ export const RESOURCES = [
   {
     title: "Beyond Code Collective One-Pager",
     description:
-      "An overview of Beyond Code Collective — mission, initiatives, and how to get involved.",
+      "An overview of Beyond Code Collective: mission, initiatives, and how to get involved.",
     type: "PDF" as const,
     href: "/resources/Beyond-Code-Collective-One-Pager.pdf",
   },
   {
-    title: "The Forge Overview",
+    title: "Beyond Centers Overview",
     description:
       "Details on our place-based tech hubs blending education, workforce development, and community engagement.",
     type: "LINK" as const,
@@ -141,7 +141,7 @@ export const TEAM_LEADERSHIP = [
   },
   {
     name: "Jihan Johnston-McGlotten",
-    role: "Managing Director, The Forge",
+    role: "Managing Director, Beyond Centers",
     bio: "jihanJohnstonMcGlotten",
     image: "/images/council/jihan-johnston-mcglotten-v2.png",
   },

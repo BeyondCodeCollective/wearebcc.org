@@ -321,6 +321,7 @@ export interface Media {
    * The repo file a seeded upload came from.
    */
   source?: string | null;
+  _objectKey?: string | null;
   /**
    * Leave empty only for a decorative image.
    */
@@ -6923,6 +6924,7 @@ export interface NewsSelect<T extends boolean = true> {
 export interface MediaSelect<T extends boolean = true> {
   brand?: T;
   source?: T;
+  _objectKey?: T;
   alt?: T;
   updatedAt?: T;
   createdAt?: T;

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Who gets to build, and how communities lead.",
     description:
-      "Cristina Mancini at Theo x Tech 2026 — Black Girls CODE x Beyond Code Collective.",
+      "Cristina Mancini at Theo x Tech 2026, Black Girls CODE x Beyond Code Collective.",
     url: "https://www.wearebcc.org/en/theo-tech",
     siteName: "Beyond Code Collective",
     type: "website",

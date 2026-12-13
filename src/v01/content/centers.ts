@@ -44,7 +44,7 @@ export const centers: CentersPageContent = {
         name: "Los Angeles",
         status: "soon",
         statusLabel: "Soon",
-        detail: "Not open yet. The opening date is still to be announced.",
+        detail: "Not open yet. We will share the opening date once it is set.",
         link: { label: "Tell me when it opens", href: "#join" },
       },
       {
@@ -52,7 +52,7 @@ export const centers: CentersPageContent = {
         status: "soon",
         statusLabel: "Soon",
         detail:
-          "Not open yet. The opening date is still to be announced. Until then we hold sessions in New York with Hudson Guild.",
+          "Not open yet. We will share the opening date once it is set. Until then we hold sessions in New York with Hudson Guild.",
         link: { label: "See New York sessions", href: routes.events },
       },
     ],

@@ -79,7 +79,7 @@ export function Founder() {
                 className="mt-3 block not-italic font-mono text-xs tracking-wider text-electric-green"
                 style={{ fontFamily: "var(--font-mono)" }}
               >
-                — {t("quoteAttribution")}
+                {t("quoteAttribution")}
               </cite>
             </blockquote>
 

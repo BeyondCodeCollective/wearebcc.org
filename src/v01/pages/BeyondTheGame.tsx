@@ -3,6 +3,7 @@ import { Apply } from "../sections/beyondTheGame/Apply";
 import { Glance } from "../sections/beyondTheGame/Glance";
 import { Hero } from "../sections/beyondTheGame/Hero";
 import { Path } from "../sections/beyondTheGame/Path";
+import { Upcoming } from "../sections/beyondTheGame/Upcoming";
 import { StagePicker } from "../sections/beyondTheGame/StagePicker";
 import { Story } from "../sections/beyondTheGame/Story";
 import { Team } from "../sections/beyondTheGame/Team";
@@ -21,6 +22,7 @@ export function BeyondTheGamePage({ content }: Props) {
     <PageShell header={content.header} footer={content.footer} className={s.page}>
       <Hero content={content.hero} />
       <Glance content={content.glance} now={RENDERED_AT} />
+      <Upcoming id="upcoming" content={content.upcoming} />
       <StagePicker id="stage" content={content.stages} />
       <Path id="path" content={content.path} />
       <Story id="proof" content={content.story} />

@@ -348,7 +348,7 @@ src/
     about.tsx                — Three pillars section
     audience.tsx             — Persona cards section
     stats.tsx                — Animated statistics
-    initiatives.tsx          — The Forge, Catalysts, Code Along
+    initiatives.tsx          — Beyond Centers, Catalysts, Code Along
     testimonials.tsx         — Carousel with AnimatePresence
     founder.tsx              — Cristina Mancini + press logos
     resources.tsx            — Video + downloads
@@ -414,7 +414,7 @@ Forbes, CNBC, Essence, Fast Company, Mashable, Black Enterprise — all with pub
 2. Instagram and LinkedIn social links in footer (currently `href="#"`)
 3. SMS/text messaging for quiz results (requires Mailchimp SMS or Twilio integration)
 4. Salesforce CRM integration (log quiz leads + results into Salesforce contacts)
-5. The Forge Overview PDF may not be in `public/resources/` — verify before launch
+5. Beyond Centers Overview PDF may not be in `public/resources/` — verify before launch
 6. Spanish versions of downloadable PDFs (future deliverable)
 7. Course catalog CTA URLs (currently placeholder `"/"` and `"#"`) — need real BCC enrollment links
 8. Parental consent mechanism for 7-17 quiz track

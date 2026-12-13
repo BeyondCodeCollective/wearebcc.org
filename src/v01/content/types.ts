@@ -61,6 +61,8 @@ export type LanguageLink = {
 };
 
 export type HeaderContent = {
+  /** Sign in to the LXP, on the brand's learn host. Set in code per site, not by the CMS. */
+  signIn?: LinkRef;
   strip: string[];
   logo: { src: string; width: number; height: number };
   homeLabel: string;
@@ -163,7 +165,7 @@ export type HomeEvent = Timed & {
   tags: EventTag[];
   /** The bracketed labels from the design. Shown only when an event has no facts. */
   meta: string[];
-  /** Plain answers to when, where and who it is for. Say "to be confirmed" where a fact is missing. */
+  /** Plain answers to when, where and who it is for. Leave out a fact that is not known yet. */
   facts?: EventFact[];
   /** Replaces the weekday and date drawn from startsAt. */
   dateLabel?: { eyebrow: string; value: string };

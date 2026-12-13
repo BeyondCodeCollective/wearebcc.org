@@ -46,7 +46,7 @@ export default function RanchoCordovaDeck() {
     <div className="flex h-screen flex-col bg-true-black">
       <iframe
         src="/decks/rancho-cordova.html"
-        title="Beyond Code Collective — A Beyond Code Center in Rancho Cordova"
+        title="Beyond Code Collective: A Beyond Code Center in Rancho Cordova"
         className="h-full w-full flex-1 border-0"
       />
     </div>

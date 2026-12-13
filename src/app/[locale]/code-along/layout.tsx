@@ -10,7 +10,7 @@ export async function generateMetadata({
   return {
   title: "Code Along Beyond: Music | Beyond Code Collective",
   description:
-    "Code Along Beyond: Music — Beyond Code Collective's free YouTube coding series, with support from Apple. New episodes weekly: one music playlist app, built from scratch.",
+    "Code Along Beyond: Music, Beyond Code Collective's free YouTube coding series, with support from Apple. New episodes weekly: one music playlist app, built from scratch.",
   openGraph: {
     title: "Code Along Beyond: Music",
     description:

@@ -40,6 +40,21 @@ export const Media: CollectionConfig = {
       admin: { readOnly: true, description: "The repo file a seeded upload came from." },
     },
     {
+      // The Vercel Blob adapter adds this column only while PAYLOAD_READ_WRITE_TOKEN is set. Declared here so
+      // the schema is the same with or without the token, and migrations generated locally never drop it.
+      // Same shape as the adapter's own field, which replaces this one when the adapter is on.
+      name: "_objectKey",
+      type: "text",
+      admin: {
+        disableBulkEdit: true,
+        disableGroupBy: true,
+        disableListColumn: true,
+        disableListFilter: true,
+        hidden: true,
+        readOnly: true,
+      },
+    },
+    {
       name: "alt",
       type: "text",
       admin: { description: "Leave empty only for a decorative image." },

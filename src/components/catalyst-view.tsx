@@ -727,8 +727,8 @@ export function CatalystView({ content }: { content: CatalystPageContent }) {
                     openContact({
                       segment:
                         i === 0
-                          ? "Catalyst — Hire Grads"
-                          : "Catalyst — Partner Access",
+                          ? "Catalyst: Hire Grads"
+                          : "Catalyst: Partner Access",
                       prefillMessage: t(`employers.cards.${i}.prefill`),
                     })
                   }

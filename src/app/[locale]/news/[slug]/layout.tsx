@@ -4,9 +4,16 @@ import { getMessages } from "next-intl/server";
 import { normalizeNews, type NewsPost } from "@/lib/news";
 import { newsPosts } from "@/v01/lib/cms";
 
-/** English reads the CMS (falling back to the messages), as the v0.1 page does; Spanish keeps the messages, as its legacy page does. */
+/** English reads the CMS (falling back to the messages), as the v0.1 page does; Spanish keeps the messages, with English posts added where it has none. */
 async function postsFor(locale: string, raw: unknown): Promise<NewsPost[]> {
-  return locale === "en" ? newsPosts("en", raw, { includeDrafts: true }) : normalizeNews(raw, { includeDrafts: true });
+  if (locale === "en") return newsPosts("en", raw, { includeDrafts: true });
+  // A post with no Spanish version is served in English inside the Spanish page (see v01/i18n/news.ts),
+  // so its title and description come from the English post rather than the generic site title.
+  const spanish = normalizeNews(raw, { includeDrafts: true });
+  const english = (await getMessages({ locale: "en" })) as { news?: { items?: unknown } };
+  const have = new Set(spanish.map((post) => post.slug));
+  const fallback = await newsPosts("en", english.news?.items, { includeDrafts: true });
+  return [...spanish, ...fallback.filter((post) => !have.has(post.slug))];
 }
 
 const SITE_URL = "https://www.wearebcc.org";
@@ -23,7 +30,7 @@ export async function generateMetadata({
   const posts = await postsFor(locale, messages.news?.items);
   const post = posts.find((p) => p.slug === slug);
   // Drafts answer 404, so they get no title, description or OG tags
-  // either — otherwise the not-found page still advertises the piece.
+  // either, otherwise the not-found page still advertises the piece.
   if (!post || post.draft) return {};
 
   const image = post.image.startsWith("http")
@@ -62,7 +69,7 @@ export async function generateMetadata({
 
 /**
  * Article schema. Gives Google the headline, date, image and — for bylined
- * posts — the author as a Person, which is what connects a writer's name to
+ * posts: the author as a Person, which is what connects a writer's name to
  * the piece in search results.
  */
 export default async function NewsArticleLayout({

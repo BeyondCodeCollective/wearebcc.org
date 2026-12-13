@@ -16,7 +16,7 @@ import { dayLabel, isUpcoming } from "../lib/time";
 type Entry = { context: SignupContext; headline: string; choice: string };
 
 const EVENT_NOTE =
-  "Add your name and email and we will send you the details for this session, including anything still to be confirmed.";
+  "Add your name and email and we will send you the details for this session, including the start time and where to go.";
 
 const beyondReadyFacts: EventFact[] =
   home.events.events.find((event) => event.id === "beyond-ready-2027-01")?.facts ?? [];
@@ -40,7 +40,7 @@ const programs: Record<string, Entry> = {
       title: "Beyond the Game",
       facts: [
         { label: "For", value: "Athletes moving into tech" },
-        { label: "Starts", value: "Next cohort dates to be announced" },
+        { label: "Starts", value: "Next cohort dates coming soon" },
         { label: "Cost", value: "Free" },
       ],
       note: "Add your name and email and we will write to you when the next cohort opens.",
@@ -54,7 +54,7 @@ const programs: Record<string, Entry> = {
       title: "Beyond the Music",
       facts: [
         { label: "For", value: "Artists, creatives and executives in entertainment" },
-        { label: "Starts", value: "Next cohort dates to be announced" },
+        { label: "Starts", value: "Next cohort dates coming soon" },
         { label: "Cost", value: "Free" },
       ],
       note: "Add your name and email and we will write to you when the next cohort opens.",

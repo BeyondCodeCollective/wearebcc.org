@@ -120,7 +120,7 @@ export function TeamView({ content }: { content: TeamPageContent }) {
                   className="mt-3 block not-italic font-mono text-xs tracking-wider text-cobalt"
                   style={{ fontFamily: "var(--font-mono)" }}
                 >
-                  — {founder.quoteAttribution}
+                  {founder.quoteAttribution}
                 </cite>
               </blockquote>
 
@@ -253,7 +253,7 @@ export function TeamView({ content }: { content: TeamPageContent }) {
                 <div className="relative aspect-square w-full overflow-hidden shadow-sm transition-shadow duration-300 group-hover:shadow-md">
                   <Image
                     src={member.image}
-                    alt={`${member.name}, ${member.org} — Tech Futures National Council`}
+                    alt={`${member.name}, ${member.org}, Tech Futures National Council`}
                     fill
                     className="object-cover object-[center_20%] transition-transform duration-500 group-hover:scale-[1.02]"
                     sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
@@ -289,7 +289,7 @@ export function TeamView({ content }: { content: TeamPageContent }) {
                 <div className="relative aspect-square w-full overflow-hidden shadow-sm transition-shadow duration-300 group-hover:shadow-md">
                   <Image
                     src={member.image}
-                    alt={`${member.name}, ${member.org} — Tech Futures National Council`}
+                    alt={`${member.name}, ${member.org}, Tech Futures National Council`}
                     fill
                     className="object-cover object-[center_20%] transition-transform duration-500 group-hover:scale-[1.02]"
                     sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"

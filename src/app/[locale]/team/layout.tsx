@@ -13,8 +13,8 @@ export async function generateMetadata({
 
   return {
     title: isEs
-      ? "Cristina Mancini y el equipo — Beyond Code Collective"
-      : "Cristina Mancini & Team — Beyond Code Collective",
+      ? "Cristina Mancini y el equipo | Beyond Code Collective"
+      : "Cristina Mancini & Team | Beyond Code Collective",
     description: isEs
       ? "Conoce a Cristina Mancini, fundadora y CEO de Beyond Code Collective (BCC), y al equipo de liderazgo que construye oportunidad intergeneracional en tecnología."
       : "Meet Cristina Mancini, Founder & CEO of Beyond Code Collective (BCC), and the leadership team building intergenerational opportunity in tech.",
@@ -27,8 +27,8 @@ export async function generateMetadata({
     },
     openGraph: {
       title: isEs
-        ? "Cristina Mancini y el equipo — Beyond Code Collective"
-        : "Cristina Mancini & Team — Beyond Code Collective",
+        ? "Cristina Mancini y el equipo | Beyond Code Collective"
+        : "Cristina Mancini & Team | Beyond Code Collective",
       url: `${BASE}/${locale}/team`,
       images: [
         {

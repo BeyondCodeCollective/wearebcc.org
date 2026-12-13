@@ -301,7 +301,7 @@ export async function POST(request: NextRequest) {
       // Loud and specific: this is a broken deployment, not a bad input, and
       // it will keep failing for every visitor until someone rotates the key.
       console.error(
-        `MAILCHIMP_CREDENTIALS_INVALID kind=${kind} — every subscribe request is failing. ` +
+        `MAILCHIMP_CREDENTIALS_INVALID kind=${kind}, every subscribe request is failing. ` +
           `Rotate MAILCHIMP_API_KEY and confirm MAILCHIMP_SERVER_PREFIX matches its suffix. ` +
           `Leads are still being captured in the subscribers table.`,
         error,

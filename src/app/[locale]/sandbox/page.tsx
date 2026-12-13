@@ -83,7 +83,7 @@ function getEntries(): Entry[] {
     });
 }
 
-const TITLE = "BCC Sandbox — Works in progress";
+const TITLE = "BCC Sandbox: Works in progress";
 const DESCRIPTION =
   "Diagrams, drafts, and explorations shared for feedback. Not the finished thing.";
 
@@ -162,7 +162,7 @@ export default function SandboxPage() {
           className="mt-12 font-mono text-xs uppercase tracking-wider text-grey-3"
           style={{ fontFamily: "var(--font-mono)" }}
         >
-          Unlisted — share the link, not search. wearebcc.org
+          Unlisted. Share the link, not search. wearebcc.org
         </p>
       </div>
     </main>
