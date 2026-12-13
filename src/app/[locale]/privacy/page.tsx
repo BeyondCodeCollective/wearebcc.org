@@ -11,10 +11,12 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
+  const es = locale === "es";
   return {
-  title: "Privacy Notice — Beyond Code Collective",
-  description:
-    "Beyond Code Collective Privacy Notice. Learn how we collect, use, and protect your personal information.",
+  title: `${es ? "Aviso de privacidad" : "Privacy Notice"} | Beyond Code Collective`,
+  description: es
+    ? "Aviso de privacidad de Beyond Code Collective. Conoce cómo recopilamos, usamos y protegemos tu información personal."
+    : "Beyond Code Collective Privacy Notice. Learn how we collect, use, and protect your personal information.",
     alternates: pageAlternates(locale, "/privacy"),
   };
 }

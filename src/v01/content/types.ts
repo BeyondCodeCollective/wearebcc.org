@@ -163,7 +163,7 @@ export type HomeEvent = Timed & {
   tags: EventTag[];
   /** The bracketed labels from the design. Shown only when an event has no facts. */
   meta: string[];
-  /** Plain answers to when, where and who it is for. Say "to be confirmed" where a fact is missing. */
+  /** Plain answers to when, where and who it is for. Leave out a fact that is not known yet. */
   facts?: EventFact[];
   /** Replaces the weekday and date drawn from startsAt. */
   dateLabel?: { eyebrow: string; value: string };

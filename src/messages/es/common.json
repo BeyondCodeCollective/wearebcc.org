@@ -5,7 +5,7 @@
     "team": "Equipo",
     "initiatives": "Iniciativas",
     "catalyst": "Beyond Catalyst",
-    "theForge": "Beyond Code Centers",
+    "theForge": "Beyond Centers",
     "afterTheGame": "Beyond The Game",
     "news": "Noticias",
     "impactReport": "Informe de Impacto",
@@ -114,7 +114,7 @@
     "badge": "Catalyst · Cohorte de Ciberseguridad",
     "heroHeadline1": "CONTRATA",
     "heroHeadline2": "TALENTO LISTO.",
-    "heroText": "Una cohorte de talento en ciberseguridad certificado, evaluado y listo para trabajar — disponible para entrevistas este octubre.",
+    "heroText": "Una cohorte de talento en ciberseguridad certificado, evaluado y listo para trabajar, disponible para entrevistas este octubre.",
     "heroImageAlt": "Cohorte de Beyond Code Catalyst colaborando",
     "talkCta": "Habla Con Nuestro Equipo",
     "stats": [
@@ -146,7 +146,7 @@
     "whoText2": "No es talento sin experiencia. Traen carreras reales en administración de sistemas, automatización de QA, liderazgo de TI y auditoría gubernamental mientras hacen su transición a la tecnología.",
     "proofLabel": "Pruebas, No Promesas",
     "proofHeadline": "YA HICIERON EL TRABAJO",
-    "proofText": "Cada graduado completa una simulación de analista SOC — clasificando alertas reales en un laboratorio SIEM, identificando la amenaza y redactando un informe de incidente. Es lo más cercano a un flujo de trabajo SOC de nivel inicial, y puedes verlo antes de entrevistar.",
+    "proofText": "Cada graduado completa una simulación de analista SOC, clasificando alertas reales en un laboratorio SIEM, identificando la amenaza y redactando un informe de incidente. Es lo más cercano a un flujo de trabajo SOC de nivel inicial, y puedes verlo antes de entrevistar.",
     "whyLabel": "[ Por Qué el Talento Catalyst ]",
     "whyHeadline1": "POR QUÉ",
     "whyHeadline2": "FUNCIONA EL MODELO",
@@ -154,7 +154,7 @@
       {
         "n": "01",
         "title": "CREDENCIALES ACUMULADAS",
-        "text": "Tech+, Network+ y Security+ — pruebas reconocidas por la industria que se acumulan, no un certificado único de bootcamp."
+        "text": "Tech+, Network+ y Security+, pruebas reconocidas por la industria que se acumulan, no un certificado único de bootcamp."
       },
       {
         "n": "02",
@@ -179,22 +179,22 @@
       {
         "track": "Ruta · Operaciones",
         "title": "ANALISTA SOC I",
-        "text": "Operaciones de seguridad, monitoreo SIEM y clasificación de alertas — respaldado directamente por el capstone de la cohorte. Varios candidatos nombran el trabajo SOC como su meta clara."
+        "text": "Operaciones de seguridad, monitoreo SIEM y clasificación de alertas, respaldado directamente por el capstone de la cohorte. Varios candidatos nombran el trabajo SOC como su meta clara."
       },
       {
         "track": "Ruta · Fundamentos",
         "title": "SOPORTE DE TI Y MESA DE AYUDA",
-        "text": "Mesa de servicio, soporte de escritorio y soporte técnico — la vía de entrada comprobada para candidatos con Network+/Tech+ y sólida experiencia transferible."
+        "text": "Mesa de servicio, soporte de escritorio y soporte técnico, la vía de entrada comprobada para candidatos con Network+/Tech+ y sólida experiencia transferible."
       },
       {
         "track": "Ruta · Gobernanza",
         "title": "GRC Y CUMPLIMIENTO",
-        "text": "Gobernanza, riesgo, auditoría de TI y análisis de cumplimiento — un encaje natural para candidatos que vienen de auditoría, administración de Salesforce y operaciones."
+        "text": "Gobernanza, riesgo, auditoría de TI y análisis de cumplimiento, un encaje natural para candidatos que vienen de auditoría, administración de Salesforce y operaciones."
       },
       {
         "track": "Ruta · Nube y Automatización",
         "title": "SEGURIDAD EN LA NUBE Y AUTOMATIZACIÓN",
-        "text": "Roles de nivel inicial en seguridad de nube y adyacentes a DevSecOps — incluyendo una ingeniera de automatización de QA en transición hacia la automatización de seguridad."
+        "text": "Roles de nivel inicial en seguridad de nube y adyacentes a DevSecOps, incluyendo una ingeniera de automatización de QA en transición hacia la automatización de seguridad."
       }
     ],
     "caliberLabel": "[ Un Vistazo a la Sala ]",
@@ -203,7 +203,7 @@
     "caliber": [
       {
         "tag": "SOC · Forense",
-        "text": "Estudiante de maestría en ciberseguridad, con dominio de ServiceNow, Wireshark y Azure — enfocado en roles de SOC y forense digital."
+        "text": "Estudiante de maestría en ciberseguridad, con dominio de ServiceNow, Wireshark y Azure, enfocado en roles de SOC y forense digital."
       },
       {
         "tag": "Ruta de Liderazgo en Seguridad",
@@ -219,7 +219,7 @@
       },
       {
         "tag": "Operaciones de Seguridad",
-        "text": "Veterano de TI militar que busca continuar en TI y operaciones de seguridad — un participante recurrente y de alto compromiso."
+        "text": "Veterano de TI militar que busca continuar en TI y operaciones de seguridad, un participante recurrente y de alto compromiso."
       },
       {
         "tag": "SOC · SIEM · GRC",
@@ -228,7 +228,7 @@
     ],
     "caliberNote": "Perfiles anonimizados de la cohorte confirmada. Los perfiles completos de candidatos se comparten con socios de contratación comprometidos.",
     "stepsLabel": "[ Cómo Funciona la Alianza ]",
-    "stepsHeadline1": "TRES FORMAS DE ENTRAR —",
+    "stepsHeadline1": "TRES FORMAS DE ENTRAR:",
     "stepsHeadline2": "EMPIEZA DONDE QUIERAS",
     "steps": [
       {
@@ -249,7 +249,7 @@
     ],
     "aboutLabel": "[ Sobre Beyond Code ]",
     "aboutText1": "Beyond Code Collective es una organización sin fines de lucro que cierra la brecha entre la inspiración, la formación y el empleo en tecnología. Conectamos al talento con educación accesible, oportunidades prácticas para construir con tecnologías emergentes y caminos claros para lanzar y hacer crecer carreras significativas.",
-    "aboutText2": "Diseñado para participantes de todas las edades y orígenes, Beyond Code prepara a las personas para prosperar en un mundo impulsado por la tecnología y lograr movilidad profesional duradera. Catalyst es nuestro programa insignia de fuerza laboral para adultos — combinando habilidades técnicas relevantes para el mercado con coaching de mentalidad duradera, alianzas con empleadores y comunidad.",
+    "aboutText2": "Diseñado para participantes de todas las edades y orígenes, Beyond Code prepara a las personas para prosperar en un mundo impulsado por la tecnología y lograr movilidad profesional duradera. Catalyst es nuestro programa insignia de fuerza laboral para adultos, combinando habilidades técnicas relevantes para el mercado con coaching de mentalidad duradera, alianzas con empleadores y comunidad.",
     "quoteText": "La gente pregunta qué es Catalyst. Es nuestra respuesta a la pregunta del human-in-the-loop, porque las personas en el circuito no son relleno, son motores de rendimiento.",
     "quoteAttribution": "Cristina Mancini · Fundadora y CEO, Beyond Code Collective",
     "ctaHeadline1": "CONOCE AL TALENTO ESTE VERANO.",
@@ -268,7 +268,7 @@
     "videoHeadline1": "HISTORIAS REALES,",
     "videoHeadline2": "IMPACTO REAL",
     "videoDescription": "Escucha directamente a atletas que están construyendo su próximo capítulo a través de Beyond The Game. La transición no tiene que ser un viaje en solitario.",
-    "quoteText": "Les pido a mis muchachos que crean que pueden empezar de nuevo. No podría pedírselo si no lo hubiera hecho yo mismo — las mismas clases, los mismos exámenes, las mismas noches largas. El deporte me enseñó a prepararme; Kobie me mostró para qué prepararme.",
+    "quoteText": "Les pido a mis muchachos que crean que pueden empezar de nuevo. No podría pedírselo si no lo hubiera hecho yo mismo, las mismas clases, los mismos exámenes, las mismas noches largas. El deporte me enseñó a prepararme; Kobie me mostró para qué prepararme.",
     "quoteAuthor": "Ramon Clemente",
     "quoteRole": "LÍDER DE BEYOND THE GAME · CERTIFICADO TECH+ Y NETWORK+",
     "problemLabel": "LA REALIDAD",
@@ -326,7 +326,7 @@
     "comptiaCourse2Status": "EN CURSO",
     "comptiaCourse3Title": "CompTIA Security+ (SY0-701)",
     "comptiaCourse3Detail": "16 sesiones • 2 sesiones/semana • 3 hrs/sesión",
-    "comptiaCourse3Desc": "Amenazas y vulnerabilidades, arquitectura de seguridad, operaciones de seguridad y gobernanza. La tercera credencial de la ruta — y la puerta de entrada a roles de SOC, GRC y operaciones de seguridad.",
+    "comptiaCourse3Desc": "Amenazas y vulnerabilidades, arquitectura de seguridad, operaciones de seguridad y gobernanza. La tercera credencial de la ruta, y la puerta de entrada a roles de SOC, GRC y operaciones de seguridad.",
     "comptiaCourse3Status": "PRÓXIMAMENTE",
     "resultsLabel": "LOS RESULTADOS",
     "resultsHeadline1": "PRUEBAS,",
@@ -457,17 +457,17 @@
     "initiative": "UNA INICIATIVA DE BEYOND CODE COLLECTIVE",
     "headline1": "DONDE LA INNOVACIÓN",
     "headline2": "SE ENCUENTRA CON LA COMUNIDAD",
-    "description": "Beyond Code Centers es una red de centros intergeneracionales y específicos por ubicación que combinan educación tecnológica, participación comunitaria y desarrollo laboral bajo un mismo techo. Un verdadero “tercer lugar” que no es escuela ni trabajo, donde estudiantes de secundaria se sientan junto a profesionales de mitad de carrera y familias con sus hijos, mientras exploran la IA y la tecnología emergente juntos.",
+    "description": "Beyond Centers es una red de centros intergeneracionales y específicos por ubicación que combinan educación tecnológica, participación comunitaria y desarrollo laboral bajo un mismo techo. Un verdadero “tercer lugar” que no es escuela ni trabajo, donde estudiantes de secundaria se sientan junto a profesionales de mitad de carrera y familias con sus hijos, mientras exploran la IA y la tecnología emergente juntos.",
     "learnMore": "INSCRÍBETE A EVENTOS",
     "viewCalendar": "VER CALENDARIO COMPLETO",
     "eventbriteCta": "VER PRÓXIMOS EVENTOS",
-    "quoteText": "En Beyond Code, creemos que todos deberían tener un papel en dar forma a la tecnología del mañana. Beyond Code Centers nos permite no solo dar a las personas acceso a herramientas, sino el apoyo comunitario y el espacio para explorar estas herramientas, para que estén empoderados para dar forma con confianza al futuro de la tecnología y el trabajo.",
+    "quoteText": "En Beyond Code, creemos que todos deberían tener un papel en dar forma a la tecnología del mañana. Beyond Centers nos permite no solo dar a las personas acceso a herramientas, sino el apoyo comunitario y el espacio para explorar estas herramientas, para que estén empoderados para dar forma con confianza al futuro de la tecnología y el trabajo.",
     "quoteAuthor": "Cristina Mancini",
     "quoteRole": "Fundadora y CEO, Beyond Code Collective",
     "whatLabel": "¿QUÉ ES BEYOND CODE CENTERS?",
     "whatHeadline1": "UN TERCER LUGAR",
     "whatHeadline2": "PARA LA TECNOLOGÍA",
-    "whatText": "Beyond Code Centers está diseñado para ser un espacio seguro para hacer preguntas sin miedo ni vergüenza. Cada Beyond Code Centers ofrece programación culturalmente responsiva a su comunidad, sirviendo a estudiantes K-12 y adultos que buscan caminos hacia carreras impulsadas por la tecnología.",
+    "whatText": "Beyond Centers está diseñado para ser un espacio seguro para hacer preguntas sin miedo ni vergüenza. Cada Beyond Centers ofrece programación culturalmente responsiva a su comunidad, sirviendo a estudiantes K-12 y adultos que buscan caminos hacia carreras impulsadas por la tecnología.",
     "pillarsLabel": "EL MODELO",
     "pillarsHeadline1": "CONSTRUIDO PARA",
     "pillarsHeadline2": "TODOS",
@@ -495,7 +495,7 @@
     "programmingTypes": [
       {
         "title": "Almuerzo y Aprendizaje",
-        "description": "Sesiones abiertas y únicas sobre temas como IA, alfabetización de datos y herramientas digitales. Sin compromiso — solo ven, aprende y conecta.",
+        "description": "Sesiones abiertas y únicas sobre temas como IA, alfabetización de datos y herramientas digitales. Sin compromiso, solo ven, aprende y conecta.",
         "format": "Evento único",
         "audience": "Mayores de 18",
         "price": "Gratis"
@@ -509,7 +509,7 @@
       },
       {
         "title": "Programación Familiar",
-        "description": "Cuidadores y niños construyen proyectos tecnológicos reales juntos. Es aprendizaje práctico diseñado para toda la familia — no se necesita experiencia, solo curiosidad.",
+        "description": "Cuidadores y niños construyen proyectos tecnológicos reales juntos. Es aprendizaje práctico diseñado para toda la familia, no se necesita experiencia, solo curiosidad.",
         "format": "Sesiones abiertas",
         "audience": "Todas las edades",
         "price": "Gratis"
@@ -522,7 +522,7 @@
         "price": "Gratis"
       }
     ],
-    "programmingNote": "No se necesita preparación — no necesitas traer computadora. Solo ven con mente abierta y listo para aprender.",
+    "programmingNote": "No se necesita preparación, no necesitas traer computadora. Solo ven con mente abierta y listo para aprender.",
     "howItWorksLabel": "CÓMO FUNCIONA",
     "howItWorksHeadline1": "DEL DESCUBRIMIENTO",
     "howItWorksHeadline2": "A LA PARTICIPACIÓN",
@@ -535,18 +535,18 @@
       {
         "step": "02",
         "title": "Asegúrate de Registrarte",
-        "description": "Inscríbete gratis a través de Eventbrite. Los programas de cohorte tienen cupos limitados — regístrate temprano."
+        "description": "Inscríbete gratis a través de Eventbrite. Los programas de cohorte tienen cupos limitados, regístrate temprano."
       },
       {
         "step": "03",
         "title": "Ven y Aprende",
-        "description": "Asiste en persona en Beyond Code Centers. No se necesita preparación, solo ven con mente abierta."
+        "description": "Asiste en persona en Beyond Centers. No se necesita preparación, solo ven con mente abierta."
       }
     ],
     "atlLabel": "BEYOND CODE CENTERS: ATL",
     "atlHeadline1": "PRIMERA RESIDENCIA",
     "atlHeadline2": "ATLANTA, GEORGIA",
-    "atlText": "Beyond Code Centers: ATL está alojado dentro de North Star AI Labs en el Advanced Technology Development Center (ATDC) de Georgia Tech. Se ofrece programación gratuita dos días a la semana, desde marzo de 2026 hasta agosto de 2026.",
+    "atlText": "Beyond Centers: ATL está alojado dentro de North Star AI Labs en el Advanced Technology Development Center (ATDC) de Georgia Tech. Se ofrece programación gratuita dos días a la semana, desde marzo de 2026 hasta agosto de 2026.",
     "atlPartner": "En asociación con ATDC de Georgia Tech",
     "atlSchedule": "Dos días a la semana, programación gratuita",
     "atlDates": "Marzo 2026 – Agosto 2026",
@@ -557,7 +557,7 @@
     "openingLabel": "[07] EVENTO DE LANZAMIENTO",
     "openingHeadline1": "LA APERTURA",
     "openingHeadline2": "DE BEYOND CODE CENTERS",
-    "openingText": "Beyond Code Centers celebró su evento de apertura el 9 de marzo, reuniendo a algunos de los principales educadores, tecnólogos y líderes comunitarios de Atlanta.",
+    "openingText": "Beyond Centers celebró su evento de apertura el 9 de marzo, reuniendo a algunos de los principales educadores, tecnólogos y líderes comunitarios de Atlanta.",
     "panelists": [
       {
         "name": "Rep. Kim Schofield",
@@ -575,7 +575,7 @@
     "formLabel": "PARTICIPA",
     "formHeadline1": "ÚNETE A",
     "formHeadline2": "BEYOND CODE CENTERS",
-    "formDescription": "¿Interesado en asistir a Beyond Code Centers: ATL, ser voluntario o asociarte? Regístrate y te mantendremos informado.",
+    "formDescription": "¿Interesado en asistir a Beyond Centers: ATL, ser voluntario o asociarte? Regístrate y te mantendremos informado.",
     "firstName": "Nombre",
     "email": "Correo electrónico",
     "phone": "Teléfono (opcional)",
@@ -589,7 +589,7 @@
     "successTitle": "¡ESTÁS DENTRO!",
     "successMessage": "Estaremos en contacto con detalles de programación y actualizaciones.",
     "error": "Algo salió mal",
-    "wordmark": "Beyond Code Centers"
+    "wordmark": "Beyond Centers"
   },
   "team": {
     "back": "WEAREBCC.ORG",
@@ -609,7 +609,7 @@
     "councilLabel": "[ EL CONSEJO ]",
     "councilHeadline1": "TECH FUTURES",
     "councilHeadline2": "CONSEJO NACIONAL",
-    "councilDescription": "Beyond Code Collective ha formado su Consejo Nacional Tech Futures — un distinguido grupo de tecnólogos, académicos y líderes empresariales que brindan perspectivas estratégicas y del mundo real para informar currículos y programación. Los miembros del Consejo comparten un compromiso con la construcción de un futuro donde los aprendices con menos recursos no solo accedan a las tecnologías emergentes, sino que también las moldeen.",
+    "councilDescription": "Beyond Code Collective ha formado su Consejo Nacional Tech Futures, un distinguido grupo de tecnólogos, académicos y líderes empresariales que brindan perspectivas estratégicas y del mundo real para informar currículos y programación. Los miembros del Consejo comparten un compromiso con la construcción de un futuro donde los aprendices con menos recursos no solo accedan a las tecnologías emergentes, sino que también las moldeen.",
     "founderQuote": "Fundé Beyond Code Collective porque la innovación debe incluir a todos y la tecnología debe ser un puente hacia las oportunidades, no una barrera. Estoy encantada de reunir un equipo que comparte esta visión. El equipo de liderazgo refleja la experiencia, pasión y compromiso necesarios para avanzar nuestra misión. Juntos, no solo nos enfocamos en cerrar la brecha digital sino en asegurar que las comunidades no se queden atrás.",
     "founderName": "Cristina Mancini",
     "founderTitle": "Fundadora y CEO, Beyond Code Collective",
@@ -620,7 +620,7 @@
       "0": {
         "label": "ALFABETIZACIÓN EN IA",
         "title": "Desmitificando la Inteligencia Artificial",
-        "description": "Asegurando que las comunidades comprendan y puedan participar en la revolución de la IA — no solo consumirla."
+        "description": "Asegurando que las comunidades comprendan y puedan participar en la revolución de la IA, no solo consumirla."
       },
       "1": {
         "label": "CAMINOS DE INNOVACIÓN",
@@ -795,7 +795,7 @@
       "cells": [
         {
           "title": "Núcleo de 8 a 12 Semanas",
-          "text": "Una estructura de cohorte que respeta la realidad de las personas adultas — trabajo, familia y todo lo demás — sin bajar el resultado."
+          "text": "Una estructura de cohorte que respeta la realidad de las personas adultas, trabajo, familia y todo lo demás, sin bajar el resultado."
         },
         {
           "title": "Microcertificaciones Acumulables",
@@ -870,9 +870,6 @@
           "title": "Virtual Labs",
           "text": "Sesiones prácticas de laboratorio virtual creadas con nuestros socios, donde construyes con tecnología emergente junto a facilitadores y tus pares. Únete a una de las próximas sesiones.",
           "cta": "Inscribirse",
-          "dates": [
-            "Jueves, 19 de noviembre de 2026 | 6-7:30pm EST"
-          ],
           "href": "https://bccacademy.io/bcc/catalyst-labs"
         }
       ]

@@ -19,7 +19,7 @@ export async function POST(request: Request): Promise<NextResponse> {
           !process.env.DASHBOARD_PASSWORD ||
           clientPayload !== process.env.DASHBOARD_PASSWORD
         ) {
-          throw new Error("Unauthorized — log out and back in, then retry");
+          throw new Error("Unauthorized. Log out and back in, then retry");
         }
         return {
           allowedContentTypes: [

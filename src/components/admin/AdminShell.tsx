@@ -82,7 +82,7 @@ const SECTION_GROUPS = [
   {
     label: "PROGRAMS",
     sections: [
-      { key: "forge", label: "Beyond Code Centers" },
+      { key: "forge", label: "Beyond Centers" },
       { key: "atg", label: "Beyond The Game" },
     ],
   },
@@ -397,7 +397,7 @@ export default function AdminShell() {
             </div>
           </div>
           <div className="flex items-center gap-3">
-            {/* Locale Toggle — only on content tab */}
+            {/* Locale Toggle, only on content tab */}
             {tab === "content" && (
               <div className="flex gap-0.5 bg-black/[0.04] rounded-md p-0.5">
                 {(["en", "es"] as const).map((loc) => (
@@ -416,7 +416,7 @@ export default function AdminShell() {
                 ))}
               </div>
             )}
-            {/* Time Range — only on analytics tab */}
+            {/* Time Range, only on analytics tab */}
             {tab === "analytics" && (
               <TimeRangeSelector selected={range} onChange={setRange} />
             )}
@@ -602,7 +602,7 @@ export default function AdminShell() {
                   className="text-[11px] uppercase tracking-wider text-black/40 mb-6"
                   style={{ fontFamily: "var(--font-mono)" }}
                 >
-                  {activeSectionLabel} — {locale.toUpperCase()}
+                  {activeSectionLabel}: {locale.toUpperCase()}
                 </p>
 
                 {contentLoading ? (

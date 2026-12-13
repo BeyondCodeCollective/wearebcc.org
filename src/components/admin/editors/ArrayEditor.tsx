@@ -38,9 +38,9 @@ function ImageInput({
     } catch (err) {
       const message = err instanceof Error ? err.message : "";
       if (/content.?type/i.test(message)) {
-        setError("That file type isn't supported — use a JPG, PNG, WebP, or GIF");
+        setError("That file type isn't supported, use a JPG, PNG, WebP, or GIF");
       } else if (/size/i.test(message)) {
-        setError("Image is too large — keep it under 20MB");
+        setError("Image is too large, keep it under 20MB");
       } else {
         setError(message || "Upload failed");
       }

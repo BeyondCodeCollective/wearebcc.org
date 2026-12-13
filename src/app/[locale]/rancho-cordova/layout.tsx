@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   // anyone reaches this page.
   openGraph: {
     title: "Your first downtown. Who runs it?",
-    description: "Beyond Code Collective × Rancho Cordova — partner preview.",
+    description: "Beyond Code Collective × Rancho Cordova, partner preview.",
     url: "https://www.wearebcc.org/en/rancho-cordova",
     siteName: "Beyond Code Collective",
     type: "website",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Your first downtown. Who runs it?",
-    description: "Beyond Code Collective × Rancho Cordova — partner preview.",
+    description: "Beyond Code Collective × Rancho Cordova, partner preview.",
     images: ["https://www.wearebcc.org/images/rancho-cordova-og.jpg"],
   },
 };

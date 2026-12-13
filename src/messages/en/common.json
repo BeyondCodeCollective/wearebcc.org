@@ -5,7 +5,7 @@
     "team": "Team",
     "initiatives": "Initiatives",
     "catalyst": "Beyond Catalyst",
-    "theForge": "Beyond Code Centers",
+    "theForge": "Beyond Centers",
     "afterTheGame": "Beyond The Game",
     "news": "News",
     "impactReport": "Impact Report",
@@ -114,7 +114,7 @@
     "badge": "Catalyst · Cybersecurity Cohort",
     "heroHeadline1": "HIRE",
     "heroHeadline2": "READY.",
-    "heroText": "A cohort of certified, screened, job-ready cybersecurity talent — available to interview this October.",
+    "heroText": "A cohort of certified, screened, job-ready cybersecurity talent, available to interview this October.",
     "heroImageAlt": "Beyond Code Catalyst cohort collaborating",
     "talkCta": "Talk To Our Team",
     "stats": [
@@ -146,7 +146,7 @@
     "whoText2": "This isn't first-time talent. They're bringing real careers in systems administration, QA automation, IT leadership, and government audit as they transition into tech careers.",
     "proofLabel": "Proof, Not Promise",
     "proofHeadline": "THEY'VE DONE THE WORK",
-    "proofText": "Every graduate completes a SOC-analyst simulation — triaging real alerts in a SIEM lab, identifying the threat, and writing an incident report. It's the closest thing to an entry-level SOC workflow, and you can preview it before you interview.",
+    "proofText": "Every graduate completes a SOC-analyst simulation, triaging real alerts in a SIEM lab, identifying the threat, and writing an incident report. It's the closest thing to an entry-level SOC workflow, and you can preview it before you interview.",
     "whyLabel": "[ Why Catalyst Talent ]",
     "whyHeadline1": "WHY THE",
     "whyHeadline2": "MODEL WORKS",
@@ -154,7 +154,7 @@
       {
         "n": "01",
         "title": "STACKED CREDENTIALS",
-        "text": "Tech+, Network+, and Security+ — industry-recognized proof that compounds, not a single bootcamp certificate."
+        "text": "Tech+, Network+, and Security+, industry-recognized proof that compounds, not a single bootcamp certificate."
       },
       {
         "n": "02",
@@ -179,22 +179,22 @@
       {
         "track": "Track · Operations",
         "title": "SOC ANALYST I",
-        "text": "Security operations, SIEM monitoring, and alert triage — backed directly by the cohort's capstone. Multiple candidates name SOC work as their clear goal."
+        "text": "Security operations, SIEM monitoring, and alert triage, backed directly by the cohort's capstone. Multiple candidates name SOC work as their clear goal."
       },
       {
         "track": "Track · Foundations",
         "title": "IT SUPPORT & HELP DESK",
-        "text": "Service desk, desktop, and technical support — the proven on-ramp for candidates with Network+/Tech+ and strong transferable experience."
+        "text": "Service desk, desktop, and technical support, the proven on-ramp for candidates with Network+/Tech+ and strong transferable experience."
       },
       {
         "track": "Track · Governance",
         "title": "GRC & COMPLIANCE",
-        "text": "Governance, risk, IT audit, and compliance analysis — a natural fit for candidates coming from audit, Salesforce administration, and operations."
+        "text": "Governance, risk, IT audit, and compliance analysis, a natural fit for candidates coming from audit, Salesforce administration, and operations."
       },
       {
         "track": "Track · Cloud & Automation",
         "title": "CLOUD & SECURITY AUTOMATION",
-        "text": "Entry cloud security and DevSecOps-adjacent roles — including a QA-automation engineer bridging into security automation."
+        "text": "Entry cloud security and DevSecOps-adjacent roles, including a QA-automation engineer bridging into security automation."
       }
     ],
     "caliberLabel": "[ A Preview Of The Room ]",
@@ -203,7 +203,7 @@
     "caliber": [
       {
         "tag": "SOC · Forensics",
-        "text": "Cybersecurity master's candidate, fluent in ServiceNow, Wireshark, and Azure — targeting SOC and digital-forensics roles."
+        "text": "Cybersecurity master's candidate, fluent in ServiceNow, Wireshark, and Azure, targeting SOC and digital-forensics roles."
       },
       {
         "tag": "Security Leadership Track",
@@ -219,7 +219,7 @@
       },
       {
         "tag": "Security Operations",
-        "text": "Military IT veteran seeking to stay in IT and security operations — a repeat, high-commitment participant."
+        "text": "Military IT veteran seeking to stay in IT and security operations, a repeat, high-commitment participant."
       },
       {
         "tag": "SOC · SIEM · GRC",
@@ -228,7 +228,7 @@
     ],
     "caliberNote": "Anonymized snapshots from the confirmed cohort. Full candidate profiles shared with committed hiring partners.",
     "stepsLabel": "[ How Partnership Works ]",
-    "stepsHeadline1": "THREE WAYS IN —",
+    "stepsHeadline1": "THREE WAYS IN:",
     "stepsHeadline2": "START WHEREVER YOU LIKE",
     "steps": [
       {
@@ -249,7 +249,7 @@
     ],
     "aboutLabel": "[ About Beyond Code ]",
     "aboutText1": "Beyond Code Collective is a nonprofit bridging the gap between inspiration, training, and employment in tech. We connect talent to accessible education, hands-on opportunities to build with emerging technologies, and clear pathways to launch and grow meaningful careers.",
-    "aboutText2": "Designed for participants of all ages and backgrounds, Beyond Code prepares people to thrive in a tech-powered world and achieve lasting career mobility. Catalyst is our flagship workforce program for adults — pairing market-relevant technical skills with durable mindset coaching, employer partnerships, and community.",
+    "aboutText2": "Designed for participants of all ages and backgrounds, Beyond Code prepares people to thrive in a tech-powered world and achieve lasting career mobility. Catalyst is our flagship workforce program for adults, pairing market-relevant technical skills with durable mindset coaching, employer partnerships, and community.",
     "quoteText": "People ask what Catalyst is. It's our answer to the human-in-the-loop question, because humans in the loop aren't placeholders, they're performance drivers.",
     "quoteAttribution": "Cristina Mancini · Founder & CEO, Beyond Code Collective",
     "ctaHeadline1": "MEET THE TALENT THIS SUMMER.",
@@ -268,7 +268,7 @@
     "videoHeadline1": "REAL STORIES,",
     "videoHeadline2": "REAL IMPACT",
     "videoDescription": "Hear directly from athletes who are building their next chapter through Beyond The Game. The transition doesn't have to be a solo journey.",
-    "quoteText": "I ask my guys to believe they can start over. I couldn't ask that if I hadn't done it myself — same classes, same exams, same late nights. The game taught me how to prepare; Kobie showed me what to prepare for.",
+    "quoteText": "I ask my guys to believe they can start over. I couldn't ask that if I hadn't done it myself, same classes, same exams, same late nights. The game taught me how to prepare; Kobie showed me what to prepare for.",
     "quoteAuthor": "Ramon Clemente",
     "quoteRole": "HEAD OF BEYOND THE GAME · TECH+ & NETWORK+ CERTIFIED",
     "problemLabel": "THE REALITY",
@@ -326,7 +326,7 @@
     "comptiaCourse2Status": "IN PROGRESS",
     "comptiaCourse3Title": "CompTIA Security+ (SY0-701)",
     "comptiaCourse3Detail": "16 sessions • 2 sessions/week • 3 hrs/session",
-    "comptiaCourse3Desc": "Threats and vulnerabilities, security architecture, security operations, and governance. The third credential on the stack — and the gateway to SOC, GRC, and security-operations roles.",
+    "comptiaCourse3Desc": "Threats and vulnerabilities, security architecture, security operations, and governance. The third credential on the stack, and the gateway to SOC, GRC, and security-operations roles.",
     "comptiaCourse3Status": "UP NEXT",
     "resultsLabel": "THE RECEIPTS",
     "resultsHeadline1": "PROOF,",
@@ -380,7 +380,7 @@
     "headline1": "CODE ALONG",
     "headline2": "BEYOND: MUSIC",
     "poweredBy": "POWERED BY BEYOND CODE COLLECTIVE · WITH SUPPORT FROM APPLE",
-    "description": "Code Along is the free, video-based coding academy created by Beyond Code Collective — real projects, built step by step, with hosts who code right alongside you. This season: build your own music playlist app with support from Apple.",
+    "description": "Code Along is the free, video-based coding academy created by Beyond Code Collective, real projects, built step by step, with hosts who code right alongside you. This season: build your own music playlist app with support from Apple.",
     "episodesCta": "SEE THE EPISODES",
     "countdownLabel": "NEW EPISODES EVERY SATURDAY",
     "days": "DAYS",
@@ -390,21 +390,21 @@
     "episodesLabel": "SEASON AIRING NOW",
     "episodesHeadline1": "CODE ALONG",
     "episodesHeadline2": "BEYOND: MUSIC",
-    "episodesNote": "Four episodes. One music playlist app, built from scratch. Episodes unlock here as they premiere — sign up below and we'll let you know the second they drop.",
+    "episodesNote": "Four episodes. One music playlist app, built from scratch. Episodes unlock here as they premiere, sign up below and we'll let you know the second they drop.",
     "episode": "EPISODE",
     "lockedLabel": "COMING 08.08",
     "aboutLabel": "ABOUT THE SHOW",
     "aboutHeadline1": "LEARN BY",
     "aboutHeadline2": "BUILDING",
-    "aboutText1": "Code Along is exactly what it sounds like: you don't just watch someone code — you code along. Each episode walks through a real project step by step, at a pace made for first-time builders.",
-    "aboutText2": "This season, hosts Destiney Williams and Daniel Ray turn a friendly rivalry over music taste into a coding challenge: building a music playlist app from scratch — with guest appearances from content creator Jalaiah Harmon and chemical engineer Dr. Fernanda Sulantay Vargas.",
+    "aboutText1": "Code Along is exactly what it sounds like: you don't just watch someone code, you code along. Each episode walks through a real project step by step, at a pace made for first-time builders.",
+    "aboutText2": "This season, hosts Destiney Williams and Daniel Ray turn a friendly rivalry over music taste into a coding challenge: building a music playlist app from scratch, with guest appearances from content creator Jalaiah Harmon and chemical engineer Dr. Fernanda Sulantay Vargas.",
     "channelCta": "WATCH ON YOUTUBE",
     "hostsLabel": "YOUR HOSTS",
     "hostsHeadline1": "MEET THE",
     "hostsHeadline2": "SEASON'S CREW",
-    "hostsText": "Destiney Williams and Daniel Ray are creators from the same generation as the Code Along audience. They'll be writing every line of code with you — mistakes, debugging, wins and all.",
+    "hostsText": "Destiney Williams and Daniel Ray are creators from the same generation as the Code Along audience. They'll be writing every line of code with you, mistakes, debugging, wins and all.",
     "poweredLabel": "SEASON 1 IS POWERED BY",
-    "poweredText": "Code Along: Beyond is created and powered by Beyond Code Collective — keeping the series free and open for every young builder.",
+    "poweredText": "Code Along: Beyond is created and powered by Beyond Code Collective, keeping the series free and open for every young builder.",
     "formLabel": "DON'T MISS A DROP",
     "formHeadline1": "BE FIRST",
     "formHeadline2": "TO WATCH",
@@ -457,17 +457,17 @@
     "initiative": "A BEYOND CODE COLLECTIVE INITIATIVE",
     "headline1": "WHERE INNOVATION",
     "headline2": "MEETS COMMUNITY",
-    "description": "Beyond Code Centers is a network of intergenerational, site-specific hubs that blend technology education, community engagement, and workforce development under one roof. A true “third place” that is neither school nor work, where middle schoolers sit alongside mid-career professionals, and families with their kids, as they explore AI and emerging technology together.",
+    "description": "Beyond Centers is a network of intergenerational, site-specific hubs that blend technology education, community engagement, and workforce development under one roof. A true “third place” that is neither school nor work, where middle schoolers sit alongside mid-career professionals, and families with their kids, as they explore AI and emerging technology together.",
     "learnMore": "SIGN UP FOR EVENTS",
     "viewCalendar": "VIEW FULL CALENDAR",
     "eventbriteCta": "BROWSE UPCOMING EVENTS",
-    "quoteText": "At Beyond Code, we believe that everyone should have a role in shaping tomorrow’s technology. Beyond Code Centers allows us to not only give people access to tools, but the community support and space to explore these tools, so they are empowered to confidently shape the future of technology and work.",
+    "quoteText": "At Beyond Code, we believe that everyone should have a role in shaping tomorrow’s technology. Beyond Centers allows us to not only give people access to tools, but the community support and space to explore these tools, so they are empowered to confidently shape the future of technology and work.",
     "quoteAuthor": "Cristina Mancini",
     "quoteRole": "Founder & CEO, Beyond Code Collective",
     "whatLabel": "WHAT IS BEYOND CODE CENTERS?",
     "whatHeadline1": "A THIRD PLACE",
     "whatHeadline2": "FOR TECH",
-    "whatText": "Beyond Code Centers is designed to be a safe space to ask questions without fear or shame. Each Beyond Code Centers location delivers culturally responsive programming to its community, serving K-12 students and adults seeking pathways into tech-driven careers.",
+    "whatText": "Beyond Centers is designed to be a safe space to ask questions without fear or shame. Each Beyond Centers location delivers culturally responsive programming to its community, serving K-12 students and adults seeking pathways into tech-driven careers.",
     "pillarsLabel": "THE MODEL",
     "pillarsHeadline1": "BUILT FOR",
     "pillarsHeadline2": "EVERYONE",
@@ -495,7 +495,7 @@
     "programmingTypes": [
       {
         "title": "Lunch & Learn",
-        "description": "Open, one-time sessions on topics like AI, data literacy, and digital tools. No commitment required — just show up, learn, and connect.",
+        "description": "Open, one-time sessions on topics like AI, data literacy, and digital tools. No commitment required, just show up, learn, and connect.",
         "format": "One-time event",
         "audience": "Ages 18+",
         "price": "Free"
@@ -509,7 +509,7 @@
       },
       {
         "title": "Family Programming",
-        "description": "Caregivers and kids build real tech projects side by side. It's hands-on learning designed for the whole family — no experience required, just curiosity.",
+        "description": "Caregivers and kids build real tech projects side by side. It's hands-on learning designed for the whole family, no experience required, just curiosity.",
         "format": "Drop-in sessions",
         "audience": "All ages",
         "price": "Free"
@@ -522,7 +522,7 @@
         "price": "Free"
       }
     ],
-    "programmingNote": "No preparation needed — you don’t need to bring a computer. Just come with an open mind and ready to learn.",
+    "programmingNote": "No preparation needed, you don’t need to bring a computer. Just come with an open mind and ready to learn.",
     "howItWorksLabel": "HOW IT WORKS",
     "howItWorksHeadline1": "FROM DISCOVERY",
     "howItWorksHeadline2": "TO PARTICIPATION",
@@ -535,18 +535,18 @@
       {
         "step": "02",
         "title": "Be Sure to RSVP",
-        "description": "Register for free through Eventbrite. Cohort programs have limited seats — sign up early."
+        "description": "Register for free through Eventbrite. Cohort programs have limited seats, sign up early."
       },
       {
         "step": "03",
         "title": "Show Up & Learn",
-        "description": "Show up in person at Beyond Code Centers. No prep needed, just bring yourself and an open mind."
+        "description": "Show up in person at Beyond Centers. No prep needed, just bring yourself and an open mind."
       }
     ],
     "atlLabel": "BEYOND CODE CENTERS: ATL",
     "atlHeadline1": "FIRST RESIDENCY",
     "atlHeadline2": "ATLANTA, GEORGIA",
-    "atlText": "Beyond Code Centers: ATL is hosted within North Star AI Labs at Georgia Tech’s Advanced Technology Development Center (ATDC). Free programming is offered two days a week, running from March 2026 through August 2026.",
+    "atlText": "Beyond Centers: ATL is hosted within North Star AI Labs at Georgia Tech’s Advanced Technology Development Center (ATDC). Free programming is offered two days a week, running from March 2026 through August 2026.",
     "atlPartner": "Hosted at North Star AI Labs, Georgia Tech ATDC",
     "atlSchedule": "Two days a week, free programming",
     "atlDates": "March 2026 – August 2026",
@@ -557,7 +557,7 @@
     "openingLabel": "[07] LAUNCH EVENT",
     "openingHeadline1": "BEYOND CODE CENTERS",
     "openingHeadline2": "OPENING",
-    "openingText": "Beyond Code Centers hosted its opening event on March 9, convening some of Atlanta’s leading educators, technologists, and community leaders.",
+    "openingText": "Beyond Centers hosted its opening event on March 9, convening some of Atlanta’s leading educators, technologists, and community leaders.",
     "panelists": [
       {
         "name": "Rep. Kim Schofield",
@@ -575,7 +575,7 @@
     "formLabel": "GET INVOLVED",
     "formHeadline1": "JOIN THE",
     "formHeadline2": "BEYOND CODE CENTERS",
-    "formDescription": "Interested in attending Beyond Code Centers: ATL, volunteering, or partnering? Sign up and we’ll keep you in the loop.",
+    "formDescription": "Interested in attending Beyond Centers: ATL, volunteering, or partnering? Sign up and we’ll keep you in the loop.",
     "firstName": "First Name",
     "email": "Email",
     "phone": "Phone (optional)",
@@ -589,7 +589,7 @@
     "successTitle": "YOU'RE IN",
     "successMessage": "We’ll be in touch with programming details and updates.",
     "error": "Something went wrong",
-    "wordmark": "Beyond Code Centers"
+    "wordmark": "Beyond Centers"
   },
   "team": {
     "back": "WEAREBCC.ORG",
@@ -609,7 +609,7 @@
     "councilLabel": "[ THE COUNCIL ]",
     "councilHeadline1": "TECH FUTURES",
     "councilHeadline2": "NATIONAL COUNCIL",
-    "councilDescription": "Beyond Code Collective has formed its Tech Futures National Council — a distinguished group of technologists, academics, and business leaders providing strategic insight and real-world perspectives to inform curricula and programming. Council members share a commitment to building a future where under-resourced learners not only access emerging technologies, but also shape them.",
+    "councilDescription": "Beyond Code Collective has formed its Tech Futures National Council, a distinguished group of technologists, academics, and business leaders providing strategic insight and real-world perspectives to inform curricula and programming. Council members share a commitment to building a future where under-resourced learners not only access emerging technologies, but also shape them.",
     "founderQuote": "I founded Beyond Code Collective because innovation must include everyone and technology should be a bridge to opportunity, not a barrier. I am thrilled to bring together a team that shares this vision. The leadership team reflects the expertise, passion, and commitment required to advance our mission. Together, we’re not just focused on closing the digital divide but ensuring communities aren’t left behind.",
     "founderName": "Cristina Mancini",
     "founderTitle": "Founder & CEO, Beyond Code Collective",
@@ -620,7 +620,7 @@
       "0": {
         "label": "AI LITERACY",
         "title": "Demystifying Artificial Intelligence",
-        "description": "Ensuring communities understand and can participate in the AI revolution — not just consume it."
+        "description": "Ensuring communities understand and can participate in the AI revolution, not just consume it."
       },
       "1": {
         "label": "INNOVATION PATHWAYS",
@@ -795,7 +795,7 @@
       "cells": [
         {
           "title": "8–12 Week Core",
-          "text": "A cohort structure that respects adult learners' realities — jobs, families, and everything in between — without lowering the outcome."
+          "text": "A cohort structure that respects adult learners' realities, jobs, families, and everything in between, without lowering the outcome."
         },
         {
           "title": "Stackable Micro-Certifications",
@@ -849,7 +849,7 @@
       "label": "Upcoming Workshops + Labs",
       "headline1": "START BEFORE",
       "headline2": "THE COHORT STARTS",
-      "body": "Low-stakes entry points into the Catalyst world. Drop into a session, build a habit, meet the community. Sign up individually — no application needed. Paid for by partners, free of charge to participants.",
+      "body": "Low-stakes entry points into the Catalyst world. Drop into a session, build a habit, meet the community. Sign up individually, no application needed. Paid for by partners, free of charge to participants.",
       "cards": [
         {
           "badge": "Enrolling Now",
@@ -870,9 +870,6 @@
           "title": "Virtual Labs",
           "text": "Hands-on virtual lab sessions built with our partners, where you build with emerging tech alongside facilitators and your peers. Join one of the upcoming sessions below.",
           "cta": "Sign Up",
-          "dates": [
-            "Thursday, November 19, 2026 | 6-7:30pm EST"
-          ],
           "href": "https://bccacademy.io/bcc/catalyst-labs"
         }
       ]

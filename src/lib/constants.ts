@@ -40,7 +40,7 @@ export const PILLARS = [
   {
     title: "Adaptive Programming",
     description:
-      "Curriculum that evolves with the industry — adjusting content, delivery, and outcomes to match where learners and employers are headed.",
+      "Curriculum that evolves with the industry, adjusting content, delivery, and outcomes to match where learners and employers are headed.",
   },
 ] as const;
 
@@ -54,7 +54,7 @@ export const INITIATIVES = [
   {
     title: "Beyond Centers",
     description:
-      "Place-based hubs blending tech education, workforce development, and community engagement for learners of all ages — from K-12 to adults looking to upskill or pivot into tech careers.",
+      "Place-based hubs blending tech education, workforce development, and community engagement for learners of all ages, from K-12 to adults looking to upskill or pivot into tech careers.",
     contact: "partnerships@wearebcc.org",
     quizUrl: "https://bcc-guidance-quiz.vercel.app/",
   },
@@ -112,7 +112,7 @@ export const RESOURCES = [
   {
     title: "Beyond Code Collective One-Pager",
     description:
-      "An overview of Beyond Code Collective — mission, initiatives, and how to get involved.",
+      "An overview of Beyond Code Collective: mission, initiatives, and how to get involved.",
     type: "PDF" as const,
     href: "/resources/Beyond-Code-Collective-One-Pager.pdf",
   },
