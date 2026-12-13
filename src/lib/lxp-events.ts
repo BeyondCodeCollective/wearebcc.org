@@ -64,8 +64,14 @@ export const learnEventsUrl = (brand: Brand) => `${learnHost(brand)}/events`;
 /** True for this site's own events page, with or without a locale: /events, /en/events, /es/events. */
 export const isSiteEventsPath = (href: string) => /^\/(?:(?:en|es)\/)?events\/?$/.test(href);
 
-/** An href with the site's events page swapped for the LXP's, so the click lands there in one step. */
-export const learnHref = (href: string, brand: Brand) => (isSiteEventsPath(href) ? learnEventsUrl(brand) : href);
+/** The intended learn hosts. The feed and stored CMS links may still carry them before their DNS is live. */
+const LEARN_HOST_RE = /^https:\/\/learn\.weareb(?:cc|gc)\.org(?=[/?#]|$)/i;
+
+/** An https link on learn.wearebcc.org or learn.wearebgc.org moved to learnHost(brand), path and query kept. Anything else is returned as is. */
+export const rehostLearn = (href: string, brand: Brand) => href.replace(LEARN_HOST_RE, learnHost(brand));
+
+/** An href with the site's events page swapped for the LXP's, so the click lands there in one step. Stale learn.* hosts follow learnHost. */
+export const learnHref = (href: string, brand: Brand) => (isSiteEventsPath(href) ? learnEventsUrl(brand) : rehostLearn(href, brand));
 
 const DEFAULT_BASE = "https://bccacademy.io";
 const TIMEOUT_MS = 4000;
@@ -115,7 +121,7 @@ export function parseEvent(raw: unknown, brand: Brand): LxpEvent | undefined {
 
 /** The feed's register_url when it is an https address, else the brand's learn host (see learnHost). */
 function registerUrl(given: string | null, slug: string, brand: Brand): string {
-  if (given && /^https:\/\//.test(given)) return given;
+  if (given && /^https:\/\//.test(given)) return rehostLearn(given, brand);
   return `${learnHost(brand)}/events/${encodeURIComponent(slug)}/register`;
 }
 
