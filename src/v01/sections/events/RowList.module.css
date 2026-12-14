@@ -5,7 +5,7 @@
 @media (min-width: 1120px) {
   .list {
     display: grid;
-    grid-template-columns: 9rem 96px minmax(0, 2fr) minmax(0, 1fr) auto;
+    grid-template-columns: 9rem 96px minmax(0, 1.7fr) minmax(0, 1fr) auto;
     column-gap: var(--space-6);
   }
 

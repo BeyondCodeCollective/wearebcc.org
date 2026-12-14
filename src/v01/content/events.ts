@@ -2,7 +2,7 @@ import type { EventsPageContent, SessionEvent } from "./events.types";
 import type { LinkRef } from "./types";
 import { home } from "./home";
 import { stickers } from "./stickers";
-import { routes, siteFooter, siteHeader } from "./site";
+import { routes, signupFor, siteFooter, siteHeader } from "./site";
 
 /**
  * Events, v0.1. Every word and link on the page lives here.
@@ -21,8 +21,8 @@ const homeEvents = home.events.events;
 function timing(id: string) {
   const match = homeEvents.find((event) => event.id === id);
   if (!match) throw new Error(`Events: no Home event with id ${id}`);
-  const { startsAt, timeZone, timeTbd, hideAfter, tags, facts, signup } = match;
-  return { startsAt, timeZone, timeTbd, hideAfter, tags, facts, signup };
+  const { startsAt, timeZone, timeTbd, hideAfter, tags, signup } = match;
+  return { startsAt, timeZone, timeTbd, hideAfter, tags, signup };
 }
 
 const sessions: SessionEvent[] = [
@@ -44,12 +44,13 @@ const sessions: SessionEvent[] = [
       lead: "Up next",
       rest: ": Dr. Brian Boyd, Executive Director, Frank Porter Graham Institute at University of North Carolina-Chapel Hill.",
     },
-    meta: ["[Streamed on LinkedIn]", "[Virtual]", "[Open to the public]"],
+    meta: ["[LinkedIn Live]", "[Virtual]", "[Open to the public]"],
     image: { src: `${IMG}/dialogues-boyd.jpg`, alt: "Dr. Brian Boyd", position: "center 20%" },
     flyer: {
       tone: "cobalt",
       tilt: -1.5,
       text: "We interview the builders, multi-hyphenates, and thinkers shaping our world.",
+      meta: ["[LinkedIn Live]", "[Virtual]"],
     },
   },
   {
@@ -60,6 +61,22 @@ const sessions: SessionEvent[] = [
     meta: ["[Virtual]", "[Open to the public]"],
     image: { src: `${IMG}/labs.jpg`, alt: "", position: "center 20%" },
     flyer: { tone: "lemon", tilt: 2, text: "A live online workshop on AI and entrepreneurship." },
+  },
+  {
+    id: "beyond-ready-lab-2026-12-14",
+    startsAt: "2026-12-14T12:00:00-05:00",
+    timeZone: "America/New_York",
+    tags: ["virtual"],
+    signup: { label: "Save my free seat", href: signupFor("beyond-ready-lab-2026-12-14") },
+    title: "Beyond Ready Lab",
+    description: "A live online lab for learners who want to gain applied AI skills and learn about the Beyond Ready program.",
+    meta: ["[Virtual]", "[12:00 PM ET]"],
+    image: { src: `${IMG}/field-ready.jpg`, alt: "", position: "center 25%" },
+    flyer: {
+      tone: "crimson",
+      tilt: -2,
+      text: "A live online lab for learners who want to gain applied AI skills and learn about the Beyond Ready program.",
+    },
   },
   {
     id: "beyond-lab-2027-01-12",
@@ -73,11 +90,11 @@ const sessions: SessionEvent[] = [
   {
     id: "beyond-ready-2027-01",
     ...timing("beyond-ready-2027-01"),
-    title: "Field Ready",
+    title: "Beyond Ready",
     description: "Eight weeks to learn to work with AI in the job you already have.",
     // The design says only "Starts Jan".
     dateLabel: { eyebrow: "Starts", value: "Jan" },
-    meta: ["[8 weeks]", "[18+]"],
+    meta: ["[8 weeks]", "[Any role]"],
     image: { src: `${IMG}/field-ready.jpg`, alt: "", position: "center 25%" },
     flyer: {
       tone: "cobalt",
@@ -107,15 +124,22 @@ export const events: EventsPageContent = {
   list: {
     sticker: stickers.arrows,
     filterLabel: "Filter events",
-    filters: home.events.filters,
+    filters: [
+      { id: "all", label: "All" },
+      { id: "virtual", label: "Virtual" },
+      { id: "in-person", label: "In person" },
+      { id: "linkedin-live", label: "LinkedIn Live" },
+      { id: "open", label: "Open to the public" },
+      { id: "invite-only", label: "Invite only" },
+    ],
     // NOT IN DESIGN: the design has no empty state. Reused from Home.
     empty: home.events.empty,
   },
   archive: {
     headline: "SOME PAST HIGHLIGHTS.",
-    // NOT IN DESIGN: visitors read these rows as bookable. The note and label say they are over.
-    note: "These sessions have already happened. Each row links to the recording or the story.",
-    status: "Past event",
+    // The design has neither a note nor a "past" label: the heading and the story buttons say it.
+    note: "",
+    status: "",
     events: [
       {
         id: "dialogues-morey-2026-11-09",
@@ -133,12 +157,12 @@ export const events: EventsPageContent = {
       {
         id: "music-lab-2026-11-19",
         title: "Beyond the Music Lab",
-        description: "A lab for musicians. [Descriptor to confirm]",
+        // The design adds "[Descriptor to confirm]" here: left out until the real line arrives.
+        description: "A lab for musicians.",
         meta: ["[Musicians]", "[Virtual]"],
         dateLabel: { eyebrow: "Thu", value: "Nov 19" },
         image: { src: `${IMG}/studio-desk.jpg`, alt: "" },
         cta: { label: "Read the story", href: to.news },
-        hidden: "Description still carries the design note [Descriptor to confirm].",
       },
       {
         id: "future-cod3rs-camp-2026-06",

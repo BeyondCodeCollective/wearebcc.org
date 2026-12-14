@@ -516,7 +516,7 @@ export function eventsFromLxp(block: EventListBlock, base: EventsContent, events
     filters: base.filters.filter((filter) => filter.id === "all" || filter.id === "virtual" || filter.id === "in-person"),
     events: events.map(eventFromLxp),
     empty: { text: block.empty.text, reset: block.empty.reset },
-    calendar: { label: block.calendar.label, href: learnEventsUrl(site) },
+    calendar: site === "bgc" ? { label: block.calendar.label, href: learnEventsUrl(site) } : link(block.calendar),
   };
 }
 

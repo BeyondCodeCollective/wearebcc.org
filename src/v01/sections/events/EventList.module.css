@@ -13,16 +13,7 @@
   display: none;
 }
 
-@media (max-width: 699px) {
-  .filters {
-    display: none;
-  }
-
-  .select {
-    display: flex;
-  }
-}
-
+/* The design keeps the pills on a phone too: they wrap onto lines, no dropdown. */
 .chip {
   min-height: var(--control-h-md);
   padding: 0 18px;

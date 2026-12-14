@@ -106,6 +106,12 @@ describe("learn host rewrite", () => {
     assert.equal(rehostLearn("https://example.com/x", "bcc"), "https://example.com/x");
   });
 
+  it("sends the events path to the LXP for bgc only", () => {
+    assert.equal(learnHref("/en/events", "bgc"), learnEventsUrl("bgc"));
+    assert.equal(learnHref("/en/events", "bcc"), "/en/events");
+    assert.equal(learnHref("/es/events", "bcc"), "/es/events");
+  });
+
   it("follows the env switch once the learn hosts are live", () => {
     process.env.LEARN_HOST_BCC = "https://learn.wearebcc.org";
     try {

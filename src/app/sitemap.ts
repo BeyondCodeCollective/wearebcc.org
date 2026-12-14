@@ -30,7 +30,7 @@ const SPANISH_ONLY_PAGES = ["/team"];
 
 // v0.1 pages that exist, or are indexable, in English only. Spanish has no
 // version of the first four, and Spanish /partners is still the gated preview.
-const ENGLISH_ONLY_PAGES = ["/about", "/sign-up", "/partners", "/contact", "/beyond-the-music"];
+const ENGLISH_ONLY_PAGES = ["/events", "/about", "/sign-up", "/partners", "/contact", "/beyond-the-music"];
 
 /** wearebgc.org's own sitemap: its published pages and news, and nothing of the bcc site. English only, no locale prefix. */
 async function bgcSitemap(): Promise<MetadataRoute.Sitemap> {
