@@ -82,12 +82,12 @@ it("learnHost falls back to bccacademy.io and honours the per-brand env", () => 
   const prev = { bcc: process.env.LEARN_HOST_BCC, bgc: process.env.LEARN_HOST_BGC };
   delete process.env.LEARN_HOST_BCC;
   delete process.env.LEARN_HOST_BGC;
-  assert.equal(learnHost("bcc"), "https://bccacademy.io");
+  assert.equal(learnHost("bcc"), "https://learn.wearebcc.org");
   assert.equal(learnHost("bgc"), "https://bccacademy.io");
   process.env.LEARN_HOST_BGC = "https://learn.wearebgc.org/";
   process.env.LEARN_HOST_BCC = "http://not-https.example";
   assert.equal(learnHost("bgc"), "https://learn.wearebgc.org");
-  assert.equal(learnHost("bcc"), "https://bccacademy.io");
+  assert.equal(learnHost("bcc"), "https://learn.wearebcc.org");
   assert.equal(signInUrl("bgc"), "https://learn.wearebgc.org/login");
   assert.equal(learnEventsUrl("bgc"), "https://learn.wearebgc.org/events");
   process.env.LEARN_HOST_BCC = prev.bcc ?? "";
@@ -99,8 +99,8 @@ describe("learn host rewrite", () => {
     delete process.env.LEARN_HOST_BCC;
     delete process.env.LEARN_HOST_BGC;
     const [event] = parsePayload([item()], "bcc")!;
-    assert.equal(event.register_url, "https://bccacademy.io/events/lab/register");
-    assert.equal(learnHref("https://learn.wearebgc.org/events/x/register?a=1#b", "bcc"), "https://bccacademy.io/events/x/register?a=1#b");
+    assert.equal(event.register_url, "https://learn.wearebcc.org/events/lab/register");
+    assert.equal(learnHref("https://bccacademy.io/events/x/register?a=1#b", "bcc"), "https://learn.wearebcc.org/events/x/register?a=1#b");
     assert.equal(rehostLearn("https://learn.wearebcc.org", "bgc"), "https://bccacademy.io");
     assert.equal(rehostLearn("https://learn.wearebcc.org.evil.com/x", "bcc"), "https://learn.wearebcc.org.evil.com/x");
     assert.equal(rehostLearn("https://example.com/x", "bcc"), "https://example.com/x");

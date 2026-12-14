@@ -38,13 +38,12 @@ export type EventsWhen = "upcoming" | "past";
 export type LxpResult = { events: LxpEvent[]; ok: boolean };
 
 /**
- * The host registration, sign-in and the events calendar live on, per brand. The intended homes are
- * learn.wearebcc.org and learn.wearebgc.org, but their DNS is not set up yet, so until it is every
- * link falls back to https://bccacademy.io, which serves the same LXP for both brands (register pages
- * are keyed by event slug). Going live is an env change, no code: set LEARN_HOST_BCC to
- * https://learn.wearebcc.org and LEARN_HOST_BGC to https://learn.wearebgc.org.
+ * The host registration, sign-in and the events calendar live on, per brand. wearebcc.org links to
+ * https://learn.wearebcc.org by default. Override with LEARN_HOST_BCC (an https origin). The other
+ * brand keeps its own fallback until its learn host is live.
  */
 const LEARN_FALLBACK = "https://bccacademy.io";
+const LEARN_DEFAULT_BCC = "https://learn.wearebcc.org";
 
 /** An env value as a bare https origin, or undefined when it is blank or not https. */
 const origin = (value: string | undefined) => {
@@ -54,7 +53,7 @@ const origin = (value: string | undefined) => {
 
 /** Read per call, not at import, so a changed env value is picked up without a code change. */
 export const learnHost = (brand: Brand): string =>
-  origin(brand === "bgc" ? process.env.LEARN_HOST_BGC : process.env.LEARN_HOST_BCC) ?? LEARN_FALLBACK;
+  origin(brand === "bgc" ? process.env.LEARN_HOST_BGC : process.env.LEARN_HOST_BCC) ?? (brand === "bgc" ? LEARN_FALLBACK : LEARN_DEFAULT_BCC);
 
 export const signInUrl = (brand: Brand) => `${learnHost(brand)}/login`;
 
@@ -65,9 +64,9 @@ export const learnEventsUrl = (brand: Brand) => `${learnHost(brand)}/events`;
 export const isSiteEventsPath = (href: string) => /^\/(?:(?:en|es)\/)?events\/?$/.test(href);
 
 /** The intended learn hosts. The feed and stored CMS links may still carry them before their DNS is live. */
-const LEARN_HOST_RE = /^https:\/\/learn\.weareb(?:cc|gc)\.org(?=[/?#]|$)/i;
+const LEARN_HOST_RE = /^https:\/\/(?:learn\.weareb(?:cc|gc)\.org|bccacademy\.io)(?=[/?#]|$)/i;
 
-/** An https link on learn.wearebcc.org or learn.wearebgc.org moved to learnHost(brand), path and query kept. Anything else is returned as is. */
+/** An https link on a learn.* host or the bccacademy.io apex moved to learnHost(brand), path and query kept. Anything else is returned as is. */
 export const rehostLearn = (href: string, brand: Brand) => href.replace(LEARN_HOST_RE, learnHost(brand));
 
 /**

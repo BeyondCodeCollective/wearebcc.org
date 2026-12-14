@@ -69,7 +69,7 @@ const LINKS: LinkItem[] = [
   {
     label: "BCC Academy",
     blurb: "The learning platform. Live cohorts, taught by real instructors.",
-    href: "https://bccacademy.io?src=links",
+    href: "https://learn.wearebcc.org?src=links",
   },
   {
     label: "Beyond The Game",

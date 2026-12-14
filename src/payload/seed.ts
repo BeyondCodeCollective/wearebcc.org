@@ -1418,7 +1418,7 @@ console.log(`Seeded the bcc about page: ${aboutLayout.map((block) => block.block
         email: "partnerships@wearebcc.org",
         links: [
           { label: "Catalyst", blurb: "Our workforce program. From skill to career, for adult learners.", href: "https://www.wearebcc.org/en/catalyst?src=links" },
-          { label: "BCC Academy", blurb: "The learning platform. Live cohorts, taught by real instructors.", href: "https://bccacademy.io?src=links" },
+          { label: "BCC Academy", blurb: "The learning platform. Live cohorts, taught by real instructors.", href: "https://learn.wearebcc.org?src=links" },
           { label: "Beyond The Game", blurb: "Tech careers for athletes, on and off the field.", href: "https://www.wearebcc.org/beyond-the-game-deck?src=links" },
           { label: "Beyond Anything", blurb: "The project, and where it is going next.", href: "https://beyondanything.org?src=links" },
           { label: "For Employers", blurb: "Hire from the cohort, or help shape what we teach.", href: "https://www.wearebcc.org/en/catalyst?src=links#employers" },

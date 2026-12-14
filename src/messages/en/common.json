@@ -864,14 +864,14 @@
             "photo": "",
             "photoHidden": "/images/catalyst/mass-facilitator.jpg"
           },
-          "href": "https://bccacademy.io/bcc/mass"
+          "href": "https://learn.wearebcc.org/bcc/mass"
         },
         {
           "badge": "In Partnership",
           "title": "Virtual Labs",
           "text": "Hands-on virtual lab sessions built with our partners, where you build with emerging tech alongside facilitators and your peers. Join one of the upcoming sessions below.",
           "cta": "Sign Up",
-          "href": "https://bccacademy.io/bcc/catalyst-labs"
+          "href": "https://learn.wearebcc.org/bcc/catalyst-labs"
         }
       ]
     },
