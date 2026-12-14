@@ -864,14 +864,14 @@
             "photo": "",
             "photoHidden": "/images/catalyst/mass-facilitator.jpg"
           },
-          "href": "https://bccacademy.io/bcc/mass"
+          "href": "https://learn.wearebcc.org/bcc/mass"
         },
         {
           "badge": "En Alianza",
           "title": "Virtual Labs",
           "text": "Sesiones prácticas de laboratorio virtual creadas con nuestros socios, donde construyes con tecnología emergente junto a facilitadores y tus pares. Únete a una de las próximas sesiones.",
           "cta": "Inscribirse",
-          "href": "https://bccacademy.io/bcc/catalyst-labs"
+          "href": "https://learn.wearebcc.org/bcc/catalyst-labs"
         }
       ]
     },
