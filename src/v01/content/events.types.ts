@@ -11,6 +11,8 @@ export type SessionEvent = HomeEvent & {
     /** Degrees, as the design pins each flyer a little crooked. */
     tilt: number;
     text: string;
+    /** Tags on the flyer when they differ from the row's. */
+    meta?: string[];
     /** Set to keep the flyer off the board. Say why. */
     hidden?: string;
   };

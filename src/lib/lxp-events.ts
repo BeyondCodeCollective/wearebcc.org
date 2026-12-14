@@ -70,8 +70,11 @@ const LEARN_HOST_RE = /^https:\/\/learn\.weareb(?:cc|gc)\.org(?=[/?#]|$)/i;
 /** An https link on learn.wearebcc.org or learn.wearebgc.org moved to learnHost(brand), path and query kept. Anything else is returned as is. */
 export const rehostLearn = (href: string, brand: Brand) => href.replace(LEARN_HOST_RE, learnHost(brand));
 
-/** An href with the site's events page swapped for the LXP's, so the click lands there in one step. Stale learn.* hosts follow learnHost. */
-export const learnHref = (href: string, brand: Brand) => (isSiteEventsPath(href) ? learnEventsUrl(brand) : rehostLearn(href, brand));
+/**
+ * An href with the site's events page swapped for the LXP's, so the click lands there in one step. Only the bgc
+ * site does this: bcc has its own events page, so its /events links stay. Stale learn.* hosts follow learnHost.
+ */
+export const learnHref = (href: string, brand: Brand) => (brand === "bgc" && isSiteEventsPath(href) ? learnEventsUrl(brand) : rehostLearn(href, brand));
 
 const DEFAULT_BASE = "https://bccacademy.io";
 const TIMEOUT_MS = 4000;

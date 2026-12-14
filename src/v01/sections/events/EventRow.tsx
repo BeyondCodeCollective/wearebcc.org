@@ -32,7 +32,7 @@ export function EventRow({ label, dateTime, title, description, descriptionTail,
         <p className={cx(p.mono, s.eyebrow)}>{label.eyebrow}</p>
         <p className={cx(p.display, s.day)}>{value}</p>
       </div>
-      {image && <Photo image={image} sizes="96px" className={s.thumb} />}
+      {image ? <Photo image={image} sizes="96px" className={s.thumb} /> : <span className={s.thumb} aria-hidden="true" />}
       <div className={s.body}>
         {status && <p className={cx(p.mono, s.status)}>{status}</p>}
         <h3 className={s.title}>{title}</h3>

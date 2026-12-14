@@ -17,7 +17,7 @@ export function Archive({ content, id = "archive" }: Props) {
   return (
     <Section id={id} pad="none" className={s.section}>
       <h2 className={cx(p.display, s.headline)}>{content.headline}</h2>
-      <p className={s.note}>{content.note}</p>
+      {content.note && <p className={s.note}>{content.note}</p>}
       <div className={cx(l.list, s.list)}>
         {content.events
           .filter((event) => !event.hidden)
@@ -28,7 +28,7 @@ export function Archive({ content, id = "archive" }: Props) {
               title={event.title}
               description={event.description}
               meta={event.meta}
-              status={content.status}
+              status={content.status || undefined}
               image={event.image}
               cta={event.cta}
               fixedCta

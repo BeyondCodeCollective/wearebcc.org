@@ -11,8 +11,8 @@ import p from "../../ui/primitives.module.css";
 import { EventFacts } from "./EventFacts";
 import s from "./Flyers.module.css";
 
-/** Three flyers fit a desktop row without one hanging off the edge. */
-const BOARD_SIZE = 3;
+/** The board shows the next six, as the design does: on a desktop the last one runs off the edge and scrolls. */
+const BOARD_SIZE = 6;
 
 type Props = { sessions: SessionEvent[]; label: string; now: number };
 
@@ -44,7 +44,7 @@ export function Flyers({ sessions, label, now }: Props) {
               {event.facts ? (
                 <EventFacts facts={event.facts} className={s.facts} />
               ) : (
-                <p className={cx(p.mono, s.tg)}>{event.meta.join(" ")}</p>
+                <p className={cx(p.mono, s.tg)}>{(event.flyer.meta ?? event.meta).join(" ")}</p>
               )}
               <a href={event.signup.href} className={cx(p.button, p.md, p.fine, s.cta)}>
                 {event.signup.label}

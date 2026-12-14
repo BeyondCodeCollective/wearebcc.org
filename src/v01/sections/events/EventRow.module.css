@@ -36,8 +36,8 @@
 
 .thumb {
   grid-area: thumb;
-  width: 72px;
-  height: 72px;
+  width: 96px;
+  height: 96px;
 }
 
 .body {
