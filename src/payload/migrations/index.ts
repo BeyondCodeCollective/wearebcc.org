@@ -21,6 +21,7 @@ import * as migration_20261213_074711_restore_media_objectkey from './20261213_0
 import * as migration_20261213_083948_bgc_programs_finder_map from './20261213_083948_bgc_programs_finder_map';
 
 import * as migration_20261213_120000_content_fixes_dialogues_link_angel_photo from './20261213_120000_content_fixes_dialogues_link_angel_photo';
+import * as migration_20261213_130000_unpublish_bgc_placeholder_news from './20261213_130000_unpublish_bgc_placeholder_news';
 
 export const migrations = [
   {
@@ -132,5 +133,10 @@ export const migrations = [
     up: migration_20261213_120000_content_fixes_dialogues_link_angel_photo.up,
     down: migration_20261213_120000_content_fixes_dialogues_link_angel_photo.down,
     name: '20261213_120000_content_fixes_dialogues_link_angel_photo',
+  },
+  {
+    up: migration_20261213_130000_unpublish_bgc_placeholder_news.up,
+    down: migration_20261213_130000_unpublish_bgc_placeholder_news.down,
+    name: '20261213_130000_unpublish_bgc_placeholder_news',
   },
 ];

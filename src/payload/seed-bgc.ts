@@ -168,13 +168,14 @@ const lexical = (text: string) =>
     },
   }) as never;
 
+/** Placeholder stubs with a "Source:" line on live: seeded as drafts (item 37) until BGC confirms rights. */
 const NEWS = [
   { slug: "only-2-of-tech-jobs-are-held-by-black-women-cristina-mancini-knows-that-s-unacceptable", title: "Only 2% of tech jobs are held by Black women. Cristina Mancini knows that's unacceptable.", date: "2025-02-24", excerpt: "With Silicon Valley declaring war on DEI, Black Girls Code CEO Cristina Mancini discusses her fight for Black women and girls.", image: `${SANITY}/443c2b01b9b5da81661ee90c12f62d6b18266ed1-1248x702.webp` },
   { slug: "the-future-of-tech-depends-on-who-s-coding-it", title: "The Future Of Tech Depends On Who's Coding It", date: "2025-01-17", excerpt: "In this ESSENCE op-ed, the CEO of Black Girls Code explains why equitable tech innovation depends on who’s in the room.", image: `${SANITY}/5cfbc1eb17443125b5950f3aa19ba1f512963409-1200x900.png` },
   { slug: "black-girls-code-launches-a-free-coding-academy-for-black-girls-ages-7-10", title: "Black Girls Code Launches A Free Coding Academy For Black Girls Ages 7-10", date: "2024-05-01", excerpt: "Black Girls Code is back with another initiative to educate young Black girls about coding.", image: `${SANITY}/1d14e8265bd3fdde4c393ca35752a7e347d4334e-1600x900.jpg` },
 ];
 for (const post of NEWS) {
-  const data = { site: "bgc" as const, slug: post.slug, title: post.title, date: `${post.date}T12:00:00.000Z`, category: "News", excerpt: post.excerpt, image: await bgcImage(post.image, post.title), body: lexical(post.excerpt), _status: "published" as const };
+  const data = { site: "bgc" as const, slug: post.slug, title: post.title, date: `${post.date}T12:00:00.000Z`, category: "News", excerpt: post.excerpt, image: await bgcImage(post.image, post.title), body: lexical(post.excerpt), _status: "draft" as const };
   const have = await payload.find({ collection: "news", where: { site: { equals: "bgc" }, slug: { equals: post.slug } }, limit: 1 });
   if (have.docs[0]) await payload.update({ collection: "news", id: have.docs[0].id, data });
   else await payload.create({ collection: "news", data });
