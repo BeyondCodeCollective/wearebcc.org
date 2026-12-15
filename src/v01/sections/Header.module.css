@@ -84,22 +84,6 @@
 .donate[aria-current="page"] .donatePill {
   box-shadow: inset 0 -3px 0 var(--bcc-lemon);
 }
-.strip {
-  display: none;
-  justify-content: space-between;
-  gap: var(--space-1) var(--space-5);
-  padding: var(--space-2) var(--gutter);
-  border-bottom: var(--rule) solid var(--surface-rule-soft);
-  background: var(--surface-bg);
-  color: var(--surface-fg2);
-  font-size: var(--text-mono-xs);
-}
-
-.stripExtra {
-  display: none;
-  text-align: right;
-}
-
 .bar {
   display: flex;
   align-items: center;
@@ -321,14 +305,6 @@
 }
 
 
-/* The second strip line joins only where both fit on one row at the larger mono size. */
-@media (min-width: 1280px) {
-  .stripExtra {
-    display: block;
-  }
-}
-
-/* The strip only shows where the full nav does, so small screens keep two bars. */
 @media (min-width: 560px) {
   .campaign {
     display: block;
@@ -346,10 +322,6 @@
   .campaign {
     margin-left: 0;
   }
-  .strip {
-    display: flex;
-  }
-
   .bar {
     padding-block: var(--space-3);
   }
