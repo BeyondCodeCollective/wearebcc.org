@@ -166,7 +166,7 @@ async function upsertChrome(collection: "headers" | "footers", data: Record<stri
 }
 await upsertChrome("headers", {
     _status: "published" as const,
-    strip: header.strip.map((text) => ({ text })),
+    strip: [],
     logo: (await media({ src: header.logo.src, alt: footer.logo.alt })) as number,
     homeLabel: header.homeLabel,
     navLabel: header.navLabel,

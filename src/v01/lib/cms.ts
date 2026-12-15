@@ -1144,7 +1144,6 @@ export function headerFromCms(header: Header, place: Place): HeaderContent | und
   if (!logo || typeof logo === "number" || !logo.url || !logo.width || !logo.height) return undefined;
   const here = place.site === "bgc" ? place.path : `/${place.locale}${place.path}`;
   return {
-    strip: (header.strip ?? []).map((row) => row.text),
     logo: { src: logo.url, width: logo.width, height: logo.height },
     homeLabel: header.homeLabel,
     homeHref: place.path ? (place.site === "bgc" ? "/" : `/${place.locale}`) : "#top",

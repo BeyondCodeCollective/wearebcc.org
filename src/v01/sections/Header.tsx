@@ -10,8 +10,8 @@ type Props = { content: HeaderContent };
 
 /**
  * Site header for v0.1 pages: the yellow bar with Donate (and, below desktop,
- * the language switch), the utility strip, then the bar with logo, primary nav,
- * language and sign-up. The strip scrolls away; the two bars stay in view.
+ * the language switch), then the bar with logo, primary nav,
+ * language and sign-up. The donate bar and the nav bar stay in view.
  * The yellow bar takes the place of the site-wide donate bar on these pages.
  */
 export function Header({ content }: Props) {
@@ -49,14 +49,6 @@ export function Header({ content }: Props) {
             <ArrowRight size={14} weight="bold" aria-hidden="true" />
           </span>
         </a>
-      </div>
-
-      <div className={cx(p.mono, s.strip)} data-surface="paper">
-        {content.strip.map((line, index) => (
-          <p key={line} className={index > 0 ? s.stripExtra : undefined}>
-            {line}
-          </p>
-        ))}
       </div>
 
       <header className={s.header} data-surface="paper">

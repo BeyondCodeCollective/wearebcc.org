@@ -71,10 +71,6 @@ type HeaderOptions = {
 
 export function siteHeader(opts: HeaderOptions = {}): HeaderContent {
   const header: HeaderContent = {
-    strip: [
-      "Beyond Code Collective™ · Human-powered resources for a tech-driven world",
-      "Free programs · Live sessions · Community",
-    ],
     logo: { src: `${IMG}/bcc-logo-horizontal.svg`, width: 1047, height: 84 },
     homeLabel: "Beyond Code Collective, home",
     homeHref: opts.homeHref ?? routes.home,

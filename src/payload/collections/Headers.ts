@@ -16,7 +16,7 @@ export const Headers: CollectionConfig = {
   hooks: revalidateHooks(),
   fields: localizeCopy([
     siteField("The site this header belongs to. There is one per site."),
-    { name: "strip", type: "array", admin: { description: "The lines in the top strip." }, fields: [{ name: "text", type: "text", required: true }] },
+    { name: "strip", type: "array", admin: { description: "Retired: the tagline bar was removed from the site. Not shown anywhere." }, fields: [{ name: "text", type: "text", required: true }] },
     { name: "logo", type: "upload", relationTo: "media", required: true },
     { name: "homeLabel", type: "text", required: true, admin: { description: "What a screen reader says for the logo link." } },
     { name: "navLabel", type: "text", required: true },
