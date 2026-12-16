@@ -127,6 +127,10 @@ function registerUrl(given: string | null, slug: string, brand: Brand): string {
   return `${learnHost(brand)}/events/${encodeURIComponent(slug)}/register`;
 }
 
+/** Test records in the LXP ("zz-sample-..." slug or a "ZZ Sample" title) never show on the site. */
+export const isTestEvent = (event: Pick<LxpEvent, "slug" | "title">) =>
+  /^zz-sample/i.test(event.slug) || /^zz sample/i.test(event.title.trim());
+
 /** Items of the response, tolerating a bare array or { events } / { items }. Undefined when it is neither. */
 export function parsePayload(body: unknown, brand: Brand): LxpEvent[] | undefined {
   const list = Array.isArray(body)
@@ -135,7 +139,9 @@ export function parsePayload(body: unknown, brand: Brand): LxpEvent[] | undefine
       ? ((body as Record<string, unknown>).events ?? (body as Record<string, unknown>).items)
       : undefined;
   if (!Array.isArray(list)) return undefined;
-  return list.map((item) => parseEvent(item, brand)).filter((event): event is LxpEvent => Boolean(event));
+  return list
+    .map((item) => parseEvent(item, brand))
+    .filter((event): event is LxpEvent => Boolean(event) && !isTestEvent(event as LxpEvent));
 }
 
 /** The last good answer per request, so a feed outage keeps the page as it was. */

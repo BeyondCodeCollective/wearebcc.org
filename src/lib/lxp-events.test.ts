@@ -121,3 +121,13 @@ describe("learn host rewrite", () => {
     }
   });
 });
+
+describe("test records", () => {
+  it("drops zz-sample events by slug or title", () => {
+    const events = parsePayload(
+      { events: [item(), item({ slug: "zz-sample-x" }), item({ slug: "other", title: "ZZ Sample: Y" })] },
+      "bcc",
+    );
+    assert.deepEqual(events?.map((e) => e.slug), ["lab"]);
+  });
+});
