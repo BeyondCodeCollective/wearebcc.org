@@ -226,9 +226,9 @@ export function fixLayout(layout: Json[], ctx: Ctx): boolean {
   return changed
 }
 
-type Args = Pick<MigrateUpArgs, 'payload' | 'req'>
+type Args = Pick<MigrateUpArgs, 'payload'>
 
-async function mediaId({ payload, req }: Args, base: string, ext: string): Promise<number | string | undefined> {
+async function mediaId({ payload }: Args, base: string, ext: string): Promise<number | string | undefined> {
   const found = await payload.find({
     collection: 'media',
     where: { or: [{ filename: { equals: `${base}.${ext}` } }, { filename: { equals: `${base}-1.${ext}` } }] },
@@ -236,19 +236,18 @@ async function mediaId({ payload, req }: Args, base: string, ext: string): Promi
     depth: 0,
     pagination: false,
     overrideAccess: true,
-    req,
   })
   return found.docs[0]?.id
 }
 
-async function patchPage(args: Args, id: number | string, slug: string, base: Pick<Ctx, 'headphonesId' | 'logoIds'>) {
-  const { payload, req } = args
+async function patchDoc(args: Args, collection: 'pages' | 'headers' | 'footers', id: number | string, slug: string, base: Pick<Ctx, 'headphonesId' | 'logoIds'>) {
+  const { payload } = args
   const removeIds = new Set<string>()
   for (const locale of LOCALES) {
     try {
       const ctx: Ctx = { slug, locale, removeIds, ...base }
       const read = (draft: boolean) =>
-        payload.findByID({ collection: 'pages', id, draft, locale, fallbackLocale: false, depth: 0, overrideAccess: true, req }) as Promise<Json>
+        payload.findByID({ collection, id, draft, locale, fallbackLocale: false, depth: 0, overrideAccess: true }) as Promise<Json>
       const published = await read(false)
       const latest = await read(true)
       const publishedAlready = published?._status === 'published'
@@ -256,16 +255,16 @@ async function patchPage(args: Args, id: number | string, slug: string, base: Pi
       const body = (doc: Json, layout: Json[]) => {
         const data: Json = clone(doc)
         for (const key of SYSTEM_KEYS) delete data[key]
-        data.layout = layout
+        if (collection === 'pages') data.layout = layout
         return data
       }
-      const tag = `${slug} [${locale}] page ${id}`
+      const tag = `${collection} ${slug} [${locale}] ${id}`
 
       if (publishedAlready) {
-        const layout = clone(published.layout ?? []) as Json[]
+        const layout = clone(collection === 'pages' ? published.layout ?? [] : [published]) as Json[]
         if (fixLayout(layout, ctx)) {
           try {
-            await payload.update({ collection: 'pages', id, locale, draft: false, data: { ...body(published, layout), _status: 'published' } as never, depth: 0, overrideAccess: true, req })
+            await payload.update({ collection, id, locale, draft: false, data: { ...body(collection === 'pages' ? published : layout[0], layout), _status: 'published' } as never, depth: 0, overrideAccess: true })
             log(`${tag}: published version updated`)
           } catch (error) {
             log(`${tag}: publish skipped, check failed: ${error instanceof Error ? error.message.slice(0, 100) : 'error'}`)
@@ -274,16 +273,22 @@ async function patchPage(args: Args, id: number | string, slug: string, base: Pi
       }
       const draftSource = hasNewerDraft ? latest : !publishedAlready ? latest : null
       if (draftSource) {
-        const layout = clone(draftSource.layout ?? []) as Json[]
+        const layout = clone(collection === 'pages' ? draftSource.layout ?? [] : [draftSource]) as Json[]
         if (fixLayout(layout, ctx)) {
-          await payload.update({ collection: 'pages', id, locale, draft: true, data: { ...body(draftSource, layout), _status: 'draft' } as never, depth: 0, overrideAccess: true, req })
+          await payload.update({ collection, id, locale, draft: true, data: { ...body(collection === 'pages' ? draftSource : layout[0], layout), _status: 'draft' } as never, depth: 0, overrideAccess: true })
           log(`${tag}: newer draft updated and kept as a draft`)
         }
       }
     } catch (error) {
-      log(`${slug} [${locale}] page ${id}: skipped after an error: ${error instanceof Error ? error.message.slice(0, 120) : 'unknown'}`)
+      log(`${collection} ${slug} [${locale}] ${id}: skipped after an error: ${error instanceof Error ? error.message.slice(0, 120) : 'unknown'}`)
     }
   }
+}
+
+const eventBody = (doc: Json): Json => {
+  const data: Json = clone(doc)
+  for (const key of SYSTEM_KEYS) delete data[key]
+  return data
 }
 
 /** Item 7: each archive row links to its own article. Matched by the event's eventId. */
@@ -293,7 +298,7 @@ const RECAPS: Array<{ eventId: string; href: string }> = [
   { eventId: 'beyond-the-game-launch-2026-04', href: '/en/news/kleon-penn-passes-comptia-tech-plus' },
 ]
 
-async function patchRecaps({ payload, req }: Args) {
+async function patchRecaps({ payload }: Args) {
   for (const { eventId, href } of RECAPS) {
     try {
       const found = await payload.find({
@@ -304,12 +309,12 @@ async function patchRecaps({ payload, req }: Args) {
         depth: 0,
         pagination: false,
         overrideAccess: true,
-        req,
       })
-      const doc = found.docs[0] as Json | undefined
-      if (!doc) { log(`recap ${eventId.slice(0, 8)}: event not found, skipped`); continue }
+      const found0 = found.docs[0] as Json | undefined
+      if (!found0) { log(`recap ${eventId.slice(0, 8)}: event not found, skipped`); continue }
+      const doc = (await payload.findByID({ collection: 'events', id: found0.id, draft: false, locale: 'en', fallbackLocale: false, depth: 0, overrideAccess: true })) as Json
       if (doc.recap?.href === href) { log(`event ${doc.id}: recap already right`); continue }
-      await payload.update({ collection: 'events', id: doc.id, draft: false, data: { recap: { ...(doc.recap ?? {}), href } } as never, depth: 0, overrideAccess: true, req })
+      await payload.update({ collection: 'events', id: doc.id, locale: 'en', draft: false, data: { ...eventBody(doc), recap: { ...(doc.recap ?? {}), href }, _status: 'published' } as never, depth: 0, overrideAccess: true })
       log(`event ${doc.id}: recap link updated`)
     } catch (error) {
       log(`recap ${eventId.slice(0, 8)}: skipped after an error: ${error instanceof Error ? error.message.slice(0, 120) : 'unknown'}`)
@@ -318,7 +323,7 @@ async function patchRecaps({ payload, req }: Args) {
 }
 
 /** Item 5, events side: the Beyond Labs events use the same photo, so they get the same focal point. */
-async function patchLabsEvents({ payload, req }: Args) {
+async function patchLabsEvents({ payload }: Args) {
   try {
     const found = await payload.find({
       collection: 'events',
@@ -328,11 +333,11 @@ async function patchLabsEvents({ payload, req }: Args) {
       depth: 0,
       pagination: false,
       overrideAccess: true,
-      req,
     })
-    for (const doc of found.docs as Json[]) {
+    for (const found0 of found.docs as Json[]) {
+      const doc = (await payload.findByID({ collection: 'events', id: found0.id, draft: false, locale: 'en', fallbackLocale: false, depth: 0, overrideAccess: true })) as Json
       if (doc.imagePosition !== 'center 20%') continue
-      await payload.update({ collection: 'events', id: doc.id, draft: false, data: { imagePosition: 'center 37%' } as never, depth: 0, overrideAccess: true, req })
+      await payload.update({ collection: 'events', id: doc.id, locale: 'en', draft: false, data: { ...eventBody(doc), imagePosition: 'center 37%', _status: 'published' } as never, depth: 0, overrideAccess: true })
       log(`event ${doc.id}: photo focal point updated`)
     }
   } catch (error) {
@@ -340,8 +345,8 @@ async function patchLabsEvents({ payload, req }: Args) {
   }
 }
 
-export async function up({ payload, req }: MigrateUpArgs): Promise<void> {
-  const args: Args = { payload, req }
+export async function up({ payload }: MigrateUpArgs): Promise<void> {
+  const args: Args = { payload }
   let headphonesId: number | string | undefined
   const logoIds: Ctx['logoIds'] = []
   try {
@@ -365,10 +370,13 @@ export async function up({ payload, req }: MigrateUpArgs): Promise<void> {
       depth: 0,
       pagination: false,
       overrideAccess: true,
-      req,
     })
     for (const page of pages.docs as Json[]) {
-      await patchPage(args, page.id, String(page.slug), { headphonesId, logoIds })
+      await patchDoc(args, 'pages', page.id, String(page.slug), { headphonesId, logoIds })
+    }
+    for (const collection of ['headers', 'footers'] as const) {
+      const docs = await payload.find({ collection, where: { site: { equals: 'bcc' } }, draft: true, limit: 20, depth: 0, pagination: false, overrideAccess: true })
+      for (const doc of docs.docs as Json[]) await patchDoc(args, collection, doc.id, collection, { headphonesId, logoIds })
     }
   } catch (error) {
     log(`pages: skipped after an error: ${error instanceof Error ? error.message.slice(0, 200) : 'unknown'}`)
