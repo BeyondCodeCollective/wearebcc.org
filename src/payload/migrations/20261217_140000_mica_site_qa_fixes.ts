@@ -285,7 +285,7 @@ export async function patchDoc(args: Args, collection: 'pages' | 'headers' | 'fo
   }
 }
 
-const eventBody = (doc: Json): Json => {
+export const eventBody = (doc: Json): Json => {
   const data: Json = clone(doc)
   for (const key of SYSTEM_KEYS) delete data[key]
   return data
