@@ -1,0 +1,49 @@
+.wrap {
+  width: 100%;
+}
+
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.input {
+  flex: 1 1 220px;
+  min-width: 0;
+  height: var(--control-h);
+  padding: 0 var(--space-4);
+  border: var(--rule) solid var(--surface-rule);
+  border-radius: var(--radius-xs);
+  background: transparent;
+  color: var(--surface-fg);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+}
+
+.input::placeholder {
+  color: var(--fg3);
+  opacity: 1;
+}
+
+.submit {
+  flex: none;
+}
+
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.done {
+  font-size: var(--text-17);
+  line-height: var(--leading-body);
+}
+
+.error {
+  font-size: var(--text-body-sm);
+  text-decoration: underline;
+}

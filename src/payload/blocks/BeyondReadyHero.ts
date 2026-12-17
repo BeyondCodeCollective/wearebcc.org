@@ -2,7 +2,7 @@ import type { Block } from "payload";
 import { imageFields, linkField } from "../fields";
 
 /**
- * Beyond Ready opener: breadcrumb, program card, claim, lede, two calls to action and the photo.
+ * Field Ready opener: breadcrumb, program card, claim, lede, two calls to action and the photo.
  * BeyondReadyHeroContent in src/v01/content/beyondReady.types.ts, rendered by src/v01/sections/beyondReady/Hero.
  */
 export const BeyondReadyHero: Block = {

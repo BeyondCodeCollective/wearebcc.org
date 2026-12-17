@@ -6,7 +6,7 @@ export type CentersHeroContent = {
   headline: { text: string; highlight?: boolean }[];
   lede: string;
   primary: LinkRef;
-  secondary: LinkRef;
+  secondary?: LinkRef;
   /** A third, quieter way in: for groups that want to host. */
   host?: LinkRef;
   sticker: StickerRef;

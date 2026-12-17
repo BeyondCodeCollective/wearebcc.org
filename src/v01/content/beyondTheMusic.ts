@@ -1,5 +1,5 @@
 import type { SimplePageContent } from "./simple.types";
-import { articleRoute, routes, signupFor, siteFooter, siteHeader } from "./site";
+import { articleRoute, routes, siteFooter, siteHeader } from "./site";
 
 /**
  * Beyond the Music, v0.1. NOT IN DESIGN: the design has no page for this program,
@@ -16,14 +16,12 @@ export const beyondTheMusic: SimplePageContent = {
     lede: "AI education for the people who power entertainment, so they can grow their careers and help shape the technology instead of being shaped by it.",
   },
   actions: [
-    { label: "Tell me when the next cohort opens", href: signupFor("beyond-the-music"), variant: "ink" },
+    { label: "Tell me when the next cohort opens", href: "#signup", variant: "ink" },
     { label: "Read the announcement", href: articleRoute("beyond-the-music"), variant: "ghost" },
   ],
-  image: {
-    src: "/images/news/beyond-the-music.jpg",
-    alt: "Jerry Clark, Expert in Residence for Beyond the Music, smiling in a classroom",
-    position: "center 25%",
-  },
+  // The news photo of Jerry is a tight close-up that fills the whole band, so the page uses the music
+  // photo from Home instead. Jerry's photo stays on his announcement.
+  image: { src: "/images/v01/headphones.jpg", alt: "", position: "center 42%" },
   sections: [
     {
       headline: ["The", "program."],
@@ -34,10 +32,10 @@ export const beyondTheMusic: SimplePageContent = {
           body: "Artists, creatives and executives: the people who make the music, run labels, manage artists, build audiences and produce shows. Nobody needs to become an engineer.",
         },
         {
-          kind: "link",
+          kind: "text",
           title: "What you learn",
-          body: "Learners take Field Ready, our applied AI program, along with modules tailored to the music industry.",
-          link: { label: "See Field Ready", href: routes.beyondReady },
+          // [label](href) makes a link inside the sentence.
+          body: `Learners take [Field Ready](${routes.beyondReady}), our applied AI program, along with modules tailored to the music industry.`,
         },
         {
           kind: "text",
@@ -48,7 +46,8 @@ export const beyondTheMusic: SimplePageContent = {
           kind: "link",
           title: "Where and when",
           body: "The first cohort is an Atlanta-based group of music and culture leaders. We will share the next cohort dates once they are set.",
-          link: { label: "Tell me when it opens", href: signupFor("beyond-the-music") },
+          // "#signup" shows the email sign-up right in this row.
+          link: { label: "Tell me when it opens", href: "#signup" },
         },
       ],
     },

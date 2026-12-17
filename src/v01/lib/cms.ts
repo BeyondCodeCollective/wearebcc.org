@@ -400,7 +400,7 @@ export function centersHeroFromCms(block: CentersHeroBlock, base: CentersHeroCon
     headline: block.headline.map((line) => ({ text: line.text, highlight: line.highlight || undefined })),
     lede: block.lede,
     primary: link(block.primary),
-    secondary: link(block.secondary),
+    // The "Get dates near me" button is gone from the page, so a CMS copy that still has it is ignored.
     host: block.host?.label && block.host.href ? link({ label: block.host.label, href: block.host.href }) : undefined,
     sticker: stickerOf(block.sticker, base.sticker),
   };
@@ -660,7 +660,7 @@ export function signupFromCms(block: SignupSentenceBlock, base: SignupSentenceCo
       want: sentence.want,
       interest: options(sentence.interest),
       place: sentence.place,
-      city: input(sentence.city),
+      zip: input(sentence.city),
       cityEnd: sentence.cityEnd,
       write: sentence.write,
       language: options(sentence.language),
@@ -1004,7 +1004,7 @@ export function signupFormFromCms(block: SignupFormBlock, base: SignupContent): 
       name: input(block.fields.name),
       email: input(block.fields.email),
       interest: options(block.fields.interest),
-      city: input(block.fields.city),
+      zip: input(block.fields.city),
       language: options(block.fields.language),
     },
     submit: block.submit,

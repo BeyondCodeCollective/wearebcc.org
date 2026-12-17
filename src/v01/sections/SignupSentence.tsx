@@ -60,7 +60,7 @@ export function SignupSentence({ content, id }: Props) {
       email: value("email"),
       firstName: value("firstName"),
       segment: value("interest"),
-      city: value("city"),
+      zip: value("zip"),
       language: value("language"),
       website: value("website"),
     });
@@ -91,16 +91,18 @@ export function SignupSentence({ content, id }: Props) {
               </label>
               <Choice id={field("interest")} name="interest" options={t.interest.options} />{" "}
               {t.place}{" "}
-              <label htmlFor={field("city")} className={p.srOnly}>
-                {t.city.label}
+              <label htmlFor={field("zip")} className={p.srOnly}>
+                {t.zip.label}
               </label>
               <span className={s.keep}>
                 <input
-                id={field("city")}
-                name="city"
+                id={field("zip")}
+                name="zip"
                 type="text"
-                autoComplete="address-level2"
-                placeholder={t.city.placeholder}
+                autoComplete="postal-code"
+                    inputMode="numeric"
+                    maxLength={10}
+                placeholder={t.zip.placeholder}
                 className={cx(s.field, s.city)}
               />
                 {t.cityEnd}

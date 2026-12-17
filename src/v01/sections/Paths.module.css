@@ -12,7 +12,8 @@
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  /* One column on phones, two on tablets, four from 1024: never three plus an orphan. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-4);
   margin-top: var(--stack-head);
   list-style: none;
@@ -36,7 +37,7 @@
 }
 
 .photo {
-  height: 220px;
+  aspect-ratio: 4 / 3;
   border-radius: var(--radius-xs);
 }
 
@@ -56,8 +57,9 @@
 }
 
 .title {
-  font-size: var(--text-poster);
+  font-size: clamp(2.5rem, 3.4vw, 4rem);
   line-height: var(--leading-poster);
+  overflow-wrap: anywhere;
 }
 
 .head {
@@ -110,9 +112,10 @@
 
   .photo {
     flex: none;
-    width: 96px;
+    width: 112px;
     height: auto;
-    min-height: 104px;
+    aspect-ratio: auto;
+    min-height: 128px;
   }
 
   .text {
@@ -126,6 +129,12 @@
 
   .line {
     display: inline;
+  }
+}
+
+@media (min-width: 1024px) {
+  .cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 

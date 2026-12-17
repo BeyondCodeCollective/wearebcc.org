@@ -40,10 +40,10 @@ export function Apply({ content, id }: Props) {
       </div>
 
       <div className={s.sponsor}>
-        <p className={s.sponsorText}>
-          <strong>{content.sponsor.strong}</strong>
-          {content.sponsor.rest}
-        </p>
+        <div className={s.sponsorText}>
+          <h3 className={cx(p.display, s.sponsorHeadline)}>{content.sponsor.strong}</h3>
+          <p className={s.sponsorBody}>{content.sponsor.rest}</p>
+        </div>
         <a href={content.sponsor.link.href} className={cx(p.button, p.cream, p.md)}>
           {content.sponsor.link.label}
           <ArrowRight size={16} aria-hidden="true" />

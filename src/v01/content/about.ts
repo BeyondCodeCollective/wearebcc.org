@@ -180,9 +180,9 @@ export const about: AboutPageContent = {
     },
     {
       name: "Lindsay Scola",
-      role: "BCC TEAM",
-      href: routes.contact,
-      linkLabel: "Contact Lindsay Scola",
+      role: "OPERATIONS",
+      href: "https://www.linkedin.com/in/lindsay-scola/",
+      linkLabel: "Lindsay Scola on LinkedIn",
       image: { src: `${IMG}/team-lindsay.jpg`, alt: "Lindsay Scola", position: "center 20%" },
       tone: "lemon",
       tilt: 1.5,
@@ -291,7 +291,6 @@ export const about: AboutPageContent = {
     paragraphs: ["The first six months.", "Who came through the door, what they built, and what we learned."],
     cta: { label: "Download the report", href: routes.impactReport },
     // NOT IN DESIGN: funders asked for a short download beside the full report (run 6, 2026-11-27).
-    also: { label: "Or the one-page summary (PDF)", href: "/resources/Beyond-Code-Collective-One-Pager.pdf", external: true },
   },
 
   build: {

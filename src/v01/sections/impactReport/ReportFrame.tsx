@@ -32,7 +32,11 @@ export function ReportFrame({ content }: Props) {
 
     const measure = () => {
       const body = frame.contentDocument?.body;
-      if (body && body.offsetHeight > 0) setHeight(body.offsetHeight);
+      if (body && body.offsetHeight > 0) {
+        // Set the height on the next frame so the observer never loops on its own resize.
+        const h = body.offsetHeight;
+        window.requestAnimationFrame(() => setHeight(h));
+      }
     };
 
     // The report writes its own document after it loads, which drops what was

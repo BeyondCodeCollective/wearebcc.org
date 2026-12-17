@@ -4,9 +4,28 @@ import type { Surface } from "../../content/types";
 import { cx } from "../../lib/cx";
 import p from "../../ui/primitives.module.css";
 import { Section } from "../../ui/Section";
+import { InlineSignup } from "./InlineSignup";
 import s from "./Ways.module.css";
 
 type Props = { content: WaysContent; surface?: Surface };
+
+/** A row link to "#signup" is the email sign-up itself, shown in the row. */
+const isInlineSignup = (href: string) => href === "#signup";
+
+/** Sentence text where [label](/path) becomes a link. */
+function Body({ text }: { text: string }) {
+  const parts = text.split(/(\[[^\]]+\]\([^)\s]+\))/g);
+  return parts.map((part, index) => {
+    const match = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(part);
+    return match ? (
+      <a key={index} href={match[2]} className={s.inline}>
+        {match[1]}
+      </a>
+    ) : (
+      part
+    );
+  });
+}
 
 function Paragraph({ paragraph }: { paragraph: WayParagraph }) {
   if ("lines" in paragraph) {
@@ -51,10 +70,20 @@ export function Ways({ content, surface = "paper-warm" }: Props) {
         </h2>
         <ul className={s.list}>
           {content.items.map((item) =>
-            item.kind === "link" ? (
+            item.kind === "link" && isInlineSignup(item.link.href) ? (
+              <li key={item.title} id="signup" className={cx(s.row, s.signupRow)}>
+                <h3 className={cx(p.display, s.title)}>{item.title}</h3>
+                <p className={s.note}>
+                  <Body text={item.body} />
+                </p>
+                <InlineSignup label={item.link.label} source="beyond-the-music-inline" segment="hear about the next Beyond the Music cohort" />
+              </li>
+            ) : item.kind === "link" ? (
               <li key={item.title} className={cx(s.row, s.linkRow)}>
                 <h3 className={cx(p.display, s.title)}>{item.title}</h3>
-                <p className={s.note}>{item.body}</p>
+                <p className={s.note}>
+                  <Body text={item.body} />
+                </p>
                 <a
                   href={item.link.href}
                   className={p.arrowLink}
@@ -71,7 +100,9 @@ export function Ways({ content, surface = "paper-warm" }: Props) {
             ) : item.kind === "text" ? (
               <li key={item.title} className={cx(s.row, s.textRow)}>
                 <h3 className={cx(p.display, s.title)}>{item.title}</h3>
-                <p className={s.note}>{item.body}</p>
+                <p className={s.note}>
+                  <Body text={item.body} />
+                </p>
               </li>
             ) : (
               <li key={item.title} className={s.row}>

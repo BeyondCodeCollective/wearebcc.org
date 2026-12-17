@@ -169,7 +169,7 @@ export const home: HomeContent = {
           { label: "Where", value: "Online" },
           { label: "For", value: "Open to the public" },
         ],
-        image: { src: `${IMG}/labs.jpg`, alt: "", position: "center 20%" },
+        image: { src: `${IMG}/labs.jpg`, alt: "", position: "center 37%" },
         signup: { label: "Save my free seat", href: signupFor("beyond-lab-2026-12-08") },
       },
       {
@@ -185,7 +185,7 @@ export const home: HomeContent = {
           { label: "Where", value: "Online" },
           { label: "For", value: "Everyone" },
         ],
-        image: { src: `${IMG}/labs.jpg`, alt: "", position: "center 20%" },
+        image: { src: `${IMG}/labs.jpg`, alt: "", position: "center 37%" },
         signup: { label: "Save my free seat", href: signupFor("beyond-lab-2027-01-12") },
       },
       {
@@ -241,7 +241,7 @@ export const home: HomeContent = {
         ],
         // NOT IN DESIGN: this button left for bccacademy.io without saying so. Labs sessions are listed on Events.
         cta: { label: "See upcoming Labs", href: to.events },
-        image: { src: `${IMG}/labs.jpg`, alt: "A person seated in a chair by a city window, hands folded", position: "center 15%" },
+        image: { src: `${IMG}/labs.jpg`, alt: "A person seated in a chair by a city window, hands folded", position: "center 37%" },
       },
       {
         title: "Beyond Centers",
@@ -317,8 +317,17 @@ export const home: HomeContent = {
       { src: `${IMG}/logos/zapier.png`, alt: "Zapier", width: 800, height: 221, maxHeight: 36 },
       { src: `${IMG}/logos/nextera.png`, alt: "NextEra Energy", width: 224, height: 103, maxHeight: 48 },
       { src: `${IMG}/logos/nba-foundation.png`, alt: "NBA Foundation", width: 800, height: 382, maxHeight: 44 },
+      { src: `${IMG}/logos/atdc.png`, alt: "Georgia Tech ATDC", width: 379, height: 181, maxHeight: 48 },
       { src: `${IMG}/logos/waymo.png`, alt: "Waymo", width: 766, height: 413, maxHeight: 44 },
+      { src: `${IMG}/logos/serpentine.png`, alt: "Serpentine Galleries", width: 1074, height: 228, maxHeight: 36 },
       { src: `${IMG}/logos/ibm.png`, alt: "IBM", width: 467, height: 179, maxHeight: 36 },
+      {
+        src: `${IMG}/logos/worksource-georgia.png`,
+        alt: "Atlanta Regional Workforce Board, WorkSource Georgia",
+        width: 300,
+        height: 238,
+        maxHeight: 56,
+      },
     ],
   },
 
@@ -372,7 +381,7 @@ export const home: HomeContent = {
         ],
       },
       place: "in",
-      city: { label: "Your city", placeholder: "your city" },
+      zip: { label: "Your ZIP code", placeholder: "your ZIP code" },
       cityEnd: ".",
       write: "Write to me in",
       language: { label: "Language", options: ["English", "Español"] },
