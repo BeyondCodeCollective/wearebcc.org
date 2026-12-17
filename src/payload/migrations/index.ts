@@ -25,6 +25,7 @@ import * as migration_20261213_130000_unpublish_bgc_placeholder_news from './202
 import * as migration_20261217_140000_mica_site_qa_fixes from './20261217_140000_mica_site_qa_fixes';
 import * as migration_20261217_150000_mica_qa_header_footer from './20261217_150000_mica_qa_header_footer';
 import * as migration_20261217_160000_mica_qa_events_naming from './20261217_160000_mica_qa_events_naming';
+import * as migration_20261217_170000_mica_qa_programs_naming from './20261217_170000_mica_qa_programs_naming';
 
 export const migrations = [
   {
@@ -156,5 +157,10 @@ export const migrations = [
     up: migration_20261217_160000_mica_qa_events_naming.up,
     down: migration_20261217_160000_mica_qa_events_naming.down,
     name: '20261217_160000_mica_qa_events_naming',
+  },
+  {
+    up: migration_20261217_170000_mica_qa_programs_naming.up,
+    down: migration_20261217_170000_mica_qa_programs_naming.down,
+    name: '20261217_170000_mica_qa_programs_naming',
   },
 ];
