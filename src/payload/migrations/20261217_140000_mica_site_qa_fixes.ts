@@ -240,7 +240,7 @@ async function mediaId({ payload }: Args, base: string, ext: string): Promise<nu
   return found.docs[0]?.id
 }
 
-async function patchDoc(args: Args, collection: 'pages' | 'headers' | 'footers', id: number | string, slug: string, base: Pick<Ctx, 'headphonesId' | 'logoIds'>) {
+export async function patchDoc(args: Args, collection: 'pages' | 'headers' | 'footers', id: number | string, slug: string, base: Pick<Ctx, 'headphonesId' | 'logoIds'>) {
   const { payload } = args
   const removeIds = new Set<string>()
   for (const locale of LOCALES) {
