@@ -57,6 +57,9 @@ export const learnHost = (brand: Brand): string =>
 
 export const signInUrl = (brand: Brand) => `${learnHost(brand)}/login`;
 
+/** The LXP's own sign-up page, landing the new member in the library. The header Sign up button on the bcc site goes here. */
+export const signUpUrl = (brand: Brand) => `${learnHost(brand)}/signup?next=/library`;
+
 /** The LXP's own events page. Every "Events" and "See the full calendar" link on the sites goes here. */
 export const learnEventsUrl = (brand: Brand) => `${learnHost(brand)}/events`;
 
