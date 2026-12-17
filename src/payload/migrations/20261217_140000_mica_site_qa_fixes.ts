@@ -197,6 +197,7 @@ function fixNode(node: Json, ctx: Ctx, parent?: Json): boolean {
         next = isStringIn(CENTERS_STRIPS[ctx.locale], next) ?? next
       }
       if (next.includes('Beyond Ready')) next = next.split('Beyond Ready').join('Field Ready')
+      if (next.includes('BEYOND READY')) next = next.split('BEYOND READY').join('FIELD READY')
       if (next !== value) { node[key] = next; changed = true }
     } else if (Array.isArray(value)) {
       const kept: Json[] = []

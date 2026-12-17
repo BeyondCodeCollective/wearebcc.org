@@ -26,6 +26,7 @@ import * as migration_20261217_140000_mica_site_qa_fixes from './20261217_140000
 import * as migration_20261217_150000_mica_qa_header_footer from './20261217_150000_mica_qa_header_footer';
 import * as migration_20261217_160000_mica_qa_events_naming from './20261217_160000_mica_qa_events_naming';
 import * as migration_20261217_170000_mica_qa_programs_naming from './20261217_170000_mica_qa_programs_naming';
+import * as migration_20261217_180000_mica_qa_uppercase_naming from './20261217_180000_mica_qa_uppercase_naming';
 
 export const migrations = [
   {
@@ -162,5 +163,10 @@ export const migrations = [
     up: migration_20261217_170000_mica_qa_programs_naming.up,
     down: migration_20261217_170000_mica_qa_programs_naming.down,
     name: '20261217_170000_mica_qa_programs_naming',
+  },
+  {
+    up: migration_20261217_180000_mica_qa_uppercase_naming.up,
+    down: migration_20261217_180000_mica_qa_uppercase_naming.down,
+    name: '20261217_180000_mica_qa_uppercase_naming',
   },
 ];
