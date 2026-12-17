@@ -98,7 +98,7 @@ import type {
   CityMapBlock,
 } from "@/payload-types";
 import { LOCALES, THIS_SITE, type Locale, type Site } from "@/payload/sites";
-import { fetchLxpEvents, learnEventsUrl, learnHref, signInUrl, type LxpEvent } from "@/lib/lxp-events";
+import { fetchLxpEvents, learnEventsUrl, learnHref, signInUrl, signUpUrl, type LxpEvent } from "@/lib/lxp-events";
 import type { CatalystPageContent, TeamPageContent } from "@/lib/legacy-content";
 import { codeAlong } from "../content/codeAlong";
 import type {
@@ -1681,6 +1681,8 @@ function toLearnHeader(header: HeaderContent, site: Site): HeaderContent {
     })),
     quickLinks: header.quickLinks?.map(go),
     signIn: { label: "Sign in", href: signInUrl(site) },
+    // bcc only: the header Sign up button opens the LXP sign-up. The /sign-up form page and ?for= links stay.
+    ...(site === "bcc" ? { cta: { ...header.cta, href: signUpUrl(site) } } : {}),
   };
 }
 

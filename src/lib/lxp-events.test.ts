@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
-import { coverUrl, learnHref, rehostLearn, fetchLxpEvents, forgetLastGood, learnEventsUrl, learnHost, parsePayload, signInUrl } from "./lxp-events.ts";
+import { coverUrl, learnHref, rehostLearn, fetchLxpEvents, forgetLastGood, learnEventsUrl, learnHost, parsePayload, signInUrl, signUpUrl } from "./lxp-events.ts";
 
 const item = (over: Record<string, unknown> = {}) => ({
   slug: "lab",
@@ -89,6 +89,7 @@ it("learnHost falls back to bccacademy.io and honours the per-brand env", () => 
   assert.equal(learnHost("bgc"), "https://learn.wearebgc.org");
   assert.equal(learnHost("bcc"), "https://learn.wearebcc.org");
   assert.equal(signInUrl("bgc"), "https://learn.wearebgc.org/login");
+  assert.equal(signUpUrl("bcc"), "https://learn.wearebcc.org/signup?next=/library");
   assert.equal(learnEventsUrl("bgc"), "https://learn.wearebgc.org/events");
   process.env.LEARN_HOST_BCC = prev.bcc ?? "";
   process.env.LEARN_HOST_BGC = prev.bgc ?? "";
