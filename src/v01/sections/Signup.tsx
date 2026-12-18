@@ -42,7 +42,7 @@ export function Signup({ content, id, heading: Heading = "h2" }: Props) {
       email: value("email"),
       firstName: value("firstName"),
       segment: value("interest"),
-      city: value("city"),
+      zip: value("zip"),
       language: value("language"),
       website: value("website"),
     });
@@ -88,16 +88,18 @@ export function Signup({ content, id, heading: Heading = "h2" }: Props) {
                 </label>
                 <Choice id={field("interest")} name="interest" options={f.interest.options} />{" "}
                 {w.place}{" "}
-                <label htmlFor={field("city")} className={p.srOnly}>
-                  {f.city.label}
+                <label htmlFor={field("zip")} className={p.srOnly}>
+                  {f.zip.label}
                 </label>
                 <span className={t.keep}>
                   <input
-                    id={field("city")}
-                    name="city"
+                    id={field("zip")}
+                    name="zip"
                     type="text"
-                    autoComplete="address-level2"
-                    placeholder={f.city.placeholder}
+                    autoComplete="postal-code"
+                    inputMode="numeric"
+                    maxLength={10}
+                    placeholder={f.zip.placeholder}
                     className={cx(t.field, t.city)}
                   />
                   {w.cityEnd}

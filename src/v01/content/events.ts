@@ -2,7 +2,7 @@ import type { EventsPageContent, SessionEvent } from "./events.types";
 import type { LinkRef } from "./types";
 import { home } from "./home";
 import { stickers } from "./stickers";
-import { routes, signupFor, siteFooter, siteHeader } from "./site";
+import { articleRoute, routes, signupFor, siteFooter, siteHeader } from "./site";
 
 /**
  * Events, v0.1. Every word and link on the page lives here.
@@ -59,7 +59,7 @@ const sessions: SessionEvent[] = [
     title: "Beyond Lab",
     description: "A live online workshop on AI and entrepreneurship.",
     meta: ["[Virtual]", "[Open to the public]"],
-    image: { src: `${IMG}/labs.jpg`, alt: "", position: "center 20%" },
+    image: { src: `${IMG}/labs.jpg`, alt: "", position: "center 37%" },
     flyer: { tone: "lemon", tilt: 2, text: "A live online workshop on AI and entrepreneurship." },
   },
   {
@@ -68,14 +68,14 @@ const sessions: SessionEvent[] = [
     timeZone: "America/New_York",
     tags: ["virtual"],
     signup: { label: "Save my free seat", href: signupFor("beyond-ready-lab-2026-12-14") },
-    title: "Beyond Ready Lab",
-    description: "A live online lab for learners who want to gain applied AI skills and learn about the Beyond Ready program.",
+    title: "Field Ready Lab",
+    description: "A live online lab for learners who want to gain applied AI skills and learn about the Field Ready program.",
     meta: ["[Virtual]", "[12:00 PM ET]"],
     image: { src: `${IMG}/field-ready.jpg`, alt: "", position: "center 25%" },
     flyer: {
       tone: "crimson",
       tilt: -2,
-      text: "A live online lab for learners who want to gain applied AI skills and learn about the Beyond Ready program.",
+      text: "A live online lab for learners who want to gain applied AI skills and learn about the Field Ready program.",
     },
   },
   {
@@ -84,13 +84,13 @@ const sessions: SessionEvent[] = [
     title: "Beyond Lab",
     description: "A live online workshop on AI and entrepreneurship.",
     meta: ["[Virtual]", "[6:00–7:30 PM ET]"],
-    image: { src: `${IMG}/labs.jpg`, alt: "", position: "center 20%" },
+    image: { src: `${IMG}/labs.jpg`, alt: "", position: "center 37%" },
     flyer: { tone: "peach", tilt: 1.5, text: "A live online workshop on AI and entrepreneurship." },
   },
   {
     id: "beyond-ready-2027-01",
     ...timing("beyond-ready-2027-01"),
-    title: "Beyond Ready",
+    title: "Field Ready",
     description: "Eight weeks to learn to work with AI in the job you already have.",
     // The design says only "Starts Jan".
     dateLabel: { eyebrow: "Starts", value: "Jan" },
@@ -130,7 +130,6 @@ export const events: EventsPageContent = {
       { id: "in-person", label: "In person" },
       { id: "linkedin-live", label: "LinkedIn Live" },
       { id: "open", label: "Open to the public" },
-      { id: "invite-only", label: "Invite only" },
     ],
     // NOT IN DESIGN: the design has no empty state. Reused from Home.
     empty: home.events.empty,
@@ -162,7 +161,7 @@ export const events: EventsPageContent = {
         meta: ["[Musicians]", "[Virtual]"],
         dateLabel: { eyebrow: "Thu", value: "Nov 19" },
         image: { src: `${IMG}/studio-desk.jpg`, alt: "" },
-        cta: { label: "Read the story", href: to.news },
+        cta: { label: "Read the story", href: articleRoute("beyond-the-music") },
       },
       {
         id: "future-cod3rs-camp-2026-06",
@@ -173,7 +172,7 @@ export const events: EventsPageContent = {
         dateLabel: { eyebrow: "Summer '26", value: "June" },
         // The design shows a "[Photo]" stand-in here: left empty.
         image: undefined,
-        cta: { label: "Read the story", href: to.news },
+        cta: { label: "Read the story", href: articleRoute("future-cod3rs-camp-2026") },
       },
       {
         id: "beyond-the-game-launch-2026-04",
@@ -183,7 +182,7 @@ export const events: EventsPageContent = {
         dateLabel: { eyebrow: "Spring '26", value: "April" },
         // The design shows a "[Photo]" stand-in here: left empty.
         image: undefined,
-        cta: { label: "Read the story", href: to.news },
+        cta: { label: "Read the story", href: articleRoute("kleon-penn-passes-comptia-tech-plus") },
       },
     ],
   },

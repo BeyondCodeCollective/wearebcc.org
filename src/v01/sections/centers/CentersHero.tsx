@@ -1,4 +1,3 @@
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import type { CentersHeroContent } from "../../content/centers.types";
 import { cx } from "../../lib/cx";
 import p from "../../ui/primitives.module.css";
@@ -34,10 +33,6 @@ export function CentersHero({ content }: Props) {
                 {content.host.label}
               </a>
             )}
-            <a href={content.secondary.href} className={p.arrowLink}>
-              {content.secondary.label}
-              <ArrowRight size={16} weight="bold" aria-hidden="true" />
-            </a>
           </div>
         </div>
       </div>

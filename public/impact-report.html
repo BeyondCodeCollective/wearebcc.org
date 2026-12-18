@@ -51,6 +51,8 @@ document.addEventListener('DOMContentLoaded', async function() {
         e.target.tagName, String(e.target.src || e.target.href || ''));
       return;
     }
+    // The site frame's ResizeObserver can raise this harmless browser notice; never paint it.
+    if (/ResizeObserver loop/.test(e.message || '')) { e.stopImmediatePropagation(); return; }
     var p = document.body || document.documentElement;
     var d = document.getElementById('__bundler_err') || p.appendChild(document.createElement('div'));
     d.id = '__bundler_err';

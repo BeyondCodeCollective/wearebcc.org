@@ -26,7 +26,6 @@ export const beyondReady: BeyondReadyPageContent = {
         { label: "Time", value: "3+ hrs / week" },
         { label: "Cost", value: "Free" },
         { label: "Who", value: "Any role" },
-        { label: "Pods", value: "5 people" },
         { label: "Starts", value: "January" },
       ],
     },
@@ -45,8 +44,8 @@ export const beyondReady: BeyondReadyPageContent = {
 
   roles: {
     headline: ["Bring your", "own field."],
-    intro: "Pick a field to see the kind of problem people bring and what they could build. Examples, not a fixed syllabus.",
-    groupLabel: "Pick a field",
+    intro: "Real examples of what you could build. You bring a problem from your own work and build your own project.",
+    groupLabel: "Examples by field",
     problemLabel: "The problem you bring",
     buildLabel: "What you could build",
     roles: [
@@ -125,11 +124,9 @@ export const beyondReady: BeyondReadyPageContent = {
     days: [
       { day: "Mon", card: { title: "Live kickoff", note: "60 min · pick a time slot", tone: "cobalt" } },
       { day: "Tue", card: { title: "Self-guided unit", note: "Worked examples", tone: "paper" } },
-      { day: "Wed", card: { title: "Your pod", note: "5 peers, side by side", tone: "ink" } },
+      { day: "Wed", card: { title: "Working session", note: "Build alongside your peers", tone: "ink" } },
       { day: "Thu", card: { title: "Office hours", note: "Optional · 60 min", tone: "lemon" } },
       { day: "Fri", card: { title: "Self-guided unit", note: "Build on your project", tone: "paper" } },
-      { day: "Sat", off: "Off" },
-      { day: "Sun", off: "Off" },
     ],
     closing: "After week eight, you join the Beyond community of graduates who keep building together.",
   },
@@ -152,11 +149,11 @@ export const beyondReady: BeyondReadyPageContent = {
       // restates facts from this page; the certificate was confirmed by Fonz on 2026-11-23.
       {
         question: "Do I need a tech background?",
-        answer: "No. Field Ready is built for any role. You’ll create a capstone around real work, whether that’s a task from your current job or a project that shows the skills for a job you want. We start from wherever you are.",
+        answer: "No. Field Ready is built for any role. You’ll create a capstone around real work, whether that’s a task from your current job or a project that shows the skills for a job you want. We start from wherever you are. You should be comfortable with the basics, like using a computer, browsing the web and sending email.",
       },
       {
         question: "How much time does it take?",
-        answer: "Eight weeks, at three or more hours a week. Each week has a 60 minute live kickoff, self-guided units, time with your pod of five, and optional office hours.",
+        answer: "Eight weeks, at three or more hours a week. Each week has a 60 minute live kickoff, self-guided units, time to build alongside your peers, and optional office hours.",
       },
       {
         question: "Do I get a certificate?",

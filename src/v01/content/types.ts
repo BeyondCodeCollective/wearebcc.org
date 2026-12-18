@@ -246,7 +246,7 @@ export type SignupContent = {
     name: { label: string; placeholder: string };
     email: { label: string; placeholder: string };
     interest: { label: string; options: string[] };
-    city: { label: string; placeholder: string };
+    zip: { label: string; placeholder: string };
     language: { label: string; options: string[] };
   };
   submit: string;
@@ -266,7 +266,7 @@ export type SignupSentenceContent = {
     want: string;
     interest: { label: string; options: string[] };
     place: string;
-    city: { label: string; placeholder: string };
+    zip: { label: string; placeholder: string };
     cityEnd: string;
     write: string;
     language: { label: string; options: string[] };

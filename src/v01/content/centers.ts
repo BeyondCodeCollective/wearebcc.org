@@ -21,7 +21,6 @@ export const centers: CentersPageContent = {
     headline: [{ text: "One room." }, { text: "Every generation.", highlight: true }],
     lede: "Beyond Centers are free, in-person hubs where an 8-year-old and his grandmother learn about tech at the same table.",
     primary: { label: "See upcoming sessions", href: routes.events },
-    secondary: { label: "Get dates near me", href: "#join" },
     // NOT IN DESIGN: churches and city staff could not find how to host (rerun, 2026-11-26).
     host: { label: "Bring a Center to my town", href: `${routes.partner}#contact` },
   },
@@ -70,7 +69,7 @@ export const centers: CentersPageContent = {
     stripsLabel: "What happens inside a Center",
     strips: [
       {
-        title: "Lunch and Learn",
+        title: "Lunch and Learns",
         text: "One-time sessions on AI, data, and everyday tools.",
         image: { src: `${IMG}/centers-lunch-learn.jpg`, alt: "Four people smiling and talking around a cafe table", position: "38% center" },
       },
@@ -85,12 +84,12 @@ export const centers: CentersPageContent = {
         zoom: 1.27,
       },
       {
-        title: "Families",
+        title: "Family Sessions",
         text: "Caregivers and kids build side by side.",
         image: { src: `${IMG}/centers-families.jpg`, alt: "A father and his young son looking at a laptop together", position: "center 30%" },
       },
       {
-        title: "Teens",
+        title: "Teen Sessions",
         text: "A weekly space to learn and build with peers.",
         image: {
           src: `${IMG}/centers-teens.jpg`,

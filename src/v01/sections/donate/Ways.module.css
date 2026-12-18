@@ -55,6 +55,19 @@
   justify-self: start;
 }
 
+.inline {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+/* The sign-up row: words on the left, the form under them on a phone and in the second column on a desktop. */
+.signupRow {
+  display: grid;
+  align-items: start;
+  gap: var(--space-3) var(--space-6);
+  padding: var(--space-5) 0;
+}
+
 .summary {
   display: flex;
   align-items: center;
@@ -115,6 +128,14 @@
 
   .textRow {
     grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  .signupRow {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  .signupRow > :last-child {
+    grid-column: 2;
   }
 }
 

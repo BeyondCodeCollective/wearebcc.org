@@ -250,8 +250,9 @@ export const beyondTheGame: BeyondTheGamePageContent = {
       cta: { label: "Save my spot", href: signupFor("beyond-the-game") },
     },
     sponsor: {
-      strong: "Leagues, teams, and athletic departments",
-      rest: " can sponsor a cohort for athletes leaving their sport.",
+      // strong is the headline, rest is the line under it.
+      strong: "Back their next chapter.",
+      rest: "Leagues, teams and athletic departments: sponsor a cohort and support your athletes in what comes next.",
       link: { label: "Partner with us", href: routes.partner },
     },
   },

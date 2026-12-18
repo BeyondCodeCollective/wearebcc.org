@@ -309,7 +309,8 @@ const layout = [
       want: s.want,
       interest: options(s.interest),
       place: s.place,
-      city: s.city,
+      // The CMS field is still called city; it now holds the ZIP code field.
+      city: s.zip,
       cityEnd: s.cityEnd,
       write: s.write,
       language: options(s.language),
@@ -631,7 +632,8 @@ console.log(`Seeded the bcc about page: ${aboutLayout.map((block) => block.block
       headline: centers.hero.headline.map((line) => ({ text: line.text, highlight: Boolean(line.highlight) })),
       lede: centers.hero.lede,
       primary: link(centers.hero.primary),
-      secondary: link(centers.hero.secondary),
+      // The page no longer shows a second link (cms.ts ignores it), but the block still requires one.
+      secondary: link(centers.hero.secondary ?? { label: "See upcoming sessions", href: siteRoutes.events }),
       host: centers.hero.host ? link(centers.hero.host) : undefined,
       ...(await img("sticker", { src: centers.hero.sticker.src, alt: "" })),
     },
@@ -1263,7 +1265,7 @@ console.log(`Seeded the bcc about page: ${aboutLayout.map((block) => block.block
         name: { label: form.fields.name.label, placeholder: form.fields.name.placeholder },
         email: { label: form.fields.email.label, placeholder: form.fields.email.placeholder },
         interest: options(form.fields.interest),
-        city: { label: form.fields.city.label, placeholder: form.fields.city.placeholder },
+        city: { label: form.fields.zip.label, placeholder: form.fields.zip.placeholder },
         language: options(form.fields.language),
       },
       submit: form.submit,

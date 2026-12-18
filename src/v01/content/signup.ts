@@ -44,7 +44,7 @@ export const signup: SignupPageContent = {
           "volunteer",
         ],
       },
-      city: { label: "Your city", placeholder: "your city" },
+      zip: { label: "Your ZIP code", placeholder: "your ZIP code" },
       language: { label: "Language", options: ["English", "Español"] },
     },
     submit: "Sign me up",
