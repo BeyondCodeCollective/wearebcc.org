@@ -44,6 +44,8 @@ export type EpisodesContent = {
   headline: string;
   lede: string;
   episodes: EpisodeContent[];
+  /** Where a learner sends in the app they built. Kept in the content file, not in the CMS block. */
+  submit?: { text: string; link: LinkRef };
 };
 
 export type CodeToken = { text: string; kind?: "comment" | "keyword" | "string" };

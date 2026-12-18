@@ -1,5 +1,5 @@
 import type { BeyondTheGamePageContent } from "./beyondTheGame.types";
-import { routes, signupFor, siteFooter, siteHeader } from "./site";
+import { articleRoute, routes, signupFor, siteFooter, siteHeader } from "./site";
 
 /**
  * BeyondTheGame, v0.1. Every word and link on the page lives here.
@@ -167,7 +167,7 @@ export const beyondTheGame: BeyondTheGamePageContent = {
         },
         name: "Kleon Penn",
         text: "came through Beyond the Game’s first cohort after 15 years in basketball and is building a career in cybersecurity, starting with CompTIA Network+.",
-        link: { label: "Read Kleon’s story", href: routes.home },
+        link: { label: "Read Kleon’s story", href: articleRoute("kleon-penn-passes-comptia-tech-plus") },
       },
       {
         key: "carla",
@@ -181,7 +181,8 @@ export const beyondTheGame: BeyondTheGamePageContent = {
         },
         name: "Carla Cortijo Sánchez",
         text: "came through Beyond the Game’s first cohort after her years in basketball and built an app using AI on her way into entrepreneurship.",
-        link: { label: "Read Carla’s story", href: routes.home },
+        // Her story is the video Ramon posted on Instagram for her rollout (Mica, 2026-12).
+        link: { label: "Watch Carla’s story", href: "https://www.instagram.com/reel/Dgp_MRJBi-J/" },
       },
     ],
   },

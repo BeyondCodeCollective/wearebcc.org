@@ -3,7 +3,7 @@ import type { EpisodesContent } from "../../content/codeAlong.types";
 import { cx } from "../../lib/cx";
 import p from "../../ui/primitives.module.css";
 import { Section } from "../../ui/Section";
-import { Badge, Frame } from "./parts";
+import { Badge, CtaButton, Frame } from "./parts";
 import s from "./Episodes.module.css";
 import t from "./tone.module.css";
 
@@ -40,6 +40,12 @@ export function Episodes({ content }: Props) {
           </a>
         ))}
       </div>
+      {content.submit && (
+        <div className={s.submit}>
+          <p className={cx(p.display, s.ask)}>{content.submit.text}</p>
+          <CtaButton link={content.submit.link} kind="solid" arrow />
+        </div>
+      )}
     </Section>
   );
 }

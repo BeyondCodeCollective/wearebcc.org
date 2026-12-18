@@ -289,11 +289,25 @@ export const home: HomeContent = {
     quote: {
       // NOT IN DESIGN: label so the quote reads as a testimonial (Mica, 2026-11-23).
       label: "From our learners",
-      text: "“This program has given me confidence in ways I did not think were even possible.”",
-      attribution: "TY, HOME FOR THE SUMMER PROGRAM",
+      // Three Home for the Summer learners, in their own words, with the photos they sent (Mica, 2026-12).
+      // The words are theirs: correct a typo with them, never rewrite a line.
+      text: "“This program reminded me that growth isn’t just about the technical skills you build, it’s about the confidence, connections, and clarity you walk away with.”",
+      attribution: "SARAH F., HOME FOR THE SUMMER PROGRAM",
       // NOT IN DESIGN: goes to the impact report while the Impact page is hidden (Mica, 2026-11-23).
       link: { label: "Read the impact report", href: to.impactReport },
-      image: { src: `${IMG}/laptop-knees.jpg`, alt: "A builder seated with a laptop on their knees", position: "center 40%" },
+      image: { src: `${IMG}/learner-sarah.jpg`, alt: "Sarah F., a Home for the Summer learner", position: "center" },
+      more: [
+        {
+          text: "“It was truly an unforgettable week, and I had a great time building the necessary skills to be successful in the future.”",
+          attribution: "JOSIAH J., HOME FOR THE SUMMER PROGRAM",
+          image: { src: `${IMG}/learner-josiah.jpg`, alt: "Josiah J., a Home for the Summer learner", position: "center" },
+        },
+        {
+          text: "“This program pushed me outside of my comfort zone and showed me that I’m capable of learning and applying new technology much faster than I expected.”",
+          attribution: "ZACHARY M., HOME FOR THE SUMMER PROGRAM",
+          image: { src: `${IMG}/learner-zachary.jpg`, alt: "Zachary M., a Home for the Summer learner", position: "center" },
+        },
+      ],
     },
   },
 

@@ -31,18 +31,19 @@ export default async function Page({ params, searchParams }: Props) {
     translate = true;
   }
   if (typeof page === "object") {
-    // The session or program a link names (headline, context, first choice, source tag) is code
+    // The session or program a link names (headline, context, first choice, waitlist, source tag) is code
     // in signupContext.ts. It is laid over the CMS form, whose copy stays the CMS's.
     const context = key ? signupContentFor(key, Date.now()).form : undefined;
     const blocks = page.blocks.map((block) => {
       if (!context || block.type !== "signupForm") return block;
-      const { headline, context: named, fields, subscribe } = context;
+      const { headline, context: named, waitlist, fields, subscribe } = context;
       return {
         ...block,
         content: {
           ...block.content,
           headline,
           context: named,
+          waitlist,
           fields: { ...block.content.fields, interest: { ...block.content.fields.interest, options: fields.interest.options } },
           subscribe,
         },

@@ -271,6 +271,9 @@ const layout = [
       attribution: impact.quote.attribution,
       link: link(impact.quote.link),
       ...(await img("image", impact.quote.image)),
+      more: await Promise.all(
+        (impact.quote.more ?? []).map(async (item) => ({ text: item.text, attribution: item.attribution, ...(await img("image", item.image)) })),
+      ),
     },
   },
   {

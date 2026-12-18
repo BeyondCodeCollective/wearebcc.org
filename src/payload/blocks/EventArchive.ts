@@ -10,8 +10,8 @@ export const EventArchive: Block = {
   interfaceName: "EventArchiveBlock",
   fields: [
     { name: "headline", type: "text", required: true },
-    { name: "note", type: "text", required: true, admin: { description: "Says plainly that these sessions are over." } },
-    { name: "status", type: "text", required: true, admin: { description: "The label each row wears, for example Past event." } },
+    { name: "note", type: "text", admin: { description: "Says plainly that these sessions are over. Leave empty to show none." } },
+    { name: "status", type: "text", admin: { description: "The label each row wears, for example Past event. Leave empty to show none." } },
     {
       name: "events",
       type: "relationship",

@@ -50,6 +50,20 @@
   width: min(9em, calc(100% - 0.4em));
 }
 
+.industry {
+  width: min(8em, calc(100% - 0.4em));
+}
+
+/* Words the sentence says for the person, in the colour of an answer they gave. */
+.said {
+  color: var(--surface-highlight);
+}
+
+/* Words that lead into a field stay together, so no word is left alone on a line. */
+.phrase {
+  white-space: nowrap;
+}
+
 /* A field and the punctuation that follows it never part at a line break. */
 .keep {
   white-space: nowrap;

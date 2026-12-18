@@ -31,6 +31,7 @@ const patterns: [RegExp, (match: RegExpMatchArray) => string][] = [
   [/^([A-Z][a-z]{2}) (\d{1,2}), (\d{4})$/, (m) => `${m[2]} ${MONTHS[m[1]]} ${m[3]}`],
   [/^attend the (.+) on ([A-Z][a-z]{2}) (\d{1,2})$/, (m) => `asistir a ${translate(m[1])} el ${m[3]} ${MONTHS[m[2]]}`],
   [/^Read (.+)’s story$/, (m) => `Lee la historia de ${m[1]}`],
+  [/^Watch (.+)’s story$/, (m) => `Mira la historia de ${m[1]}`],
 ];
 
 /** One string in Spanish, keeping the spaces around it, or as it came when there is no entry. */
