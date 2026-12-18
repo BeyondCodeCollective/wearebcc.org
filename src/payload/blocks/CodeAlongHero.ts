@@ -6,18 +6,6 @@ export const CodeAlongHero: Block = {
   slug: "codeAlongHero",
   interfaceName: "CodeAlongHeroBlock",
   fields: [
-    { name: "breadcrumbLabel", type: "text", required: true },
-    {
-      name: "breadcrumb",
-      type: "array",
-      required: true,
-      minRows: 1,
-      admin: { description: "Leave the last item's link empty: it is this page." },
-      fields: [
-        { name: "label", type: "text", required: true },
-        { name: "href", type: "text" },
-      ],
-    },
     { name: "badge", type: "text", required: true },
     ...imageFields("logo"),
     { name: "logoSize", type: "number", required: true, defaultValue: 240, admin: { description: "Rendered width in px." } },

@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { Fragment } from "react";
 import type { CodeAlongHeroContent } from "../../content/codeAlong.types";
 import { cx } from "../../lib/cx";
 import p from "../../ui/primitives.module.css";
@@ -11,19 +10,11 @@ import t from "./tone.module.css";
 
 type Props = { content: CodeAlongHeroContent };
 
-/** Page opener: breadcrumb, season badge, logo, the one h1, two buttons and a still from the set. */
+/** Page opener: season badge, logo, the one h1, two buttons and a still from the set. */
 export function Hero({ content }: Props) {
   return (
     <Section id="top" surface="paper" pad="sm" className={t.mint}>
       <div className={s.stack}>
-        <nav aria-label={content.breadcrumbLabel} className={cx(p.mono, s.trail)}>
-          {content.breadcrumb.map((item, index) => (
-            <Fragment key={item.label}>
-              {index > 0 && " / "}
-              {item.href ? <a href={item.href}>{item.label}</a> : <span aria-current="page">{item.label}</span>}
-            </Fragment>
-          ))}
-        </nav>
         <Badge tone="navy">{content.badge}</Badge>
         <Image
           src={content.logo.src}

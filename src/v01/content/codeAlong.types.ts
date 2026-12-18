@@ -4,8 +4,6 @@ import type { FormMessages, ImageRef, LinkRef, PageChrome, SubscribeConfig } fro
 export type MarkedText = { text: string; mark?: boolean }[];
 
 export type CodeAlongHeroContent = {
-  breadcrumbLabel: string;
-  breadcrumb: { label: string; href?: string }[];
   badge: string;
   logo: { src: string; alt: string; size: number };
   headline: MarkedText;

@@ -14,12 +14,6 @@ export const codeAlong: CodeAlongPageContent = {
   header: siteHeader({ spanishHref: "/es/code-along" }),
   footer: siteFooter(),
   hero: {
-    breadcrumbLabel: "Breadcrumb",
-    breadcrumb: [
-      { label: "Home", href: routes.home },
-      { label: "Programs", href: routes.homePrograms },
-      { label: "Code Along Beyond" },
-    ],
     badge: "Season airing now",
     logo: { src: `${IMG}/ca-logo-music.png`, alt: "Code Along Beyond: Music", size: 240 },
     headline: [{ text: "Code Along " }, { text: "Beyond: Music", mark: true }],

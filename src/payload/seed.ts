@@ -855,8 +855,6 @@ console.log(`Seeded the bcc about page: ${aboutLayout.map((block) => block.block
   const codeAlongLayout = [
     {
       blockType: "codeAlongHero" as const,
-      breadcrumbLabel: ca.hero.breadcrumbLabel,
-      breadcrumb: ca.hero.breadcrumb.map((item) => ({ label: item.label, href: item.href })),
       badge: ca.hero.badge,
       ...(await img("logo", ca.hero.logo)),
       logoSize: ca.hero.logo.size,
