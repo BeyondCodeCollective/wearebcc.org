@@ -3,7 +3,8 @@ import { MigrateUpArgs, MigrateDownArgs } from '@payloadcms/db-postgres'
 /**
  * Fonz asked for two home changes (2026-12-17):
  *  1. Code Along Beyond goes first in the Home program list (right under the hero).
- *  2. The footer gets a YouTube link next to Instagram and LinkedIn (bcc footer, both languages).
+ *  2. Code Along Beyond goes first in the header Programs menu (desktop dropdown and mobile menu).
+ *  3. The footer gets a YouTube link next to Instagram and LinkedIn (bcc footer, both languages).
  * Done as data so it reaches production at deploy (scripts/build.sh runs `payload migrate`).
  *
  * Idempotent: a list already in order, or a footer that already has the link, is left alone.
@@ -22,7 +23,7 @@ const SYSTEM_KEYS = ['id', 'createdAt', 'updatedAt', '_status', 'publishedAt']
 const log = (message: string) => console.log(`[home-codealong-youtube] ${message}`)
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value))
 
-type Collection = 'pages' | 'footers'
+type Collection = 'pages' | 'footers' | 'headers'
 
 async function patchOne(
   { payload, req }: Args,
@@ -134,7 +135,28 @@ export async function up(args: Args): Promise<void> {
     log(`home: skipped after an error: ${error instanceof Error ? error.message.slice(0, 200) : 'unknown'}`)
   }
 
-  // 2. Footer: a YouTube link after LinkedIn in the column that holds the social links.
+  // 2. Header: Code Along first in the Programs menu. Spanish rows are matched by row id.
+  try {
+    const ids = new Set<string>()
+    const hs = await payload.find({ collection: 'headers', where: { site: { equals: 'bcc' } } as never, draft: true, limit: 5, depth: 0, pagination: false, overrideAccess: true, req })
+    for (const h of hs.docs as Array<{ id: number | string }>) {
+      for (const draft of [false, true]) {
+        const doc = (await payload.findByID({ collection: 'headers', id: h.id, draft, locale: 'en', fallbackLocale: false, depth: 0, overrideAccess: true, req })) as Json
+        for (const item of doc?.nav ?? []) for (const c of item.children ?? []) if (c?.title === 'Code Along Beyond' && c.id) ids.add(String(c.id))
+      }
+    }
+    await eachDoc(args, 'headers', { site: { equals: 'bcc' } }, (doc) => {
+      let changed = false
+      for (const item of doc.nav ?? []) {
+        if (moveFirst(item.children as Json[], (c) => c?.title === 'Code Along Beyond' || (c?.id && ids.has(String(c.id))))) changed = true
+      }
+      return changed
+    })
+  } catch (error) {
+    log(`header: skipped after an error: ${error instanceof Error ? error.message.slice(0, 200) : 'unknown'}`)
+  }
+
+  // 3. Footer: a YouTube link after LinkedIn in the column that holds the social links.
   try {
     await eachDoc(args, 'footers', { site: { equals: 'bcc' } }, (doc) => {
       const column = (doc.columns ?? []).find((c: Json) => (c.links ?? []).some((l: Json) => l?.href?.includes('linkedin.com')))
