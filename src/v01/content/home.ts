@@ -49,9 +49,9 @@ export const home: HomeContent = {
     },
     // Collage, same four-slot layout as the About opener. No single photo was strong enough alone.
     photos: [
+      { src: `${IMG}/smiling-group.jpg`, alt: "Three generations laughing together" },
+      { src: `${IMG}/about-group-laptops.jpg`, alt: "Three people laughing together around a table with laptops", position: "center 35%" },
       { src: `${IMG}/home-opener-group-sweatshirts.jpg`, alt: "A class of learners in Beyond Code Collective sweatshirts posing together", position: "center 40%" },
-      { src: `${IMG}/home-opener-instructor-helping.jpg`, alt: "An instructor helping an older learner at a laptop", position: "center 30%" },
-      { src: `${IMG}/home-opener-class-for-the-future.jpg`, alt: "An instructor teaching an AI fundamentals class" },
       { src: `${IMG}/about-hero-pair.jpg`, alt: "Two colleagues looking at a laptop together" },
     ],
   },
