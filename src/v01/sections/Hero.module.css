@@ -59,3 +59,89 @@
     height: 480px;
   }
 }
+
+/* Collage: the About opener's four tilted tiles. On phones only the first two show,
+   so the headline and buttons stay near the top of the screen. */
+.collage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.6 / 1;
+}
+
+.pic {
+  position: absolute;
+  box-shadow: 0 24px 50px -24px color-mix(in srgb, var(--bcc-crimson) 45%, transparent);
+  border-radius: var(--radius-sm);
+}
+
+.fill {
+  width: 100%;
+  height: 100%;
+}
+
+.pic1 {
+  left: 2%;
+  top: 6%;
+  width: 62%;
+  height: 80%;
+  transform: rotate(-2deg);
+}
+
+.pic2 {
+  right: 2%;
+  top: 0;
+  width: 32%;
+  height: 92%;
+  transform: rotate(3deg);
+}
+
+.pic3,
+.pic4 {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .collage {
+    aspect-ratio: 1.3 / 1;
+  }
+
+  .pic1 {
+    left: 8%;
+    top: 4%;
+    width: 64%;
+    height: 59%;
+  }
+
+  .pic2 {
+    right: 0;
+    width: 30%;
+    height: 47%;
+  }
+
+  .pic3,
+  .pic4 {
+    display: block;
+  }
+
+  .pic3 {
+    left: 0;
+    bottom: 0;
+    width: 46%;
+    height: 41%;
+    transform: rotate(2deg);
+  }
+
+  .pic4 {
+    right: 6%;
+    bottom: 2%;
+    width: 40%;
+    height: 47%;
+    transform: rotate(-3deg);
+  }
+}
+
+@media (min-width: 900px) {
+  .collage {
+    aspect-ratio: 1.15 / 1;
+  }
+}

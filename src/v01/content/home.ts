@@ -47,6 +47,13 @@ export const home: HomeContent = {
       alt: "Young learners in Beyond Code Collective sweatshirts at a class",
       position: "center 40%",
     },
+    // Collage, same four-slot layout as the About opener. No single photo was strong enough alone.
+    photos: [
+      { src: `${IMG}/home-opener-group-sweatshirts.jpg`, alt: "A class of learners in Beyond Code Collective sweatshirts posing together", position: "center 40%" },
+      { src: `${IMG}/home-opener-instructor-helping.jpg`, alt: "An instructor helping an older learner at a laptop", position: "center 30%" },
+      { src: `${IMG}/home-opener-class-for-the-future.jpg`, alt: "An instructor teaching an AI fundamentals class" },
+      { src: `${IMG}/about-hero-pair.jpg`, alt: "Two colleagues looking at a laptop together" },
+    ],
   },
 
   // The design shows Wed, Nov 18. That date has passed, so the bar hides itself.

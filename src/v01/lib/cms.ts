@@ -240,6 +240,8 @@ function image(media: number | Media | null | undefined, position?: string | nul
     form: { ...base.form, ...block.form },
     cta: { label: block.cta.label, href: block.cta.href },
     image: image(block.image, block.imagePosition),
+    // The collage photos live in code for now, so a CMS save keeps them.
+    photos: base.photos,
   };
 }
 
