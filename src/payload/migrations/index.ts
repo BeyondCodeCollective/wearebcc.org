@@ -26,6 +26,7 @@ import * as migration_20261217_150000_mica_qa_header_footer from './20261217_150
 import * as migration_20261217_160000_mica_qa_events_naming from './20261217_160000_mica_qa_events_naming';
 import * as migration_20261217_170000_mica_qa_programs_naming from './20261217_170000_mica_qa_programs_naming';
 import * as migration_20261217_180000_mica_qa_uppercase_naming from './20261217_180000_mica_qa_uppercase_naming';
+import * as migration_20261217_190000_dialogues_youtube_playlist from './20261217_190000_dialogues_youtube_playlist';
 import * as migration_20261218_011543_mica_learner_quotes from './20261218_011543_mica_learner_quotes';
 import * as migration_20261218_020000_mica_learner_quotes_content from './20261218_020000_mica_learner_quotes_content';
 
@@ -169,6 +170,11 @@ export const migrations = [
     up: migration_20261217_180000_mica_qa_uppercase_naming.up,
     down: migration_20261217_180000_mica_qa_uppercase_naming.down,
     name: '20261217_180000_mica_qa_uppercase_naming',
+  },
+  {
+    up: migration_20261217_190000_dialogues_youtube_playlist.up,
+    down: migration_20261217_190000_dialogues_youtube_playlist.down,
+    name: '20261217_190000_dialogues_youtube_playlist',
   },
   {
     up: migration_20261218_011543_mica_learner_quotes.up,
