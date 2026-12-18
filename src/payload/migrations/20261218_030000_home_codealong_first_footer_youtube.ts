@@ -18,7 +18,7 @@ const LOCALES = ['en', 'es'] as const
 type Json = Record<string, any>
 type Args = Pick<MigrateUpArgs, 'payload' | 'req'>
 
-const YOUTUBE_HREF = 'https://www.youtube.com/@BeyondCodeCollective'
+export const YOUTUBE_HREF = 'https://www.youtube.com/@BeyondCodeCollective'
 const SYSTEM_KEYS = ['id', 'createdAt', 'updatedAt', '_status', 'publishedAt']
 const log = (message: string) => console.log(`[home-codealong-youtube] ${message}`)
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value))
@@ -68,8 +68,20 @@ async function patchOne(
   }
 }
 
-async function eachDoc(args: Args, collection: Collection, where: Json, fix: (doc: Json) => boolean | Promise<boolean>) {
-  const found = await args.payload.find({ collection, where: where as never, draft: true, limit: 20, depth: 0, pagination: false, overrideAccess: true, req: args.req })
+export async function eachDoc(args: Args, collection: Collection, where: Json, fix: (doc: Json) => boolean | Promise<boolean>) {
+  // Read the main table and the versions table: a document that was seeded without drafts has no
+  // version row, so a draft-only read (the first version of this) finds nothing for it.
+  const byId = new Map<string, { id: number | string }>()
+  for (const draft of [false, true]) {
+    try {
+      const res = await args.payload.find({ collection, where: where as never, draft, limit: 20, depth: 0, pagination: false, overrideAccess: true, req: args.req })
+      for (const d of res.docs as Array<{ id: number | string }>) byId.set(String(d.id), d)
+    } catch (error) {
+      log(`${collection}: ${draft ? 'draft' : 'published'} lookup failed: ${error instanceof Error ? error.message.slice(0, 100) : 'error'}`)
+    }
+  }
+  const found = { docs: [...byId.values()] }
+  log(`${collection}: found ${found.docs.length} document(s) [ids ${found.docs.map((d) => d.id).join(',')}]`)
   if (found.docs.length === 0) return log(`${collection}: nothing found, skipped`)
   for (const doc of found.docs as Array<{ id: number | string }>) {
     for (const locale of LOCALES) {
@@ -83,7 +95,7 @@ async function eachDoc(args: Args, collection: Collection, where: Json, fix: (do
 }
 
 /** Moves the first row that `isTarget` picks to the front. Returns true when the order changed. */
-const moveFirst = <T>(rows: T[] | undefined, isTarget: (row: T) => boolean): boolean => {
+export const moveFirst = <T>(rows: T[] | undefined, isTarget: (row: T) => boolean): boolean => {
   if (!Array.isArray(rows)) return false
   const at = rows.findIndex(isTarget)
   if (at <= 0) return false
