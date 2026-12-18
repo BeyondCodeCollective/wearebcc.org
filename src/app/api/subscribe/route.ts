@@ -162,7 +162,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
   }
 
-  const { firstName, email, phone, segment, source, company, message, website, zip, city, language } =
+  const { firstName, email, phone, segment, source, company, message, website, zip, city, language, industry } =
     body as Record<string, string | undefined>;
   const { utmSource, utmMedium, utmCampaign, smsConsent } = body as Record<string, unknown>;
   const utm = (v: unknown) => (typeof v === "string" ? v.trim().slice(0, 100) : "");
@@ -197,7 +197,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ success: true }, { status: 200 });
   }
 
-  // City and preferred language have no column or Mailchimp field of their
+  // City, preferred language and industry have no column or Mailchimp field of their
   // own. They ride in the free-text message column, after anything the
   // visitor wrote, so nothing needs a migration. They are not a message, so
   // they must not page a human: see ownMessage below.
@@ -206,6 +206,7 @@ export async function POST(request: NextRequest) {
   const details = [
     short(city) && `City: ${short(city)}`,
     short(englishChoice(language)) && `Language: ${short(englishChoice(language))}`,
+    short(industry) && `Industry: ${short(industry)}`,
   ]
     .filter(Boolean)
     .join(". ");

@@ -723,6 +723,21 @@ export interface ImpactStatsBlock {
      * CSS object-position, for example center 40%.
      */
     imagePosition?: string | null;
+    /**
+     * More learner quotes, after the one above. With any here, the quotes show one at a time and visitors move between them with arrows.
+     */
+    more?:
+      | {
+          text: string;
+          attribution: string;
+          image?: (number | null) | Media;
+          /**
+           * CSS object-position, for example center 40%.
+           */
+          imagePosition?: string | null;
+          id?: string | null;
+        }[]
+      | null;
   };
   /**
    * The section's id for links like /en#events. Leave empty for the usual one.
@@ -935,13 +950,13 @@ export interface SessionListBlock {
 export interface EventArchiveBlock {
   headline: string;
   /**
-   * Says plainly that these sessions are over.
+   * Says plainly that these sessions are over. Leave empty to show none.
    */
-  note: string;
+  note?: string | null;
   /**
-   * The label each row wears, for example Past event.
+   * The label each row wears, for example Past event. Leave empty to show none.
    */
-  status: string;
+  status?: string | null;
   /**
    * The past events to show, in this order. Each needs a recap link.
    */
@@ -3858,7 +3873,7 @@ export interface Header {
    */
   site: 'bcc' | 'bgc';
   /**
-   * The lines in the top strip.
+   * Retired: the tagline bar was removed from the site. Not shown anywhere.
    */
   strip?:
     | {
@@ -4406,6 +4421,15 @@ export interface ImpactStatsBlockSelect<T extends boolean = true> {
             };
         image?: T;
         imagePosition?: T;
+        more?:
+          | T
+          | {
+              text?: T;
+              attribution?: T;
+              image?: T;
+              imagePosition?: T;
+              id?: T;
+            };
       };
   anchor?: T;
   id?: T;

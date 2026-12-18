@@ -85,6 +85,11 @@ export const codeAlong: CodeAlongPageContent = {
         image: { src: `${IMG}/ca-ep-4.jpg`, alt: "Episode 4 still", position: "center 30%" },
       },
     ],
+    // Mica, 2026-12-17: the page where learners send in the app they built, on the LXP.
+    submit: {
+      text: "Built the app? Show us.",
+      link: { label: "Submit your app", href: "https://learn.wearebcc.org/code-along/submit", external: true },
+    },
   },
   about: {
     badge: "About the show",

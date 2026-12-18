@@ -1,7 +1,7 @@
 import type { Block } from "payload";
 import { imageFields, linkField } from "../fields";
 
-/** Headline results and one learner quote: ImpactContent, rendered by src/v01/sections/Impact. */
+/** Headline results and the learner quotes: ImpactContent, rendered by src/v01/sections/Impact. */
 export const ImpactStats: Block = {
   slug: "impactStats",
   interfaceName: "ImpactStatsBlock",
@@ -26,6 +26,20 @@ export const ImpactStats: Block = {
         { name: "attribution", type: "text", required: true },
         linkField("link"),
         ...imageFields("image"),
+        {
+          name: "more",
+          type: "array",
+          labels: { singular: "Quote", plural: "More quotes" },
+          admin: {
+            description:
+              "More learner quotes, after the one above. With any here, the quotes show one at a time and visitors move between them with arrows.",
+          },
+          fields: [
+            { name: "text", type: "textarea", required: true },
+            { name: "attribution", type: "text", required: true },
+            ...imageFields("image"),
+          ],
+        },
       ],
     },
   ],

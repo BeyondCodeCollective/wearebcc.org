@@ -18,6 +18,9 @@ const to = routes;
  * so the two pages can never disagree. NOT CONFIRMED.
  */
 const homeEvents = home.events.events;
+/** Opens the visitor's mail app, addressed to partnerships, with the subject filled in. */
+const FIELD_READY_ATLANTA_MAIL = `mailto:partnerships@wearebcc.org?subject=${encodeURIComponent("Field Ready Atlanta: I’m interested")}`;
+
 function timing(id: string) {
   const match = homeEvents.find((event) => event.id === id);
   if (!match) throw new Error(`Events: no Home event with id ${id}`);
@@ -101,6 +104,23 @@ const sessions: SessionEvent[] = [
       tilt: -1.5,
       text: "Eight weeks to learn to work with AI in the job you already have.",
     },
+  },
+  // NOT IN DESIGN: Field Ready in Atlanta (Mica, 2026-12). All that is set is the week, so the row says
+  // only that. The button opens an email to partnerships, who answer each one. It is not in the Home
+  // list, so its timing is written here.
+  {
+    id: "field-ready-atlanta-2027-01",
+    startsAt: "2027-01-18T00:00:00-05:00",
+    hideAfter: "2027-01-25T00:00:00-05:00",
+    timeZone: timing("beyond-ready-2027-01").timeZone,
+    tags: [],
+    title: "Field Ready: Atlanta",
+    description: "Field Ready comes to Atlanta the week of January 18. Tell us you’re interested and we’ll write back with the details.",
+    dateLabel: { eyebrow: "Week of", value: "Jan 18" },
+    meta: ["[Atlanta]"],
+    image: { src: `${IMG}/smiling-group.jpg`, alt: "", position: "center 30%" },
+    signup: { label: "Express interest", href: FIELD_READY_ATLANTA_MAIL },
+    flyer: { tone: "lemon", tilt: 1, text: "Field Ready comes to Atlanta the week of January 18." },
   },
 ];
 

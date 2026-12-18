@@ -8,6 +8,7 @@ export type SubscribeFields = {
   city?: string;
   language?: string;
   zip?: string;
+  industry?: string;
   company?: string;
   /** A written inquiry. The server stores it and passes it to the team. */
   message?: string;

@@ -1,16 +1,21 @@
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import type { ImpactContent } from "../content/types";
 import { cx } from "../lib/cx";
-import { Photo } from "../ui/Photo";
+import { translate } from "../i18n/localize";
 import p from "../ui/primitives.module.css";
 import { Section } from "../ui/Section";
 import s from "./Impact.module.css";
+import { ImpactQuotes, type QuoteWords } from "./ImpactQuotes";
 
 type Props = { content: ImpactContent; id?: string };
 
-/** Three headline results and one learner quote, on forest. */
+/** The arrows' names. Translated here, on the server, so the dictionary stays out of the browser. */
+const words: QuoteWords = { previous: "Previous quote", next: "Next quote" };
+const wordsEs: QuoteWords = { previous: translate(words.previous), next: translate(words.next) };
+
+/** Three headline results and the learner quotes, on forest. */
 export function Impact({ content, id }: Props) {
   const { quote } = content;
+  const first = { text: quote.text, attribution: quote.attribution, image: quote.image };
   return (
     <Section id={id} surface="forest">
       <h2 className={cx(p.display, s.headline)}>{content.headline}</h2>
@@ -23,18 +28,7 @@ export function Impact({ content, id }: Props) {
         ))}
       </ul>
 
-      <figure className={s.quote}>
-        <p className={cx(p.mono, s.label)}>{quote.label}</p>
-        {quote.image && <Photo image={quote.image} sizes="220px" className={s.portrait} />}
-        <blockquote className={s.words}>{quote.text}</blockquote>
-        <figcaption className={cx(p.mono, s.caption)}>
-          <span>{quote.attribution}</span>
-          <a href={quote.link.href} className={p.arrowLink}>
-            {quote.link.label}
-            <ArrowRight size={16} weight="bold" aria-hidden="true" />
-          </a>
-        </figcaption>
-      </figure>
+      <ImpactQuotes label={quote.label} quotes={[first, ...(quote.more ?? [])]} link={quote.link} words={words} wordsEs={wordsEs} />
     </Section>
   );
 }

@@ -254,6 +254,11 @@ export function impactFromCms(block: ImpactStatsBlock): ImpactContent {
       attribution: quote.attribution,
       link: { label: quote.link.label, href: quote.link.href },
       image: image(quote.image, quote.imagePosition),
+      more: (quote.more ?? []).map((item) => ({
+        text: item.text,
+        attribution: item.attribution,
+        image: image(item.image, item.imagePosition),
+      })),
     },
   };
 }
@@ -379,7 +384,7 @@ export function sessionListFromCms(
 
 export function archiveFromCms(block: EventArchiveBlock): ArchiveContent {
   const picked = block.events.filter((event): event is Event => typeof event === "object" && published(event));
-  return { headline: block.headline, note: block.note, status: block.status, events: picked.map(pastEventFromCms) };
+  return { headline: block.headline, note: block.note ?? "", status: block.status ?? "", events: picked.map(pastEventFromCms) };
 }
 
 /** The form's endpoint and messages are code, so they come from the file content. */
@@ -857,6 +862,8 @@ export function codeAlongEpisodesFromCms(block: CodeAlongEpisodesBlock, base: Ep
       watch: row.watch,
       image: image(row.image, row.imagePosition) ?? base.episodes[index]?.image ?? base.episodes[0].image,
     })),
+    // The block has no field for this yet, so the link comes from the content file.
+    submit: base.submit,
   };
 }
 

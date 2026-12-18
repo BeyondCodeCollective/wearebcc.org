@@ -1,16 +1,29 @@
 import { ArrowRight, ArrowUpRight, Minus, Plus } from "@phosphor-icons/react/dist/ssr";
 import type { WayParagraph, WaysContent } from "../../content/donate.types";
 import type { Surface } from "../../content/types";
+import { translate } from "../../i18n/localize";
 import { cx } from "../../lib/cx";
 import p from "../../ui/primitives.module.css";
 import { Section } from "../../ui/Section";
-import { InlineSignup } from "./InlineSignup";
+import { InlineSignup, type InlineSignupWords } from "./InlineSignup";
 import s from "./Ways.module.css";
 
 type Props = { content: WaysContent; surface?: Surface };
 
 /** A row link to "#signup" is the email sign-up itself, shown in the row. */
 const isInlineSignup = (href: string) => href === "#signup";
+
+/** The inline sign-up's own words. Translated here, on the server, so the dictionary stays out of the browser. */
+const signupWords: InlineSignupWords = {
+  email: "Email address",
+  done: "You are on the list. We will write when the next cohort opens.",
+  error: "That did not go through. Please try again.",
+};
+const signupWordsEs: InlineSignupWords = {
+  email: translate(signupWords.email),
+  done: translate(signupWords.done),
+  error: translate(signupWords.error),
+};
 
 /** Sentence text where [label](/path) becomes a link. */
 function Body({ text }: { text: string }) {
@@ -76,7 +89,7 @@ export function Ways({ content, surface = "paper-warm" }: Props) {
                 <p className={s.note}>
                   <Body text={item.body} />
                 </p>
-                <InlineSignup label={item.link.label} source="beyond-the-music-inline" segment="hear about the next Beyond the Music cohort" />
+                <InlineSignup label={item.link.label} source="beyond-the-music-inline" segment="hear about the next Beyond the Music cohort" words={signupWords} wordsEs={signupWordsEs} />
               </li>
             ) : item.kind === "link" ? (
               <li key={item.title} className={cx(s.row, s.linkRow)}>

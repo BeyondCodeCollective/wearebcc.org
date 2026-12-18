@@ -19,7 +19,6 @@ import * as migration_20261210_201111_header_footer_per_site from './20261210_20
 import * as migration_20261210_203727_bgc_home_blocks from './20261210_203727_bgc_home_blocks';
 import * as migration_20261213_074711_restore_media_objectkey from './20261213_074711_restore_media_objectkey';
 import * as migration_20261213_083948_bgc_programs_finder_map from './20261213_083948_bgc_programs_finder_map';
-
 import * as migration_20261213_120000_content_fixes_dialogues_link_angel_photo from './20261213_120000_content_fixes_dialogues_link_angel_photo';
 import * as migration_20261213_130000_unpublish_bgc_placeholder_news from './20261213_130000_unpublish_bgc_placeholder_news';
 import * as migration_20261217_140000_mica_site_qa_fixes from './20261217_140000_mica_site_qa_fixes';
@@ -27,6 +26,8 @@ import * as migration_20261217_150000_mica_qa_header_footer from './20261217_150
 import * as migration_20261217_160000_mica_qa_events_naming from './20261217_160000_mica_qa_events_naming';
 import * as migration_20261217_170000_mica_qa_programs_naming from './20261217_170000_mica_qa_programs_naming';
 import * as migration_20261217_180000_mica_qa_uppercase_naming from './20261217_180000_mica_qa_uppercase_naming';
+import * as migration_20261218_011543_mica_learner_quotes from './20261218_011543_mica_learner_quotes';
+import * as migration_20261218_020000_mica_learner_quotes_content from './20261218_020000_mica_learner_quotes_content';
 
 export const migrations = [
   {
@@ -132,7 +133,7 @@ export const migrations = [
   {
     up: migration_20261213_083948_bgc_programs_finder_map.up,
     down: migration_20261213_083948_bgc_programs_finder_map.down,
-    name: '20261213_083948_bgc_programs_finder_map'
+    name: '20261213_083948_bgc_programs_finder_map',
   },
   {
     up: migration_20261213_120000_content_fixes_dialogues_link_angel_photo.up,
@@ -168,5 +169,15 @@ export const migrations = [
     up: migration_20261217_180000_mica_qa_uppercase_naming.up,
     down: migration_20261217_180000_mica_qa_uppercase_naming.down,
     name: '20261217_180000_mica_qa_uppercase_naming',
+  },
+  {
+    up: migration_20261218_011543_mica_learner_quotes.up,
+    down: migration_20261218_011543_mica_learner_quotes.down,
+    name: '20261218_011543_mica_learner_quotes',
+  },
+  {
+    up: migration_20261218_020000_mica_learner_quotes_content.up,
+    down: migration_20261218_020000_mica_learner_quotes_content.down,
+    name: '20261218_020000_mica_learner_quotes_content'
   },
 ];

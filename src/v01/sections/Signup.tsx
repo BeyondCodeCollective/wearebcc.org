@@ -31,6 +31,7 @@ export function Signup({ content, id, heading: Heading = "h2" }: Props) {
   const w = content.words;
   const field = (name: string) => `${uid}-${name}`;
   const context = content.context;
+  const waitlist = content.waitlist;
 
   async function onSubmit(event: SyntheticEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -43,6 +44,7 @@ export function Signup({ content, id, heading: Heading = "h2" }: Props) {
       firstName: value("firstName"),
       segment: value("interest"),
       zip: value("zip"),
+      industry: value("industry"),
       language: value("language"),
       website: value("website"),
     });
@@ -83,11 +85,23 @@ export function Signup({ content, id, heading: Heading = "h2" }: Props) {
                   className={cx(t.field, t.name)}
                 />{" "}
                 {w.want}{" "}
-                <label htmlFor={field("interest")} className={p.srOnly}>
-                  {f.interest.label}
-                </label>
-                <Choice id={field("interest")} name="interest" options={f.interest.options} />{" "}
-                {w.place}{" "}
+                {waitlist ? (
+                  <>
+                    {/* A waitlist is for one thing, so the sentence says it and ends there. */}
+                    <input type="hidden" name="interest" value={waitlist.choice} />
+                    <span className={t.said}>{waitlist.choice}</span>
+                    {w.cityEnd}
+                    <br />
+                    {waitlist.based}{" "}
+                  </>
+                ) : (
+                  <>
+                    <label htmlFor={field("interest")} className={p.srOnly}>
+                      {f.interest.label}
+                    </label>
+                    <Choice id={field("interest")} name="interest" options={f.interest.options} /> {w.place}{" "}
+                  </>
+                )}
                 <label htmlFor={field("zip")} className={p.srOnly}>
                   {f.zip.label}
                 </label>
@@ -102,8 +116,29 @@ export function Signup({ content, id, heading: Heading = "h2" }: Props) {
                     placeholder={f.zip.placeholder}
                     className={cx(t.field, t.city)}
                   />
-                  {w.cityEnd}
+                  {!waitlist && w.cityEnd}
                 </span>
+                {waitlist && (
+                  <>
+                    {" "}
+                    <span className={t.phrase}>{waitlist.work}</span>{" "}
+                    <label htmlFor={field("industry")} className={p.srOnly}>
+                      {waitlist.industry.label}
+                    </label>
+                    <span className={t.keep}>
+                      <input
+                        id={field("industry")}
+                        name="industry"
+                        type="text"
+                        autoComplete="organization-title"
+                        maxLength={80}
+                        placeholder={waitlist.industry.placeholder}
+                        className={cx(t.field, t.industry)}
+                      />
+                      {w.cityEnd}
+                    </span>
+                  </>
+                )}
                 <br />
                 {w.write}{" "}
                 <label htmlFor={field("language")} className={p.srOnly}>

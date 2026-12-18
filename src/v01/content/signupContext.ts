@@ -1,7 +1,7 @@
 import { home } from "./home";
 import { signup } from "./signup";
 import type { SignupPageContent } from "./signup.types";
-import type { EventFact, SignupContext } from "./types";
+import type { EventFact, SignupContext, SignupWaitlist } from "./types";
 import { dayLabel, isUpcoming } from "../lib/time";
 
 /**
@@ -13,7 +13,7 @@ import { dayLabel, isUpcoming } from "../lib/time";
  * NOT IN DESIGN. Every fact here comes from the Home events and the program pages.
  */
 
-type Entry = { context: SignupContext; headline: string; choice: string };
+type Entry = { context: SignupContext; headline: string; choice: string; waitlist?: Omit<SignupWaitlist, "choice"> };
 
 const EVENT_NOTE =
   "Add your name and email and we will send you the details for this session, including the start time and where to go.";
@@ -25,6 +25,12 @@ const programs: Record<string, Entry> = {
   "beyond-ready": {
     headline: "Join the waitlist.",
     choice: "join the Field Ready waitlist",
+    // The sentence ends at the waitlist, then asks for a ZIP code and an industry (Mica, 2026-12).
+    waitlist: {
+      based: "I am based in",
+      work: "and I work in",
+      industry: { label: "Your industry", placeholder: "your industry" },
+    },
     context: {
       label: "You’re joining the waitlist for",
       title: "Field Ready",
@@ -118,6 +124,7 @@ export function signupContentFor(key: string | undefined, now: number): SignupPa
       ...signup.form,
       headline: entry.headline,
       context: entry.context,
+      waitlist: entry.waitlist && { choice: entry.choice, ...entry.waitlist },
       fields: {
         ...signup.form.fields,
         interest: {

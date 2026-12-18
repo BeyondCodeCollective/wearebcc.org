@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight } from "@phosphor-icons/react";
+import { ArrowRight, ArrowUpRight } from "@phosphor-icons/react";
 import type { BeyondTheGameStoryContent } from "../../content/beyondTheGame.types";
 import { cx } from "../../lib/cx";
 import { Photo } from "../../ui/Photo";
@@ -15,6 +15,7 @@ type Props = { content: BeyondTheGameStoryContent; id?: string };
 export function Story({ content, id }: Props) {
   const [key, setKey] = useState(content.learners[0]?.key);
   const learner = content.learners.find((item) => item.key === key) ?? content.learners[0];
+  const leavesSite = /^https?:/.test(learner.link.href);
   if (!learner) return null;
 
   return (
@@ -52,9 +53,10 @@ export function Story({ content, id }: Props) {
           <p className={s.story}>
             <strong>{learner.name}</strong> {learner.text}
           </p>
-          <a href={learner.link.href} className={p.arrowLink}>
+          {/* A story on another site, such as a video, opens in a new tab. */}
+          <a href={learner.link.href} className={p.arrowLink} {...(leavesSite ? { target: "_blank", rel: "noopener" } : {})}>
             {learner.link.label}
-            <ArrowRight size={16} aria-hidden="true" />
+            {leavesSite ? <ArrowUpRight size={16} aria-hidden="true" /> : <ArrowRight size={16} aria-hidden="true" />}
           </a>
         </div>
       </div>

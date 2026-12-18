@@ -202,10 +202,14 @@ export type ProgramsContent = {
   more: { label: string; links: LinkRef[] };
 };
 
+/** One learner's words, exactly as they gave them, and who said them. */
+export type LearnerQuote = { text: string; attribution: string; image?: ImageRef };
+
 export type ImpactContent = {
   headline: string;
   stats: { value: string; text: string }[];
-  quote: { label: string; text: string; attribution: string; link: LinkRef; image?: ImageRef };
+  /** The first learner quote, then any more. With more than one they show one at a time, with arrows between them. */
+  quote: LearnerQuote & { label: string; link: LinkRef; more?: LearnerQuote[] };
 };
 
 export type FilmContent = {
@@ -235,11 +239,27 @@ export type SignupContext = {
   note: string;
 };
 
+/**
+ * A waitlist sign-up. The sentence ends at the one thing it is for, then asks where the person is
+ * and what field they work in: "…and I want to join the Field Ready waitlist. I am based in ___ and I work in ___."
+ */
+export type SignupWaitlist = {
+  /** What the person is asking for. Sent as their choice. */
+  choice: string;
+  /** "I am based in", before the ZIP code. */
+  based: string;
+  /** "and I work in", before the industry. */
+  work: string;
+  industry: { label: string; placeholder: string };
+};
+
 export type SignupContent = {
   ariaLabel: string;
   headline: string;
   lede: string;
   context?: SignupContext;
+  /** Set for a waitlist: there is no list to choose from, and the form asks for an industry. */
+  waitlist?: SignupWaitlist;
   /** The words between the fields: "Hi, I’m ___ and I want to ___ in ___. Write to me in ___ at ___." */
   words: { intro: string; want: string; place: string; cityEnd: string; write: string; at: string; end: string };
   fields: {

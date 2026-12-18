@@ -20,25 +20,85 @@
   color: var(--surface-highlight);
 }
 
-.quote {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: var(--space-5) var(--space-7);
+/* The learner quotes: a bar with the label and the arrows, then the quotes in one cell. */
+.quotes {
   margin-top: var(--section-pad-tight);
   padding-top: var(--space-6);
   border-top: var(--rule) solid var(--surface-rule-soft);
 }
 
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  min-height: var(--control-h);
+}
+
 .label {
-  flex: 1 1 100%;
   font-size: var(--text-mono-sm);
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.count {
+  margin-right: var(--space-3);
+  font-size: var(--text-mono-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.step {
+  width: var(--control-h);
+  padding: 0;
+}
+
+/* Every quote shares the one cell, so the tallest sets the height and nothing below jumps. */
+.stack {
+  display: grid;
+  margin-top: var(--space-5);
+  touch-action: pan-y;
+}
+
+.quote {
+  display: flex;
+  grid-area: 1 / 1;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  align-content: flex-start;
+  gap: var(--space-5) var(--space-7);
+  transition:
+    opacity 360ms var(--ease-out) 120ms,
+    visibility 0s;
+}
+
+/* A quote that is waiting sits a little to the side it will come in from. */
+.quote:not([data-at="now"]) {
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity var(--dur) linear,
+    visibility 0s var(--dur);
 }
 
 .portrait {
   flex: none;
   width: 220px;
   height: 275px;
+  clip-path: inset(0);
+  transition: clip-path 640ms var(--ease-out) 120ms;
+}
+
+.quote[data-at="before"] .portrait {
+  clip-path: inset(0 100% 0 0);
+}
+
+.quote[data-at="after"] .portrait {
+  clip-path: inset(0 0 0 100%);
 }
 
 .words {
@@ -48,6 +108,15 @@
   font-weight: var(--weight-medium);
   line-height: var(--leading-quote);
   text-wrap: balance;
+  transition: transform 520ms var(--ease-out) 120ms;
+}
+
+.quote[data-at="before"] .words {
+  transform: translateX(calc(-1 * var(--space-5)));
+}
+
+.quote[data-at="after"] .words {
+  transform: translateX(var(--space-5));
 }
 
 .caption {
@@ -57,4 +126,21 @@
   align-items: flex-start;
   gap: var(--space-2);
   font-size: var(--text-mono-sm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quote,
+  .quote:not([data-at="now"]),
+  .portrait,
+  .words {
+    transition: none;
+  }
+
+  .quote .portrait {
+    clip-path: none;
+  }
+
+  .quote .words {
+    transform: none;
+  }
 }
