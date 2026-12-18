@@ -30,6 +30,7 @@ import * as migration_20261217_190000_dialogues_youtube_playlist from './2026121
 import * as migration_20261218_011543_mica_learner_quotes from './20261218_011543_mica_learner_quotes';
 import * as migration_20261218_020000_mica_learner_quotes_content from './20261218_020000_mica_learner_quotes_content';
 import * as migration_20261218_030000_home_codealong_first_footer_youtube from './20261218_030000_home_codealong_first_footer_youtube';
+import * as migration_20261218_040000_header_footer_codealong_youtube from './20261218_040000_header_footer_codealong_youtube';
 
 export const migrations = [
   {
@@ -191,5 +192,10 @@ export const migrations = [
     up: migration_20261218_030000_home_codealong_first_footer_youtube.up,
     down: migration_20261218_030000_home_codealong_first_footer_youtube.down,
     name: '20261218_030000_home_codealong_first_footer_youtube'
+  },
+  {
+    up: migration_20261218_040000_header_footer_codealong_youtube.up,
+    down: migration_20261218_040000_header_footer_codealong_youtube.down,
+    name: '20261218_040000_header_footer_codealong_youtube'
   },
 ];
