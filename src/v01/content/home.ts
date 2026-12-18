@@ -221,6 +221,18 @@ export const home: HomeContent = {
       body: "No technical experience needed, just a willingness to learn.",
     },
     programs: [
+      // NOT IN DESIGN: Code Along Beyond was one link in the line below. Visitors asked for a row of its own. First in the list, right under the hero (Fonz, 2026-12-17).
+      {
+        title: "Code Along Beyond",
+        description: "A free coding academy on YouTube. Real projects, built step by step.",
+        tags: [{ label: "[All ages]" }, { label: "[On YouTube]" }, { label: "[Free]" }],
+        cta: { label: "Watch Code Along", href: to.codeAlong },
+        image: {
+          src: `${IMG}/ca-hero-still.jpg`,
+          alt: "Destiney Williams and Daniel Ray on the Code Along set",
+          position: "center 20%",
+        },
+      },
       {
         title: "Field Ready",
         description: "An 8-week course that teaches people in any role to work with AI.",
@@ -252,18 +264,6 @@ export const home: HomeContent = {
           src: `${IMG}/smiling-group.jpg`,
           alt: "Three generations laughing together",
           position: "center 30%",
-        },
-      },
-      // NOT IN DESIGN: Code Along Beyond was one link in the line below. Visitors asked for a row of its own.
-      {
-        title: "Code Along Beyond",
-        description: "A free coding academy on YouTube. Real projects, built step by step.",
-        tags: [{ label: "[All ages]" }, { label: "[On YouTube]" }, { label: "[Free]" }],
-        cta: { label: "Watch Code Along", href: to.codeAlong },
-        image: {
-          src: `${IMG}/ca-hero-still.jpg`,
-          alt: "Destiney Williams and Daniel Ray on the Code Along set",
-          position: "center 20%",
         },
       },
     ],

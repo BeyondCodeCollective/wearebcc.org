@@ -163,6 +163,7 @@ export function siteFooter(opts: FooterOptions = {}): FooterContent {
           { label: "Team", href: routes.team },
           { label: "Instagram", href: "https://www.instagram.com/beyondcodecollective", external: true },
           { label: "LinkedIn", href: "https://www.linkedin.com/company/beyond-code-collective", external: true },
+          { label: "YouTube", href: "https://www.youtube.com/@BeyondCodeCollective", external: true },
         ],
       },
     ],
