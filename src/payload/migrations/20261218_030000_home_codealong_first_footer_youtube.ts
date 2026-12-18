@@ -69,7 +69,19 @@ async function patchOne(
 }
 
 export async function eachDoc(args: Args, collection: Collection, where: Json, fix: (doc: Json) => boolean | Promise<boolean>) {
-  const found = await args.payload.find({ collection, where: where as never, draft: true, limit: 20, depth: 0, pagination: false, overrideAccess: true, req: args.req })
+  // Read the main table and the versions table: a document that was seeded without drafts has no
+  // version row, so a draft-only read (the first version of this) finds nothing for it.
+  const byId = new Map<string, { id: number | string }>()
+  for (const draft of [false, true]) {
+    try {
+      const res = await args.payload.find({ collection, where: where as never, draft, limit: 20, depth: 0, pagination: false, overrideAccess: true, req: args.req })
+      for (const d of res.docs as Array<{ id: number | string }>) byId.set(String(d.id), d)
+    } catch (error) {
+      log(`${collection}: ${draft ? 'draft' : 'published'} lookup failed: ${error instanceof Error ? error.message.slice(0, 100) : 'error'}`)
+    }
+  }
+  const found = { docs: [...byId.values()] }
+  log(`${collection}: found ${found.docs.length} document(s) [ids ${found.docs.map((d) => d.id).join(',')}]`)
   if (found.docs.length === 0) return log(`${collection}: nothing found, skipped`)
   for (const doc of found.docs as Array<{ id: number | string }>) {
     for (const locale of LOCALES) {
