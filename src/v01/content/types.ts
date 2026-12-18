@@ -105,6 +105,8 @@ export type HeroContent = {
   };
   cta: LinkRef;
   image?: ImageRef;
+  /** Four photos for the tilted collage, in slot order. When set they replace `image`. */
+  photos?: [ImageRef, ImageRef, ImageRef, ImageRef];
 };
 
 /** Anything that should disappear from the page after a point in time. */
