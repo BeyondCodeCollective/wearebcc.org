@@ -1907,15 +1907,6 @@ export interface BtmClosingBlock {
  * via the `definition` "CodeAlongHeroBlock".
  */
 export interface CodeAlongHeroBlock {
-  breadcrumbLabel: string;
-  /**
-   * Leave the last item's link empty: it is this page.
-   */
-  breadcrumb: {
-    label: string;
-    href?: string | null;
-    id?: string | null;
-  }[];
   badge: string;
   logo?: (number | null) | Media;
   /**
@@ -5401,14 +5392,6 @@ export interface BtmClosingBlockSelect<T extends boolean = true> {
  * via the `definition` "CodeAlongHeroBlock_select".
  */
 export interface CodeAlongHeroBlockSelect<T extends boolean = true> {
-  breadcrumbLabel?: T;
-  breadcrumb?:
-    | T
-    | {
-        label?: T;
-        href?: T;
-        id?: T;
-      };
   badge?: T;
   logo?: T;
   logoPosition?: T;

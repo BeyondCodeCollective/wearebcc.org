@@ -820,8 +820,6 @@ const marked = (rows: { text: string; mark?: boolean | null }[]): MarkedText =>
 export function codeAlongHeroFromCms(block: CodeAlongHeroBlock, base: CodeAlongHeroContent): CodeAlongHeroContent {
   const logo = image(block.logo);
   return {
-    breadcrumbLabel: block.breadcrumbLabel,
-    breadcrumb: block.breadcrumb.map((item) => ({ label: item.label, href: opt(item.href) })),
     badge: block.badge,
     logo: { src: logo?.src ?? base.logo.src, alt: logo?.alt ?? base.logo.alt, size: block.logoSize },
     headline: marked(block.headline),

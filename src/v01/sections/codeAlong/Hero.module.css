@@ -6,21 +6,6 @@
   text-align: center;
 }
 
-.trail {
-  align-self: flex-start;
-  font-size: var(--text-mono-sm);
-  text-align: left;
-  color: color-mix(in srgb, var(--surface-fg) 85%, transparent);
-}
-
-.trail a {
-  color: inherit;
-}
-
-.trail a:hover {
-  color: var(--surface-link-hover);
-}
-
 .logo {
   display: block;
   width: min(240px, 62vw);

@@ -32,6 +32,7 @@ import * as migration_20261218_020000_mica_learner_quotes_content from './202612
 import * as migration_20261218_030000_home_codealong_first_footer_youtube from './20261218_030000_home_codealong_first_footer_youtube';
 import * as migration_20261218_040000_header_footer_codealong_youtube from './20261218_040000_header_footer_codealong_youtube';
 import * as migration_20261218_050000_header_footer_codealong_youtube_rerun from './20261218_050000_header_footer_codealong_youtube_rerun';
+import * as migration_20261218_163134_code_along_remove_breadcrumb from './20261218_163134_code_along_remove_breadcrumb';
 
 export const migrations = [
   {
@@ -187,12 +188,12 @@ export const migrations = [
   {
     up: migration_20261218_020000_mica_learner_quotes_content.up,
     down: migration_20261218_020000_mica_learner_quotes_content.down,
-    name: '20261218_020000_mica_learner_quotes_content'
+    name: '20261218_020000_mica_learner_quotes_content',
   },
   {
     up: migration_20261218_030000_home_codealong_first_footer_youtube.up,
     down: migration_20261218_030000_home_codealong_first_footer_youtube.down,
-    name: '20261218_030000_home_codealong_first_footer_youtube'
+    name: '20261218_030000_home_codealong_first_footer_youtube',
   },
   {
     up: migration_20261218_040000_header_footer_codealong_youtube.up,
@@ -203,5 +204,10 @@ export const migrations = [
     up: migration_20261218_050000_header_footer_codealong_youtube_rerun.up,
     down: migration_20261218_050000_header_footer_codealong_youtube_rerun.down,
     name: '20261218_050000_header_footer_codealong_youtube_rerun'
+  },
+  {
+    up: migration_20261218_163134_code_along_remove_breadcrumb.up,
+    down: migration_20261218_163134_code_along_remove_breadcrumb.down,
+    name: '20261218_163134_code_along_remove_breadcrumb',
   },
 ];
