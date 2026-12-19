@@ -2,6 +2,8 @@ import Image from "next/image";
 import { ArrowRight, CaretDown } from "@phosphor-icons/react/dist/ssr";
 import type { HeaderContent } from "../content/types";
 import { cx } from "../lib/cx";
+import { toLearnSession, upcomingSessions, type LearnSession } from "../lib/learnSessions";
+import { LearnPanel } from "../ui/LearnPanel";
 import { MobileMenu } from "../ui/MobileMenu";
 import p from "../ui/primitives.module.css";
 import s from "./Header.module.css";
@@ -14,7 +16,10 @@ type Props = { content: HeaderContent };
  * language and sign-up. The donate bar and the nav bar stay in view.
  * The yellow bar takes the place of the site-wide donate bar on these pages.
  */
-export function Header({ content }: Props) {
+export async function Header({ content }: Props) {
+  const learn = content.nav.find((item) => item.learn);
+  const lang = content.languages.some((language) => language.current && language.lang === "es") ? "es" : "en";
+  const sessions: LearnSession[] = learn ? (await upcomingSessions(2)).map((session) => toLearnSession(session, lang)) : [];
   return (
     <>
       <div className={s.utility} data-surface="lemon">
@@ -68,14 +73,19 @@ export function Header({ content }: Props) {
         <nav aria-label={content.navLabel} className={cx(p.mono, s.nav)}>
           <ul className={s.navList}>
             {content.nav.map((item) => (
-              <li key={item.label} className={s.item}>
+              <li key={item.label} className={cx(s.item, item.learn && s.wide)}>
                 <a href={item.href} className={s.link}
-                  aria-haspopup={item.children ? "true" : undefined}
+                  aria-haspopup={item.children || item.learn ? "true" : undefined}
                   aria-current={item.current ? "page" : undefined}
                 >
                   {item.label}
-                  {item.children && <CaretDown size={12} weight="bold" aria-hidden="true" className={s.caret} />}
+                  {(item.children || item.learn) && <CaretDown size={12} weight="bold" aria-hidden="true" className={s.caret} />}
                 </a>
+                {item.learn && (
+                  <div className={s.mega}>
+                    <LearnPanel menu={item.learn} sessions={sessions} />
+                  </div>
+                )}
                 {item.children && (
                   <ul className={s.menu}>
                     {item.children.map((child) => (
@@ -127,6 +137,7 @@ export function Header({ content }: Props) {
               label={content.menuLabel}
               navLabel={content.navLabel}
               nav={content.nav}
+              sessions={sessions}
               quickLinks={content.signIn ? [content.signIn, ...(content.quickLinks ?? [])] : content.quickLinks}
             />
           </div>

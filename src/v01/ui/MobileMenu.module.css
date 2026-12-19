@@ -113,3 +113,7 @@
   font-size: var(--text-caption);
   line-height: 1.35;
 }
+
+.learn {
+  padding-bottom: var(--space-4);
+}

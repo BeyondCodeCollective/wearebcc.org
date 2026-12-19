@@ -14,6 +14,7 @@ const LOCALES = ["en", "es"] as const;
 // it is then told to drop. Gated pages and app surfaces stay out too.
 const PAGES = [
   "",
+  "/learn",
   "/catalyst",
   "/donate",
   "/news",
