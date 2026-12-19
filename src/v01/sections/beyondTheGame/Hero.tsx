@@ -7,6 +7,8 @@ import { Section } from "../../ui/Section";
 import { HeroSignup } from "../HeroSignup";
 import d from "./deep.module.css";
 import s from "./Hero.module.css";
+import { HeroBackdrop } from "./HeroBackdrop";
+import { WatchFilm } from "./WatchFilm";
 
 type Props = { content: BeyondTheGameHeroContent };
 
@@ -14,6 +16,7 @@ type Props = { content: BeyondTheGameHeroContent };
 export function Hero({ content }: Props) {
   return (
     <Section surface="cobalt" pad="none" className={cx(s.hero, d.deep)}>
+      {content.film && <HeroBackdrop loop={content.film.loop} />}
       <div className={s.bar}>
         <nav aria-label="Breadcrumb" className={cx(p.mono, s.crumbs)}>
           {content.breadcrumb.links.map((link) => (
@@ -55,6 +58,11 @@ export function Hero({ content }: Props) {
             </a>
           </div>
         </div>
+        {content.film && (
+          <div className={s.watch}>
+            <WatchFilm film={content.film} />
+          </div>
+        )}
       </div>
 
       <div className={s.pair}>
