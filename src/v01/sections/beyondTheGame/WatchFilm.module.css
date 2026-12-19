@@ -102,6 +102,24 @@
   outline-offset: 3px;
 }
 
+@media (min-width: 900px) {
+  .watch {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .disc {
+    width: 112px;
+    height: 112px;
+  }
+
+  .disc svg {
+    width: 44px;
+    height: 44px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .disc {
     transition: none;

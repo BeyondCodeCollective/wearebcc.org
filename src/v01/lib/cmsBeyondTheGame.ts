@@ -33,12 +33,16 @@ function image(media: number | Media | null | undefined, position?: string | nul
   return { src: media.url, alt: media.alt ?? "", position: position ?? undefined };
 }
 
+import { btgFilm, btgLede } from "../content/beyondTheGameFilm";
+
 export function btgHeroFromCms(block: BtgHeroBlock): BeyondTheGameHeroContent {
   return {
     breadcrumb: { links: block.breadcrumb.map(link), current: block.current },
     badge: block.badge,
     headline: { lines: lines(block.headline), accent: block.accent },
-    lede: { strong: block.ledeStrong, rest: block.ledeRest },
+    // The intro and the film come from code, not the CMS fields: the approved copy and the loop are not editable blocks yet.
+    lede: btgLede,
+    film: btgFilm,
     primary: link(block.primary),
     secondary: link(block.secondary),
     then: { caption: block.thenCaption, image: image(block.thenImage, block.thenImagePosition) },

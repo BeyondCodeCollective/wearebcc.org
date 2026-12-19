@@ -162,9 +162,19 @@
     grid-area: side;
   }
 
+  /* The film button owns the right half beside the headline and form, centered on the pair. */
+  .top {
+    grid-template-areas:
+      "headline watch"
+      "side watch";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
   .watch {
     grid-area: watch;
-    padding-bottom: 10px;
+    align-self: center;
+    justify-self: end;
+    padding-right: var(--space-6);
   }
 
   .pair {
