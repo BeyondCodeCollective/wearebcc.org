@@ -87,7 +87,7 @@ const sessions: SessionEvent[] = [
     title: "Beyond Lab",
     description: "A live online workshop on AI and entrepreneurship.",
     meta: ["[Virtual]", "[6:00–7:30 PM ET]"],
-    image: { src: `${IMG}/labs.jpg`, alt: "", position: "center 37%" },
+    image: { src: `${IMG}/events-labs-1181260.jpg`, alt: "A group of learners coding together at laptops", position: "center 37%" },
     flyer: { tone: "peach", tilt: 1.5, text: "A live online workshop on AI and entrepreneurship." },
   },
   {
@@ -98,7 +98,7 @@ const sessions: SessionEvent[] = [
     // The design says only "Starts Jan".
     dateLabel: { eyebrow: "Starts", value: "Jan" },
     meta: ["[8 weeks]", "[Any role]"],
-    image: { src: `${IMG}/field-ready.jpg`, alt: "", position: "center 25%" },
+    image: { src: `${IMG}/events-field-ready-7490819.jpg`, alt: "An older white woman and a Black woman looking at a laptop together", position: "center 25%" },
     flyer: {
       tone: "cobalt",
       tilt: -1.5,
