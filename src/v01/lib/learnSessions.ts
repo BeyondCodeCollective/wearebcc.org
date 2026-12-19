@@ -23,7 +23,7 @@ export type LearnSession = {
   blurb: string;
   /** The title's link: the event's details page on the learn site. */
   detailHref: string;
-  /** The button: the event's own cta_url and cta_label when it has them, else sign-up. */
+  /** The button: link is cta_url else register_url; label is cta_label else the sign-up words. */
   href: string;
   cta: string;
   /** The session's cover photo from the feed, or a Beyond Code room when it has none. */
@@ -69,7 +69,6 @@ export function toLearnSession(event: LxpEvent, lang: "en" | "es"): LearnSession
   const place = format.includes("person") ? FORMAT[lang].person : format ? FORMAT[lang].virtual : undefined;
   const time = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", timeZone: event.timezone, timeZoneName: "short" }).format(start);
   const when = event.date_only ? [rangeLabel(event, lang), place] : [eyebrow, time, place];
-  const own = event.cta_url && event.cta_label;
   return {
     id: event.slug,
     title: event.title,
@@ -78,8 +77,8 @@ export function toLearnSession(event: LxpEvent, lang: "en" | "es"): LearnSession
     when: when.filter(Boolean).join(" · "),
     blurb: feedBlurb(event.description),
     detailHref: `${learnHost("bcc")}/events/${encodeURIComponent(event.slug)}`,
-    href: own ? event.cta_url! : event.register_url,
-    cta: own ? (lang === "es" ? CTA_ES[event.cta_label!] ?? event.cta_label! : event.cta_label!) : lang === "es" ? "Reservar mi lugar gratis" : "Save my free seat",
+    href: event.cta_url ?? event.register_url,
+    cta: event.cta_label ? (lang === "es" ? CTA_ES[event.cta_label] ?? event.cta_label : event.cta_label) : lang === "es" ? "Reservar mi lugar gratis" : "Save my free seat",
     image: event.cover_image_url ?? "/images/community/community-02.jpg",
   };
 }
