@@ -226,10 +226,25 @@ function timed(block: { startsAt: string; timeZone: string; timeTbd?: boolean | 
   };
 }
 
+/**
+ * An upload whose source tag points into public/images/v01/cms/ is served from the repo file of the
+ * same name. The CMS file route 404s for uploads made in the admin on Production, so these photos
+ * ship with the code and the media doc only carries the tag, the alt text and the published state.
+ */
+const REPO_MEDIA_DIR = "/images/v01/cms/";
+function repoMediaSrc(media: Media): string | undefined {
+  const { source, filename } = media;
+  return source?.startsWith(REPO_MEDIA_DIR) && filename && source.slice(REPO_MEDIA_DIR.length) === filename ? source : undefined;
+}
+
 /** A Payload upload as the ImageRef the v0.1 sections take. */
 function image(media: number | Media | null | undefined, position?: string | null): ImageRef | undefined {
-  if (!media || typeof media === "number" || !media.url) return undefined;
-  return { src: media.url, alt: media.alt ?? "", position: position ?? undefined };
+  if (!media || typeof media === "number") return undefined;
+  // A draft has no url for the public, and its repo photo stays hidden the same way.
+  if (media._status === "draft" && !media.url) return undefined;
+  const src = repoMediaSrc(media) ?? media.url;
+  if (!src) return undefined;
+  return { src, alt: media.alt ?? "", position: position ?? undefined };
 }
 
 /** The form's endpoint and messages are code, so they come from the file content. */export function heroFromCms(block: HeroBlock, base: HeroContent): HeroContent {  return {
