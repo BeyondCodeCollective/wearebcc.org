@@ -28,6 +28,14 @@ export const beyondTheGame: BeyondTheGamePageContent = {
     },
     primary: { label: "See what’s coming up", href: "#upcoming" },
     secondary: { label: "How it works", href: "#path" },
+    film: {
+      src: "/videos/btg-story-v1.mp4",
+      // A still from the film itself. Bump the -v number in both file names when the cut or the still changes.
+      poster: { src: "/images/btg/story-poster-v1.jpg", alt: "Ramón speaking to camera in the Beyond Code Collective film", position: "50% 30%" },
+      playLabel: "Play the film",
+      label: "Watch the film",
+      length: "3:13",
+    },
     // The design's two photos are files the design tool could not export, so there is no image yet.
     then: { caption: "Then: the team, the schedule, the work." },
     next: { caption: "Next: ", accent: "the same drive, a new career." },

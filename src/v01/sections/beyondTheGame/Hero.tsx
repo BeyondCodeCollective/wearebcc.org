@@ -7,6 +7,7 @@ import { Section } from "../../ui/Section";
 import { HeroSignup } from "../HeroSignup";
 import d from "./deep.module.css";
 import s from "./Hero.module.css";
+import { HeroFilm } from "./HeroFilm";
 
 type Props = { content: BeyondTheGameHeroContent };
 
@@ -54,6 +55,7 @@ export function Hero({ content }: Props) {
               <ArrowRight size={16} aria-hidden="true" />
             </a>
           </div>
+          {content.film && <HeroFilm film={content.film} />}
         </div>
       </div>
 

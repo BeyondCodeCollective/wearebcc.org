@@ -11,6 +11,8 @@ export type BeyondTheGameHeroContent = {
   /** When set, the email sign-up takes the place of the primary button. */
   signup?: ProgramWaitlistContent;
   secondary: LinkRef;
+  /** The film under the sign-up. Click to play, never autoplays. */
+  film?: { src: string; poster: ImageRef; playLabel: string; label: string; length: string };
   /** The two captions under the before and after photos. A photo is left out until one exists. */
   then: { caption: string; image?: ImageRef };
   next: { caption: string; accent: string; image?: ImageRef };
