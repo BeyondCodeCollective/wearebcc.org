@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { renderWaitlistEmail, sendWaitlistConfirmation, waitlistProgram } from "./waitlist-email.ts";
+import { renderWaitlistEmail, sendWaitlistConfirmation, shouldSendWaitlist, waitlistProgram } from "./waitlist-email.ts";
 
 describe("waitlist confirmation email", () => {
   it("applies only to program waitlist tags", () => {
@@ -68,5 +68,37 @@ describe("sendWaitlistConfirmation", () => {
     } finally {
       console.error = quiet;
     }
+  });
+});
+
+describe("shouldSendWaitlist", () => {
+  const lead = { email: "a@b.co", source: "signup-v01-beyond-ready" };
+  const none = async () => false;
+  const seen = async () => true;
+
+  it("sends the first time", async () => {
+    assert.equal(await shouldSendWaitlist(lead, { hasPrior: none }), true);
+  });
+  it("skips a details_update post", async () => {
+    assert.equal(await shouldSendWaitlist(lead, { detailsUpdate: true, hasPrior: none }), false);
+  });
+  it("skips when the same email already signed up with the same source", async () => {
+    assert.equal(await shouldSendWaitlist(lead, { hasPrior: seen }), false);
+  });
+  it("checks the pair: a different source still sends", async () => {
+    const hasPrior = async (_e: string, s: string) => s === "signup-v01-beyond-ready";
+    assert.equal(await shouldSendWaitlist({ ...lead, source: "signup-v01-beyond-the-game" }, { hasPrior }), true);
+  });
+  it("skips when the lookup fails", async () => {
+    const quiet = console.error;
+    console.error = () => {};
+    try {
+      assert.equal(await shouldSendWaitlist(lead, { hasPrior: async () => { throw new Error("db"); } }), false);
+    } finally {
+      console.error = quiet;
+    }
+  });
+  it("ignores other sources", async () => {
+    assert.equal(await shouldSendWaitlist({ ...lead, source: "contact-modal" }, { hasPrior: none }), false);
   });
 });

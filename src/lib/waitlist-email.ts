@@ -1,4 +1,5 @@
 import { Resend } from "resend";
+import { sql } from "@vercel/postgres";
 
 /**
  * The confirmation a person gets right after joining a program waitlist.
@@ -145,5 +146,33 @@ export async function sendWaitlistConfirmation(
     console.log(`WAITLIST_EMAIL_SENT source=${lead.source}`);
   } catch (err) {
     console.error(`WAITLIST_EMAIL_FAILED source=${lead.source}`, err);
+  }
+}
+
+/** True when this email already has a row for this source tag. */
+async function defaultHasPrior(email: string, source: string): Promise<boolean> {
+  // Loaded here so the pure parts of this file stay importable in plain node tests.
+  const { ensureTables } = await import("@/lib/db");
+  await ensureTables();
+  const { rows } = await sql`SELECT 1 FROM subscribers WHERE email = ${email} AND source = ${source} LIMIT 1`;
+  return rows.length > 0;
+}
+
+/**
+ * Once per email and program. Call BEFORE the new row is inserted, so any
+ * existing row means they signed up earlier. A details-only follow-up post
+ * (details_update) never sends. If the lookup fails we skip: a missed
+ * confirmation is better than a duplicate one.
+ */
+export async function shouldSendWaitlist(
+  lead: { email: string; source: string },
+  opts: { detailsUpdate?: boolean; hasPrior?: (email: string, source: string) => Promise<boolean> } = {},
+): Promise<boolean> {
+  if (!waitlistProgram(lead.source) || opts.detailsUpdate) return false;
+  try {
+    return !(await (opts.hasPrior ?? defaultHasPrior)(lead.email, lead.source));
+  } catch (err) {
+    console.error(`WAITLIST_EMAIL_DEDUPE_FAILED source=${lead.source}`, err);
+    return false;
   }
 }
