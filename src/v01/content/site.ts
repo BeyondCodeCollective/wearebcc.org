@@ -1,3 +1,4 @@
+import { signInUrl, signUpUrl } from "@/lib/lxp-events";
 import { withLearnMenu } from "./learn";
 import type { FooterContent, HeaderContent, LinkRef } from "./types";
 
@@ -21,8 +22,8 @@ export const routes = {
   homePrograms: "/en#programs", // S-Home, programs section
   /** The six month report inside the site frame. Kept under /en so the visitor never leaves the English site. */
   impactReport: "/en/impact-report",
-  /** One events list, on the LXP. The /en/events and /es/events routes redirect here (next.config.ts). */
-  events: "https://learn.wearebcc.org/events",
+  /** One events page: the Live section of Learn. The /en/events and /es/events routes redirect here (next.config.ts). */
+  events: "/en/learn#live",
   /** Learn: live sessions and on-demand series. Replaces Events in the nav; Events stays at its own URL. */
   learn: "/en/learn",
   signup: "/en/sign-up", // S-Signup
@@ -112,7 +113,9 @@ export function siteHeader(opts: HeaderOptions = {}): HeaderContent {
       { code: "EN", lang: "en", href: routes.top, current: true },
       { code: "ES", lang: "es", href: opts.spanishHref ?? routes.spanish },
     ],
-    cta: { label: "Sign up", href: routes.signup },
+    // Same LXP Sign in and Sign up as the CMS pages get (toLearnHeader), so the header is the same on every page.
+    signIn: { label: "Sign in", href: signInUrl("bcc") },
+    cta: { label: "Sign up", href: signUpUrl("bcc") },
     // NOT IN DESIGN: visitors read the small Donate link in the yellow bar as decoration (run 6, 2026-11-27).
     donate: { label: "Donate", href: routes.donate, current: opts.current === "Donate" },
     campaign: "Who’s coding your future?",

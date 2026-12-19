@@ -31,6 +31,11 @@ export type LxpEvent = {
   program: string | null;
   /** Absolute address on the brand's learn host: where every sign-up button goes. */
   register_url: string;
+  /** True when only the day (or a range of days) is set, so the page shows the date and no time. */
+  date_only: boolean;
+  /** A button of the event's own: label and address (https or mailto). Both set, or both null. */
+  cta_label: string | null;
+  cta_url: string | null;
 };
 
 export type EventsWhen = "upcoming" | "past";
@@ -121,7 +126,16 @@ export function parseEvent(raw: unknown, brand: Brand): LxpEvent | undefined {
     seats_left: num(item.seats_left),
     program: text(item.program),
     register_url: registerUrl(text(item.register_url), slug, brand),
+    date_only: item.date_only === true,
+    ...cta(item),
   };
+}
+
+/** The event's own button, only when it has both a label and an https or mailto address. */
+function cta(item: Record<string, unknown>): { cta_label: string | null; cta_url: string | null } {
+  const label = text(item.cta_label);
+  const url = text(item.cta_url)?.trim() ?? null;
+  return label && url && /^(https:\/\/|mailto:)/i.test(url) ? { cta_label: label, cta_url: url } : { cta_label: null, cta_url: null };
 }
 
 /** The feed's register_url when it is an https address, else the brand's learn host (see learnHost). */

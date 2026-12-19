@@ -74,16 +74,16 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // One events list for BCC, on the LXP. wearebgc.org has its own hop to its calendar in src/middleware.ts.
+      // One events page for BCC: the Live section of Learn. wearebgc.org has its own hop to its calendar in src/middleware.ts.
       {
         source: "/:locale(en|es)/events",
-        destination: "https://learn.wearebcc.org/events",
+        destination: "/:locale/learn#live",
         permanent: true,
         missing: BGC_HOST,
       },
       {
         source: "/events",
-        destination: "https://learn.wearebcc.org/events",
+        destination: "/en/learn#live",
         permanent: true,
         missing: BGC_HOST,
       },

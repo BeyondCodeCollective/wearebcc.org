@@ -8,36 +8,22 @@ import s from "./Header.module.css";
 
 type Props = { content: HeaderContent };
 
+/** The language the page is not in, or undefined when the page has no other. */
+export const otherLanguage = (content: HeaderContent) => content.languages.find((language) => !language.current);
+/** The language named in that language, and the label a screen reader gets. */
+export const otherName = (lang: string) => (lang === "es" ? "Español" : "English");
+export const otherLabel = (lang: string) => (lang === "es" ? "Ver esta página en español" : "View this page in English");
+
 /**
- * Site header for v0.1 pages: the yellow bar with Donate (and, below desktop,
- * the language switch), then the bar with logo, primary nav,
+ * Site header for v0.1 pages: the yellow bar with Donate (and the language link), then the bar with logo, primary nav,
  * language and sign-up. The donate bar and the nav bar stay in view.
  * The yellow bar takes the place of the site-wide donate bar on these pages.
  */
 export function Header({ content }: Props) {
+  const other = otherLanguage(content);
   return (
     <>
       <div className={s.utility} data-surface="lemon">
-        <div className={cx(p.mono, s.utilityLanguages)} role="group" aria-label={content.languagesLabel}>
-          {content.languages.map((language, index) => (
-            <span key={language.code}>
-              {index > 0 && (
-                <span aria-hidden="true" className={s.divider}>
-                  |
-                </span>
-              )}
-              <a
-                href={language.href}
-                lang={language.lang}
-                hrefLang={language.current ? undefined : language.lang}
-                aria-current={language.current ? "true" : undefined}
-                className={s.utilityLanguage}
-              >
-                {language.code}
-              </a>
-            </span>
-          ))}
-        </div>
         <p className={cx(p.mono, s.campaign)}>{content.campaign}</p>
         <a
           href={content.donate.href}
@@ -49,6 +35,11 @@ export function Header({ content }: Props) {
             <ArrowRight size={14} weight="bold" aria-hidden="true" />
           </span>
         </a>
+        {other && (
+          <a href={other.href} lang={other.lang} hrefLang={other.lang} aria-label={otherLabel(other.lang)} className={cx(p.mono, s.switch)}>
+            {otherName(other.lang)}
+          </a>
+        )}
       </div>
 
       <header className={s.header} data-surface="paper">
@@ -94,26 +85,6 @@ export function Header({ content }: Props) {
         </nav>
 
         <div className={s.actions}>
-          <div className={cx(p.mono, s.languages)}>
-            {content.languages.map((language, index) => (
-              <span key={language.code}>
-                {index > 0 && (
-                  <span aria-hidden="true" className={s.divider}>
-                    |
-                  </span>
-                )}
-                <a
-                  href={language.href}
-                  lang={language.lang}
-                  hrefLang={language.current ? undefined : language.lang}
-                  aria-current={language.current ? "true" : undefined}
-                  className={s.language}
-                >
-                  {language.code}
-                </a>
-              </span>
-            ))}
-          </div>
           {content.signIn && (
             <a href={content.signIn.href} className={cx(p.mono, s.signIn)}>
               {content.signIn.label}
@@ -127,6 +98,7 @@ export function Header({ content }: Props) {
               label={content.menuLabel}
               navLabel={content.navLabel}
               nav={content.nav}
+              language={other && { href: other.href, lang: other.lang, label: otherName(other.lang), ariaLabel: otherLabel(other.lang) }}
               quickLinks={content.signIn ? [content.signIn, ...(content.quickLinks ?? [])] : content.quickLinks}
             />
           </div>
