@@ -76,6 +76,13 @@
   text-align: right;
 }
 
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
 .side {
   display: flex;
   flex-direction: column;
@@ -137,42 +144,20 @@
   }
 }
 
-/* On a phone the card comes first and the email field sits directly under it, then the claim and
-   the lede. The wrappers dissolve so each piece can be ordered; reading order in the page does not change. */
+/* The cover card and the sign-up form are one column: the card on top, the form directly under it,
+   at every width. The claim, lede and photo follow (beside the column on desktop). */
 @media (max-width: 899px) {
   .layout {
     gap: var(--space-5);
-  }
-
-  .side,
-  .copy {
-    display: contents;
-  }
-
-  .actions {
-    order: 1;
-  }
-
-  .claim {
-    order: 2;
-    margin-top: var(--space-4);
-  }
-
-  .lede {
-    order: 3;
-  }
-
-  .groups {
-    order: 4;
-  }
-
-  .photo {
-    order: 5;
   }
 
   .cover {
     min-height: 0;
     gap: var(--space-5);
     padding-top: var(--space-5);
+  }
+
+  .claim {
+    margin-top: var(--space-2);
   }
 }

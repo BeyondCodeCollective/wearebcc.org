@@ -24,27 +24,49 @@ export function Hero({ content, id }: Props) {
       </nav>
 
       <div className={s.layout}>
-        <div className={cx(s.cover, g.gridDark)} data-surface="cobalt">
-          <div className={s.coverTop}>
-            <span className={cx(p.mono, s.coverMeta)}>{content.cover.brand}</span>
-            <span className={cx(p.mono, s.coverMeta)}>{content.cover.cohort}</span>
-          </div>
-          <h1 className={cx(p.display, s.title)}>
-            {content.cover.title.map((word, index) => (
-              <span key={word}>
-                {index > 0 && <br />}
-                {word}
+        <div className={s.main}>
+          <div className={cx(s.cover, g.gridDark)} data-surface="cobalt">
+            <div className={s.coverTop}>
+              <span className={cx(p.mono, s.coverMeta)}>
+                {content.cover.brand}
               </span>
-            ))}
-          </h1>
-          <dl className={s.facts}>
-            {content.cover.facts.map((fact) => (
-              <div key={fact.label} className={s.fact}>
-                <dt className={cx(p.mono, s.factLabel)}>{fact.label}</dt>
-                <dd className={cx(p.display, s.factValue)}>{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
+              <span className={cx(p.mono, s.coverMeta)}>
+                {content.cover.cohort}
+              </span>
+            </div>
+            <h1 className={cx(p.display, s.title)}>
+              {content.cover.title.map((word, index) => (
+                <span key={word}>
+                  {index > 0 && <br />}
+                  {word}
+                </span>
+              ))}
+            </h1>
+            <dl className={s.facts}>
+              {content.cover.facts.map((fact) => (
+                <div key={fact.label} className={s.fact}>
+                  <dt className={cx(p.mono, s.factLabel)}>{fact.label}</dt>
+                  <dd className={cx(p.display, s.factValue)}>{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div className={s.actions}>
+            {content.signup ? (
+              <HeroSignup content={content.signup} anchor="join" />
+            ) : (
+              <a
+                href={content.primary.href}
+                className={cx(p.button, p.ink, p.lg)}
+              >
+                {content.primary.label}
+              </a>
+            )}
+            <a href={content.secondary.href} className={p.arrowLink}>
+              {content.secondary.label}
+              <ArrowRight size={16} aria-hidden="true" />
+            </a>
+          </div>
         </div>
 
         <div className={s.side}>
@@ -54,19 +76,6 @@ export function Hero({ content, id }: Props) {
           </p>
           <div className={s.copy}>
             <p className={s.lede}>{content.lede}</p>
-            <div className={s.actions}>
-              {content.signup ? (
-                <HeroSignup content={content.signup} anchor="join" />
-              ) : (
-                <a href={content.primary.href} className={cx(p.button, p.ink, p.lg)}>
-                  {content.primary.label}
-                </a>
-              )}
-              <a href={content.secondary.href} className={p.arrowLink}>
-                {content.secondary.label}
-                <ArrowRight size={16} aria-hidden="true" />
-              </a>
-            </div>
             <a href={content.groups.href} className={cx(p.arrowLink, s.groups)}>
               {content.groups.label}
               <ArrowDown size={16} aria-hidden="true" />
