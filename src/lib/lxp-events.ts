@@ -33,7 +33,7 @@ export type LxpEvent = {
   register_url: string;
   /** True when only the day (or a range of days) is set, so the page shows the date and no time. */
   date_only: boolean;
-  /** A button of the event's own: label and address (https or mailto). Both set, or both null. */
+  /** A button of the event's own: label and address (https or mailto). Each is independent: a label can come without an address. */
   cta_label: string | null;
   cta_url: string | null;
 };
@@ -131,11 +131,11 @@ export function parseEvent(raw: unknown, brand: Brand): LxpEvent | undefined {
   };
 }
 
-/** The event's own button, only when it has both a label and an https or mailto address. */
+/** The event's own button: the label and the address (https or mailto) each stand alone. */
 function cta(item: Record<string, unknown>): { cta_label: string | null; cta_url: string | null } {
-  const label = text(item.cta_label);
+  const label = text(item.cta_label)?.trim() || null;
   const url = text(item.cta_url)?.trim() ?? null;
-  return label && url && /^(https:\/\/|mailto:)/i.test(url) ? { cta_label: label, cta_url: url } : { cta_label: null, cta_url: null };
+  return { cta_label: label, cta_url: url && /^(https:\/\/|mailto:)/i.test(url) ? url : null };
 }
 
 /** The feed's register_url when it is an https address, else the brand's learn host (see learnHost). */
