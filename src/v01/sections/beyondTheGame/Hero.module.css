@@ -142,6 +142,25 @@
 
 .watch {
   display: flex;
+  /* On phones the film pill sits right under the headline, above the ask, so it shows on the first screen. */
+  order: 1;
+}
+
+.side {
+  order: 2;
+}
+
+@media (max-width: 899px) {
+  /* Tighter stack on phones so the pill and the email box both land on the first screen. */
+  .top {
+    gap: var(--space-3);
+    margin-top: var(--space-4);
+  }
+
+  .side {
+    gap: var(--space-3);
+    padding-bottom: 0;
+  }
 }
 
 @media (min-width: 900px) {
@@ -159,6 +178,7 @@
   }
 
   .side {
+    order: 0;
     grid-area: side;
   }
 
@@ -171,6 +191,7 @@
   }
 
   .watch {
+    order: 0;
     grid-area: watch;
     align-self: center;
     justify-self: end;
