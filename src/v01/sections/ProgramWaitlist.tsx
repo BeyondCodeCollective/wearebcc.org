@@ -58,6 +58,7 @@ export function ProgramWaitlist({ content, id = "waitlist" }: Props) {
             {content.headline}
           </h2>
           <p className={s.lede}>{content.lede}</p>
+          {content.facts.length > 0 && (
           <dl className={cx(p.mono, s.facts)}>
             {content.facts.map((fact) => (
               <div key={fact.label} className={s.fact}>
@@ -66,6 +67,7 @@ export function ProgramWaitlist({ content, id = "waitlist" }: Props) {
               </div>
             ))}
           </dl>
+          )}
         </div>
         <div className={s.form}>
           <SignupForm

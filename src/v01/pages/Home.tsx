@@ -9,7 +9,8 @@ import { PartnerCta } from "../sections/PartnerCta";
 import { PartnersStrip } from "../sections/PartnersStrip";
 import { Paths } from "../sections/Paths";
 import { Programs } from "../sections/Programs";
-import { SignupSentence } from "../sections/SignupSentence";
+import { ProgramWaitlist } from "../sections/ProgramWaitlist";
+import { homeSignup } from "../content/signupContext";
 import { PageShell } from "../ui/PageShell";
 
 /**
@@ -39,7 +40,7 @@ export function Home({ content }: Props) {
       <Film content={content.film} />
       <PartnersStrip content={content.partners} />
       <PartnerCta id="partner" content={content.partnerCta} />
-      <SignupSentence id="signup" content={content.signup} />
+      <ProgramWaitlist id="signup" content={homeSignup()} />
     </PageShell>
   );
 }

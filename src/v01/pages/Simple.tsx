@@ -1,6 +1,7 @@
 import type { SimplePageContent } from "../content/simple.types";
 import { BringCenter } from "../sections/centers/BringCenter";
 import { Ways } from "../sections/donate/Ways";
+import { SignupSentence } from "../sections/SignupSentence";
 import { PartnerHero } from "../sections/partner/PartnerHero";
 import { PageShell } from "../ui/PageShell";
 import { Photo } from "../ui/Photo";
@@ -26,6 +27,7 @@ export function SimplePage({ content }: Props) {
           surface={section.surface ?? (index % 2 === 0 ? "paper-warm" : "paper")}
         />
       ))}
+      {content.form && <SignupSentence id="form" content={content.form} />}
       <BringCenter content={content.closing} />
     </PageShell>
   );

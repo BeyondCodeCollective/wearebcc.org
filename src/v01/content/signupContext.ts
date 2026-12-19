@@ -1,7 +1,7 @@
 import { home } from "./home";
 import { signup } from "./signup";
 import type { SignupPageContent } from "./signup.types";
-import type { EventFact, ProgramWaitlistContent, SignupContext, SignupWaitlist } from "./types";
+import type { EventFact, ProgramWaitlistContent, SignupContext, SignupSentenceContent, SignupWaitlist } from "./types";
 import { dayLabel, isUpcoming } from "../lib/time";
 
 /**
@@ -174,5 +174,45 @@ export function programWaitlistFor(key: string): ProgramWaitlistContent | undefi
       // Answered on the page, in place, so the visitor can keep reading.
       messages: { ...signup.form.messages, success: section.thanks, successBody: section.thanksBody },
     },
+  };
+}
+
+/**
+ * The short sign-up at the foot of Home: the program waitlist pattern with nothing to pick first.
+ * Email and the button come first, everything else (name, what you want to do, ZIP, language) sits
+ * under one optional line, and the thank-you shows in place. Same source tag as the old sentence form.
+ */
+export function homeSignup(): ProgramWaitlistContent {
+  const headline = "Get on the list.";
+  const lede = "Just your email. We will point you to the right program. It is free and takes under a minute.";
+  return {
+    headline,
+    lede,
+    facts: [],
+    moreLabel: "Add a few details (optional)",
+    form: {
+      ...signup.form,
+      headline,
+      lede,
+      subscribe: { ...signup.form.subscribe, source: home.signup.subscribe.source },
+      messages: {
+        ...signup.form.messages,
+        success: "You're on the list.",
+        successBody: "We will write soon with the right program for you. Keep exploring, there is more above.",
+      },
+    },
+  };
+}
+
+/**
+ * The fill-in sentence on the Contact us page, as its contact form. Same fields, handler and endpoint
+ * as it had on Home; only the source tag, button and note change so the team can tell where it came from.
+ */
+export function contactSignup(): SignupSentenceContent {
+  return {
+    ...home.signup,
+    submit: "Get in touch",
+    note: "We write back to the email you give. We never share your details.",
+    subscribe: { ...home.signup.subscribe, source: "contact-v01" },
   };
 }
