@@ -1,5 +1,7 @@
 import Image from "next/image";
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, DoorOpen, RocketLaunch, Ticket } from "@phosphor-icons/react/dist/ssr";
+
+const WHY_ICONS = [Ticket, DoorOpen, RocketLaunch];
 import type { FooterContent, HeaderContent, LearnMenu } from "../content/types";
 import { cx } from "../lib/cx";
 import type { LearnSession } from "../lib/learnSessions";
@@ -39,12 +41,20 @@ export function LearnPage({ content, sessions }: Props) {
           <p className={s.lede}>{content.lede}</p>
         </div>
         <ul className={s.why}>
-          {content.why.map((item) => (
-            <li key={item.lead} className={s.whyItem}>
+          {content.why.map((item, i) => {
+            const Icon = WHY_ICONS[i % WHY_ICONS.length];
+            return (
+            <li key={item.lead} className={s.whyItem} style={{ ["--i" as string]: i }}>
+              <span className={s.whyIcon} aria-hidden="true">
+                <Icon size={36} weight="bold" />
+              </span>
+              <span className={s.whyText}>
               <span className={cx(p.display, s.whyLead)}>{item.lead}</span>
               <span className={s.whyBody}>{item.body}</span>
+              </span>
             </li>
-          ))}
+            );
+          })}
         </ul>
       </Section>
 

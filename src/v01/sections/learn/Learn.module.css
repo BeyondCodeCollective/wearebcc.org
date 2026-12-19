@@ -251,8 +251,49 @@
 
 .whyItem {
   display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.whyText {
+  display: flex;
   flex-direction: column;
   gap: var(--space-1);
+  min-width: 0;
+}
+
+.whyIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border: var(--rule) solid var(--bcc-white);
+  border-radius: 50%;
+  color: var(--bcc-lemon);
+  transition: transform 0.3s ease;
+}
+
+.whyItem:hover .whyIcon {
+  transform: rotate(-8deg) scale(1.06);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .whyIcon {
+    animation: whyIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: calc(0.15s + var(--i, 0) * 0.15s);
+  }
+}
+
+@keyframes whyIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) rotate(-14deg) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .whyLead {
