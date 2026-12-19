@@ -98,3 +98,40 @@
 .nowrap {
   white-space: nowrap;
 }
+.utility {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  margin-bottom: var(--space-4);
+  font-size: var(--text-mono-sm);
+  text-transform: none;
+}
+.utilityLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h);
+  text-decoration: none;
+}
+.utilityLink:hover {
+  color: var(--surface-link-hover);
+}
+.languages {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+.languageItem {
+  display: inline-flex;
+  align-items: center;
+}
+.languageDivider {
+  padding-inline: var(--space-2);
+  color: color-mix(in srgb, var(--surface-fg) 58%, transparent);
+}
+.languageCurrent {
+  font-weight: var(--weight-bold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

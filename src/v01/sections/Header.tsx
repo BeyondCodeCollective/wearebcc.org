@@ -14,10 +14,16 @@ export const otherLanguage = (content: HeaderContent) => content.languages.find(
 export const otherName = (lang: string) => (lang === "es" ? "Español" : "English");
 export const otherLabel = (lang: string) => (lang === "es" ? "Ver esta página en español" : "View this page in English");
 
+/** Sign in, then Donate, then the rest of the quick links, with Donate named once. */
+const phoneQuickLinks = (content: HeaderContent) => {
+  const rest = (content.quickLinks ?? []).filter((link) => link.href !== content.donate.href);
+  return [...(content.signIn ? [content.signIn] : []), { label: content.donate.label, href: content.donate.href }, ...rest];
+};
+
 /**
  * Site header for v0.1 pages: the yellow bar with Donate (and the language link), then the bar with logo, primary nav,
- * language and sign-up. The donate bar and the nav bar stay in view.
- * The yellow bar takes the place of the site-wide donate bar on these pages.
+ * language and sign-up. The yellow bar is desktop only; phones get one row (logo, Sign up, Menu) with Donate
+ * and the language switch inside the Menu.
  */
 export function Header({ content }: Props) {
   const other = otherLanguage(content);
@@ -98,8 +104,15 @@ export function Header({ content }: Props) {
               label={content.menuLabel}
               navLabel={content.navLabel}
               nav={content.nav}
-              language={other && { href: other.href, lang: other.lang, label: otherName(other.lang), ariaLabel: otherLabel(other.lang) }}
-              quickLinks={content.signIn ? [content.signIn, ...(content.quickLinks ?? [])] : content.quickLinks}
+              languages={content.languages.map((language) => ({
+                code: language.code,
+                lang: language.lang,
+                href: language.href,
+                current: Boolean(language.current),
+                label: otherName(language.lang),
+                ariaLabel: otherLabel(language.lang),
+              }))}
+              quickLinks={phoneQuickLinks(content)}
             />
           </div>
         </div>

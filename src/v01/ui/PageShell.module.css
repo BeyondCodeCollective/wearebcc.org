@@ -3,6 +3,13 @@
   padding-top: var(--banner-h, 0px);
 }
 
+/* Below the desktop breakpoint the yellow bar is gone, so nothing is cleared above the header. */
+@media (max-width: 1119.98px) {
+  .page {
+    --banner-h: 0px;
+  }
+}
+
 /* v0.1 pages draw their own yellow bar (Header), so the site-wide one steps aside. */
 :global(body:has(.v01) [data-site-banner]) {
   display: none;

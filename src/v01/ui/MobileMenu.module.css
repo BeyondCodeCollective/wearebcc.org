@@ -120,5 +120,31 @@
   min-height: var(--control-h);
   margin-top: var(--space-3);
   border-top: var(--rule) solid var(--surface-rule);
+  font-size: var(--text-mono-sm);
   text-transform: none;
+}
+.languageItem {
+  display: inline-flex;
+  align-items: center;
+}
+.languageDivider {
+  padding-inline: var(--space-2);
+  color: color-mix(in srgb, var(--surface-fg) 58%, transparent);
+}
+.languageLink,
+.languageCurrent {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-h);
+}
+.languageLink {
+  text-decoration: none;
+}
+.languageLink:hover {
+  color: var(--surface-link-hover);
+}
+.languageCurrent {
+  font-weight: var(--weight-bold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }

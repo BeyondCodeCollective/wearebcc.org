@@ -12,15 +12,15 @@ type Props = {
   navLabel: string;
   nav: NavItem[];
   quickLinks?: LinkRef[];
-  /** The other language, named in that language. Last in the panel. */
-  language?: { href: string; lang: string; label: string; ariaLabel: string };
+  /** Every language, each named in that language, shown as "English | Español" last in the panel. */
+  languages?: { code: string; href: string; lang: string; label: string; ariaLabel: string; current: boolean }[];
 };
 
 /**
  * The primary nav on small screens: a button that opens a panel under the header.
- * The language link is the last thing in the panel (it also sits in the yellow bar).
+ * The language switch is the last thing in the panel; phones have no yellow bar.
  */
-export function MobileMenu({ label, navLabel, nav, quickLinks, language }: Props) {
+export function MobileMenu({ label, navLabel, nav, quickLinks, languages }: Props) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const toggle = useRef<HTMLButtonElement>(null);
@@ -100,10 +100,33 @@ export function MobileMenu({ label, navLabel, nav, quickLinks, language }: Props
             ))}
           </ul>
         </nav>
-        {language && (
-          <a href={language.href} lang={language.lang} hrefLang={language.lang} aria-label={language.ariaLabel} className={cx(p.mono, s.language)}>
-            {language.label}
-          </a>
+        {languages && languages.length > 1 && (
+          <div className={cx(p.mono, s.language)}>
+            {languages.map((language, index) => (
+              <span key={language.code} className={s.languageItem}>
+                {index > 0 && (
+                  <span aria-hidden="true" className={s.languageDivider}>
+                    |
+                  </span>
+                )}
+                {language.current ? (
+                  <span lang={language.lang} aria-current="true" className={s.languageCurrent}>
+                    {language.label}
+                  </span>
+                ) : (
+                  <a
+                    href={language.href}
+                    lang={language.lang}
+                    hrefLang={language.lang}
+                    aria-label={language.ariaLabel}
+                    className={s.languageLink}
+                  >
+                    {language.label}
+                  </a>
+                )}
+              </span>
+            ))}
+          </div>
         )}
       </div>
     </>
