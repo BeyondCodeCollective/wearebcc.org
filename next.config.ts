@@ -74,6 +74,19 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // One events list for BCC, on the LXP. wearebgc.org has its own hop to its calendar in src/middleware.ts.
+      {
+        source: "/:locale(en|es)/events",
+        destination: "https://learn.wearebcc.org/events",
+        permanent: true,
+        missing: BGC_HOST,
+      },
+      {
+        source: "/events",
+        destination: "https://learn.wearebcc.org/events",
+        permanent: true,
+        missing: BGC_HOST,
+      },
       // No standalone Programs page: the site's Programs links go to the Home
       // programs section (routes.homePrograms), so old and guessed URLs land there.
       {

@@ -11,10 +11,12 @@ type Props = { content: CentersLocationsContent };
 
 /** Every city as a huge word, solid where a Center is open, with what is known about it underneath. */
 export function Locations({ content }: Props) {
-  // The button is fixed here, so it takes its language from the Events link already in the "elsewhere" line.
-  const eventsLink = content.elsewhere.find((part) => typeof part !== "string" && /^\/(en|es)\/events/.test(part.href));
-  const eventsHref = typeof eventsLink === "object" ? eventsLink.href : routes.events;
-  const eventsLabel = eventsHref.startsWith("/es") ? translate("See upcoming events") : "See upcoming events";
+  // The button is fixed here and its link is now the same absolute LXP URL in both languages, so it takes its language
+  // from the "Live sessions" link already in the "elsewhere" line: translated there means Spanish here.
+  const eventsLink = content.elsewhere.find((part) => typeof part !== "string" && part.href === routes.events);
+  const spanish = typeof eventsLink === "object" && eventsLink.label !== "Live sessions";
+  const eventsHref = routes.events;
+  const eventsLabel = spanish ? translate("See upcoming events") : "See upcoming events";
   return (
     <Section surface="ink" pad="lg" className={s.section}>
       <h2 className={cx(p.display, s.headline)}>{content.headline}</h2>
