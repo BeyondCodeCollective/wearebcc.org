@@ -1,5 +1,7 @@
 import Image from "next/image";
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { ArrowRight, DoorOpen, RocketLaunch, Ticket } from "@phosphor-icons/react/dist/ssr";
+
+const WHY_ICONS = [Ticket, DoorOpen, RocketLaunch];
 import type { FooterContent, HeaderContent, LearnMenu } from "../content/types";
 import { cx } from "../lib/cx";
 import type { LearnSession } from "../lib/learnSessions";
@@ -14,6 +16,7 @@ export type LearnPageContent = {
   eyebrow: string;
   headline: string;
   lede: string;
+  why: { lead: string; body: string }[];
   menu: LearnMenu;
   liveHeadline: string;
   onDemandHeadline: string;
@@ -32,21 +35,37 @@ export function LearnPage({ content, sessions }: Props) {
   const { menu } = content;
   return (
     <PageShell header={content.header} footer={content.footer}>
-      <Section id="top" surface="paper" pad="lg">
+      <Section id="top" surface="cobalt" pad="lg">
         <div className={s.hero}>
-          <p className={cx(p.mono, s.eyebrow)}>{content.eyebrow}</p>
           <h1 className={cx(p.display, s.headline)}>{content.headline}</h1>
           <p className={s.lede}>{content.lede}</p>
         </div>
+        <ul className={s.why}>
+          {content.why.map((item, i) => {
+            const Icon = WHY_ICONS[i % WHY_ICONS.length];
+            return (
+            <li key={item.lead} className={s.whyItem} style={{ ["--i" as string]: i }}>
+              <span className={s.whyIcon} aria-hidden="true">
+                <Icon size={36} weight="bold" />
+              </span>
+              <span className={s.whyText}>
+              <span className={cx(p.display, s.whyLead)}>{item.lead}</span>
+              <span className={s.whyBody}>{item.body}</span>
+              </span>
+            </li>
+            );
+          })}
+        </ul>
       </Section>
 
-      <Section id="live" surface="paper" pad="default" rule="top">
+      <Section id="live" surface="lemon" pad="default">
         <div className={s.head}>
           <h2 className={cx(p.display, s.h2)}>{menu.live.label}</h2>
           <p className={s.sub}>{menu.live.blurb}</p>
         </div>
         {sessions.map((session) => (
           <div key={session.id} className={s.card}>
+            <Image src={session.image} alt="" width={640} height={480} unoptimized className={s.photo} />
             <span className={cx(p.display, s.date)}>
               <span className={s.month}>{session.day.value.replace(/\d+/, "").trim()}</span>
               <span className={s.dayNum}>{session.day.value.replace(/\D/g, "")}</span>
@@ -75,9 +94,18 @@ export function LearnPage({ content, sessions }: Props) {
       <Section id="on-demand" surface="paper" pad="default" rule="top">
         <div className={s.head}>
           <h2 className={cx(p.display, s.h2)}>{menu.onDemand.label}</h2>
-          <p className={s.sub}>
-            {menu.onDemand.blurb} <a href={menu.onDemand.stuck.href}>{menu.onDemand.stuck.label}</a>
-          </p>
+          <p className={s.sub}>{menu.onDemand.blurb}</p>
+          <div className={s.actions}>
+            <a href={menu.onDemand.join.href} className={cx(p.button, p.ink)}>
+              {menu.onDemand.join.label}
+              <ArrowRight size={16} weight="bold" aria-hidden="true" />
+            </a>
+            <a href={menu.onDemand.stuck.href} className={s.stuck}>
+              <span className={s.stuckDot} aria-hidden="true" />
+              {menu.onDemand.stuck.label}
+              <ArrowRight size={16} weight="bold" aria-hidden="true" />
+            </a>
+          </div>
         </div>
         <ul className={s.grid}>
           {menu.onDemand.series.map((item) => (
