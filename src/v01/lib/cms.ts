@@ -1693,7 +1693,7 @@ async function eventsFor(payload: Payload, block: { events?: (number | Event)[] 
  * The header as the LXP-first sites show it: the Events item goes straight to the LXP's events
  * page, and Sign in is added, set here per site because the header collection has no field for it.
  */
-function toLearnHeader(source: HeaderContent, site: Site): HeaderContent {
+export function toLearnHeader(source: HeaderContent, site: Site): HeaderContent {
   // bcc only: the Events item becomes the Learn menu (live sessions and on-demand series).
   const header = site === "bcc" ? withLearnMenu(source) : source;
   const go = (item: LinkRef): LinkRef => ({ ...item, href: learnHref(item.href, site) });
@@ -1711,11 +1711,11 @@ function toLearnHeader(source: HeaderContent, site: Site): HeaderContent {
   };
 }
 
-function toLearnFooter(footer: FooterContent, site: Site): FooterContent {
+export function toLearnFooter(footer: FooterContent, site: Site): FooterContent {
   if (site !== "bcc") {
     return { ...footer, columns: footer.columns.map((column) => ({ ...column, links: column.links.map((item) => ({ ...item, href: learnHref(item.href, site) })) })) };
   }
-  // bcc only: the footer's Events link says Learn and goes to the Learn page, and one Events link follows it, on the LXP.
+  // bcc only: the footer's Events link says Learn and goes to the Learn page, and one Events link follows it, to Learn's Live section.
   const eventsHref = learnEventsUrl(site);
   const isLearn = (href: string) => /^\/(?:(?:en|es)\/)?learn\/?$/.test(href);
   const rename = (item: LinkRef): LinkRef =>
@@ -1729,7 +1729,8 @@ function toLearnFooter(footer: FooterContent, site: Site): FooterContent {
         .flatMap((item) => {
           const learn = rename(item);
           if (!isLearn(learn.href)) return [learn];
-          return [learn, { label: learn.href.startsWith("/es") ? "Eventos" : "Events", href: eventsHref }];
+          const es = learn.href.startsWith("/es");
+          return [learn, { label: es ? "Eventos" : "Events", href: `/${es ? "es" : "en"}/learn#live` }];
         }),
     })),
   };

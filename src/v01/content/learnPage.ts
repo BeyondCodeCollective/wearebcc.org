@@ -15,6 +15,7 @@ export const learnPage = {
   ],
   menu: learnMenu,
   liveHeadline: "Live",
+  showAll: "Show all",
   onDemandHeadline: "On demand",
   video: "video",
   videos: "videos",

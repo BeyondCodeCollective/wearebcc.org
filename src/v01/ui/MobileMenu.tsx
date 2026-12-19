@@ -12,13 +12,15 @@ type Props = {
   navLabel: string;
   nav: NavItem[];
   quickLinks?: LinkRef[];
+  /** The other language, named in that language. Last in the panel. */
+  language?: { href: string; lang: string; label: string; ariaLabel: string };
 };
 
 /**
  * The primary nav on small screens: a button that opens a panel under the header.
- * The language switch is not in here: it sits in the yellow bar, always in view.
+ * The language link is the last thing in the panel (it also sits in the yellow bar).
  */
-export function MobileMenu({ label, navLabel, nav, quickLinks }: Props) {
+export function MobileMenu({ label, navLabel, nav, quickLinks, language }: Props) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const toggle = useRef<HTMLButtonElement>(null);
@@ -98,6 +100,11 @@ export function MobileMenu({ label, navLabel, nav, quickLinks }: Props) {
             ))}
           </ul>
         </nav>
+        {language && (
+          <a href={language.href} lang={language.lang} hrefLang={language.lang} aria-label={language.ariaLabel} className={cx(p.mono, s.language)}>
+            {language.label}
+          </a>
+        )}
       </div>
     </>
   );

@@ -113,3 +113,12 @@
   font-size: var(--text-caption);
   line-height: 1.35;
 }
+
+.language {
+  display: flex;
+  align-items: center;
+  min-height: var(--control-h);
+  margin-top: var(--space-3);
+  border-top: var(--rule) solid var(--surface-rule);
+  text-transform: none;
+}

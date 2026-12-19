@@ -9,6 +9,7 @@ import p from "../ui/primitives.module.css";
 import { PageShell } from "../ui/PageShell";
 import { Section } from "../ui/Section";
 import s from "../sections/learn/Learn.module.css";
+import { LiveList } from "../sections/learn/LiveList";
 
 export type LearnPageContent = {
   header: HeaderContent;
@@ -19,6 +20,8 @@ export type LearnPageContent = {
   why: { lead: string; body: string }[];
   menu: LearnMenu;
   liveHeadline: string;
+  /** The button that opens the rest of the Live list. */
+  showAll: string;
   onDemandHeadline: string;
   video: string;
   videos: string;
@@ -63,32 +66,12 @@ export function LearnPage({ content, sessions }: Props) {
           <h2 className={cx(p.display, s.h2)}>{menu.live.label}</h2>
           <p className={s.sub}>{menu.live.blurb}</p>
         </div>
-        {sessions.map((session) => (
-          <div key={session.id} className={s.card}>
-            <Image src={session.image} alt="" width={640} height={480} unoptimized className={s.photo} />
-            <span className={cx(p.display, s.date)}>
-              <span className={s.month}>{session.day.value.replace(/\d+/, "").trim()}</span>
-              <span className={s.dayNum}>{session.day.value.replace(/\D/g, "")}</span>
-              <span className={s.weekday}>{session.day.eyebrow}</span>
-            </span>
-            <div className={s.cardText}>
-              <p className={cx(p.mono, s.format)}>{session.when}</p>
-              <h3 className={cx(p.display, s.cardTitle)}>{session.title}</h3>
-              <p className={s.cardBlurb}>{session.blurb}</p>
-            </div>
-            <a href={session.href} className={cx(p.button, p.ink, s.cardCta)}>
-              {session.cta}
-              <ArrowRight size={16} weight="bold" aria-hidden="true" />
-            </a>
+        <LiveList sessions={sessions} showAll={content.showAll} />
+        {sessions.length === 0 && (
+          <div className={s.foot}>
+            <p className={s.empty}>{menu.live.empty}</p>
           </div>
-        ))}
-        <div className={s.foot}>
-          {sessions.length === 0 && <p className={s.empty}>{menu.live.empty}</p>}
-          <a href={menu.live.every.href} className={cx(p.mono, s.every)}>
-            {menu.live.every.label}
-            <ArrowRight size={16} weight="bold" aria-hidden="true" />
-          </a>
-        </div>
+        )}
       </Section>
 
       <Section id="on-demand" surface="paper" pad="default" rule="top">

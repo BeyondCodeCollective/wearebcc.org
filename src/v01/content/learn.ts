@@ -33,14 +33,13 @@ export const learnMenu: LearnMenu = {
     label: "Live",
     blurb: "Labs and workshops, in person and virtual.",
     empty: "Nothing on the calendar yet. New dates show up in the events list as soon as they are set.",
-    every: { label: "Every session", href: learnEventsUrl("bcc") },
     centers: { label: "Find a room near you", href: "/en/beyond-code-centers" },
   },
   onDemand: {
     label: "On demand",
     blurb: "Free video series you can start tonight. Make a free account and pick up where you left off on any device.",
     join: { label: "Sign up free to watch", href: `${learnHost("bcc")}/signup?next=/library` },
-    stuck: { label: "Stuck? Bring it to a live session. We run them for free.", href: learnEventsUrl("bcc") },
+    stuck: { label: "Stuck? Bring it to a live session. We run them for free.", href: "#live" },
     series: learnSeries,
   },
 };
@@ -61,8 +60,8 @@ export function withLearnMenu(header: HeaderContent): HeaderContent {
       if (!isEventsLink(item.href)) return [item];
       const english = { ...item, label: "Learn", href: "/en/learn", children: undefined };
       const learn = spanish ? localize({ nav: [english] }, "es").nav[0] : english;
-      // One events list, on the LXP: a plain link right after Learn, no dropdown.
-      return [learn, { label: spanish ? "Eventos" : "Events", href: eventsHref }];
+      // Learn is the only events page, so the header has no Events item of its own.
+      return [learn];
     });
   return { ...header, nav };
 }

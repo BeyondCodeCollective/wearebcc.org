@@ -51,6 +51,20 @@
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
+.switch {
+  display: inline-flex;
+  align-items: center;
+  height: var(--banner-h, 40px);
+  margin-left: auto;
+  font-size: var(--text-mono-xs);
+  font-weight: var(--weight-bold);
+  text-decoration: none;
+  text-transform: none;
+}
+.switch:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .campaign {
   display: none;
   font-size: var(--text-body-sm);
@@ -316,14 +330,26 @@
     justify-content: center;
     gap: var(--space-4);
   }
-  .utilityLanguages {
-    display: none;
+  .utility {
+    position: fixed;
+  }
+  .switch {
+    position: absolute;
+    right: var(--gutter);
+    margin-left: 0;
   }
   .campaign {
     margin-left: 0;
   }
   .bar {
+    /* Equal side columns keep the link group at the same x on every page, whatever the right side holds. */
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     padding-block: var(--space-3);
+  }
+
+  .actions {
+    justify-self: end;
   }
 
   .nav {
