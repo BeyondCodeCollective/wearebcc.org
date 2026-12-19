@@ -36,7 +36,7 @@
 
 .head {
   display: grid;
-  gap: var(--space-3) var(--space-7);
+  gap: var(--space-3);
   margin-bottom: var(--space-7);
 }
 
@@ -46,7 +46,6 @@
 }
 
 .sub {
-  align-self: end;
   max-width: 30rem;
   color: var(--surface-fg2);
   font-size: var(--text-body-lg);
@@ -221,10 +220,6 @@
 }
 
 @media (min-width: 900px) {
-  .head {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-
   .card {
     grid-template-columns: auto minmax(0, 1fr) auto;
   }
