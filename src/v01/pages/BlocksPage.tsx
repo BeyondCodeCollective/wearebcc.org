@@ -77,6 +77,7 @@ import { Paths } from "../sections/Paths";
 import { Programs } from "../sections/Programs";
 import { SignupSentence } from "../sections/SignupSentence";
 import { Hero as BeyondReadyHero } from "../sections/beyondReady/Hero";
+import { ProgramWaitlist } from "../sections/ProgramWaitlist";
 import { Join as BeyondReadyJoin } from "../sections/beyondReady/Join";
 import { RolePicker } from "../sections/beyondReady/RolePicker";
 import { Skills as BeyondReadySkills } from "../sections/beyondReady/Skills";
@@ -233,6 +234,8 @@ function Section({ block }: { block: SectionBlock }) {
       return <BeyondReadyWhy id={block.id} content={block.content} />;
     case "beyondReadyFaq":
       return <Faq id={block.id} content={block.content} />;
+    case "programWaitlist":
+      return <ProgramWaitlist id={block.id} content={block.content} />;
     case "beyondReadyJoin":
       return <BeyondReadyJoin id={block.id} content={block.content} />;
     case "impactReportFrame":

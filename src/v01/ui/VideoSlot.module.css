@@ -1,0 +1,32 @@
+.slot,
+.frame {
+  position: relative;
+  width: 100%;
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: var(--bcc-true-black);
+}
+
+/* The tag sits on the photo's corner, ink on lemon, like the page's other small labels. */
+.tag {
+  position: absolute;
+  left: var(--space-3);
+  bottom: var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--bcc-lemon);
+  color: var(--bcc-true-black);
+  font-size: var(--text-mono-sm);
+}

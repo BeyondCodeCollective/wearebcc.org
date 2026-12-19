@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageAlternates } from "@/lib/seo";
 import { BlocksPage } from "../pages/BlocksPage";
 import { loadPage } from "../lib/cms";
+import { withProgramWaitlist } from "../lib/waitlist";
 import { forLang, localize, translate, withLanguages, type Lang } from "./localize";
 
 /** The language of a [locale] route: anything that is not Spanish is English. */
@@ -17,10 +18,10 @@ export const langOf = (locale: string): Lang => (locale === "es" ? "es" : "en");
 export async function cmsPage(slug: string, lang: Lang) {
   const path = slug === "home" ? "" : `/${slug}`;
   const own = await loadPage(slug, lang);
-  if (typeof own === "object") return <BlocksPage content={withLanguages(own, lang, path)} />;
+  if (typeof own === "object") return <BlocksPage content={withLanguages(withProgramWaitlist(own, slug, lang), lang, path)} />;
   if (lang === "es") {
     const english = await loadPage(slug, "en");
-    if (typeof english === "object") return <BlocksPage content={forLang(english, "es", path)} />;
+    if (typeof english === "object") return <BlocksPage content={forLang(withProgramWaitlist(english, slug, "en"), "es", path)} />;
   }
   return undefined;
 }

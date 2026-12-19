@@ -16,6 +16,8 @@ export type BeyondReadyHeroContent = {
   secondary: LinkRef;
   groups: LinkRef;
   image: ImageRef;
+  /** The film for this page. With no `src` the photo shows as a video slot marked coming soon. */
+  video?: { src?: string; label: string };
 };
 
 export type RoleOption = {

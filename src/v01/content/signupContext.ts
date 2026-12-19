@@ -1,7 +1,7 @@
 import { home } from "./home";
 import { signup } from "./signup";
 import type { SignupPageContent } from "./signup.types";
-import type { EventFact, SignupContext, SignupWaitlist } from "./types";
+import type { EventFact, ProgramWaitlistContent, SignupContext, SignupWaitlist } from "./types";
 import { dayLabel, isUpcoming } from "../lib/time";
 
 /**
@@ -133,6 +133,46 @@ export function signupContentFor(key: string | undefined, now: number): SignupPa
         },
       },
       subscribe: { ...signup.form.subscribe, source: `${signup.form.subscribe.source}-${found.key}` },
+    },
+  };
+}
+
+/**
+ * The waitlist section a program page carries, so the visitor never leaves the page to sign up.
+ * Same source tag as /sign-up?for=<key>, so the team's counts stay in one place.
+ */
+const sections: Record<string, { headline: string; lede: string; thanks: string; thanksBody: string }> = {
+  "beyond-ready": {
+    headline: "Get a seat in the January cohort",
+    lede: "Just your email to start. We will write when enrollment opens. It is free and takes under a minute.",
+    thanks: "Thanks for signing up for Field Ready.",
+    thanksBody: "We will be in touch when the January cohort opens. Keep reading, there is more below.",
+  },
+  "beyond-the-game": {
+    headline: "Save your spot in the next cohort",
+    lede: "Just your email to start. We will write when the next Beyond the Game cohort opens.",
+    thanks: "Thanks for signing up for Beyond the Game.",
+    thanksBody: "We will be in touch when the next cohort opens. Keep reading, there is more below.",
+  },
+};
+
+export function programWaitlistFor(key: string): ProgramWaitlistContent | undefined {
+  const entry = programs[key];
+  const section = sections[key];
+  if (!entry || !section) return undefined;
+  return {
+    headline: section.headline,
+    lede: section.lede,
+    facts: entry.context.facts,
+    moreLabel: "Add a few details (optional)",
+    form: {
+      ...signup.form,
+      headline: section.headline,
+      lede: section.lede,
+      ...(entry.waitlist ? { waitlist: { choice: entry.choice, ...entry.waitlist } } : { fixedChoice: entry.choice }),
+      subscribe: { ...signup.form.subscribe, source: `${signup.form.subscribe.source}-${key}` },
+      // Answered on the page, in place, so the visitor can keep reading.
+      messages: { ...signup.form.messages, success: section.thanks, successBody: section.thanksBody },
     },
   };
 }
