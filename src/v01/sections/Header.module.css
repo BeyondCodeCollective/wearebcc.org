@@ -276,6 +276,20 @@
   font-size: var(--text-mono-xs);
 }
 
+/* Below desktop the white bar has no yellow strip, so Sign up carries the brand yellow. Hover flips to
+   black with yellow text (the old Donate pill), and the focus ring stays visible on the yellow. */
+@media (max-width: 1119.98px) {
+  .actions .cta {
+    background: var(--bg-lemon);
+    color: var(--fg1);
+  }
+  .actions .cta:hover,
+  .actions .cta:focus-visible {
+    background: var(--bg-ink);
+    color: var(--bcc-lemon);
+  }
+}
+
 /* Small screens: Programs, Events and EN | ES stay in view under the bar. */
 .sub {
   display: flex;
