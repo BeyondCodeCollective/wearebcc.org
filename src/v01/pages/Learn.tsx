@@ -30,17 +30,42 @@ type Props = { content: LearnPageContent; sessions: LearnSession[] };
  */
 export function LearnPage({ content, sessions }: Props) {
   const { menu } = content;
+  const session = sessions[0];
   return (
     <PageShell header={content.header} footer={content.footer}>
-      <Section id="top" surface="paper" pad="lg">
+      <Section id="top" surface="cobalt" pad="lg">
         <div className={s.hero}>
-          <p className={cx(p.mono, s.eyebrow)}>{content.eyebrow}</p>
           <h1 className={cx(p.display, s.headline)}>{content.headline}</h1>
           <p className={s.lede}>{content.lede}</p>
         </div>
+        <div className={s.reel} aria-hidden="true">
+          <div className={s.track}>
+            {[0, 1].map((copy) => (
+              <ul key={copy} className={s.set}>
+                {session && (
+                  <li className={cx(s.chip, s.seat)}>
+                    <span className={cx(p.display, s.seatDate)}>
+                      <span className={s.seatMonth}>{session.day.value.replace(/\d+/, "").trim()}</span>
+                      <span className={s.seatDay}>{session.day.value.replace(/\D/g, "")}</span>
+                    </span>
+                    <span className={cx(p.display, s.seatTitle)}>{session.title}</span>
+                  </li>
+                )}
+                {menu.onDemand.series.map((item) => (
+                  <li key={item.slug} className={s.chip}>
+                    <Image src={item.thumb} alt="" width={320} height={240} unoptimized className={s.chipImg} />
+                    <span className={s.play}>
+                      <svg viewBox="0 0 24 24" width="14" height="14" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
       </Section>
 
-      <Section id="live" surface="paper" pad="default" rule="top">
+      <Section id="live" surface="lemon" pad="default">
         <div className={s.head}>
           <h2 className={cx(p.display, s.h2)}>{menu.live.label}</h2>
           <p className={s.sub}>{menu.live.blurb}</p>
@@ -92,12 +117,6 @@ export function LearnPage({ content, sessions }: Props) {
               </a>
             </li>
           ))}
-          <li>
-            <a href={menu.onDemand.all.href} className={cx(p.display, s.all)}>
-              <span className={s.allTitle}>{menu.onDemand.all.label}</span>
-              <ArrowRight size={32} weight="bold" aria-hidden="true" />
-            </a>
-          </li>
         </ul>
       </Section>
     </PageShell>

@@ -3,7 +3,7 @@ import type { HeaderContent, LearnMenu, LearnSeries } from "./types";
 import { localize } from "../i18n/localize";
 
 /**
- * The Learn menu and the Learn page. Learn replaces the old Events item: live sessions on one side,
+ * The Learn page content. Learn replaces the old Events item: live sessions on one side,
  * on-demand series on the other. Series links go to the learn site's library, which opens the right
  * episode. No office hour times are shown here: the schedule is not set, so the menu points to the live list.
  */
@@ -41,7 +41,6 @@ export const learnMenu: LearnMenu = {
     label: "On demand",
     blurb: "Video series you can start tonight, free.",
     stuck: { label: "Stuck? Bring it to a live session.", href: "/en/events" },
-    all: { label: "All series", href: LIBRARY },
     series: learnSeries,
   },
 };
@@ -49,7 +48,7 @@ export const learnMenu: LearnMenu = {
 const isEventsLink = (href: string) => /^\/(?:(?:en|es)\/)?(?:events|learn)\/?$/.test(href);
 
 /**
- * The header with its Events item turned into Learn. The Learn item keeps the current mark the Events
+ * The header with its Events item turned into Learn, a plain link (no dropdown). The Learn item keeps the current mark the Events
  * item had, so the events page still underlines it. Finds the item by its link, so the CMS label
  * (English or Spanish) does not matter.
  */
@@ -58,8 +57,8 @@ export function withLearnMenu(header: HeaderContent): HeaderContent {
   return {
     ...header,
     nav: header.nav.map((item) => {
-      if (item.learn || !isEventsLink(item.href)) return item;
-      const english = { ...item, label: "Learn", href: "/en/learn", learn: learnMenu, children: undefined };
+      if (!isEventsLink(item.href)) return item;
+      const english = { ...item, label: "Learn", href: "/en/learn", children: undefined };
       if (!spanish) return english;
       return localize({ nav: [english] }, "es").nav[0];
     }),
