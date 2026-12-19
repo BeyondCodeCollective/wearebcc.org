@@ -1,3 +1,4 @@
+import { withLearnMenu } from "./learn";
 import type { FooterContent, HeaderContent, LinkRef } from "./types";
 
 /**
@@ -21,6 +22,8 @@ export const routes = {
   /** The six month report inside the site frame. Kept under /en so the visitor never leaves the English site. */
   impactReport: "/en/impact-report",
   events: "/en/events", // S-Events
+  /** Learn: live sessions and on-demand series. Replaces Events in the nav; Events stays at its own URL. */
+  learn: "/en/learn",
   signup: "/en/sign-up", // S-Signup
   story: "/en/about", // S-About
   team: "/en/about#team", // S-About, where the link is about people
@@ -58,7 +61,7 @@ export const contactFacts = {
 export const articleRoute = (slug: string) => `/en/news/${slug}`;
 
 /** The primary nav items a page can mark as current. */
-export type NavKey = "Programs" | "Events" | "Impact" | "About" | "Hire & partner" | "Donate";
+export type NavKey = "Programs" | "Learn" | "Impact" | "About" | "Hire & partner" | "Donate";
 
 type HeaderOptions = {
   /** The nav item this page sits under, underlined in the header. */
@@ -70,7 +73,7 @@ type HeaderOptions = {
 };
 
 export function siteHeader(opts: HeaderOptions = {}): HeaderContent {
-  const header: HeaderContent = {
+  const header: HeaderContent = withLearnMenu({
     logo: { src: `${IMG}/bcc-logo-horizontal.svg`, width: 1047, height: 84 },
     homeLabel: "Beyond Code Collective, home",
     homeHref: opts.homeHref ?? routes.home,
@@ -88,7 +91,7 @@ export function siteHeader(opts: HeaderOptions = {}): HeaderContent {
           { title: "Beyond the Music", description: "For artists and music professionals", href: routes.beyondTheMusic },
         ],
       },
-      { label: "Events", href: routes.events },
+      { label: "Learn", href: routes.learn },
       { label: "Impact", href: routes.impactReport },
       {
         label: "About",
@@ -119,7 +122,7 @@ export function siteHeader(opts: HeaderOptions = {}): HeaderContent {
       { label: "News", href: routes.news },
       { label: "Contact", href: routes.contact },
     ],
-  };
+  });
   if (!opts.current) return header;
   return {
     ...header,
@@ -143,7 +146,7 @@ export function siteFooter(opts: FooterOptions = {}): FooterContent {
         title: "Explore",
         links: [
           { label: "Programs", href: routes.homePrograms },
-          { label: "Events", href: routes.events },
+          { label: "Learn", href: routes.learn },
           { label: "Impact report", href: routes.impactReport },
           { label: "News", href: routes.news },
         ],

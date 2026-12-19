@@ -130,7 +130,7 @@ export const eventsFooterLinks: LinkRef[] = [
 ];
 
 export const events: EventsPageContent = {
-  header: siteHeader({ current: "Events" }),
+  header: siteHeader({ current: "Learn" }),
   footer: siteFooter({ extraLinks: eventsFooterLinks }),
   hero: {
     breadcrumbLabel: "Breadcrumb",

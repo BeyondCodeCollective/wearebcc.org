@@ -98,7 +98,7 @@ import type {
   CityMapBlock,
 } from "@/payload-types";
 import { LOCALES, THIS_SITE, type Locale, type Site } from "@/payload/sites";
-import { fetchLxpEvents, learnEventsUrl, learnHref, signInUrl, signUpUrl, type LxpEvent } from "@/lib/lxp-events";
+import { fetchLxpEvents, isSiteEventsPath, learnEventsUrl, learnHref, signInUrl, signUpUrl, type LxpEvent } from "@/lib/lxp-events";
 import type { CatalystPageContent, TeamPageContent } from "@/lib/legacy-content";
 import { codeAlong } from "../content/codeAlong";
 import type {
@@ -186,6 +186,7 @@ import type { SignupPageContent } from "../content/signup.types";
 import type { SimplePageContent } from "../content/simple.types";
 import { dayLabel } from "./time";
 import { siteFooter, siteHeader } from "../content/site";
+import { withLearnMenu } from "../content/learn";
 import type {
   AboutContent,
   EventTag,
@@ -1692,7 +1693,9 @@ async function eventsFor(payload: Payload, block: { events?: (number | Event)[] 
  * The header as the LXP-first sites show it: the Events item goes straight to the LXP's events
  * page, and Sign in is added, set here per site because the header collection has no field for it.
  */
-function toLearnHeader(header: HeaderContent, site: Site): HeaderContent {
+function toLearnHeader(source: HeaderContent, site: Site): HeaderContent {
+  // bcc only: the Events item becomes the Learn menu (live sessions and on-demand series).
+  const header = site === "bcc" ? withLearnMenu(source) : source;
   const go = (item: LinkRef): LinkRef => ({ ...item, href: learnHref(item.href, site) });
   return {
     ...header,
@@ -1709,7 +1712,10 @@ function toLearnHeader(header: HeaderContent, site: Site): HeaderContent {
 }
 
 function toLearnFooter(footer: FooterContent, site: Site): FooterContent {
-  return { ...footer, columns: footer.columns.map((column) => ({ ...column, links: column.links.map((item) => ({ ...item, href: learnHref(item.href, site) })) })) };
+  // bcc only: the footer's Events link says Learn and goes to the Learn page. The Events page stays reachable from there.
+  const rename = (item: LinkRef): LinkRef =>
+    site === "bcc" && isSiteEventsPath(item.href) ? { ...item, label: item.href.startsWith("/es") ? "Aprende" : "Learn", href: item.href.replace(/events\/?$/, "learn") } : item;
+  return { ...footer, columns: footer.columns.map((column) => ({ ...column, links: column.links.map((item) => ({ ...rename(item), href: learnHref(rename(item).href, site) })) })) };
 }
 
 /**
