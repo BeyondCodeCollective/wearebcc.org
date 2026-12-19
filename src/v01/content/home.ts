@@ -52,7 +52,7 @@ export const home: HomeContent = {
       { src: `${IMG}/home-opener-selfie.jpg`, alt: "Three adults of different generations smiling for a selfie", position: "55% 50%" },
       { src: `${IMG}/about-group-laptops.jpg`, alt: "Three people laughing together around a table with laptops", position: "center 35%" },
       { src: `${IMG}/home-opener-group-sweatshirts.jpg`, alt: "A class of learners in Beyond Code Collective sweatshirts posing together", position: "center 40%" },
-      { src: `${IMG}/collage-pair-7988210.jpg`, alt: "Two young adults looking at a laptop and a screen together" },
+      { src: `${IMG}/home-collage-friends-laughing.jpg`, alt: "Two friends of different generations laughing together against a blue wall", position: "50% 15%" },
     ],
   },
 
