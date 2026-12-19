@@ -1,6 +1,15 @@
 .hero {
+  position: relative;
+  isolation: isolate;
   padding-block: var(--space-6) var(--section-pad-lg);
   overflow: hidden;
+}
+
+.bar,
+.top,
+.pair {
+  position: relative;
+  z-index: 1;
 }
 
 .bar {
@@ -131,9 +140,31 @@
   transform: rotate(90deg);
 }
 
+.watch {
+  display: flex;
+}
+
 @media (min-width: 900px) {
+  /* Headline, then the ask under it on the left; the film button sits on the right, level with the form. */
   .top {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 26.25rem);
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "headline headline"
+      "side watch";
+    align-items: end;
+  }
+
+  .headline {
+    grid-area: headline;
+  }
+
+  .side {
+    grid-area: side;
+  }
+
+  .watch {
+    grid-area: watch;
+    padding-bottom: 10px;
   }
 
   .pair {
