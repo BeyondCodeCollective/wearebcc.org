@@ -8,7 +8,6 @@ import { localize } from "../i18n/localize";
  * episode. No office hour times are shown here: the schedule is not set, so the menu points to the live list.
  */
 
-const LIBRARY = `${learnHost("bcc")}/library`;
 const series = (slug: string, title: string, topic: string, videos: number, blurb: string): LearnSeries => ({
   slug,
   title,
@@ -16,7 +15,7 @@ const series = (slug: string, title: string, topic: string, videos: number, blur
   videos,
   blurb,
   thumb: `/images/learn/${slug}.jpg`,
-  href: `${LIBRARY}/${slug}`,
+  href: `${learnHost("bcc")}/signup?next=/library/${slug}`,
 });
 
 export const learnSeries: LearnSeries[] = [
@@ -39,8 +38,9 @@ export const learnMenu: LearnMenu = {
   },
   onDemand: {
     label: "On demand",
-    blurb: "Video series you can start tonight, free.",
-    stuck: { label: "Stuck? Bring it to a live session.", href: "/en/events" },
+    blurb: "Free video series you can start tonight. Make a free account and pick up where you left off on any device.",
+    join: { label: "Sign up free to watch", href: `${learnHost("bcc")}/signup?next=/library` },
+    stuck: { label: "Stuck? Bring it to a live session. We run them for free.", href: "/en/events" },
     series: learnSeries,
   },
 };

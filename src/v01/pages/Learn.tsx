@@ -94,9 +94,18 @@ export function LearnPage({ content, sessions }: Props) {
       <Section id="on-demand" surface="paper" pad="default" rule="top">
         <div className={s.head}>
           <h2 className={cx(p.display, s.h2)}>{menu.onDemand.label}</h2>
-          <p className={s.sub}>
-            {menu.onDemand.blurb} <a href={menu.onDemand.stuck.href}>{menu.onDemand.stuck.label}</a>
-          </p>
+          <p className={s.sub}>{menu.onDemand.blurb}</p>
+          <div className={s.actions}>
+            <a href={menu.onDemand.join.href} className={cx(p.button, p.ink)}>
+              {menu.onDemand.join.label}
+              <ArrowRight size={16} weight="bold" aria-hidden="true" />
+            </a>
+            <a href={menu.onDemand.stuck.href} className={s.stuck}>
+              <span className={s.stuckDot} aria-hidden="true" />
+              {menu.onDemand.stuck.label}
+              <ArrowRight size={16} weight="bold" aria-hidden="true" />
+            </a>
+          </div>
         </div>
         <ul className={s.grid}>
           {menu.onDemand.series.map((item) => (
