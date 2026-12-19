@@ -1,4 +1,5 @@
 import type { BeyondTheGamePageContent } from "./beyondTheGame.types";
+import { btgFilm, btgLede } from "./beyondTheGameFilm";
 import { articleRoute, routes, siteFooter, siteHeader } from "./site";
 
 /**
@@ -22,21 +23,10 @@ export const beyondTheGame: BeyondTheGamePageContent = {
     },
     badge: "Free for athletes",
     headline: { lines: ["Life after", "the game"], accent: "starts here." },
-    lede: {
-      strong: "Beyond the Game",
-      rest: " helps athletes move into tech careers when they leave their sport. Free certifications, career coaching, and people who have made the same move.",
-    },
+    lede: btgLede,
     primary: { label: "See what’s coming up", href: "#upcoming" },
     secondary: { label: "How it works", href: "#path" },
-    film: {
-      src: "/videos/btg-story-v1.mp4",
-      // A still from the film itself. Bump the -v number in both file names when the cut or the still changes.
-      poster: { src: "/images/btg/story-poster-v1.jpg", alt: "Ramón speaking to camera in the Beyond Code Collective film", position: "50% 30%" },
-      dialogLabel: "Beyond Code Collective film",
-      label: "Watch the video",
-      length: "3:13",
-      loop: { src: "/videos/btg-loop-v1.mp4", srcSmall: "/videos/btg-loop-sm-v1.mp4", poster: "/images/btg/loop-poster-v1.jpg" },
-    },
+    film: btgFilm,
     // The design's two photos are files the design tool could not export, so there is no image yet.
     then: { caption: "Then: the team, the schedule, the work." },
     next: { caption: "Next: ", accent: "the same drive, a new career." },
