@@ -38,7 +38,7 @@ const PROGRAMS: Record<string, Program> = {
     name: "Beyond the Game",
     intro: "You're on the list for the next cohort.",
     about:
-      "Beyond the Game helps athletes move into tech careers when they leave their sport. It is free to learners, with certifications, career coaching, and people who have made the same move.",
+      "Beyond the Game is for athletes thinking about what is next, in the off-season or a new career. It is free to learners, with certifications, career coaching, and people who have made the same move.",
     next:
       "We'll email you when the next cohort opens, with the dates and how to claim your seat. We're aiming for the first quarter of 2027, and we'll share exact dates once they're confirmed. Until then there's nothing you need to do. If you want to look around, the program page has how it works and the questions people ask most.",
     pageUrl: `${SITE}/en/beyond-the-game`,
