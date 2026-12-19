@@ -69,7 +69,8 @@ export function withFeedSessions(sessions: SessionEvent[], feed: LxpEvent[]): Se
     return { ...session, startsAt: hit.starts_at, timeTbd: false, hideAfter: undefined, signup: { ...session.signup, href: hit.register_url } };
   });
   const extra = feed.filter((event) => !taken.has(event.slug)).map((event, index) => newSession(event, merged.length + index));
-  // Dated sessions in time order, then the ones that only have a month ("Starts Jan"), as the design lists them.
-  const rank = (session: SessionEvent) => (session.dateLabel ? Number.MAX_SAFE_INTEGER : Date.parse(session.startsAt));
+  // Real start order. A month-only session ("Starts Jan") carries the first of its month as startsAt, so it
+  // sorts at the start of that month and ahead of Jan 12. dateLabel only changes how the date is shown.
+  const rank = (session: SessionEvent) => Date.parse(session.startsAt);
   return [...merged, ...extra].sort((a, b) => rank(a) - rank(b));
 }
