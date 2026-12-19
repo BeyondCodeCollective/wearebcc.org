@@ -7,6 +7,7 @@ import { sql } from "@vercel/postgres";
 import { ensureTables } from "@/lib/db";
 import { screen } from "@/lib/moderation";
 import { notifyInquiry, shouldNotify } from "@/lib/notify";
+import { sendWaitlistConfirmation, shouldSendWaitlist } from "@/lib/waitlist-email";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -238,6 +239,15 @@ export async function POST(request: NextRequest) {
     flagReason: screening.blocked ? screening.reasons.join(", ") : null,
   };
 
+  // Decide about the confirmation before the new row exists, so any earlier
+  // row for this email and source means they were already confirmed.
+  const sendConfirmation =
+    hasEmail &&
+    !screening.blocked &&
+    (await shouldSendWaitlist(lead, {
+      detailsUpdate: (body as Record<string, unknown>).details_update === true,
+    }));
+
   // 1. Capture first. Never depends on a third party being up.
   const leadId = await persistLead(lead);
 
@@ -258,6 +268,13 @@ export async function POST(request: NextRequest) {
   // anyone's inbox. Awaited but never throws: the lead is already stored.
   if (shouldNotify({ ...lead, message: ownMessage })) {
     await notifyInquiry(lead, leadId);
+  }
+
+  // Program waitlist signups get a confirmation. Only after the database write
+  // succeeded and only to a real address (phone-only leads use a placeholder).
+  // Never throws, so it cannot change the response below.
+  if (leadId !== null && sendConfirmation) {
+    await sendWaitlistConfirmation(lead);
   }
 
   // Kept as a backstop for when notification is unconfigured or its send fails.
