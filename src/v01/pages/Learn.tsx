@@ -38,31 +38,29 @@ export function LearnPage({ content, sessions }: Props) {
           <h1 className={cx(p.display, s.headline)}>{content.headline}</h1>
           <p className={s.lede}>{content.lede}</p>
         </div>
-        <div className={s.reel} aria-hidden="true">
-          <div className={s.track}>
-            {[0, 1].map((copy) => (
-              <ul key={copy} className={s.set}>
-                {session && (
-                  <li className={cx(s.chip, s.seat)}>
-                    <span className={cx(p.display, s.seatDate)}>
-                      <span className={s.seatMonth}>{session.day.value.replace(/\d+/, "").trim()}</span>
-                      <span className={s.seatDay}>{session.day.value.replace(/\D/g, "")}</span>
-                    </span>
-                    <span className={cx(p.display, s.seatTitle)}>{session.title}</span>
-                  </li>
-                )}
-                {menu.onDemand.series.map((item) => (
-                  <li key={item.slug} className={s.chip}>
-                    <Image src={item.thumb} alt="" width={320} height={240} unoptimized className={s.chipImg} />
-                    <span className={s.play}>
-                      <svg viewBox="0 0 24 24" width="14" height="14" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        </div>
+        <ul className={s.row} style={{ "--n": menu.onDemand.series.length + (session ? 1 : 0) } as React.CSSProperties}>
+          {session && (
+            <li className={s.cell} style={{ "--i": 0 } as React.CSSProperties}>
+              <a href={session.href} className={cx(s.chip, s.seat)}>
+                <span className={cx(p.display, s.seatDate)}>
+                  <span className={s.seatMonth}>{session.day.value.replace(/\d+/, "").trim()}</span>
+                  <span className={s.seatDay}>{session.day.value.replace(/\D/g, "")}</span>
+                </span>
+                <span className={cx(p.display, s.seatTitle)}>{session.title}</span>
+              </a>
+            </li>
+          )}
+          {menu.onDemand.series.map((item, i) => (
+            <li key={item.slug} className={s.cell} style={{ "--i": i + 1 } as React.CSSProperties}>
+              <a href={item.href} className={s.chip} aria-label={item.title}>
+                <Image src={item.thumb} alt="" width={320} height={240} unoptimized className={s.chipImg} />
+                <span className={s.play} aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="14" height="14" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <Section id="live" surface="lemon" pad="default">
