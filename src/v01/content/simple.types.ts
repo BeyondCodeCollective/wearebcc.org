@@ -1,5 +1,5 @@
 import type { WaysContent } from "./donate.types";
-import type { ImageRef, LinkRef, PageChrome, Surface } from "./types";
+import type { ImageRef, LinkRef, PageChrome, SignupSentenceContent, Surface } from "./types";
 
 /**
  * A plain information page: a headline, one or two buttons, then ruled rows.
@@ -16,5 +16,7 @@ export type SimplePageContent = PageChrome & {
   /** A real photo under the headline. */
   image?: ImageRef;
   sections: (WaysContent & { surface?: Surface })[];
+  /** The fill-in sign-up sentence, set before the closing block (Contact). */
+  form?: SignupSentenceContent;
   closing: { headline: string; cta: LinkRef };
 };

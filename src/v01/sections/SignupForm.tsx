@@ -197,13 +197,13 @@ export function SignupForm({
                   {content.submit}
                 </button>
               </div>
-              {choiceField}
               <details className={s.more}>
                 <summary className={s.moreSummary}>
                   {emailFirst.moreLabel}
                 </summary>
                 <div className={s.fields}>
                   {nameField}
+                  {choiceField}
                   {zipField}
                   {industryField}
                   {languageField}

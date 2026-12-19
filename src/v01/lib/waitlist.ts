@@ -1,5 +1,5 @@
 import type { SectionBlock } from "../content/blocks.types";
-import { programWaitlistFor } from "../content/signupContext";
+import { contactSignup, homeSignup, programWaitlistFor } from "../content/signupContext";
 import { localize, type Lang } from "../i18n/localize";
 
 /** CMS page slug to the program key its waitlist section uses. Add a program page here to give it the section. */
@@ -25,6 +25,18 @@ function anchorLinks<T>(value: T, key: string): T {
  * closing block, and the page's "Join the waitlist" buttons point at it instead of at /sign-up.
  */
 export function withProgramWaitlist<P extends { blocks: SectionBlock[] }>(page: P, slug: string, lang: Lang): P {
+  // Home: the fill-in sentence is replaced by the short email-first sign-up, wherever the CMS keeps it.
+  if (slug === "home") {
+    const section: SectionBlock = { type: "programWaitlist", key: "home-signup", id: "signup", content: localize(homeSignup(), lang) };
+    return { ...page, blocks: page.blocks.map((block) => (block.type === "signup" ? section : block)) };
+  }
+  // Contact us: the fill-in sentence is its contact form, before the closing block.
+  if (slug === "contact") {
+    const blocks = page.blocks.filter((block) => block.type !== "signup");
+    const section: SectionBlock = { type: "signup", key: "contact-form", id: "form", content: localize(contactSignup(), lang) };
+    const at = blocks.findIndex((block) => block.type === "volunteerClosing");
+    return { ...page, blocks: at < 0 ? [...blocks, section] : [...blocks.slice(0, at), section, ...blocks.slice(at)] };
+  }
   const program = PROGRAMS[slug];
   const content = program && programWaitlistFor(program.key);
   if (!program || !content) return page;
