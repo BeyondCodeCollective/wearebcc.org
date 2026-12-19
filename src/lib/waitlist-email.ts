@@ -1,5 +1,6 @@
 import { Resend } from "resend";
 import { sql } from "@vercel/postgres";
+import { unsubscribePageUrl, unsubscribePostUrl } from "./unsubscribe.ts";
 
 /**
  * The confirmation a person gets right after joining a program waitlist.
@@ -63,11 +64,19 @@ const esc = (s: string) =>
 
 export type WaitlistEmail = { subject: string; html: string; text: string };
 
-export function renderWaitlistEmail(program: Program, firstName: string, replyTo: string): WaitlistEmail {
+export function renderWaitlistEmail(
+  program: Program,
+  firstName: string,
+  replyTo: string,
+  /** The signed one-click link. Without it (no secret configured) the footer falls back to asking for a reply. */
+  unsubscribeUrl?: string | null,
+): WaitlistEmail {
   const hi = `Hi ${firstName.trim() || "there"},`;
   const lead = `Thanks for signing up for ${program.name}. ${program.intro}`;
   const why = `You got this because you signed up for the ${program.name} list at wearebcc.org.`;
-  const unsub = `To unsubscribe, reply to this email with the word unsubscribe and we will take you off.`;
+  const unsub = unsubscribeUrl
+    ? `Don't want these emails?`
+    : `To unsubscribe, reply to this email with the word unsubscribe and we will take you off.`;
 
   const text = [
     hi,
@@ -77,7 +86,7 @@ export function renderWaitlistEmail(program: Program, firstName: string, replyTo
     `Program page: ${program.pageUrl}`,
     "Beyond Code Collective",
     "--",
-    `${why} ${unsub}`,
+    unsubscribeUrl ? `${why} ${unsub} Unsubscribe in one click: ${unsubscribeUrl}` : `${why} ${unsub}`,
   ].join("\n\n");
 
   const p = `margin:0 0 18px;font-size:17px;line-height:1.6;color:#1a1a1a;`;
@@ -92,7 +101,7 @@ export function renderWaitlistEmail(program: Program, firstName: string, replyTo
 <p style="${p}"><a href="${esc(program.pageUrl)}" style="color:#1a1a1a;font-weight:bold;">See the ${esc(program.name)} page</a></p>
 <p style="${p}margin-top:28px;">Beyond Code Collective</p>
 <hr style="border:0;border-top:1px solid #d6d0c2;margin:28px 0 16px;">
-<p style="margin:0;font-size:13px;line-height:1.5;color:#5c574c;">${esc(why)} ${esc(unsub)}</p>
+<p style="margin:0;font-size:13px;line-height:1.5;color:#5c574c;">${esc(why)} ${unsubscribeUrl ? `${esc(unsub)} <a href="${esc(unsubscribeUrl)}" style="color:#5c574c;text-decoration:underline;">Unsubscribe in one click</a>.` : esc(unsub)}</p>
 </div></body></html>`;
 
   return { subject: `You're on the ${program.name} list`, html, text };
@@ -126,7 +135,15 @@ export async function sendWaitlistConfirmation(
   const from = `Beyond Code Collective <${addressOf(base)}>`;
   // The inbox the contact page already publishes, unless a team inbox is set.
   const replyTo = process.env.WAITLIST_REPLY_TO || "info@wearebcc.org";
-  const { subject, html, text } = renderWaitlistEmail(program, lead.firstName, replyTo);
+  const { subject, html, text } = renderWaitlistEmail(program, lead.firstName, replyTo, unsubscribePageUrl(lead.email));
+  // Gmail's own unsubscribe button posts to the one-click URL. The mailto stays as the fallback.
+  const postUrl = unsubscribePostUrl(lead.email);
+  const headers: Record<string, string> = postUrl
+    ? {
+        "List-Unsubscribe": `<${postUrl}>, <mailto:${replyTo}?subject=unsubscribe>`,
+        "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+      }
+    : { "List-Unsubscribe": `<mailto:${replyTo}?subject=unsubscribe>` };
 
   try {
     const resend: Sender = client ?? (new Resend(apiKey) as unknown as Sender);
@@ -137,7 +154,7 @@ export async function sendWaitlistConfirmation(
       subject,
       html,
       text,
-      headers: { "List-Unsubscribe": `<mailto:${replyTo}?subject=unsubscribe>` },
+      headers,
     });
     if (error) {
       console.error(`WAITLIST_EMAIL_FAILED source=${lead.source}`, error);

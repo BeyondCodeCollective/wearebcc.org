@@ -7,7 +7,7 @@
     "build": "sh scripts/build.sh",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --test src/lib/lxp-events.test.ts src/lib/waitlist-email.test.ts"
+    "test": "node --test src/lib/lxp-events.test.ts src/lib/waitlist-email.test.ts src/lib/unsubscribe.test.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.74.0",

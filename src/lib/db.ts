@@ -88,6 +88,8 @@ export async function ensureTables() {
   await sql`ALTER TABLE subscribers ADD COLUMN IF NOT EXISTS utm_medium VARCHAR(100)`;
   await sql`ALTER TABLE subscribers ADD COLUMN IF NOT EXISTS utm_campaign VARCHAR(100)`;
   await sql`ALTER TABLE subscribers ADD COLUMN IF NOT EXISTS sms_consent BOOLEAN DEFAULT FALSE`;
+  // Set when the person uses the unsubscribe link in one of our emails. Rows are never deleted.
+  await sql`ALTER TABLE subscribers ADD COLUMN IF NOT EXISTS unsubscribed_at TIMESTAMPTZ`;
   await sql`CREATE INDEX IF NOT EXISTS idx_subscribers_ip_recent ON subscribers(ip_hash, created_at)`;
   await sql`CREATE INDEX IF NOT EXISTS idx_subscribers_email ON subscribers(email)`;
   // Contact messages are the rows a human actually needs to read.
