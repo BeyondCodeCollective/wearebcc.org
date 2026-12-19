@@ -1712,10 +1712,27 @@ function toLearnHeader(source: HeaderContent, site: Site): HeaderContent {
 }
 
 function toLearnFooter(footer: FooterContent, site: Site): FooterContent {
-  // bcc only: the footer's Events link says Learn and goes to the Learn page. The Events page stays reachable from there.
+  if (site !== "bcc") {
+    return { ...footer, columns: footer.columns.map((column) => ({ ...column, links: column.links.map((item) => ({ ...item, href: learnHref(item.href, site) })) })) };
+  }
+  // bcc only: the footer's Events link says Learn and goes to the Learn page, and one Events link follows it, on the LXP.
+  const eventsHref = learnEventsUrl(site);
+  const isLearn = (href: string) => /^\/(?:(?:en|es)\/)?learn\/?$/.test(href);
   const rename = (item: LinkRef): LinkRef =>
-    site === "bcc" && isSiteEventsPath(item.href) ? { ...item, label: item.href.startsWith("/es") ? "Aprende" : "Learn", href: item.href.replace(/events\/?$/, "learn") } : item;
-  return { ...footer, columns: footer.columns.map((column) => ({ ...column, links: column.links.map((item) => ({ ...rename(item), href: learnHref(rename(item).href, site) })) })) };
+    isSiteEventsPath(item.href) ? { ...item, label: item.href.startsWith("/es") ? "Aprende" : "Learn", href: item.href.replace(/events\/?$/, "learn") } : item;
+  return {
+    ...footer,
+    columns: footer.columns.map((column) => ({
+      ...column,
+      links: column.links
+        .filter((item) => item.href !== eventsHref)
+        .flatMap((item) => {
+          const learn = rename(item);
+          if (!isLearn(learn.href)) return [learn];
+          return [learn, { label: learn.href.startsWith("/es") ? "Eventos" : "Events", href: eventsHref }];
+        }),
+    })),
+  };
 }
 
 /**

@@ -21,7 +21,8 @@ export const routes = {
   homePrograms: "/en#programs", // S-Home, programs section
   /** The six month report inside the site frame. Kept under /en so the visitor never leaves the English site. */
   impactReport: "/en/impact-report",
-  events: "/en/events", // S-Events
+  /** One events list, on the LXP. The /en/events and /es/events routes redirect here (next.config.ts). */
+  events: "https://learn.wearebcc.org/events",
   /** Learn: live sessions and on-demand series. Replaces Events in the nav; Events stays at its own URL. */
   learn: "/en/learn",
   signup: "/en/sign-up", // S-Signup

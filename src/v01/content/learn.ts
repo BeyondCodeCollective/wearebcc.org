@@ -1,4 +1,4 @@
-import { learnHost } from "@/lib/lxp-events";
+import { learnEventsUrl, learnHost } from "@/lib/lxp-events";
 import type { HeaderContent, LearnMenu, LearnSeries } from "./types";
 import { localize } from "../i18n/localize";
 
@@ -33,14 +33,14 @@ export const learnMenu: LearnMenu = {
     label: "Live",
     blurb: "Labs and workshops, in person and virtual.",
     empty: "Nothing on the calendar yet. New dates show up in the events list as soon as they are set.",
-    every: { label: "Every session", href: "/en/events" },
+    every: { label: "Every session", href: learnEventsUrl("bcc") },
     centers: { label: "Find a room near you", href: "/en/beyond-code-centers" },
   },
   onDemand: {
     label: "On demand",
     blurb: "Free video series you can start tonight. Make a free account and pick up where you left off on any device.",
     join: { label: "Sign up free to watch", href: `${learnHost("bcc")}/signup?next=/library` },
-    stuck: { label: "Stuck? Bring it to a live session. We run them for free.", href: "/en/events" },
+    stuck: { label: "Stuck? Bring it to a live session. We run them for free.", href: learnEventsUrl("bcc") },
     series: learnSeries,
   },
 };
@@ -54,13 +54,15 @@ const isEventsLink = (href: string) => /^\/(?:(?:en|es)\/)?(?:events|learn)\/?$/
  */
 export function withLearnMenu(header: HeaderContent): HeaderContent {
   const spanish = header.languages.some((language) => language.current && language.lang === "es");
-  return {
-    ...header,
-    nav: header.nav.map((item) => {
-      if (!isEventsLink(item.href)) return item;
+  const eventsHref = learnEventsUrl("bcc");
+  const nav = header.nav
+    .filter((item) => item.href !== eventsHref)
+    .flatMap((item) => {
+      if (!isEventsLink(item.href)) return [item];
       const english = { ...item, label: "Learn", href: "/en/learn", children: undefined };
-      if (!spanish) return english;
-      return localize({ nav: [english] }, "es").nav[0];
-    }),
-  };
+      const learn = spanish ? localize({ nav: [english] }, "es").nav[0] : english;
+      // One events list, on the LXP: a plain link right after Learn, no dropdown.
+      return [learn, { label: spanish ? "Eventos" : "Events", href: eventsHref }];
+    });
+  return { ...header, nav };
 }
