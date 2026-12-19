@@ -21,8 +21,9 @@ function anchorLinks<T>(value: T, key: string): T {
 }
 
 /**
- * A program page from the CMS with its waitlist form on the page: the section goes in before the
- * closing block, and the page's "Join the waitlist" buttons point at it instead of at /sign-up.
+ * A program page from the CMS with its sign-up on the page: the hero carries the email field and a
+ * Join button, a quiet repeat goes in before the closing block, and the page's other "Join the waitlist"
+ * links point at that repeat instead of at /sign-up.
  */
 export function withProgramWaitlist<P extends { blocks: SectionBlock[] }>(page: P, slug: string, lang: Lang): P {
   // Home: the fill-in sentence is replaced by the short email-first sign-up, wherever the CMS keeps it.
@@ -40,7 +41,13 @@ export function withProgramWaitlist<P extends { blocks: SectionBlock[] }>(page: 
   const program = PROGRAMS[slug];
   const content = program && programWaitlistFor(program.key);
   if (!program || !content) return page;
-  const blocks = anchorLinks(page.blocks, program.key);
+  const anchored = anchorLinks(page.blocks, program.key);
+  // The hero carries the email sign-up itself, so the first thing a visitor can do is join.
+  const blocks = anchored.map((block) =>
+    block.type === "beyondReadyHero" || block.type === "btgHero"
+      ? ({ ...block, content: { ...block.content, signup: localize(content, lang) } } as SectionBlock)
+      : block,
+  );
   const at = blocks.findIndex((block) => block.type === program.before);
   const section: SectionBlock = { type: "programWaitlist", key: "program-waitlist", id: "waitlist", content: localize(content, lang) };
   return { ...page, blocks: at < 0 ? [...blocks, section] : [...blocks.slice(0, at), section, ...blocks.slice(at)] };

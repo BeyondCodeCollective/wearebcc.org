@@ -4,6 +4,7 @@ import { cx } from "../../lib/cx";
 import { VideoSlot } from "../../ui/VideoSlot";
 import p from "../../ui/primitives.module.css";
 import { Section } from "../../ui/Section";
+import { HeroSignup } from "../HeroSignup";
 import g from "./grid.module.css";
 import s from "./Hero.module.css";
 
@@ -54,9 +55,13 @@ export function Hero({ content, id }: Props) {
           <div className={s.copy}>
             <p className={s.lede}>{content.lede}</p>
             <div className={s.actions}>
-              <a href={content.primary.href} className={cx(p.button, p.ink, p.lg)}>
-                {content.primary.label}
-              </a>
+              {content.signup ? (
+                <HeroSignup content={content.signup} anchor="join" />
+              ) : (
+                <a href={content.primary.href} className={cx(p.button, p.ink, p.lg)}>
+                  {content.primary.label}
+                </a>
+              )}
               <a href={content.secondary.href} className={p.arrowLink}>
                 {content.secondary.label}
                 <ArrowRight size={16} aria-hidden="true" />

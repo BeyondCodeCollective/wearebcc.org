@@ -213,7 +213,7 @@ export const home: HomeContent = {
           { label: "Cost", value: "Free" },
         ],
         image: { src: `${IMG}/field-ready.jpg`, alt: "", position: "center 25%" },
-        signup: { label: "Join the waitlist", href: signupFor("beyond-ready") },
+        signup: { label: "Join the waitlist", href: `${to.beyondReady}#join` },
       },
     ],
     empty: { text: "Nothing on the calendar for this filter right now.", reset: "See all events" },
@@ -244,7 +244,7 @@ export const home: HomeContent = {
         title: "Field Ready",
         description: "An 8-week course that teaches people in any role to work with AI.",
         tags: [{ label: "[18+]" }, { label: "[8 weeks]" }, { label: "[Free]" }, { label: "[Starts Jan]" }],
-        cta: { label: "Join the waitlist", href: to.beyondReady },
+        cta: { label: "Join the waitlist", href: `${to.beyondReady}#join` },
         image: {
           src: `${IMG}/field-ready.jpg`,
           alt: "Two women seated at a small table, looking at a laptop together",

@@ -5,39 +5,29 @@ import type { ProgramWaitlistContent } from "../content/types";
 import { cx } from "../lib/cx";
 import p from "../ui/primitives.module.css";
 import { Section } from "../ui/Section";
-import { SignupForm } from "./SignupForm";
+import { HeroSignup } from "./HeroSignup";
 import s from "./ProgramWaitlist.module.css";
 
 type Props = { content: ProgramWaitlistContent; id?: string };
 
 /**
- * The waitlist form on a program page: a heading that names the program, one line of facts, then the
- * same fields, handler and endpoint as /sign-up. Any link to "#waitlist" on the page scrolls here
- * (gently, unless the visitor asked for less motion) and puts the cursor in the first field.
+ * A quiet second chance near the end of a program page, for the reader who scrolled the whole page
+ * before deciding. The real sign-up is in the hero. This is email only, and it shows the thank-you
+ * if the visitor already joined up top. A link to "#waitlist" jumps here at once (no gliding) and
+ * puts the cursor in the field.
  */
 export function ProgramWaitlist({ content, id = "waitlist" }: Props) {
   useEffect(() => {
     const go = (event: MouseEvent) => {
       const link = (event.target as Element | null)?.closest?.("a");
       if (!link || link.getAttribute("href") !== `#${id}`) return;
-      const section = document.getElementById(id);
-      if (!section) return;
-      event.preventDefault();
-      const calm = window.matchMedia(
-        "(prefers-reduced-motion: reduce)",
-      ).matches;
-      section.scrollIntoView({
-        behavior: calm ? "auto" : "smooth",
-        block: "start",
-      });
-      history.replaceState(null, "", `#${id}`);
-      // Focus once the scroll has mostly landed, so the browser does not fight it.
       window.setTimeout(
         () =>
-          section
-            .querySelector<HTMLInputElement>("input:not([type=hidden])")
+          document
+            .getElementById(id)
+            ?.querySelector<HTMLInputElement>("input[type=email]")
             ?.focus({ preventScroll: true }),
-        calm ? 0 : 450,
+        0,
       );
     };
     document.addEventListener("click", go);
@@ -45,36 +35,12 @@ export function ProgramWaitlist({ content, id = "waitlist" }: Props) {
   }, [id]);
 
   return (
-    <Section
-      id={id}
-      surface="peach"
-      pad="default"
-      className={s.section}
-      ariaLabelledBy={`${id}-heading`}
-    >
+    <Section id={id} surface="peach" pad="default" className={s.section} ariaLabelledBy={`${id}-heading`}>
       <div className={s.inner}>
-        <div className={s.copy}>
-          <h2 id={`${id}-heading`} className={cx(p.display, s.headline)}>
-            {content.headline}
-          </h2>
-          <p className={s.lede}>{content.lede}</p>
-          {content.facts.length > 0 && (
-          <dl className={cx(p.mono, s.facts)}>
-            {content.facts.map((fact) => (
-              <div key={fact.label} className={s.fact}>
-                <dt>{fact.label}</dt>
-                <dd>{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
-          )}
-        </div>
-        <div className={s.form}>
-          <SignupForm
-            content={content.form}
-            emailFirst={{ moreLabel: content.moreLabel }}
-          />
-        </div>
+        <h2 id={`${id}-heading`} className={cx(p.display, s.headline)}>
+          {content.headline}
+        </h2>
+        <HeroSignup content={content} details={false} />
       </div>
     </Section>
   );

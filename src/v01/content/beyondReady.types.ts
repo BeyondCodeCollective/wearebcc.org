@@ -1,5 +1,5 @@
 import type { FaqContent } from "../sections/beyondShared/Faq";
-import type { ImageRef, LinkRef, PageChrome } from "./types";
+import type { ImageRef, LinkRef, PageChrome, ProgramWaitlistContent } from "./types";
 
 export type BeyondReadyHeroContent = {
   breadcrumb: { links: LinkRef[]; current: string };
@@ -13,6 +13,8 @@ export type BeyondReadyHeroContent = {
   claim: { before: string; highlight: string };
   lede: string;
   primary: LinkRef;
+  /** When set, the email sign-up takes the place of the primary button. */
+  signup?: ProgramWaitlistContent;
   secondary: LinkRef;
   groups: LinkRef;
   image: ImageRef;

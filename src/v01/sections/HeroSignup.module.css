@@ -1,0 +1,169 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 32rem;
+  min-width: 0;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Stacked and full width on a phone: a thumb-sized field, then a thumb-sized button. */
+.row {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.input {
+  width: 100%;
+  min-width: 0;
+  height: 3.5rem;
+  padding: 0 var(--space-4);
+  border: 2px solid var(--fg1);
+  border-radius: var(--radius-xs);
+  background: var(--bg-card);
+  color: var(--fg1);
+  font-family: var(--font-sans);
+  font-size: 1rem; /* 16px stops iOS zooming the page on focus */
+  caret-color: var(--fg-accent);
+}
+
+.input::placeholder {
+  color: var(--bcc-gray-500);
+  opacity: 1;
+}
+
+.dark .input {
+  border-color: var(--bcc-lemon);
+}
+
+.submit {
+  width: 100%;
+}
+
+.lemon {
+  border-color: var(--bcc-lemon);
+  background: var(--bcc-lemon);
+  color: var(--fg1);
+}
+
+.lemon:hover {
+  border-color: var(--bcc-cream);
+  background: var(--bcc-cream);
+}
+
+@media (min-width: 640px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .submit {
+    width: auto;
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.error {
+  margin: 0;
+  font-weight: var(--weight-medium);
+}
+
+.done {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.doneTitle {
+  margin: 0;
+  font-size: var(--text-display-sm);
+  line-height: var(--leading-display);
+  text-wrap: balance;
+}
+
+.doneBody {
+  margin: 0;
+  font-size: var(--text-body-lg);
+  line-height: var(--leading-body);
+  text-wrap: pretty;
+}
+
+.more {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+  padding-top: var(--space-4);
+  border-top: var(--rule) solid currentColor;
+}
+
+.moreLabel {
+  margin: 0;
+  font-weight: 700;
+}
+
+.fields {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.save {
+  align-self: flex-start;
+}
+
+@media (max-width: 639px) {
+  .save {
+    align-self: stretch;
+  }
+}
+
+/* A link to #join opens the page already at the field: no gliding. */
+:global(html:has(#join)) {
+  scroll-behavior: auto;
+}
+
+/* Landed from a "Join" link: say where to type, and ring the field. Still, no motion. */
+.prompt {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-mono-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.ready .input {
+  outline: 4px solid var(--bcc-lemon);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--fg1);
+}
+
+.dark .ready .input,
+.ready.dark .input {
+  outline-color: var(--bcc-cream);
+  box-shadow: none;
+}
+
+.ready .input:focus {
+  outline-color: var(--bg-cobalt);
+}
