@@ -17,14 +17,6 @@
   margin-top: var(--space-6);
 }
 
-/* On a phone the claim and the email field come first: the card alone fills a whole screen,
-   and the sign-up must not sit below it. Reading order in the page does not change. */
-@media (max-width: 899px) {
-  .side {
-    order: -1;
-  }
-}
-
 .cover {
   display: flex;
   flex-direction: column;
@@ -142,5 +134,45 @@
 
   .factValue {
     font-size: var(--text-title-sm);
+  }
+}
+
+/* On a phone the card comes first and the email field sits directly under it, then the claim and
+   the lede. The wrappers dissolve so each piece can be ordered; reading order in the page does not change. */
+@media (max-width: 899px) {
+  .layout {
+    gap: var(--space-5);
+  }
+
+  .side,
+  .copy {
+    display: contents;
+  }
+
+  .actions {
+    order: 1;
+  }
+
+  .claim {
+    order: 2;
+    margin-top: var(--space-4);
+  }
+
+  .lede {
+    order: 3;
+  }
+
+  .groups {
+    order: 4;
+  }
+
+  .photo {
+    order: 5;
+  }
+
+  .cover {
+    min-height: 0;
+    gap: var(--space-5);
+    padding-top: var(--space-5);
   }
 }
