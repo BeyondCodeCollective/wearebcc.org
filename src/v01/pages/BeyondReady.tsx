@@ -18,7 +18,7 @@ export function BeyondReadyPage({ content }: Props) {
   const waitlist = programWaitlistFor("beyond-ready");
   return (
     <PageShell header={content.header} footer={content.footer} className={s.page}>
-      <Hero content={content.hero} />
+      <Hero content={{ ...content.hero, signup: waitlist }} />
       <RolePicker id="roles" content={content.roles} />
       <Skills id="outcomes" content={content.skills} />
       <Week id="how" content={content.week} />

@@ -17,6 +17,14 @@
   margin-top: var(--space-6);
 }
 
+/* On a phone the claim and the email field come first: the card alone fills a whole screen,
+   and the sign-up must not sit below it. Reading order in the page does not change. */
+@media (max-width: 899px) {
+  .side {
+    order: -1;
+  }
+}
+
 .cover {
   display: flex;
   flex-direction: column;

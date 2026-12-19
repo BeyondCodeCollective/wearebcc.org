@@ -1,5 +1,5 @@
 import type { FaqContent } from "../sections/beyondShared/Faq";
-import type { ImageRef, LinkRef, PageChrome, Timed } from "./types";
+import type { ImageRef, LinkRef, PageChrome, ProgramWaitlistContent, Timed } from "./types";
 
 export type BeyondTheGameHeroContent = {
   breadcrumb: { links: LinkRef[]; current: string };
@@ -8,6 +8,8 @@ export type BeyondTheGameHeroContent = {
   headline: { lines: string[]; accent: string };
   lede: { strong: string; rest: string };
   primary: LinkRef;
+  /** When set, the email sign-up takes the place of the primary button. */
+  signup?: ProgramWaitlistContent;
   secondary: LinkRef;
   /** The two captions under the before and after photos. A photo is left out until one exists. */
   then: { caption: string; image?: ImageRef };

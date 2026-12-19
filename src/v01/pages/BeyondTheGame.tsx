@@ -23,7 +23,7 @@ export function BeyondTheGamePage({ content }: Props) {
   const waitlist = programWaitlistFor("beyond-the-game");
   return (
     <PageShell header={content.header} footer={content.footer} className={s.page}>
-      <Hero content={content.hero} />
+      <Hero content={{ ...content.hero, signup: waitlist }} />
       <Glance content={content.glance} now={RENDERED_AT} />
       <Upcoming id="upcoming" content={content.upcoming} />
       <StagePicker id="stage" content={content.stages} />

@@ -4,6 +4,7 @@ import { cx } from "../../lib/cx";
 import { Photo } from "../../ui/Photo";
 import p from "../../ui/primitives.module.css";
 import { Section } from "../../ui/Section";
+import { HeroSignup } from "../HeroSignup";
 import d from "./deep.module.css";
 import s from "./Hero.module.css";
 
@@ -41,9 +42,13 @@ export function Hero({ content }: Props) {
             {content.lede.rest}
           </p>
           <div className={s.actions}>
-            <a href={content.primary.href} className={cx(p.button, s.lemon, p.lg)}>
-              {content.primary.label}
-            </a>
+            {content.signup ? (
+              <HeroSignup content={content.signup} tone="dark" anchor="join" />
+            ) : (
+              <a href={content.primary.href} className={cx(p.button, s.lemon, p.lg)}>
+                {content.primary.label}
+              </a>
+            )}
             <a href={content.secondary.href} className={p.arrowLink}>
               {content.secondary.label}
               <ArrowRight size={16} aria-hidden="true" />
