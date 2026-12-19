@@ -4,8 +4,6 @@ import { useEffect, useId, useRef, useState } from "react";
 import { CaretDown, List, X } from "@phosphor-icons/react";
 import type { LinkRef, NavItem } from "../content/types";
 import { cx } from "../lib/cx";
-import type { LearnSession } from "../lib/learnSessions";
-import { LearnPanel } from "./LearnPanel";
 import p from "./primitives.module.css";
 import s from "./MobileMenu.module.css";
 
@@ -14,15 +12,13 @@ type Props = {
   navLabel: string;
   nav: NavItem[];
   quickLinks?: LinkRef[];
-  /** Upcoming live sessions for the Learn item. */
-  sessions?: LearnSession[];
 };
 
 /**
  * The primary nav on small screens: a button that opens a panel under the header.
  * The language switch is not in here: it sits in the yellow bar, always in view.
  */
-export function MobileMenu({ label, navLabel, nav, quickLinks, sessions = [] }: Props) {
+export function MobileMenu({ label, navLabel, nav, quickLinks }: Props) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const toggle = useRef<HTMLButtonElement>(null);
@@ -76,17 +72,7 @@ export function MobileMenu({ label, navLabel, nav, quickLinks, sessions = [] }: 
           <ul className={s.list}>
             {nav.map((item) => (
               <li key={item.label} className={s.entry}>
-                {item.learn ? (
-                  <details className={s.group}>
-                    <summary className={cx(p.title, s.heading)}>
-                      {item.label}
-                      <CaretDown size={18} weight="bold" aria-hidden="true" className={s.caret} />
-                    </summary>
-                    <div className={s.learn}>
-                      <LearnPanel menu={item.learn} sessions={sessions} seriesLimit={3} compact />
-                    </div>
-                  </details>
-                ) : item.children ? (
+                {item.children ? (
                   <details className={s.group}>
                     <summary className={cx(p.title, s.heading)}>
                       {item.label}

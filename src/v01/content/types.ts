@@ -51,8 +51,6 @@ export type NavItem = {
   /** True on the page this item leads to. */
   current?: boolean;
   children?: NavChild[];
-  /** Set on the Learn item: it opens a two-half menu (live sessions, on-demand series) instead of a list. */
-  learn?: LearnMenu;
 };
 
 /** One on-demand series in the Learn menu and on the Learn page. Each links to the learn site's library. */
@@ -71,7 +69,7 @@ export type LearnSeries = {
 /** The Learn menu: its copy and links are fixed here, its live sessions are read when the page renders. */
 export type LearnMenu = {
   live: { label: string; blurb: string; empty: string; every: LinkRef; centers: LinkRef };
-  onDemand: { label: string; blurb: string; stuck: LinkRef; all: LinkRef; series: LearnSeries[] };
+  onDemand: { label: string; blurb: string; stuck: LinkRef; series: LearnSeries[] };
 };
 
 export type LanguageLink = {
