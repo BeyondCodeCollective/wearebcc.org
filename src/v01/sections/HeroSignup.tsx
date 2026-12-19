@@ -98,6 +98,7 @@ export function HeroSignup({ content, tone = "light", details = true, className,
       zip: value("zip"),
       industry: value("industry"),
       segment: choice,
+      details_update: true,
     });
     setExtra(ok ? "saved" : "error");
   }

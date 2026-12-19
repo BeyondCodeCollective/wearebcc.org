@@ -12,6 +12,8 @@ export type SubscribeFields = {
   company?: string;
   /** A written inquiry. The server stores it and passes it to the team. */
   message?: string;
+  /** True when this adds optional details to an email already signed up, so the API can skip the confirmation email. */
+  details_update?: boolean;
   /** Honeypot. People never fill it in: the server drops anything that does. */
   website?: string;
 };
