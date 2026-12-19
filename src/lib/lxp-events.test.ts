@@ -132,3 +132,22 @@ describe("test records", () => {
     assert.deepEqual(events?.map((e) => e.slug), ["lab"]);
   });
 });
+
+describe("event button", () => {
+  it("keeps cta_label when cta_url is null", () => {
+    const [e] = parsePayload([item({ cta_label: "Join the waitlist", cta_url: null })], "bcc")!;
+    assert.equal(e.cta_label, "Join the waitlist");
+    assert.equal(e.cta_url, null);
+  });
+  it("keeps an https cta_url and drops an unsafe one", () => {
+    const [ok, bad] = parsePayload([item({ cta_label: "Go", cta_url: "https://x.org/a" }), item({ slug: "b", cta_label: "Go", cta_url: "javascript:1" })], "bcc")!;
+    assert.equal(ok.cta_url, "https://x.org/a");
+    assert.equal(bad.cta_url, null);
+    assert.equal(bad.cta_label, "Go");
+  });
+  it("is null for both when the feed sends neither", () => {
+    const [e] = parsePayload([item({ cta_label: null, cta_url: null })], "bcc")!;
+    assert.equal(e.cta_label, null);
+    assert.equal(e.cta_url, null);
+  });
+});
