@@ -1,0 +1,26 @@
+.inner {
+  display: grid;
+  gap: var(--space-4, 24px);
+  justify-items: start;
+  max-width: 44rem;
+  padding: clamp(96px, 16vw, 168px) 0 clamp(80px, 12vw, 144px);
+}
+
+.label {
+  margin: 0;
+  opacity: 0.7;
+}
+
+.headline {
+  margin: 0;
+  font-size: clamp(2.5rem, 8vw, 5.5rem);
+  line-height: 0.9;
+}
+
+.body {
+  margin: 0;
+  max-width: 34rem;
+  font-size: clamp(1.0625rem, 2.2vw, 1.25rem);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
