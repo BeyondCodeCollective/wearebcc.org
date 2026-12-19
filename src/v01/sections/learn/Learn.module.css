@@ -111,7 +111,7 @@
 }
 
 .format {
-  color: var(--bcc-cobalt);
+  color: var(--surface-fg);
   font-size: var(--text-caption);
   text-transform: uppercase;
 }
