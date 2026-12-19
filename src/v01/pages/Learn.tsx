@@ -92,12 +92,6 @@ export function LearnPage({ content, sessions }: Props) {
               </a>
             </li>
           ))}
-          <li>
-            <a href={menu.onDemand.all.href} className={cx(p.display, s.all)}>
-              <span className={s.allTitle}>{menu.onDemand.all.label}</span>
-              <ArrowRight size={32} weight="bold" aria-hidden="true" />
-            </a>
-          </li>
         </ul>
       </Section>
     </PageShell>
