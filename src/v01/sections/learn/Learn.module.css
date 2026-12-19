@@ -27,8 +27,8 @@
 }
 
 .lede {
-  max-width: 38.75rem;
-  color: var(--surface-fg2);
+  max-width: 30rem;
+  color: var(--surface-fg);
   font-size: var(--text-body-lg);
   line-height: var(--leading-quote);
   text-wrap: pretty;
@@ -86,7 +86,7 @@
   gap: 2px;
   width: 112px;
   height: 120px;
-  background: var(--bcc-cobalt);
+  background: var(--surface-fg);
   color: var(--bcc-white);
   line-height: 1;
 }
@@ -227,5 +227,117 @@
 
   .grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Hero reel: the real series and the next live session glide past, slowly. Decorative (aria-hidden),
+   fixed height so nothing shifts, and still when the visitor asks for less motion. */
+.reel {
+  --chip-h: 7.5rem;
+  --chip-gap: var(--space-4);
+  margin-top: var(--space-7);
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: reel-glide 80s linear infinite;
+}
+
+.set {
+  display: flex;
+  flex: none;
+  gap: var(--chip-gap);
+  padding-right: var(--chip-gap);
+  margin: 0;
+  list-style: none;
+}
+
+.chip {
+  position: relative;
+  flex: none;
+  height: var(--chip-h);
+  aspect-ratio: 4 / 3;
+  border: var(--rule) solid var(--bcc-white);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+}
+
+.chipImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.play {
+  position: absolute;
+  bottom: var(--space-2);
+  left: var(--space-2);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding-left: 2px;
+  border-radius: 50%;
+  background: var(--bcc-lemon);
+  color: #000;
+}
+
+.seat {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  aspect-ratio: auto;
+  width: calc(var(--chip-h) * 2.1);
+  padding: var(--space-3);
+  background: var(--bcc-lemon);
+  color: #000;
+}
+
+.seatDate {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  line-height: 1;
+}
+
+.seatMonth {
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+}
+
+.seatDay {
+  font-size: 2.25rem;
+}
+
+.seatTitle {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 1.125rem;
+  line-height: 1;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+@keyframes reel-glide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (min-width: 900px) {
+  .reel {
+    --chip-h: 10rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
   }
 }
