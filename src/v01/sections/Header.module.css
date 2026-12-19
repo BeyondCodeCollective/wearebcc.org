@@ -19,7 +19,8 @@
   right: 0;
   left: 0;
   z-index: 60;
-  display: flex;
+  /* Phones have no yellow bar: Donate and the language switch live in the Menu and the footer. */
+  display: none;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
@@ -327,6 +328,7 @@
 }
 @media (min-width: 1120px) {
   .utility {
+    display: flex;
     justify-content: center;
     gap: var(--space-4);
   }

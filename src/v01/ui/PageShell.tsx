@@ -24,7 +24,7 @@ export function PageShell({ header, footer, children, className }: Props) {
     <div id="top" className={cx("v01", s.page, className)} data-surface="paper">
       <Header content={header} />
       <main>{children}</main>
-      <Footer content={footer} />
+      <Footer content={footer} donate={header.donate} languages={header.languages} />
     </div>
   );
 }

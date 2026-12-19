@@ -1,14 +1,21 @@
 import Image from "next/image";
-import type { FooterContent } from "../content/types";
+import type { FooterContent, HeaderContent } from "../content/types";
 import { cx } from "../lib/cx";
 import p from "../ui/primitives.module.css";
 import { Section } from "../ui/Section";
+import { otherLabel, otherName } from "./Header";
 import s from "./Footer.module.css";
 
-type Props = { content: FooterContent };
+type Props = {
+  content: FooterContent;
+  /** The header's Donate link and languages, so the footer always carries both (phones have no yellow bar). */
+  donate?: HeaderContent["donate"];
+  languages?: HeaderContent["languages"];
+};
 
 /** Site footer for v0.1 pages: brand line, link columns, how to reach us, legal bar. */
-export function Footer({ content }: Props) {
+export function Footer({ content, donate, languages }: Props) {
+  const hasDonate = donate && content.columns.some((column) => column.links.some((link) => link.href === donate.href));
   return (
     <Section as="footer" pad="none">
       <div className={s.inner}>
@@ -64,6 +71,44 @@ export function Footer({ content }: Props) {
             </p>
           </address>
         </div>
+
+        {((donate && !hasDonate) || (languages && languages.length > 1)) && (
+          <div className={cx(p.mono, s.utility)}>
+            {donate && !hasDonate && (
+              <a href={donate.href} className={s.utilityLink}>
+                {donate.label}
+              </a>
+            )}
+            {languages && languages.length > 1 && (
+              <div className={s.languages}>
+                {languages.map((language, index) => (
+                  <span key={language.code} className={s.languageItem}>
+                    {index > 0 && (
+                      <span aria-hidden="true" className={s.languageDivider}>
+                        |
+                      </span>
+                    )}
+                    {language.current ? (
+                      <span lang={language.lang} aria-current="true" className={s.languageCurrent}>
+                        {otherName(language.lang)}
+                      </span>
+                    ) : (
+                      <a
+                        href={language.href}
+                        lang={language.lang}
+                        hrefLang={language.lang}
+                        aria-label={otherLabel(language.lang)}
+                        className={s.utilityLink}
+                      >
+                        {otherName(language.lang)}
+                      </a>
+                    )}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
 
         <div className={cx(p.mono, s.legal)}>
           {content.legal.map((line) => (
