@@ -27,6 +27,8 @@ export type LearnSession = {
   blurb: string;
   href: string;
   cta: string;
+  /** The session's cover photo from the feed, or a Beyond Code room when it has none. */
+  image: string;
 };
 
 const FORMAT = { en: { virtual: "Online", person: "In person" }, es: { virtual: "En línea", person: "En persona" } } as const;
@@ -45,5 +47,6 @@ export function toLearnSession(session: SessionEvent, lang: "en" | "es"): LearnS
     blurb: session.description,
     href: session.signup.href,
     cta: session.signup.label,
+    image: session.image?.src ?? "/images/community/community-02.jpg",
   };
 }

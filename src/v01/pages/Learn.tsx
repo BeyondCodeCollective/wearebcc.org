@@ -14,6 +14,7 @@ export type LearnPageContent = {
   eyebrow: string;
   headline: string;
   lede: string;
+  why: { lead: string; body: string }[];
   menu: LearnMenu;
   liveHeadline: string;
   onDemandHeadline: string;
@@ -30,7 +31,6 @@ type Props = { content: LearnPageContent; sessions: LearnSession[] };
  */
 export function LearnPage({ content, sessions }: Props) {
   const { menu } = content;
-  const session = sessions[0];
   return (
     <PageShell header={content.header} footer={content.footer}>
       <Section id="top" surface="cobalt" pad="lg">
@@ -38,26 +38,11 @@ export function LearnPage({ content, sessions }: Props) {
           <h1 className={cx(p.display, s.headline)}>{content.headline}</h1>
           <p className={s.lede}>{content.lede}</p>
         </div>
-        <ul className={s.row} style={{ "--n": menu.onDemand.series.length + (session ? 1 : 0) } as React.CSSProperties}>
-          {session && (
-            <li className={s.cell} style={{ "--i": 0 } as React.CSSProperties}>
-              <a href={session.href} className={cx(s.chip, s.seat)}>
-                <span className={cx(p.display, s.seatDate)}>
-                  <span className={s.seatMonth}>{session.day.value.replace(/\d+/, "").trim()}</span>
-                  <span className={s.seatDay}>{session.day.value.replace(/\D/g, "")}</span>
-                </span>
-                <span className={cx(p.display, s.seatTitle)}>{session.title}</span>
-              </a>
-            </li>
-          )}
-          {menu.onDemand.series.map((item, i) => (
-            <li key={item.slug} className={s.cell} style={{ "--i": i + 1 } as React.CSSProperties}>
-              <a href={item.href} className={s.chip} aria-label={item.title}>
-                <Image src={item.thumb} alt="" width={320} height={240} unoptimized className={s.chipImg} />
-                <span className={s.play} aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="14" height="14" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
-                </span>
-              </a>
+        <ul className={s.why}>
+          {content.why.map((item) => (
+            <li key={item.lead} className={s.whyItem}>
+              <span className={cx(p.display, s.whyLead)}>{item.lead}</span>
+              <span className={s.whyBody}>{item.body}</span>
             </li>
           ))}
         </ul>
@@ -70,6 +55,7 @@ export function LearnPage({ content, sessions }: Props) {
         </div>
         {sessions.map((session) => (
           <div key={session.id} className={s.card}>
+            <Image src={session.image} alt="" width={640} height={480} unoptimized className={s.photo} />
             <span className={cx(p.display, s.date)}>
               <span className={s.month}>{session.day.value.replace(/\d+/, "").trim()}</span>
               <span className={s.dayNum}>{session.day.value.replace(/\D/g, "")}</span>

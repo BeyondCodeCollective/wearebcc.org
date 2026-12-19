@@ -8,6 +8,11 @@ export const learnPage = {
   eyebrow: "Open to everyone",
   headline: "Take a seat, or press play.",
   lede: "Sit in with a teacher, or work through a series at your own speed. Either way, there is a person to talk to.",
+  why: [
+    { lead: "Free.", body: "Every seat is free, in the room or on video." },
+    { lead: "No prerequisite.", body: "Start where you are. Live sessions have a teacher in the room." },
+    { lead: "A real next step.", body: "Build an app, make a game, or work toward a CompTIA certification." },
+  ],
   menu: learnMenu,
   liveHeadline: "Live",
   onDemandHeadline: "On demand",
