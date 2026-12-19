@@ -67,6 +67,7 @@ import type {
   TeachContent,
 } from "./codeAlong.types";
 import type { DonatePageContent } from "./donate.types";
+import type { ProgramWaitlistContent } from "./types";
 import type {
   BeyondReadyHeroContent,
   BeyondReadyJoinContent,
@@ -161,6 +162,7 @@ export type SectionBlock =
   | Section<"beyondReadyWhy", BeyondReadyWhyContent>
   | Section<"beyondReadyFaq", FaqContent>
   | Section<"beyondReadyJoin", BeyondReadyJoinContent>
+  | Section<"programWaitlist", ProgramWaitlistContent>
   | Section<"impactReportFrame", ImpactReportContent["report"]>
   | Section<"impactHero", ImpactHeroContent>
   | Section<"impactNetwork", NetworkContent>

@@ -255,6 +255,20 @@ export type SignupWaitlist = {
   industry: { label: string; placeholder: string };
 };
 
+/**
+ * The waitlist form on a program page, under a heading that names the program. The form is the same
+ * SignupContent the Sign up page uses, so the fields, handler and endpoint do not change.
+ */
+export type ProgramWaitlistContent = {
+  headline: string;
+  lede: string;
+  /** Starts, length, cost: one compact line under the lede. */
+  facts: EventFact[];
+  /** The line that opens the optional fields under the email. */
+  moreLabel: string;
+  form: SignupContent;
+};
+
 export type SignupContent = {
   ariaLabel: string;
   headline: string;
@@ -262,6 +276,8 @@ export type SignupContent = {
   context?: SignupContext;
   /** Set for a waitlist: there is no list to choose from, and the form asks for an industry. */
   waitlist?: SignupWaitlist;
+  /** A program with one thing to ask for and no industry question: the choice is sent without a list to pick from. */
+  fixedChoice?: string;
   /** The words between the fields: "Hi, I’m ___ and I want to ___ in ___. Write to me in ___ at ___." */
   words: { intro: string; want: string; place: string; cityEnd: string; write: string; at: string; end: string };
   fields: {

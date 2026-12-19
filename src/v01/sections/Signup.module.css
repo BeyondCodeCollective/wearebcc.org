@@ -225,3 +225,36 @@
     pointer-events: none;
   }
 }
+
+/* Email first: the one required field and the button on one line, the rest tucked under it. */
+.emailRow {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.emailRow .field {
+  flex: 1;
+}
+
+@media (min-width: 640px) {
+  .emailRow {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+}
+
+.more {
+  border-top: var(--rule) solid var(--fg1);
+  padding-top: var(--space-3);
+}
+
+.moreSummary {
+  cursor: pointer;
+  font-size: var(--text-body);
+  font-weight: 700;
+  padding-block: var(--space-2);
+}
+
+.more[open] .moreSummary {
+  margin-bottom: var(--space-4);
+}

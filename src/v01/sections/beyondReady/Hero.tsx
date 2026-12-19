@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import type { BeyondReadyHeroContent } from "../../content/beyondReady.types";
 import { cx } from "../../lib/cx";
-import { Photo } from "../../ui/Photo";
+import { VideoSlot } from "../../ui/VideoSlot";
 import p from "../../ui/primitives.module.css";
 import { Section } from "../../ui/Section";
 import g from "./grid.module.css";
@@ -67,7 +67,14 @@ export function Hero({ content, id }: Props) {
               <ArrowDown size={16} aria-hidden="true" />
             </a>
           </div>
-          <Photo image={content.image} sizes="(min-width: 900px) 58vw, 100vw" priority className={s.photo} />
+          <VideoSlot
+            poster={content.image}
+            src={content.video?.src}
+            soonLabel={content.video?.label}
+            sizes="(min-width: 900px) 58vw, 100vw"
+            priority
+            className={s.photo}
+          />
         </div>
       </div>
     </Section>

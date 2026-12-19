@@ -1,0 +1,66 @@
+/* Clears the sticky header when a link scrolls here. */
+.section {
+  scroll-margin-top: var(--space-8);
+}
+
+.inner {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.headline {
+  margin: 0;
+  font-size: var(--text-display-sm);
+  line-height: var(--leading-display);
+  text-wrap: balance;
+}
+
+.lede {
+  margin: 0;
+  max-width: 34ch;
+  font-size: var(--text-body-lg);
+  line-height: var(--leading-body-lg);
+  text-wrap: pretty;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, auto));
+  justify-content: start;
+  gap: var(--space-1) var(--space-6);
+  margin: 0;
+  font-size: var(--text-mono-sm);
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+}
+
+.fact dt {
+  opacity: 0.7;
+}
+
+.fact dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.form {
+  min-width: 0;
+}
+
+@media (min-width: 900px) {
+  .inner {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--space-9);
+    align-items: start;
+  }
+}

@@ -1,5 +1,5 @@
 import type { BeyondReadyPageContent } from "./beyondReady.types";
-import { routes, signupFor, siteFooter, siteHeader } from "./site";
+import { routes, siteFooter, siteHeader } from "./site";
 
 /**
  * BeyondReady, v0.1. Every word and link on the page lives here.
@@ -31,7 +31,7 @@ export const beyondReady: BeyondReadyPageContent = {
     },
     claim: { before: "Learn to work with AI in ", highlight: "the job you already have." },
     lede: "Eight free weeks, supported by our partners and funders. You bring a real task from your work. You leave having built one thing that makes it better, and knowing how to judge what AI hands you.",
-    primary: { label: "Join the waitlist", href: signupFor("beyond-ready") },
+    primary: { label: "Join the waitlist", href: "#waitlist" },
     secondary: { label: "Try it on your role", href: "#roles" },
     // NOT IN DESIGN: employers found their route only at the foot of the page (run 6, 2026-11-27).
     groups: { label: "Bringing it to a team, region or school?", href: "#bring" },
@@ -40,6 +40,8 @@ export const beyondReady: BeyondReadyPageContent = {
       alt: "Two women seated at a small table, looking at a laptop together",
       position: "center 25%",
     },
+    // Set `src` to a video URL when the film is ready. The photo above becomes its poster.
+    video: { label: "Video coming soon" },
   },
 
   roles: {
@@ -167,7 +169,7 @@ export const beyondReady: BeyondReadyPageContent = {
     body: ["Join the waitlist in under one minute.", "We email you when enrollment opens."],
     aside: {
       lines: ["First cohort.", "Free seats."],
-      cta: { label: "Join the waitlist", href: signupFor("beyond-ready") },
+      cta: { label: "Join the waitlist", href: "#waitlist" },
     },
     bring: {
       headline: "BRING FIELD READY TO YOUR PEOPLE.",

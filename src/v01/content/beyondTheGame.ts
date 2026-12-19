@@ -1,5 +1,5 @@
 import type { BeyondTheGamePageContent } from "./beyondTheGame.types";
-import { articleRoute, routes, signupFor, siteFooter, siteHeader } from "./site";
+import { articleRoute, routes, siteFooter, siteHeader } from "./site";
 
 /**
  * BeyondTheGame, v0.1. Every word and link on the page lives here.
@@ -248,7 +248,7 @@ export const beyondTheGame: BeyondTheGamePageContent = {
       title: "Labs start Q1 2027",
       // No exact dates until the team confirms them.
       meta: "Free · Part-time",
-      cta: { label: "Save my spot", href: signupFor("beyond-the-game") },
+      cta: { label: "Save my spot", href: "#waitlist" },
     },
     sponsor: {
       // strong is the headline, rest is the line under it.
