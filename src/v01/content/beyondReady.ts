@@ -1,10 +1,42 @@
-import type { BeyondReadyPageContent } from "./beyondReady.types";
+import type { BeyondReadyFacilitatorContent, BeyondReadyPageContent, BeyondReadyProofContent } from "./beyondReady.types";
+import { home } from "./home";
 import { routes, siteFooter, siteHeader } from "./site";
 
 /**
  * BeyondReady, v0.1. Every word and link on the page lives here.
  * Copy is taken exactly from docs/design/v0-1/S-BeyondReady-nflv.dc.html.
  */
+/**
+ * Proof strip under the hero. Field Ready has no graduates yet, so this is evidence from other Beyond
+ * Code programs and says so. The words and the 510+ figure are Home's, never reworded here.
+ */
+export function fieldReadyProof(): BeyondReadyProofContent {
+  const { stats, quote } = home.impact;
+  const learners = stats.find((stat) => stat.value === "510+") ?? stats[0];
+  return {
+    label: "[From other Beyond Code programs]",
+    note: "Field Ready is new, so these come from learners in our other programs, not from Field Ready.",
+    stat: { value: learners.value, text: "learners served across Beyond Code programs in our first eight months." },
+    quotes: [quote, ...(quote.more ?? [])].map((item) => ({ text: item.text, attribution: item.attribution })),
+  };
+}
+
+/** Confirmed by Fonz, 2026-12-20. No photo yet: set `photo` when there is one. */
+export const fieldReadyFacilitator: BeyondReadyFacilitatorContent = {
+  label: "[Your facilitator]",
+  name: "Jahiarra Mitchell",
+  title: "Instructor",
+  line: "Instructor for Beyond Code Collective’s AI Fundamentals cohort at Georgia Tech ATDC and our Catalyst Labs.",
+};
+
+/** FAQ answers that the repo already states. More wait on Fonz (laptop, missed sessions, language, age). */
+export const fieldReadyExtraFaq = [
+  {
+    question: "What happens after week eight?",
+    answer: "You join the Beyond community of graduates who keep building together.",
+  },
+];
+
 export const beyondReady: BeyondReadyPageContent = {
   header: siteHeader({ current: "Programs", spanishHref: "/es/field-ready" }),
   footer: siteFooter(),
@@ -40,9 +72,11 @@ export const beyondReady: BeyondReadyPageContent = {
       alt: "Two women seated at a small table, looking at a laptop together",
       position: "center 25%",
     },
-    // Set `src` to a video URL when the film is ready. The photo above becomes its poster.
-    video: { label: "Video coming soon" },
+    // Set `video: { src }` to a video URL when the film is ready. The photo above becomes its poster.
   },
+
+  proof: fieldReadyProof(),
+  facilitator: fieldReadyFacilitator,
 
   roles: {
     headline: ["Bring your", "own field."],
@@ -161,6 +195,7 @@ export const beyondReady: BeyondReadyPageContent = {
         question: "Do I get a certificate?",
         answer: "Yes. Finish the eight weeks and you earn a Field Ready certificate of completion.",
       },
+      ...fieldReadyExtraFaq,
     ],
   },
 

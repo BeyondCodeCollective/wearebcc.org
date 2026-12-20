@@ -1,0 +1,43 @@
+.section {
+  display: grid;
+  gap: 24px;
+  padding-block: var(--section-pad-sm, 40px);
+  border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 40rem;
+}
+
+.label,
+.role,
+.line,
+.name {
+  margin: 0;
+}
+
+.name {
+  font-size: var(--text-statement);
+  line-height: 0.95;
+}
+
+.line {
+  font-size: var(--text-19, 1.1875rem);
+  line-height: 1.45;
+}
+
+.photo {
+  width: min(60vw, 20rem);
+  aspect-ratio: 4 / 5;
+}
+
+@media (min-width: 900px) {
+  .withPhoto {
+    grid-template-columns: 20rem minmax(0, 1fr);
+    align-items: center;
+    gap: 48px;
+  }
+}

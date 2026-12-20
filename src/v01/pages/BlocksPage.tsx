@@ -80,6 +80,8 @@ import { Hero as BeyondReadyHero } from "../sections/beyondReady/Hero";
 import { ProgramWaitlist } from "../sections/ProgramWaitlist";
 import { Join as BeyondReadyJoin } from "../sections/beyondReady/Join";
 import { RolePicker } from "../sections/beyondReady/RolePicker";
+import { Facilitator as BeyondReadyFacilitator } from "../sections/beyondReady/Facilitator";
+import { Proof as BeyondReadyProof } from "../sections/beyondReady/Proof";
 import { Skills as BeyondReadySkills } from "../sections/beyondReady/Skills";
 import { Week as BeyondReadyWeek } from "../sections/beyondReady/Week";
 import { Why as BeyondReadyWhy } from "../sections/beyondReady/Why";
@@ -224,6 +226,10 @@ function Section({ block }: { block: SectionBlock }) {
       return <Questions content={block.content} />;
     case "beyondReadyHero":
       return <BeyondReadyHero id={block.id} content={block.content} />;
+    case "beyondReadyProof":
+      return <BeyondReadyProof id={block.id} content={block.content} />;
+    case "beyondReadyFacilitator":
+      return <BeyondReadyFacilitator id={block.id} content={block.content} />;
     case "beyondReadyRoles":
       return <RolePicker id={block.id} content={block.content} />;
     case "beyondReadySkills":
