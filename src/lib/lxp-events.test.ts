@@ -89,7 +89,7 @@ it("learnHost falls back to bccacademy.io and honours the per-brand env", () => 
   assert.equal(learnHost("bgc"), "https://learn.wearebgc.org");
   assert.equal(learnHost("bcc"), "https://learn.wearebcc.org");
   assert.equal(signInUrl("bgc"), "https://learn.wearebgc.org/login");
-  assert.equal(signUpUrl("bcc"), "https://learn.wearebcc.org/signup?next=/library");
+  assert.equal(signUpUrl("bcc"), "https://learn.wearebcc.org/signup");
   assert.equal(learnEventsUrl("bgc"), "https://learn.wearebgc.org/events");
   process.env.LEARN_HOST_BCC = prev.bcc ?? "";
   process.env.LEARN_HOST_BGC = prev.bgc ?? "";
