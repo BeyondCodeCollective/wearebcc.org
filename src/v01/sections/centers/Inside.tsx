@@ -33,7 +33,10 @@ export function Inside({ content }: Props) {
               src={strip.image.src}
               alt={strip.image.alt}
               fill
-              sizes="(min-width: 900px) 25vw, 78vw"
+              // object-fit: cover crops a tall card out of a wide photo, so the file is drawn much wider
+              // than the card. Ask for that width or the browser upscales a small copy and it goes soft.
+              sizes="(min-width: 900px) 50vw, 100vw"
+              quality={90}
               className={s.image}
               style={{
                 objectPosition: strip.image.position,

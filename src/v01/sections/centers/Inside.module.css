@@ -60,11 +60,16 @@
   object-fit: cover;
 }
 
-/* The design fades the photo to black toward the caption. A flat wash stands in for it. */
+/* The design fades the photo to black toward the caption. The top stays clear so the photo keeps its colour. */
 .shade {
   position: absolute;
   inset: 0;
-  background: color-mix(in srgb, var(--bcc-true-black) 38%, transparent);
+  background: linear-gradient(
+    to bottom,
+    transparent 40%,
+    color-mix(in srgb, var(--bcc-true-black) 45%, transparent) 70%,
+    color-mix(in srgb, var(--bcc-true-black) 72%, transparent) 100%
+  );
 }
 
 .caption {
