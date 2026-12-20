@@ -1,6 +1,6 @@
 .headline {
   max-width: 24ch;
-  font-size: var(--text-h2, clamp(32px, 5vw, 56px));
+  font-size: var(--text-h2, clamp(1.75rem, 3.75vw, 2.625rem));
   line-height: 0.95;
   text-wrap: balance;
 }
@@ -21,7 +21,7 @@
 
 .value {
   color: var(--surface-highlight, inherit);
-  font-size: clamp(48px, 9vw, 96px);
+  font-size: clamp(2.04rem, 6.12vw, 4.08rem);
   line-height: 0.9;
 }
 

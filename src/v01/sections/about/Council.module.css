@@ -21,7 +21,7 @@
 }
 
 .member {
-  font-size: clamp(2.25rem, 3.6vw, 3.375rem);
+  font-size: clamp(1.845rem, 2.95vw, 2.767rem);
   line-height: 1.12;
   text-wrap: wrap;
 }

@@ -14,7 +14,7 @@
 }
 
 .value {
-  font-size: clamp(5rem, 14vw, 13.75rem);
+  font-size: clamp(3.4rem, 9.52vw, 9.35rem);
   line-height: 0.8;
   letter-spacing: var(--tracking-display);
 }

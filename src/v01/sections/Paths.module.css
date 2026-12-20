@@ -57,7 +57,7 @@
 }
 
 .title {
-  font-size: clamp(2.5rem, 3.4vw, 4rem);
+  font-size: clamp(1.875rem, 2.55vw, 3rem);
   line-height: var(--leading-poster);
   overflow-wrap: anywhere;
 }

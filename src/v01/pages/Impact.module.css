@@ -3,9 +3,9 @@
  * drawing, where 1cqw is 1% of the drawing's width, so type scales with its circles.
  */
 .page {
-  --impact-h1: clamp(4rem, 10vw, 9.75rem);
-  --impact-story: clamp(3rem, 5.4vw, 5.25rem);
-  --impact-quote: clamp(2.75rem, 5.4vw, 5.5rem);
+  --impact-h1: clamp(2.72rem, 6.8vw, 6.63rem);
+  --impact-story: clamp(2.04rem, 3.67vw, 3.57rem);
+  --impact-quote: clamp(1.87rem, 3.67vw, 3.74rem);
 
   --net-hub-value: clamp(2.5rem, 5.43cqw, 4.75rem);
   --net-hub-label: clamp(1rem, 2.14cqw, 1.875rem);

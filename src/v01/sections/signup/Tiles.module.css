@@ -27,7 +27,7 @@
 }
 
 .headline {
-  font-size: clamp(3.5rem, 6vw, 6rem);
+  font-size: clamp(2.38rem, 4.08vw, 4.08rem);
   line-height: 0.86;
 }
 

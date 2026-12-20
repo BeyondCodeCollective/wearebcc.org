@@ -12,7 +12,7 @@
 }
 
 .headline {
-  font-size: clamp(48px, 6.4vw, 96px);
+  font-size: clamp(2.04rem, 4.35vw, 4.08rem);
   line-height: 0.9;
   letter-spacing: -0.02em;
 }

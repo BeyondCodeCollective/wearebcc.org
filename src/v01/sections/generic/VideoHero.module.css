@@ -43,7 +43,7 @@
 
 .headline {
   max-width: 14ch;
-  font-size: clamp(48px, 8vw, 120px);
+  font-size: clamp(2.04rem, 5.44vw, 5.1rem);
   line-height: 0.9;
   text-wrap: balance;
 }

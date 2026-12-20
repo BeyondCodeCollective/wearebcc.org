@@ -11,7 +11,7 @@
 }
 
 .cover {
-  --cover-title: clamp(2.75rem, 12vw, 4rem);
+  --cover-title: clamp(2.062rem, 9vw, 3rem);
 
   display: flex;
   flex: 0 1 23.75rem;
