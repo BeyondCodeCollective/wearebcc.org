@@ -45,9 +45,15 @@ export const learnMenu: LearnMenu = {
 
 /**
  * Hidden until the leadership demo (CEO and Executive Director). Set to true to show the Learn item in the header and
- * the phone menu again. Only the header item is affected: footer links, redirects and other learn site links stay.
+ * the phone menu again. Only the header item is affected: redirects and other learn site links stay.
  */
 export const SHOW_LEARN_IN_HEADER = false;
+
+/**
+ * Hidden until the leadership demo (CEO and Executive Director). Set to true to show the Learn link in the site footer
+ * again (hand-built and CMS footers, English and Spanish). Redirects and event register buttons are not affected.
+ */
+export const SHOW_LEARN_IN_FOOTER = false;
 
 const isEventsLink = (href: string) => /^\/(?:(?:en|es)\/)?(?:events|learn)\/?$/.test(href);
 
