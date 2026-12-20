@@ -22,8 +22,8 @@ export const routes = {
   homePrograms: "/en#programs", // S-Home, programs section
   /** The six month report inside the site frame. Kept under /en so the visitor never leaves the English site. */
   impactReport: "/en/impact-report",
-  /** One events page: the learn site. The /en/events and /es/events routes redirect there (next.config.ts). */
-  events: learnHost("bcc"),
+  /** One events page: the Live section of the learn site. The /en/events and /es/events routes redirect there (next.config.ts). */
+  events: `${learnHost("bcc")}/#live`,
   /** Learn: live sessions and on-demand series, all on the learn site. Replaces Events in the nav. */
   learn: learnHost("bcc"),
   signup: "/en/sign-up", // S-Signup

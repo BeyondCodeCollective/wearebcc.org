@@ -79,13 +79,13 @@ const nextConfig: NextConfig = {
       // One Learn address for BCC: learn.wearebcc.org. Events and Learn both land there. wearebgc.org has its own hop to its calendar in src/middleware.ts.
       {
         source: "/:locale(en|es)/events",
-        destination: LEARN_BCC,
+        destination: `${LEARN_BCC}/#live`,
         permanent: true,
         missing: BGC_HOST,
       },
       {
         source: "/events",
-        destination: LEARN_BCC,
+        destination: `${LEARN_BCC}/#live`,
         permanent: true,
         missing: BGC_HOST,
       },
