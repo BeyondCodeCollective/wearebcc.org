@@ -98,7 +98,7 @@ import type {
   CityMapBlock,
 } from "@/payload-types";
 import { LOCALES, THIS_SITE, type Locale, type Site } from "@/payload/sites";
-import { fetchLxpEvents, isSiteEventsPath, learnEventsUrl, learnHref, signInUrl, signUpUrl, type LxpEvent } from "@/lib/lxp-events";
+import { fetchLxpEvents, isSiteEventsPath, learnEventsUrl, learnHost, learnHref, signInUrl, signUpUrl, type LxpEvent } from "@/lib/lxp-events";
 import type { CatalystPageContent, TeamPageContent } from "@/lib/legacy-content";
 import { codeAlong } from "../content/codeAlong";
 import type {
@@ -1715,23 +1715,17 @@ export function toLearnFooter(footer: FooterContent, site: Site): FooterContent 
   if (site !== "bcc") {
     return { ...footer, columns: footer.columns.map((column) => ({ ...column, links: column.links.map((item) => ({ ...item, href: learnHref(item.href, site) })) })) };
   }
-  // bcc only: the footer's Events link says Learn and goes to the Learn page, and one Events link follows it, to Learn's Live section.
+  // bcc only: the footer's Events link says Learn and goes to the learn site, the one Learn address.
   const eventsHref = learnEventsUrl(site);
-  const isLearn = (href: string) => /^\/(?:(?:en|es)\/)?learn\/?$/.test(href);
   const rename = (item: LinkRef): LinkRef =>
-    isSiteEventsPath(item.href) ? { ...item, label: item.href.startsWith("/es") ? "Aprende" : "Learn", href: item.href.replace(/events\/?$/, "learn") } : item;
+    isSiteEventsPath(item.href) || /^\/(?:(?:en|es)\/)?learn\/?$/.test(item.href) ? { ...item, label: item.href.startsWith("/es") ? "Aprende" : "Learn", href: learnHost(site) } : item;
   return {
     ...footer,
     columns: footer.columns.map((column) => ({
       ...column,
       links: column.links
         .filter((item) => item.href !== eventsHref)
-        .flatMap((item) => {
-          const learn = rename(item);
-          if (!isLearn(learn.href)) return [learn];
-          const es = learn.href.startsWith("/es");
-          return [learn, { label: es ? "Eventos" : "Events", href: `/${es ? "es" : "en"}/learn#live` }];
-        }),
+        .map(rename),
     })),
   };
 }
