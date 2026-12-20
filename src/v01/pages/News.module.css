@@ -1,9 +1,9 @@
 /* Fluid display size only this page uses: the featured post's headline. */
 .page {
-  --news-feature: clamp(4rem, 9vw, 9rem);
+  --news-feature: clamp(2.72rem, 6.12vw, 6.12rem);
 }
 
 /* The bgc news page: its headlines are whole sentences, so the featured one is set smaller. */
 .pageBgc {
-  --news-feature: clamp(2.5rem, 5.2vw, 5.25rem);
+  --news-feature: clamp(1.75rem, 3.54vw, 3.57rem);
 }

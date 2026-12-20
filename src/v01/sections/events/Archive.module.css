@@ -3,7 +3,7 @@
 }
 
 .headline {
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-size: clamp(1.875rem, 3.75vw, 3.375rem);
 }
 
 .list {

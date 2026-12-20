@@ -25,7 +25,7 @@
 }
 
 .quote {
-  font-size: clamp(2rem, 4.8vw, 4.5rem);
+  font-size: clamp(1.75rem, 3.6vw, 3.375rem);
   line-height: 1;
   text-transform: none;
 }

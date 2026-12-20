@@ -3,6 +3,6 @@
  * so each is declared once here, in rem.
  */
 .page {
-  --btg-title: clamp(4.5rem, 10.5vw, 10.5rem);
-  --btg-chapter: clamp(3.75rem, 8vw, 7.5rem);
+  --btg-title: clamp(3.06rem, 7.14vw, 7.14rem);
+  --btg-chapter: clamp(2.55rem, 5.44vw, 5.1rem);
 }

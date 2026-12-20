@@ -20,7 +20,7 @@
 
 .title {
   margin: 0;
-  font-size: clamp(2.75rem, 8vw, 5.5rem);
+  font-size: clamp(1.87rem, 5.44vw, 3.74rem);
   overflow-wrap: anywhere;
 }
 

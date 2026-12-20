@@ -1,7 +1,7 @@
 /* Fluid display sizes the shared hero and closing line read, declared once. */
 .page {
-  --partner-h1: clamp(4rem, 10vw, 9.75rem);
-  --centers-bring: clamp(2.5rem, 4vw, 3.5rem);
+  --partner-h1: clamp(2.72rem, 6.8vw, 6.63rem);
+  --centers-bring: clamp(1.875rem, 3vw, 2.625rem);
 }
 
 .band {
