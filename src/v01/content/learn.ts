@@ -38,7 +38,6 @@ export const learnMenu: LearnMenu = {
   onDemand: {
     label: "On demand",
     blurb: "Free video series you can start tonight. Make a free account and pick up where you left off on any device.",
-    join: { label: "Sign up free to watch", href: `${learnHost("bcc")}/signup?next=/library` },
     stuck: { label: "Stuck? Bring it to a live session. We run them for free.", href: "#live" },
     series: learnSeries,
   },

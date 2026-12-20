@@ -69,7 +69,7 @@ export type LearnSeries = {
 /** The Learn menu: its copy and links are fixed here, its live sessions are read when the page renders. */
 export type LearnMenu = {
   live: { label: string; blurb: string; empty: string; centers: LinkRef };
-  onDemand: { label: string; blurb: string; join: LinkRef; stuck: LinkRef; series: LearnSeries[] };
+  onDemand: { label: string; blurb: string; stuck: LinkRef; series: LearnSeries[] };
 };
 
 export type LanguageLink = {
