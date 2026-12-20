@@ -1,5 +1,5 @@
 import { learnHost, signInUrl, signUpUrl } from "@/lib/lxp-events";
-import { withLearnMenu } from "./learn";
+import { SHOW_LEARN_IN_FOOTER, withLearnMenu } from "./learn";
 import type { FooterContent, HeaderContent, LinkRef } from "./types";
 
 /**
@@ -150,7 +150,7 @@ export function siteFooter(opts: FooterOptions = {}): FooterContent {
         title: "Explore",
         links: [
           { label: "Programs", href: routes.homePrograms },
-          { label: "Learn", href: routes.learn },
+          ...(SHOW_LEARN_IN_FOOTER ? [{ label: "Learn", href: routes.learn }] : []),
           { label: "Impact report", href: routes.impactReport },
           { label: "News", href: routes.news },
         ],

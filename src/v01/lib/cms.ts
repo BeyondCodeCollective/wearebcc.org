@@ -186,7 +186,7 @@ import type { SignupPageContent } from "../content/signup.types";
 import type { SimplePageContent } from "../content/simple.types";
 import { dayLabel } from "./time";
 import { siteFooter, siteHeader } from "../content/site";
-import { withLearnMenu } from "../content/learn";
+import { SHOW_LEARN_IN_FOOTER, withLearnMenu } from "../content/learn";
 import type {
   AboutContent,
   EventTag,
@@ -1717,6 +1717,7 @@ export function toLearnFooter(footer: FooterContent, site: Site): FooterContent 
   }
   // bcc only: the footer's Events link says Learn and goes to the learn site, the one Learn address.
   const eventsHref = learnEventsUrl(site);
+  const isLearn = (item: LinkRef) => item.href === learnHost(site);
   const rename = (item: LinkRef): LinkRef =>
     isSiteEventsPath(item.href) || /^\/(?:(?:en|es)\/)?learn\/?$/.test(item.href) ? { ...item, label: item.href.startsWith("/es") ? "Aprende" : "Learn", href: learnHost(site) } : item;
   return {
@@ -1725,7 +1726,9 @@ export function toLearnFooter(footer: FooterContent, site: Site): FooterContent 
       ...column,
       links: column.links
         .filter((item) => item.href !== eventsHref)
-        .map(rename),
+        .map(rename)
+        // Hidden until the leadership demo: drop the Learn link, whichever way it got here.
+        .filter((item) => SHOW_LEARN_IN_FOOTER || !isLearn(item)),
     })),
   };
 }
