@@ -5,6 +5,8 @@ import createNextIntlPlugin from "next-intl/plugin";
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 /** wearebgc.org has its own /programs and /the-forge pages, so the bcc redirects for those skip its host. */
+/** The one Learn address for bcc. */
+const LEARN_BCC = "https://learn.wearebcc.org";
 const BGC_HOST = [{ type: "host" as const, value: "(www\\.)?wearebgc\\.org|bgc\\.localhost.*" }];
 
 const nextConfig: NextConfig = {
@@ -74,16 +76,28 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      // One events page for BCC: the Live section of Learn. wearebgc.org has its own hop to its calendar in src/middleware.ts.
+      // One Learn address for BCC: learn.wearebcc.org. Events and Learn both land there. wearebgc.org has its own hop to its calendar in src/middleware.ts.
       {
         source: "/:locale(en|es)/events",
-        destination: "/:locale/learn#live",
+        destination: LEARN_BCC,
         permanent: true,
         missing: BGC_HOST,
       },
       {
         source: "/events",
-        destination: "/en/learn#live",
+        destination: LEARN_BCC,
+        permanent: true,
+        missing: BGC_HOST,
+      },
+      {
+        source: "/:locale(en|es)/learn",
+        destination: LEARN_BCC,
+        permanent: true,
+        missing: BGC_HOST,
+      },
+      {
+        source: "/learn",
+        destination: LEARN_BCC,
         permanent: true,
         missing: BGC_HOST,
       },

@@ -57,7 +57,7 @@ export function withLearnMenu(header: HeaderContent): HeaderContent {
     .filter((item) => item.href !== eventsHref)
     .flatMap((item) => {
       if (!isEventsLink(item.href)) return [item];
-      const english = { ...item, label: "Learn", href: "/en/learn", children: undefined };
+      const english = { ...item, label: "Learn", href: learnHost("bcc"), children: undefined };
       const learn = spanish ? localize({ nav: [english] }, "es").nav[0] : english;
       // Learn is the only events page, so the header has no Events item of its own.
       return [learn];
