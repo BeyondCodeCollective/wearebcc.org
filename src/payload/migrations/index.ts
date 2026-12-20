@@ -34,6 +34,7 @@ import * as migration_20261218_040000_header_footer_codealong_youtube from './20
 import * as migration_20261218_050000_header_footer_codealong_youtube_rerun from './20261218_050000_header_footer_codealong_youtube_rerun';
 import * as migration_20261218_163134_code_along_remove_breadcrumb from './20261218_163134_code_along_remove_breadcrumb';
 import * as migration_20261219_170000_news_jerry_clark_airport_shirt from './20261219_170000_news_jerry_clark_airport_shirt';
+import * as migration_20261219_180000_news_jerry_clark_airport_shirt_en from './20261219_180000_news_jerry_clark_airport_shirt_en';
 
 export const migrations = [
   {
@@ -215,5 +216,10 @@ export const migrations = [
     up: migration_20261219_170000_news_jerry_clark_airport_shirt.up,
     down: migration_20261219_170000_news_jerry_clark_airport_shirt.down,
     name: '20261219_170000_news_jerry_clark_airport_shirt',
+  },
+  {
+    up: migration_20261219_180000_news_jerry_clark_airport_shirt_en.up,
+    down: migration_20261219_180000_news_jerry_clark_airport_shirt_en.down,
+    name: '20261219_180000_news_jerry_clark_airport_shirt_en',
   },
 ];
