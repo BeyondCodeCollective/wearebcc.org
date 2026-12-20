@@ -43,6 +43,12 @@ export const learnMenu: LearnMenu = {
   },
 };
 
+/**
+ * Hidden until the leadership demo (CEO and Executive Director). Set to true to show the Learn item in the header and
+ * the phone menu again. Only the header item is affected: footer links, redirects and other learn site links stay.
+ */
+export const SHOW_LEARN_IN_HEADER = false;
+
 const isEventsLink = (href: string) => /^\/(?:(?:en|es)\/)?(?:events|learn)\/?$/.test(href);
 
 /**
@@ -62,5 +68,7 @@ export function withLearnMenu(header: HeaderContent): HeaderContent {
       // Learn is the only events page, so the header has no Events item of its own.
       return [learn];
     });
-  return { ...header, nav };
+  if (SHOW_LEARN_IN_HEADER) return { ...header, nav };
+  // Hidden for now: drop the Learn item wherever it came from (the Events rewrite or a CMS link straight to the learn site).
+  return { ...header, nav: nav.filter((item) => item.href !== learnHost("bcc")) };
 }
