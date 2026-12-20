@@ -1,3 +1,4 @@
+import { fieldReadyExtraFaq, fieldReadyFacilitator, fieldReadyProof } from "../content/beyondReady";
 import type { SectionBlock } from "../content/blocks.types";
 import { contactSignup, homeSignup, programWaitlistFor } from "../content/signupContext";
 import { localize, type Lang } from "../i18n/localize";
@@ -50,5 +51,27 @@ export function withProgramWaitlist<P extends { blocks: SectionBlock[] }>(page: 
   );
   const at = blocks.findIndex((block) => block.type === program.before);
   const section: SectionBlock = { type: "programWaitlist", key: "program-waitlist", id: "waitlist", content: localize(content, lang) };
-  return { ...page, blocks: at < 0 ? [...blocks, section] : [...blocks.slice(0, at), section, ...blocks.slice(at)] };
+  const placed = at < 0 ? [...blocks, section] : [...blocks.slice(0, at), section, ...blocks.slice(at)];
+  return { ...page, blocks: slug === "field-ready" ? withFieldReadyProof(placed, lang) : placed };
+}
+
+/**
+ * Field Ready's CMS page: the proof strip goes in right after the hero, the facilitator before the FAQ, and the FAQ gains the answers the
+ * repo already states, so the live page changes without a database edit. Safe to run again: it adds nothing twice.
+ */
+function withFieldReadyProof(blocks: SectionBlock[], lang: Lang): SectionBlock[] {
+  const withFaq = blocks.map((block) => {
+    if (block.type !== "beyondReadyFaq") return block;
+    const known = new Set(block.content.items.map((item) => item.question));
+    const extra = fieldReadyExtraFaq.filter((item) => !known.has(item.question));
+    return extra.length ? { ...block, content: { ...block.content, items: [...block.content.items, ...extra] } } : block;
+  });
+  const proof: SectionBlock = { type: "beyondReadyProof", key: "field-ready-proof", id: "proof", content: localize(fieldReadyProof(), lang) };
+  const facilitator: SectionBlock = { type: "beyondReadyFacilitator", key: "field-ready-facilitator", id: "facilitator", content: localize(fieldReadyFacilitator, lang) };
+  const insert = (list: SectionBlock[], type: string, section: SectionBlock, after: boolean) => {
+    if (list.some((block) => block.type === section.type)) return list;
+    const at = list.findIndex((block) => block.type === type);
+    return at < 0 ? list : [...list.slice(0, at + (after ? 1 : 0)), section, ...list.slice(at + (after ? 1 : 0))];
+  };
+  return insert(insert(withFaq, "beyondReadyHero", proof, true), "beyondReadyFaq", facilitator, false);
 }

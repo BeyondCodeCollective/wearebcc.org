@@ -18,8 +18,8 @@ export type BeyondReadyHeroContent = {
   secondary: LinkRef;
   groups: LinkRef;
   image: ImageRef;
-  /** The film for this page. With no `src` the photo shows as a video slot marked coming soon. */
-  video?: { src?: string; label: string };
+  /** The film for this page. With no `src` the photo shows on its own, with no placeholder. */
+  video?: { src?: string };
 };
 
 export type RoleOption = {
@@ -73,8 +73,27 @@ export type BeyondReadyJoinContent = {
 };
 
 /** Content for the BeyondReady page. Its sections take these types as props and nothing else. */
+/** Evidence from other Beyond Code programs, labelled as such. Field Ready has no graduates yet. */
+export type BeyondReadyProofContent = {
+  label: string;
+  note: string;
+  stat: { value: string; text: string };
+  quotes: { text: string; attribution: string }[];
+};
+
+/** Who leads the cohort. `photo` is optional: the layout holds a place for it, so adding one later needs no redesign. */
+export type BeyondReadyFacilitatorContent = {
+  label: string;
+  name: string;
+  title: string;
+  line: string;
+  photo?: ImageRef;
+};
+
 export type BeyondReadyPageContent = PageChrome & {
   hero: BeyondReadyHeroContent;
+  proof: BeyondReadyProofContent;
+  facilitator: BeyondReadyFacilitatorContent;
   roles: BeyondReadyRolesContent;
   skills: BeyondReadySkillsContent;
   week: BeyondReadyWeekContent;

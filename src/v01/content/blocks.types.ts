@@ -75,6 +75,8 @@ import type {
   BeyondReadySkillsContent,
   BeyondReadyWeekContent,
   BeyondReadyWhyContent,
+  BeyondReadyProofContent,
+  BeyondReadyFacilitatorContent,
 } from "./beyondReady.types";
 import type { ImpactReportContent } from "./impactReport";
 import type { FreePartnersContent, ImpactHeroContent, NetworkContent, QuotesContent, StoriesContent } from "./impact.types";
@@ -156,6 +158,8 @@ export type SectionBlock =
   | Section<"donateWays", DonatePageContent["ways"]>
   | Section<"donateQuestions", DonatePageContent["questions"]>
   | Section<"beyondReadyHero", BeyondReadyHeroContent>
+  | Section<"beyondReadyProof", BeyondReadyProofContent>
+  | Section<"beyondReadyFacilitator", BeyondReadyFacilitatorContent>
   | Section<"beyondReadyRoles", BeyondReadyRolesContent>
   | Section<"beyondReadySkills", BeyondReadySkillsContent>
   | Section<"beyondReadyWeek", BeyondReadyWeekContent>
