@@ -1,8 +1,8 @@
 import type { Block } from "payload";
 
 /**
- * A sample week, day by day.
- * BeyondReadyWeekContent in src/v01/content/beyondReady.types.ts, rendered by src/v01/sections/beyondReady/Week.
+ * The week section of Field Ready. It only places the section: the page shows the 8-week table from
+ * src/v01/content/beyondReady.ts, and the fields below are no longer read.
  */
 export const BeyondReadyWeek: Block = {
   slug: "beyondReadyWeek",

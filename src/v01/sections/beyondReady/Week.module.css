@@ -24,76 +24,57 @@
   color: var(--surface-fg2);
 }
 
-.week {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.table {
+  display: block;
+  width: 100%;
   border: var(--rule) solid var(--surface-rule);
   border-radius: var(--radius-sm);
   background: var(--bg-paper-warm);
+  text-align: left;
 }
 
-.day {
+.table tbody {
+  display: block;
+}
+
+/* Phone: column names are for screen readers only, and each week stacks beside its number. */
+.columns {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.row {
   display: grid;
-  grid-template-columns: 3.5rem minmax(0, 1fr);
-  align-items: start;
-  gap: var(--space-3);
-  padding: var(--space-3);
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-4) var(--space-3);
 }
 
-.day + .day {
+.row + .row {
   border-top: var(--rule) solid color-mix(in srgb, var(--surface-fg) 20%, transparent);
 }
 
-.dayName {
-  padding-top: var(--space-3);
-  font-size: var(--text-mono-sm);
-}
-
-.card {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding: var(--space-3);
-  border: var(--rule) solid var(--bcc-true-black);
-  border-radius: 3px;
-}
-
-.cobalt {
-  background: var(--bg-cobalt);
-  color: var(--fg-inverse);
-}
-
-.paper {
-  background: var(--bg-paper);
-  color: var(--fg1);
-}
-
-.ink {
-  background: var(--bg-ink);
-  color: var(--fg-inverse);
-}
-
-.lemon {
-  background: var(--bg-lemon);
-  color: var(--fg1);
-}
-
-.cardTitle {
+.number {
+  grid-row: span 2;
   font-size: var(--text-24);
   line-height: 0.95;
+  color: var(--bg-cobalt);
 }
 
-.cardNote {
-  font-size: var(--text-body-sm);
-  line-height: 1.35;
+.title {
+  font-size: var(--text-24);
+  line-height: 0.95;
+  text-align: left;
 }
 
-.off {
-  padding-top: var(--space-3);
-  font-size: var(--text-15);
-  color: var(--surface-fg3);
+.activity {
+  font-size: var(--text-17);
+  line-height: var(--leading-body);
+  color: var(--surface-fg2);
 }
 
 .closing {
@@ -102,25 +83,51 @@
   color: var(--surface-fg2);
 }
 
-@media (min-width: 900px) {
-  .week {
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+@media (min-width: 760px) {
+  .table {
+    display: table;
+    border-collapse: separate;
+    border-spacing: 0;
   }
 
-  .day {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-    min-height: 15rem;
-    padding: 14px 12px;
+  .table tbody {
+    display: table-row-group;
   }
 
-  .day + .day {
-    border-top: 0;
-    border-left: var(--rule) solid color-mix(in srgb, var(--surface-fg) 20%, transparent);
+  .columns {
+    position: static;
+    display: table-header-group;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
   }
 
-  .dayName,
-  .off {
-    padding-top: 0;
+  .columns th {
+    padding: var(--space-3) var(--space-4);
+    border-bottom: var(--rule) solid var(--surface-rule);
+    font-size: var(--text-mono-sm);
+    text-align: left;
+  }
+
+  .row {
+    display: table-row;
+  }
+
+  .row > * {
+    padding: var(--space-4);
+    vertical-align: top;
+  }
+
+  .row + .row > * {
+    border-top: var(--rule) solid color-mix(in srgb, var(--surface-fg) 20%, transparent);
+  }
+
+  .number {
+    width: 5.5rem;
+  }
+
+  .title {
+    width: 30%;
   }
 }

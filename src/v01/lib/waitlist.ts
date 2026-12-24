@@ -1,4 +1,4 @@
-import { fieldReadyExtraFaq, fieldReadyFacilitator, fieldReadyProof } from "../content/beyondReady";
+import { beyondReady, fieldReadyExtraFaq, fieldReadyFacilitator, fieldReadyProof } from "../content/beyondReady";
 import type { SectionBlock } from "../content/blocks.types";
 import { contactSignup, homeSignup, programWaitlistFor } from "../content/signupContext";
 import { localize, type Lang } from "../i18n/localize";
@@ -56,11 +56,13 @@ export function withProgramWaitlist<P extends { blocks: SectionBlock[] }>(page: 
 }
 
 /**
- * Field Ready's CMS page: the proof strip goes in right after the hero, the facilitator before the FAQ, and the FAQ gains the answers the
+ * Field Ready's CMS page: the proof strip goes in right after the hero, the facilitator before the FAQ, the week section shows the 8-week table, and the FAQ gains the answers the
  * repo already states, so the live page changes without a database edit. Safe to run again: it adds nothing twice.
  */
 function withFieldReadyProof(blocks: SectionBlock[], lang: Lang): SectionBlock[] {
   const withFaq = blocks.map((block) => {
+    // The week-by-week table is the approved outline in the repo, not the CMS block's old sample week.
+    if (block.type === "beyondReadyWeek") return { ...block, content: localize(beyondReady.week, lang) };
     if (block.type !== "beyondReadyFaq") return block;
     const known = new Set(block.content.items.map((item) => item.question));
     const extra = fieldReadyExtraFaq.filter((item) => !known.has(item.question));

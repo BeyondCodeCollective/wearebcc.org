@@ -154,15 +154,22 @@ export const beyondReady: BeyondReadyPageContent = {
       "A loop of five skills practiced every week on your own project: think critically, set it up, listen deeply, communicate, judge and defend",
   },
 
+  // The 8-week outline Fonz approved, 2026-12-24. The CMS page shows this too (see lib/waitlist.ts).
   week: {
-    headline: ["A week in", "the program."],
-    intro: "About three hours a week, around your job. One sample week shown. Exact days to confirm.",
-    days: [
-      { day: "Mon", card: { title: "Live kickoff", note: "60 min · pick a time slot", tone: "cobalt" } },
-      { day: "Tue", card: { title: "Self-guided unit", note: "Worked examples", tone: "paper" } },
-      { day: "Wed", card: { title: "Working session", note: "Build alongside your peers", tone: "ink" } },
-      { day: "Thu", card: { title: "Office hours", note: "Optional · 60 min", tone: "lemon" } },
-      { day: "Fri", card: { title: "Self-guided unit", note: "Build on your project", tone: "paper" } },
+    headline: ["Eight weeks,", "week by week."],
+    intro: "About three hours a week, around your job.",
+    weekLabel: "Week",
+    titleLabel: "Title",
+    doLabel: "What Operators do",
+    weeks: [
+      { number: "1", title: "Start with AI", activity: "Try AI on real tasks, learn where it fails, and build the habit of checking its answers." },
+      { number: "2", title: "Work with AI well", activity: "Give AI good material, push back on its answers and decide what not to hand it. Finish the course and earn your BCC AI Fluency badge." },
+      { number: "3", title: "The work behind the work", activity: "Watch a real process happen and write down how it really runs, including the steps nobody documented. This is the heart of the course." },
+      { number: "4", title: "Where AI belongs", activity: "Talk to the people who do the work, then decide which steps to automate, which to assist and which to leave with a person." },
+      { number: "5", title: "Build one small thing", activity: "Build one small tool, with no code needed, that does a piece of the work." },
+      { number: "6", title: "Prove it and price it", activity: "Run your tool again and again, count what breaks, and put one honest number on what it saves or costs." },
+      { number: "7", title: "Write it up", activity: "Turn your map, your tool and your number into a short report a busy person can act on, and rehearse the defense." },
+      { number: "8", title: "The gate", activity: "Present your final capstone to a review panel. Work that passes the review is ready to show to employers." },
     ],
     closing: "After week eight, you join the Beyond community of graduates who keep building together.",
   },

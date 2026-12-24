@@ -6,7 +6,7 @@ import s from "./Week.module.css";
 
 type Props = { content: BeyondReadyWeekContent; id?: string };
 
-/** One sample week: five working days and the weekend off. */
+/** The eight weeks as a table. On a phone each row stacks into a list item. */
 export function Week({ content, id }: Props) {
   return (
     <Section id={id} surface="paper" pad="none" className={s.section}>
@@ -22,21 +22,33 @@ export function Week({ content, id }: Props) {
         <p className={s.intro}>{content.intro}</p>
       </div>
 
-      <ol className={s.week}>
-        {content.days.map((day) => (
-          <li key={day.day} className={s.day}>
-            <span className={cx(p.mono, s.dayName)}>{day.day}</span>
-            {day.card ? (
-              <div className={cx(s.card, s[day.card.tone])}>
-                <span className={cx(p.display, s.cardTitle)}>{day.card.title}</span>
-                <span className={s.cardNote}>{day.card.note}</span>
-              </div>
-            ) : (
-              <span className={s.off}>{day.off}</span>
-            )}
-          </li>
-        ))}
-      </ol>
+      {/* The roles are spelled out because the phone layout changes display, which can strip table semantics. */}
+      <table className={s.table} role="table">
+        <thead className={s.columns} role="rowgroup">
+          <tr role="row">
+            {[content.weekLabel, content.titleLabel, content.doLabel].map((label) => (
+              <th key={label} className={p.mono} scope="col" role="columnheader">
+                {label}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          {content.weeks.map((week) => (
+            <tr key={week.number} className={s.row} role="row">
+              <td className={cx(p.display, s.number)} role="cell">
+                {week.number}
+              </td>
+              <th className={cx(p.display, s.title)} scope="row" role="rowheader">
+                {week.title}
+              </th>
+              <td className={s.activity} role="cell">
+                {week.activity}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
 
       <p className={s.closing}>{content.closing}</p>
     </Section>
