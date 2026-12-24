@@ -1058,7 +1058,7 @@ console.log(`Seeded the bcc about page: ${aboutLayout.map((block) => block.block
       blockType: "beyondReadyWeek" as const,
       headline: wk.headline.map((line) => ({ line })),
       intro: wk.intro,
-      days: wk.days.map((day) => ({ day: day.day, off: day.off, title: day.card?.title, note: day.card?.note, tone: day.card?.tone })),
+      days: wk.weeks.map((week) => ({ day: week.number, title: week.title, note: week.activity })),
       closing: wk.closing,
     },
     {

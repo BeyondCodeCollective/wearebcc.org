@@ -47,12 +47,14 @@ export type BeyondReadySkillsContent = {
   loopLabel: string;
 };
 
-export type WeekCardTone = "cobalt" | "paper" | "ink" | "lemon";
-
 export type BeyondReadyWeekContent = {
   headline: string[];
   intro: string;
-  days: { day: string; card?: { title: string; note: string; tone: WeekCardTone }; off?: string }[];
+  /** Column names of the table. */
+  weekLabel: string;
+  titleLabel: string;
+  doLabel: string;
+  weeks: { number: string; title: string; activity: string }[];
   closing: string;
 };
 

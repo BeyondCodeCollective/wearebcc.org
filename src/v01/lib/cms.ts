@@ -22,7 +22,6 @@ import type {
   BeyondReadyJoinBlock,
   BeyondReadyRolesBlock,
   BeyondReadySkillsBlock,
-  BeyondReadyWeekBlock,
   BeyondReadyWhyBlock,
   CardGridBlock,
   CentersBringBlock,
@@ -113,6 +112,7 @@ import type {
   TeachContent,
 } from "../content/codeAlong.types";
 import { about as aboutPage } from "../content/about";
+import { beyondReady } from "../content/beyondReady";
 import type {
   AboutHeroContent,
   BoardContent,
@@ -152,7 +152,6 @@ import type {
   BeyondReadyJoinContent,
   BeyondReadyRolesContent,
   BeyondReadySkillsContent,
-  BeyondReadyWeekContent,
   BeyondReadyWhyContent,
 } from "../content/beyondReady.types";
 import type { FaqContent } from "../sections/beyondShared/Faq";
@@ -966,19 +965,6 @@ export function beyondReadySkillsFromCms(block: BeyondReadySkillsBlock): BeyondR
   };
 }
 
-export function beyondReadyWeekFromCms(block: BeyondReadyWeekBlock): BeyondReadyWeekContent {
-  return {
-    headline: lines(block.headline),
-    intro: block.intro,
-    days: block.days.map((day) =>
-      day.off
-        ? { day: day.day, off: day.off }
-        : { day: day.day, card: { title: day.title ?? "", note: day.note ?? "", tone: day.tone ?? "paper" } },
-    ),
-    closing: block.closing,
-  };
-}
-
 export function beyondReadyWhyFromCms(block: BeyondReadyWhyBlock): BeyondReadyWhyContent {
   return { headline: block.headline, claim: { before: block.claimBefore, highlight: block.claimHighlight }, body: block.body };
 }
@@ -1563,7 +1549,7 @@ function toSection(block: PageBlock, events: Event[], feed: LxpEvent[], site: Si
     case "beyondReadySkills":
       return { type: "beyondReadySkills", key, id, content: beyondReadySkillsFromCms(block) };
     case "beyondReadyWeek":
-      return { type: "beyondReadyWeek", key, id, content: beyondReadyWeekFromCms(block) };
+      return { type: "beyondReadyWeek", key, id, content: beyondReady.week };
     case "beyondReadyWhy":
       return { type: "beyondReadyWhy", key, id, content: beyondReadyWhyFromCms(block) };
     case "beyondReadyFaq":
